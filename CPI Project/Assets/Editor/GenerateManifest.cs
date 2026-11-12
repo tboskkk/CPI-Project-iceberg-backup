@@ -302,6 +302,17 @@ public class GenerateManifest
         }
     }
 
+    // The manifest line for an Addressables asset: its key, extension, bundle and path prefix (the address is the lowercased asset path).
+    internal static string BuildBundleAssetLine(string assetPath, string bundleKey)
+    {
+        assetPath = assetPath.Replace("\\", "/");
+        string assetPart = GetAssetPart(assetPath);
+        string extForX = Path.GetExtension(assetPath).TrimStart('.').ToLowerInvariant();
+        string pFolder = assetPath.Substring("Assets/".Length).ToLowerInvariant()
+            .Replace("/" + assetPart + "." + extForX, "");
+        return $"asset:{assetPart}?dl=bundle:sa-bundle&x={extForX}&b={bundleKey}&p={pFolder}";
+    }
+
     private static string GetAssetPart(string assetPath)
     {
         string[] folders = assetPath.Replace("\\", "/").Split('/');
