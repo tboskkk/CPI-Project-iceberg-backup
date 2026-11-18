@@ -47,6 +47,7 @@ public static class IcebergContentChecks
 			ScenesOnlyMove();
 			LoadFeedback();
 			MinigameScenesOnline();
+			SceneAudioPolicyChecks();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -416,6 +417,31 @@ public static class IcebergContentChecks
 			if (Path.GetFileNameWithoutExtension(path) == sceneName) return path;
 		}
 		return "";
+	}
+
+	// Room music must never hold the room hostage: the scene audio load is waited on briefly, then the room goes on with the
+	// embedded fallback track and the real prefab replaces it when (if) it arrives. Nothing plays twice, and a late result for a
+	// room the player already left is dropped.
+	private static void SceneAudioPolicyChecks()
+	{
+		Check(SceneAudioPolicy.Decide(false, true) == SceneAudioStep.Skip, "no scene definition: no scene audio");
+		Check(SceneAudioPolicy.Decide(true, false) == SceneAudioStep.Skip, "audio key not in the manifest: no scene audio");
+		Check(SceneAudioPolicy.Decide(true, true) == SceneAudioStep.Load, "key in the manifest: load it");
+		float wait = SceneAudioPolicy.FallbackAfterSeconds;
+		Check(wait > 0f && wait <= 1f, "the fallback wait is short but not zero: " + wait);
+		Check(!SceneAudioPolicy.ShouldStartFallback(0f, false, false, false), "fast load: no fallback at the start");
+		Check(!SceneAudioPolicy.ShouldStartFallback(wait - 0.01f, false, false, false), "fast load: no fallback just under the wait");
+		Check(SceneAudioPolicy.ShouldStartFallback(wait, false, false, false), "slow load: fallback at the wait");
+		Check(!SceneAudioPolicy.ShouldStartFallback(wait * 10f, false, false, true), "the fallback never starts twice");
+		Check(!SceneAudioPolicy.ShouldStartFallback(wait * 10f, true, false, false), "loaded: no fallback");
+		Check(SceneAudioPolicy.ShouldStartFallback(0f, false, true, false), "failed: fallback at once");
+		Check(!SceneAudioPolicy.ShouldStartFallback(0f, false, true, true), "failed with the fallback already playing: stays at one");
+		Check(SceneAudioPolicy.ShouldKeepResult(true), "a result for the room the player is in is kept");
+		Check(!SceneAudioPolicy.ShouldKeepResult(false), "a result for a room the player already left is dropped");
+		Check(SceneAudioPolicy.FallbackKey == "Audio/Boardwalk/Audio.Boardwalk" && SceneAudioPolicy.FallbackEvent == "MUS/Global/Evergreen", "the fallback is the embedded Boardwalk audio and its Evergreen track");
+		Check(!Application.isPlaying || Content.ContainsKey(SceneAudioPolicy.FallbackKey), "the fallback key is a real content key (checked in play mode only)");
+		string text = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
+		Check(text.Contains("SceneAudioPolicy.Decide(") && text.Contains("SceneAudioPolicy.ShouldStartFallback(") && text.Contains("SceneAudioPolicy.ShouldKeepResult("), "SceneTransitionService uses the policy");
 	}
 
 	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two

@@ -72,6 +72,12 @@ namespace ClubPenguin
 
 		private SceneAudio sceneAudio;
 
+		private string audioTargetScene;
+
+		private bool fallbackWanted;
+
+		private GameObject fallbackAudio;
+
 		private List<string> sceneAssetKeys;
 
 		public LoadSceneMode LoadingMode = LoadSceneMode.Single;
@@ -391,6 +397,8 @@ namespace ClubPenguin
 
 		private IEnumerator cleanupPreviousScene()
 		{
+			audioTargetScene = null;
+			stopFallbackAudio();
 			unpinCurrentAudioPrefab();
 			SceneRefs.ClearAll();
 			ClubPenguin.Core.SceneRefs.ClearAll();
@@ -422,23 +430,53 @@ namespace ClubPenguin
 
 		private IEnumerator loadSceneAudioPrefab(string scene)
 		{
+			audioTargetScene = scene;
 			SceneDefinition sceneDefinition;
-			if (!sceneDefinitions.TryGetValue(scene, out sceneDefinition))
+			bool hasDefinition = sceneDefinitions.TryGetValue(scene, out sceneDefinition);
+			PrefabContentKey audioContentKey = hasDefinition ? sceneDefinition.SceneAudioContentKey : null;
+			bool keyInManifest = audioContentKey != null && !string.IsNullOrEmpty(audioContentKey.Key) && Content.ContainsKey(audioContentKey);
+			if (SceneAudioPolicy.Decide(hasDefinition, keyInManifest) == SceneAudioStep.Skip)
 			{
-				Debug.LogWarning("[MUSICDIAG] scene '" + scene + "': no scene definition, no scene audio loaded");
-				yield break;
-			}
-			PrefabContentKey audioContentKey = sceneDefinition.SceneAudioContentKey;
-			if (audioContentKey == null || string.IsNullOrEmpty(audioContentKey.Key) || !Content.ContainsKey(audioContentKey))
-			{
-				Debug.LogWarning("[MUSICDIAG] scene '" + scene + "': audio key '" + ((audioContentKey == null) ? "<null>" : audioContentKey.Key) + "' is " + ((audioContentKey == null || string.IsNullOrEmpty(audioContentKey.Key)) ? "empty" : "NOT in the content manifest") + ", no scene audio loaded");
+				Debug.LogWarning("[MUSICDIAG] scene '" + scene + "': " + (!hasDefinition ? "no scene definition" : "audio key '" + (audioContentKey == null ? "<null>" : audioContentKey.Key) + "' is empty or NOT in the content manifest") + ", no scene audio loaded");
 				yield break;
 			}
 			Debug.Log("[MUSICDIAG] scene '" + scene + "': loading audio key '" + audioContentKey.Key + "'");
 			AssetRequest<GameObject> audioRequest = Content.LoadAsync(audioContentKey);
-			yield return audioRequest;
+			float waited = 0f;
+			while (!audioRequest.Finished)
+			{
+				if (SceneAudioPolicy.ShouldStartFallback(waited, false, false, fallbackWanted))
+				{
+					// The room's music is still downloading: go on with the embedded track and let the real one replace it.
+					startFallbackAudio();
+					CoroutineRunner.StartPersistent(finishSceneAudio(scene, audioContentKey, audioRequest), this, "sceneAudio-" + scene);
+					yield break;
+				}
+				waited += Time.unscaledDeltaTime;
+				yield return null;
+			}
+			applySceneAudio(scene, audioContentKey, audioRequest);
+		}
+
+		private IEnumerator finishSceneAudio(string scene, PrefabContentKey audioContentKey, AssetRequest<GameObject> audioRequest)
+		{
+			while (!audioRequest.Finished)
+			{
+				yield return null;
+			}
+			applySceneAudio(scene, audioContentKey, audioRequest);
+		}
+
+		private void applySceneAudio(string scene, PrefabContentKey audioContentKey, AssetRequest<GameObject> audioRequest)
+		{
+			if (!SceneAudioPolicy.ShouldKeepResult(audioTargetScene == scene))
+			{
+				Debug.Log("[MUSICDIAG] scene '" + scene + "': audio arrived after the player left, dropped");
+				return;
+			}
 			if (audioRequest.Asset != null)
 			{
+				stopFallbackAudio();
 				if (sceneAudio.AudioPrefab != null)
 				{
 					Log.LogErrorFormatted(this, "SceneAudio {0} for scene {1} was not properly cleaned up before loading a new one.", sceneAudio.AudioPrefab.name, sceneAudio.SceneName);
@@ -454,6 +492,44 @@ namespace ClubPenguin
 			else
 			{
 				Log.LogError(this, "Failed to load audio prefab for scene: " + scene);
+				if (SceneAudioPolicy.ShouldStartFallback(0f, false, true, fallbackWanted))
+				{
+					startFallbackAudio();
+				}
+			}
+		}
+
+		private void startFallbackAudio()
+		{
+			if (fallbackWanted)
+			{
+				return;
+			}
+			fallbackWanted = true;
+			Content.LoadAsync<GameObject>(SceneAudioPolicy.FallbackKey, onFallbackAudioLoaded);
+		}
+
+		private void onFallbackAudioLoaded(string key, GameObject asset)
+		{
+			if (!fallbackWanted || asset == null || fallbackAudio != null)
+			{
+				return;
+			}
+			Content.TryPinBundle(SceneAudioPolicy.FallbackKey);
+			fallbackAudio = Object.Instantiate(asset);
+			Object.DontDestroyOnLoad(fallbackAudio);
+			global::Fabric.EventManager.Instance.PostEvent(SceneAudioPolicy.FallbackEvent, global::Fabric.EventAction.PlaySound, null);
+		}
+
+		private void stopFallbackAudio()
+		{
+			fallbackWanted = false;
+			if (fallbackAudio != null)
+			{
+				global::Fabric.EventManager.Instance.PostEvent(SceneAudioPolicy.FallbackEvent, global::Fabric.EventAction.StopSound, null);
+				Object.Destroy(fallbackAudio);
+				fallbackAudio = null;
+				Content.TryUnpinBundle(SceneAudioPolicy.FallbackKey);
 			}
 		}
 
