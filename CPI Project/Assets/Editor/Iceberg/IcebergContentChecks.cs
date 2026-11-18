@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Text.RegularExpressions;
 using Disney.Kelowna.Common;
 using UnityEditor;
@@ -42,6 +43,9 @@ public static class IcebergContentChecks
 			MoveFolder();
 			SceneRouting();
 			CallSitesUseLoader();
+			RequiredPacks();
+			UpdateFlow();
+			BootCarriesLaunchStep();
 		}
 		catch (Exception e)
 		{
@@ -308,5 +312,75 @@ public static class IcebergContentChecks
 			Check(!banned.IsMatch(text), "no direct SceneManager load or unload left: " + relative);
 			Check(text.Contains("ContentSceneLoader."), "uses ContentSceneLoader: " + relative);
 		}
+	}
+
+	private sealed class FakeDownload : IContentDownload
+	{
+		public bool IsDone { get; set; }
+		public bool Failed { get; set; }
+		public float Progress { get; set; }
+		public long TotalBytes { get; set; }
+	}
+
+	// iceberg.json is operator-edited and fetched over the network: whatever it holds, the launch continues.
+	private static void RequiredPacks()
+	{
+		Check(IcebergRequiredPacks.Parse("{\"required\":[\"pack:a\",\"pack:b-2\"]}").SequenceEqual(new[] { "pack:a", "pack:b-2" }), "required packs are read in order");
+		Check(IcebergRequiredPacks.Parse("{\"required\":[\"pack:a\",\"pack:a\"]}").Length == 1, "a pack named twice is one pack");
+		foreach (string bad in new[] { "", null, "{", "{}", "[]", "not json", "{\"required\":\"pack:a\"}", "{\"required\":[1,null,\"x\",\"../pack:a\"]}", "{\"required\":[\"pack:A\",\"pack:\",\"pack:a/b\"]}", "{\"required\":{\"0\":\"pack:a\"}}" })
+		{
+			string[] result = null;
+			bool threw = Throws(() => result = IcebergRequiredPacks.Parse(bad));
+			Check(!threw && result != null && result.Length == 0, "no required packs from: " + (bad == null ? "null" : bad.Length == 0 ? "(empty)" : bad));
+		}
+		StringBuilder big = new StringBuilder("{\"required\":[");
+		for (int i = 0; i < 100000; i++) big.Append(i == 0 ? "" : ",").Append("\"pack:a").Append(i % 7).Append("\"");
+		big.Append("]}");
+		string[] bigResult = null;
+		Check(!Throws(() => bigResult = IcebergRequiredPacks.Parse(big.ToString())) && bigResult != null && bigResult.Length <= 200, "a 100 000-entry list doesn't throw and stays small");
+	}
+
+	// Required-pack download: on failure the player chooses; nothing restarts or gives up by itself.
+	private static void UpdateFlow()
+	{
+		int starts = 0;
+		FakeDownload current = null;
+		Func<IContentDownload> start = () => { starts++; current = new FakeDownload(); return current; };
+		ContentUpdateFlow flow = new ContentUpdateFlow(start);
+		Check(flow.Current == ContentUpdateFlow.State.Idle && starts == 0, "a new flow is idle and has started nothing");
+		flow.Retry(); flow.Continue(); flow.Tick();
+		Check(flow.Current == ContentUpdateFlow.State.Idle && starts == 0, "Retry, Continue and Tick do nothing before Begin");
+		flow.Begin();
+		flow.Begin();
+		Check(flow.Current == ContentUpdateFlow.State.Downloading && starts == 1, "Begin starts one download, once");
+		flow.Tick();
+		Check(flow.Current == ContentUpdateFlow.State.Downloading, "still downloading while the download isn't done");
+		current.IsDone = true; current.Failed = true;
+		flow.Tick();
+		Check(flow.Current == ContentUpdateFlow.State.AwaitingChoice, "a failed download waits for the player");
+		flow.Tick(); flow.Tick();
+		Check(starts == 1 && flow.Current == ContentUpdateFlow.State.AwaitingChoice, "nothing restarts by itself");
+		flow.Retry();
+		Check(starts == 2 && flow.Current == ContentUpdateFlow.State.Downloading, "Retry starts a new download");
+		current.IsDone = true;
+		flow.Tick();
+		Check(flow.Current == ContentUpdateFlow.State.Done && !flow.Continued, "a successful download finishes the flow");
+		flow.Retry(); flow.Continue();
+		Check(starts == 2 && flow.Current == ContentUpdateFlow.State.Done && !flow.Continued, "Retry and Continue after Done do nothing");
+
+		ContentUpdateFlow second = new ContentUpdateFlow(start);
+		second.Begin();
+		current.IsDone = true; current.Failed = true;
+		second.Tick();
+		second.Continue();
+		Check(second.Current == ContentUpdateFlow.State.Done && second.Continued, "Continue after a failure plays on with what is cached");
+	}
+
+	// The launch step is a component on the boot scene's content-system object.
+	private static void BootCarriesLaunchStep()
+	{
+		string guid = AssetDatabase.AssetPathToGUID("Assets/Game/Scripts/ClubPenguin/InitContentPacksAction.cs");
+		string boot = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Core/Scenes/Boot.unity"));
+		Check(!string.IsNullOrEmpty(guid) && boot.Contains(guid), "Boot.unity carries InitContentPacksAction");
 	}
 }
