@@ -135,6 +135,37 @@ public static class MoveFolderOnline
 		return report;
 	}
 
+	// Headless twin of the window. The report is logged between MOVE REPORT markers.
+	//   Unity -batchmode -nographics -quit -projectPath <proj> -executeMethod MoveFolderOnline.MoveFromArgs -folder Assets/... -area <area> [-duplicates] -logFile <log>
+	public static void MoveFromArgs()
+	{
+		try
+		{
+			string[] args = Environment.GetCommandLineArgs();
+			string folder = ArgumentAfter(args, "-folder");
+			string area = ArgumentAfter(args, "-area");
+			string[] sources = Directory.GetFiles(Application.dataPath, "*.cs", SearchOption.AllDirectories);
+			MoveReport report = Move(folder, area, sources, args.Contains("-duplicates"));
+			Debug.Log("MOVE REPORT\n" + report + "END MOVE REPORT");
+			EditorApplication.Exit(0);
+		}
+		catch (Exception e)
+		{
+			Debug.LogError("Move failed: " + e);
+			EditorApplication.Exit(1);
+		}
+	}
+
+	private static string ArgumentAfter(string[] args, string name)
+	{
+		int index = Array.IndexOf(args, name);
+		if (index < 0 || index + 1 >= args.Length)
+		{
+			throw new ArgumentException("missing argument " + name);
+		}
+		return args[index + 1];
+	}
+
 	// The whole folder when AssetBundles doesn't exist yet (GUIDs are kept); otherwise file by file into the existing one.
 	private static void MoveContents(string resources, string bundles, bool bundlesExist)
 	{

@@ -259,6 +259,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 63f9f545e35551745948fee86b260619, type: 2}
   - {fileID: 11400000, guid: 77e3df33b10454e4abf704825bec9c15, type: 2}
   - {fileID: 11400000, guid: 3d843d8bf288a5243b9a637828e09949, type: 2}
+  - {fileID: 11400000, guid: d1ae4d2b39c185d58a1667aabc329972, type: 2}
+  - {fileID: 11400000, guid: 66267bc0e2f90534e9da09ec5e6cd267, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 0
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -441,6 +443,8 @@ MonoBehaviour:
     - ui/dailychallenges.sa.unity3d.txt
     - ui/marketplace.sa.unity3d.txt
     - disneystore.sa.unity3d.txt
+    - pack:event-pirateparty2018
+    - pack:homescreen
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b0b0996c8b6861b4d8c8de25455bf606, type: 2}

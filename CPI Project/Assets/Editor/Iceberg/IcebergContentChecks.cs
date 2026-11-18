@@ -53,6 +53,7 @@ public static class IcebergContentChecks
 			SettingsRows();
 			PacksJsonFormat();
 			PacksMeasure();
+			LeavesSettingsAsFound();
 		}
 		catch (Exception e)
 		{
@@ -263,6 +264,7 @@ public static class IcebergContentChecks
 		{
 			AddressableAssetGroup group = s.FindGroup("online-selftest");
 			if (group != null) s.RemoveGroup(group);
+			s.RemoveLabel("pack:selftest");
 			EditorBuildSettings.scenes = originalScenes;
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 			if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
@@ -502,5 +504,14 @@ public static class IcebergContentChecks
 			if (online != null) s.RemoveGroup(online);
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 		}
+	}
+
+	// The checks create scratch groups, labels and folders in the real project: none may be left behind.
+	private static void LeavesSettingsAsFound()
+	{
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		Check(!s.GetLabels().Any(label => label.Contains("selftest")), "no scratch label is left in the Addressables settings");
+		Check(!s.groups.Any(group => group != null && group.Name.Contains("selftest")), "no scratch group is left in the Addressables settings");
+		Check(!Directory.Exists("Assets/IcebergTest"), "no scratch assets are left in the project");
 	}
 }

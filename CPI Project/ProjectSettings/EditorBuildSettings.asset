@@ -120,18 +120,6 @@ EditorBuildSettings:
     path: Assets/ClassicMiniGames/Minigames/BeanCounter/mg_bc_GameScene.unity
     guid: 17b4247b9604c354fb2b4bb0c1e132c2
   - enabled: 1
-    path: Assets/Game/World/Scenes/Events/PirateParty2018/Resources/AdditiveScenes/EventPirateParty2018_Beach_Decorations.unity
-    guid: e5bafe21bed4e6144849596ccff4adc6
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/PirateParty2018/Resources/AdditiveScenes/EventPirateParty2018_Boardwalk_Decorations.unity
-    guid: f66d7a1230b610247b4248cac680509f
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/PirateParty2018/Resources/AdditiveScenes/EventPirateParty2018_EventPirateParty_Decorations.unity
-    guid: fc46ea0c8571fd641abb15a2b29a6d41
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/PirateParty2018/Resources/Scenes/EventPirateParty.unity
-    guid: 9e10c909e6f921749b22d0f0554debdb
-  - enabled: 1
     path: Assets/Game/World/Scenes/Events/WorldPenguinDay2018/Resources/AdditiveScenes/WorldPenguinDay2018_Town_Scene1.unity
     guid: 2edf28b9fd661bf48b212e1962f47168
   - enabled: 1
