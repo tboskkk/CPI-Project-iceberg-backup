@@ -26,7 +26,7 @@ namespace PuffleRoundup
 		{
 			if (SceneManager.GetActiveScene().name == "mg_pr_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_pr_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_pr_GameScene");
 			}
 			return false;
 		}

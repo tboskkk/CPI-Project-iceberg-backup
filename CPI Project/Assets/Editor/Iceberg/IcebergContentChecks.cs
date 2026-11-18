@@ -45,6 +45,7 @@ public static class IcebergContentChecks
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
+			LoadFeedback();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -330,6 +331,41 @@ public static class IcebergContentChecks
 			s.RemoveLabel("pack:mgother");
 			EditorBuildSettings.scenes = originalScenes;
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
+		}
+	}
+
+	// A classic minigame start is a button handler: it can't wait, but a scene that has to be downloaded must show progress,
+	// and one that can't be downloaded must fail soft (a popup, the current scene stays). In-build scenes behave as before.
+	private static readonly string[] minigameCallSites =
+	{
+		"ClassicMiniGames/Scripts/ClassicMiniGames/LoadLevelOnClick.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/MinigameFramework/MinigameManager.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/BeanCounter/mg_bc_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/IceFishing/mg_if_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/JetpackReboot/mg_jr_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/Pizzatron/mg_pt_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/PuffleRoundup/mg_pr_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/SmoothieSmash/mg_ss_GameController.cs"
+	};
+
+	private static void LoadFeedback()
+	{
+		Check(ContentSceneLoader.FeedbackText(0.425f, false) == "Downloading 42%", "feedback text rounds down: " + ContentSceneLoader.FeedbackText(0.425f, false));
+		Check(ContentSceneLoader.FeedbackText(1f, false) == "Downloading 100%", "feedback text at 100%");
+		Check(ContentSceneLoader.FeedbackText(-0.5f, false) == "Downloading 0%" && ContentSceneLoader.FeedbackText(7f, false) == "Downloading 100%", "feedback text clamps");
+		Check(ContentSceneLoader.FeedbackText(0f, true) == "Couldn't download content" && ContentSceneLoader.FeedbackText(0.5f, true) == ContentSceneLoader.DownloadFailedText, "a failed load says Couldn't download content");
+		int scenes = UnityEngine.SceneManagement.SceneManager.sceneCount;
+		ContentSceneOperation missing = null;
+		bool threw = Throws(() => missing = ContentSceneLoader.LoadWithFeedback("NoSuchScene_" + Guid.NewGuid().ToString("N")));
+		Check(!threw && missing != null && missing.IsDone && missing.Failed, "a scene in no catalog completes failed without throwing");
+		Check(UnityEngine.SceneManagement.SceneManager.sceneCount == scenes, "a failed load leaves the open scenes alone");
+		Check(Throws(() => ContentSceneLoader.LoadWithFeedback(null)) == false, "a null scene name does not throw");
+		Regex oldCall = new Regex("ContentSceneLoader\\s*\\.\\s*Load\\s*\\(");
+		foreach (string relative in minigameCallSites)
+		{
+			string path = Path.Combine(Application.dataPath, relative);
+			string text = File.Exists(path) ? File.ReadAllText(path) : "";
+			Check(text.Length > 0 && !oldCall.IsMatch(text) && text.Contains("ContentSceneLoader.LoadWithFeedback("), "minigame start uses LoadWithFeedback: " + relative);
 		}
 	}
 

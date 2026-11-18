@@ -26,7 +26,7 @@ namespace IceFishing
 		{
 			if (SceneManager.GetActiveScene().name == "mg_if_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_if_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_if_GameScene");
 			}
 			return false;
 		}

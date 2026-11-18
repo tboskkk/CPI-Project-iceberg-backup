@@ -11,7 +11,7 @@ public class LoadLevelOnClick : MonoBehaviour
 	{
 		if (!string.IsNullOrEmpty(levelName))
 		{
-			ContentSceneLoader.Load(levelName);
+			ContentSceneLoader.LoadWithFeedback(levelName);
 		}
 	}
 }

@@ -26,7 +26,7 @@ namespace Pizzatron
 		{
 			if (SceneManager.GetActiveScene().name == "mg_pt_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_pt_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_pt_GameScene");
 			}
 			return false;
 		}

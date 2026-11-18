@@ -26,7 +26,7 @@ namespace SmoothieSmash
 		{
 			if (SceneManager.GetActiveScene().name == "mg_ss_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_ss_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_ss_GameScene");
 			}
 			return false;
 		}

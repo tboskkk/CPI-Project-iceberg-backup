@@ -26,7 +26,7 @@ namespace BeanCounter
 		{
 			if (SceneManager.GetActiveScene().name == "mg_bc_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_bc_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_bc_GameScene");
 			}
 			return false;
 		}

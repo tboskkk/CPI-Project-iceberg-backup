@@ -384,6 +384,32 @@ namespace Disney.Kelowna.Common
 			LoadAsync(sceneName, mode);
 		}
 
+		public const string DownloadFailedText = "Couldn't download content";
+
+		public static string FeedbackText(float progress, bool failed)
+		{
+			if (failed)
+			{
+				return DownloadFailedText;
+			}
+			return "Downloading " + (int)(Mathf.Clamp01(progress) * 100f) + "%";
+		}
+
+		// For a button handler that starts a scene which may have to be downloaded (the classic minigames): a scene in Build
+		// Settings loads exactly like Load; others load asynchronously with a download progress overlay, and a failed download
+		// shows a popup and leaves the current scene where it is.
+		public static ContentSceneOperation LoadWithFeedback(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
+		{
+			if (!string.IsNullOrEmpty(sceneName) && IsInBuild(sceneName))
+			{
+				SceneManager.LoadScene(sceneName, mode);
+				return ContentSceneOperation.Completed();
+			}
+			ContentSceneOperation operation = LoadAsync(sceneName, mode);
+			ContentLoadFeedback.Watch(operation);
+			return operation;
+		}
+
 		// Downloads what a scene needs without loading it. A scene in Build Settings needs nothing. A scene that is in no
 		// catalog fails, naming the scene.
 		public static ContentSceneOperation PrepareAsync(string sceneName)

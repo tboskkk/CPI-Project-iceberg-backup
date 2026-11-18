@@ -26,7 +26,7 @@ namespace JetpackReboot
 		{
 			if (SceneManager.GetActiveScene().name == "mg_jr_LoadScene")
 			{
-				ContentSceneLoader.Load("mg_jr_GameScene");
+				ContentSceneLoader.LoadWithFeedback("mg_jr_GameScene");
 			}
 			return false;
 		}
