@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Disney.Kelowna.Common;
+using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Build;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+// packs.json, which a base upload carries and the server validates: the content version the rows get, and each pack's size.
+public static class PacksJson
+{
+	private static readonly Regex contentVersionPattern = new Regex("^[0-9a-f]{40}$");
+	private static readonly Regex packLabelPattern = new Regex("^pack:[a-z0-9][a-z0-9-]{0,39}$");
+
+	public static string Build(string contentVersion, IEnumerable<(string label, long bytes)> packs)
+	{
+		if (contentVersion == null || !contentVersionPattern.IsMatch(contentVersion))
+		{
+			throw new ArgumentException("contentVersion must be 40 lowercase hex characters");
+		}
+		StringBuilder json = new StringBuilder("{\"contentVersion\":\"" + contentVersion + "\",\"packs\":[");
+		bool first = true;
+		foreach ((string label, long bytes) pack in packs)
+		{
+			if (pack.label == null || !packLabelPattern.IsMatch(pack.label))
+			{
+				throw new ArgumentException("bad pack label: " + pack.label);
+			}
+			if (pack.bytes < 0)
+			{
+				throw new ArgumentException("negative size for " + pack.label);
+			}
+			json.Append(first ? "" : ",").Append("{\"label\":\"").Append(pack.label).Append("\",\"bytes\":").Append(pack.bytes).Append('}');
+			first = false;
+		}
+		return json.Append("]}").ToString();
+	}
+
+	// Each online group's size: the sum of its built bundle files (<group>_*.bundle) in the folder. Packs come in label order;
+	// a group with nothing built isn't a pack.
+	public static List<(string label, long bytes)> Measure(string bundleFolder, AddressableAssetSettings settings)
+	{
+		List<(string label, long bytes)> packs = new List<(string label, long bytes)>();
+		foreach (AddressableAssetGroup group in settings.groups.Where(ContentProfiles.IsOnlineGroup))
+		{
+			string prefix = group.Name.ToLowerInvariant() + "_";
+			long bytes = Directory.GetFiles(bundleFolder, "*.bundle")
+				.Where(file => Path.GetFileName(file).StartsWith(prefix, StringComparison.Ordinal))
+				.Sum(file => new FileInfo(file).Length);
+			if (bytes > 0)
+			{
+				packs.Add((ContentProfiles.PackLabel(group.Name.Substring("online-".Length)), bytes));
+			}
+		}
+		return packs.OrderBy(pack => pack.label, StringComparer.Ordinal).ToList();
+	}
+}
+
+// The build engine under the Iceberg ship-build tooling: select the profile, build Addressables and the manifest, build
+// the player, and for an Online build lay out the base content for upload (Plan C wraps this with the git check, zip, upload
+// and verification).
+//   Unity -batchmode -nographics -quit -buildTarget <Platform> -projectPath <proj> -executeMethod IcebergBuild.BuildPlayerFromArgs -mode online|offline -platform StandaloneLinux64 -out <folder> -logFile <log>
+public static class IcebergBuild
+{
+	public static void BuildPlayer(string mode, string platform, string outDir)
+	{
+		if (mode != "online" && mode != "offline")
+		{
+			throw new ArgumentException("mode must be online or offline: " + mode);
+		}
+		BuildTarget target = ParseTarget(platform);
+		if (EditorUserBuildSettings.activeBuildTarget != target)
+		{
+			throw new InvalidOperationException("The editor's build target is " + EditorUserBuildSettings.activeBuildTarget + ", not " + target + ": start Unity with -buildTarget " + target + ".");
+		}
+		bool online = ClientInfo.IsOnlineMode(mode);
+
+		// Nothing left over from an earlier build may end up in the base content.
+		string serverData = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ServerData", target.ToString()));
+		if (Directory.Exists(serverData))
+		{
+			Directory.Delete(serverData, true);
+		}
+		GenerateAddressables.Build(mode);
+		GenerateManifest.GenerateManifestFile();
+		AssetDatabase.SaveAssets();
+
+		string playerPath = Path.Combine(outDir, "player", PlayerFileName(target));
+		BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+		{
+			scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
+			locationPathName = playerPath,
+			target = target,
+			options = BuildOptions.None
+		});
+		if (report.summary.result != BuildResult.Succeeded)
+		{
+			throw new InvalidOperationException("The player build " + report.summary.result + " with " + report.summary.totalErrors + " errors.");
+		}
+		Debug.Log("Player built: " + playerPath + " (" + report.summary.totalSize + " bytes)");
+		if (online)
+		{
+			string folder = WriteBase(outDir, target, serverData);
+			Debug.Log("Base content written: " + folder);
+		}
+	}
+
+	// <outDir>/base/<Platform>/: the remote catalog and bundles, content_state.bin and packs.json, as the server's base upload takes them.
+	private static string WriteBase(string outDir, BuildTarget target, string serverData)
+	{
+		string folder = Path.Combine(outDir, "base", target.ToString());
+		if (Directory.Exists(folder))
+		{
+			Directory.Delete(folder, true);
+		}
+		Directory.CreateDirectory(folder);
+		foreach (string file in Directory.GetFiles(serverData))
+		{
+			File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+		}
+		File.Copy(ContentUpdateScript.GetContentStateDataPath(false), Path.Combine(folder, "content_state.bin"));
+		string contentVersion = File.ReadAllText(Path.Combine(Application.dataPath, "Game", "Resources", "Configuration", "ContentVersion.txt")).Trim();
+		File.WriteAllText(Path.Combine(folder, "packs.json"), PacksJson.Build(contentVersion, PacksJson.Measure(folder, AddressableAssetSettingsDefaultObject.GetSettings(true))));
+		return folder;
+	}
+
+	public static void BuildPlayerFromArgs()
+	{
+		try
+		{
+			BuildPlayer(Argument("-mode"), Argument("-platform"), Argument("-out"));
+			EditorApplication.Exit(0);
+		}
+		catch (Exception e)
+		{
+			Debug.LogError("Build failed: " + e);
+			EditorApplication.Exit(1);
+		}
+	}
+
+	private static string Argument(string name)
+	{
+		string[] args = Environment.GetCommandLineArgs();
+		for (int i = 0; i < args.Length - 1; i++)
+		{
+			if (args[i] == name)
+			{
+				return args[i + 1];
+			}
+		}
+		throw new ArgumentException("missing argument " + name);
+	}
+
+	private static BuildTarget ParseTarget(string platform)
+	{
+		switch (platform)
+		{
+		case "StandaloneLinux64":
+			return BuildTarget.StandaloneLinux64;
+		case "StandaloneWindows64":
+			return BuildTarget.StandaloneWindows64;
+		case "Android":
+			return BuildTarget.Android;
+		default:
+			throw new ArgumentException("platform must be StandaloneLinux64, StandaloneWindows64 or Android: " + platform);
+		}
+	}
+
+	private static string PlayerFileName(BuildTarget target)
+	{
+		switch (target)
+		{
+		case BuildTarget.StandaloneWindows64:
+			return "CPIsland.exe";
+		case BuildTarget.Android:
+			return "CPIsland.apk";
+		default:
+			return "CPIsland.x86_64";
+		}
+	}
+}

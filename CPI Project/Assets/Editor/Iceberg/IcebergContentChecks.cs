@@ -50,6 +50,8 @@ public static class IcebergContentChecks
 			BootCarriesLaunchStep();
 			FailingOperation();
 			SettingsRows();
+			PacksJsonFormat();
+			PacksMeasure();
 		}
 		catch (Exception e)
 		{
@@ -413,5 +415,53 @@ public static class IcebergContentChecks
 		Check(panel.Contains("Download all content (") && panel.Contains("Clear downloaded content"), "the panel has both actions' literal text");
 		string controller = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/UI/SettingsController.cs"));
 		Check(controller.Contains("SettingsContentPanel") && controller.Contains("ClientInfo.IsOnlineBuild"), "the settings screen adds the panel in Online builds only");
+	}
+
+	// packs.json is what the server validates on a base upload: the content version and the packs with their sizes.
+	private static void PacksJsonFormat()
+	{
+		const string version = "b8d27e191abcbd47534075111f6cb5dcd9aa56f7";
+		Check(PacksJson.Build(version, new[] { ("pack:homescreen", 5L) }) == "{\"contentVersion\":\"" + version + "\",\"packs\":[{\"label\":\"pack:homescreen\",\"bytes\":5}]}", "packs.json for one pack, exactly");
+		Check(PacksJson.Build(version, new (string, long)[0]) == "{\"contentVersion\":\"" + version + "\",\"packs\":[]}", "packs.json with no packs");
+		Check(PacksJson.Build(version, new[] { ("pack:a", 1L), ("pack:b-2", 0L) }).Contains("},{\"label\":\"pack:b-2\",\"bytes\":0}"), "several packs, in order, zero bytes allowed");
+		Check(Throws(() => PacksJson.Build(version, new[] { ("homescreen", 5L) })), "a label without the pack: prefix is refused");
+		Check(Throws(() => PacksJson.Build(version, new[] { ("pack:Bad", 5L) })) && Throws(() => PacksJson.Build(version, new[] { ("pack:a\"b", 5L) })), "a bad label is refused");
+		Check(Throws(() => PacksJson.Build(version, new[] { ("pack:a", -1L) })), "a negative size is refused");
+		foreach (string bad in new[] { "", null, "B8D27E191ABCBD47534075111F6CB5DCD9AA56F7", "b8d27e19", version + "0", "g8d27e191abcbd47534075111f6cb5dcd9aa56f7" })
+		{
+			Check(Throws(() => PacksJson.Build(bad, new[] { ("pack:a", 1L) })), "contentVersion is refused unless 40 lowercase hex: " + (bad ?? "null"));
+		}
+	}
+
+	// Pack sizes are the built bundle files of each online group.
+	private static void PacksMeasure()
+	{
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		ContentProfiles.Ensure(s);
+		string dir = Path.Combine(Path.GetTempPath(), "iceberg-packs-" + Guid.NewGuid().ToString("N"));
+		AddressableAssetGroup a = null, b = null, empty = null;
+		try
+		{
+			Directory.CreateDirectory(dir);
+			File.WriteAllBytes(Path.Combine(dir, "online-selftest_assets_all_abc123.bundle"), new byte[100]);
+			File.WriteAllBytes(Path.Combine(dir, "online-selftest_scenes_all_def456.bundle"), new byte[50]);
+			File.WriteAllBytes(Path.Combine(dir, "online-selftestother_assets_all_x.bundle"), new byte[9]);
+			File.WriteAllBytes(Path.Combine(dir, "online-other_assets_all_x.bundle"), new byte[3]);
+			File.WriteAllBytes(Path.Combine(dir, "core_assets_all.bundle"), new byte[7]);
+			File.WriteAllBytes(Path.Combine(dir, "catalog_1.17.2.1.bin"), new byte[11]);
+			a = ContentProfiles.EnsureGroup(s, "selftest");
+			b = ContentProfiles.EnsureGroup(s, "other");
+			empty = ContentProfiles.EnsureGroup(s, "nothing-built");
+			var packs = PacksJson.Measure(dir, s);
+			Check(packs.Contains(("pack:selftest", 150L)), "a pack is the sum of its group's bundle files (and not a group whose name merely starts the same)");
+			Check(packs.Contains(("pack:other", 3L)), "another pack, its own bundle only");
+			Check(!packs.Any(p => p.label == "pack:nothing-built"), "a group with no built bundle is not a pack");
+			Check(packs.Select(p => p.label).SequenceEqual(packs.Select(p => p.label).OrderBy(l => l, StringComparer.Ordinal)), "packs come in label order");
+		}
+		finally
+		{
+			foreach (AddressableAssetGroup group in new[] { a, b, empty }) if (group != null) s.RemoveGroup(group);
+			if (Directory.Exists(dir)) Directory.Delete(dir, true);
+		}
 	}
 }
