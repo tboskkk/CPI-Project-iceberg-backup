@@ -44,6 +44,7 @@ public static class IcebergReleaseChecks
 			ZeroDiffTwoRuns();
 			ShipJobChecks();
 			UploaderChecks();
+			VerifyChecks();
 		}
 		catch (Exception e)
 		{
@@ -351,6 +352,99 @@ public static class IcebergReleaseChecks
 		{
 			ContentUploader.Settings = savedSettings;
 			ContentUploader.RunProcess = savedRun;
+		}
+	}
+
+	// ---- Task 5 ----
+	private static string MakeBase(string root, bool catalog = true, bool hash = true, bool state = true, string packs = null, bool bundle = true)
+	{
+		string folder = Path.Combine(root, "base-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+		Directory.CreateDirectory(folder);
+		if (catalog) File.WriteAllText(Path.Combine(folder, "catalog_1.17.2.1.bin"), "c");
+		if (hash) File.WriteAllText(Path.Combine(folder, "catalog_1.17.2.1.hash"), "h");
+		if (state) File.WriteAllText(Path.Combine(folder, "content_state.bin"), "s");
+		if (bundle) File.WriteAllText(Path.Combine(folder, "online-homescreen_assets_all_x.bundle"), "b");
+		File.WriteAllText(Path.Combine(folder, "packs.json"), packs ?? "{\"contentVersion\":\"" + new string('a', 40) + "\",\"packs\":[{\"label\":\"pack:homescreen\",\"bytes\":12}]}");
+		return folder;
+	}
+
+	private static void VerifyChecks()
+	{
+		string root = TempFolder();
+		try
+		{
+			string log = Path.Combine(root, "Editor.log");
+			File.WriteAllText(log, "old line\nAssets/X.cs(1,1): error CS0103: before the offset\n");
+			long offset = new FileInfo(log).Length;
+			Check(ShipVerify.LogErrors(log, offset) == null, "VerifyLogErrors: an error before the offset is not this build's");
+			File.AppendAllText(log, "fine\nAssets/Y.cs(2,2): error CS0246: missing type\n");
+			Check(ShipVerify.LogErrors(log, offset) != null && ShipVerify.LogErrors(log, offset).Contains("CS0246"), "VerifyLogErrors: a compile error after the offset is reported");
+			File.WriteAllText(log, "start\nBuild failed: boom\n");
+			Check(ShipVerify.LogErrors(log, 0) != null && ShipVerify.LogErrors(log, 0).Contains("Build failed"), "VerifyLogErrors: 'Build failed' is reported");
+			Check(ShipVerify.LogErrors(Path.Combine(root, "missing.log"), 0) == null, "VerifyLogErrors: a missing log is not an error (it is reported as not scanned by the summary)");
+
+			string player = Path.Combine(root, "CPIsland.x86_64");
+			Check(ShipVerify.PlayerError(player) != null, "VerifyPlayerMissingOrTiny: missing file");
+			File.WriteAllBytes(player, new byte[100]);
+			Check(ShipVerify.PlayerError(player) != null, "VerifyPlayerMissingOrTiny: a 100 byte file is not a player");
+			File.WriteAllBytes(player, new byte[2 * 1024 * 1024]);
+			Check(ShipVerify.PlayerError(player) == null, "VerifyPlayerMissingOrTiny: a 2 MB file passes");
+
+			Check(ShipVerify.BaseError(MakeBase(root)) == null, "VerifyBaseComplete: a complete base passes");
+			Check((ShipVerify.BaseError(MakeBase(root, hash: false)) ?? "").Contains(".hash"), "VerifyBaseComplete: a missing catalog hash is named");
+			Check((ShipVerify.BaseError(MakeBase(root, state: false)) ?? "").Contains("content_state.bin"), "VerifyBaseComplete: a missing content_state.bin is named");
+			Check((ShipVerify.BaseError(MakeBase(root, catalog: false, hash: false)) ?? "").Contains("catalog"), "VerifyBaseComplete: a missing catalog is named");
+			Check((ShipVerify.BaseError(MakeBase(root, bundle: false)) ?? "").Contains("bundle"), "VerifyBaseComplete: no bundles is named");
+			Check((ShipVerify.BaseError(MakeBase(root, packs: "{\"contentVersion\":\"" + new string('a', 40) + "\",\"packs\":[{\"label\":\"pack:Bad Label\",\"bytes\":1}]}")) ?? "").Contains("pack:Bad Label"), "VerifyBaseComplete: a bad pack label is named");
+			Check((ShipVerify.BaseError(MakeBase(root, packs: "not json")) ?? "").Contains("packs.json"), "VerifyBaseComplete: unreadable packs.json is named");
+
+			ShipJob job = ShipJob.Create("online", new[] { "StandaloneLinux64", "Android" }, "/out", true, "1.17.2.1");
+			job.Results.Add(new ShipJob.StepResult { Platform = "StandaloneLinux64", Ok = true, PlayerBytes = 1971L * 1048576, BaseBytes = 116L * 1048576, Seconds = 300 });
+			job.Results.Add(new ShipJob.StepResult { Platform = "Android", Ok = false, Error = "module missing" });
+			job.Failed = true;
+			string summary = ShipVerify.Summary(job);
+			Check(summary.Contains("1971 MB") && summary.Contains("116 MB") && summary.Contains("FAILED") && summary.Contains("module missing") && summary.Contains("1.17.2.1"), "SummaryListsSizesAndFailures: " + summary.Replace('\n', '|'));
+
+			// The upload runs once after the last platform, only for an online ship that asked for it and didn't fail.
+			var savedRun = ContentUploader.RunProcess;
+			var savedSettings = ContentUploader.Settings;
+			string fakeUploader = Path.GetTempFileName();
+			try
+			{
+				ContentUploader.Settings = () => ("https://example.test", "tok", fakeUploader);
+				var runs = new System.Collections.Generic.List<string>();
+				ContentUploader.RunProcess = (info, line) => { runs.Add(string.Join(" ", info.ArgumentList)); return 0; };
+				ShipJob.ActiveTargetName = () => "StandaloneLinux64";
+				ShipJob.SwitchTo = platform => false;
+				ShipJob.BuildStep = (mode, platform, outDir) => new ShipJob.StepResult { Platform = platform, Ok = true };
+				string savedPath = ShipJob.PathOverride;
+				ShipJob.PathOverride = Path.Combine(root, "job.json");
+				ShipJob up = ShipJob.Create("online", new[] { "StandaloneLinux64", "Android" }, "/out", true, "1.17.2.1");
+				up.Advance();
+				Check(runs.Count == 1 && runs[0].EndsWith("base 1.17.2.1 " + Path.Combine("/out", "base")) && up.UploadOk, "ShipUploadsBaseOnce: one base upload after the last platform (" + string.Join(";", runs) + ")");
+				runs.Clear();
+				ShipJob.BuildStep = (mode, platform, outDir) => new ShipJob.StepResult { Platform = platform, Ok = platform != "Android", Error = "x" };
+				up = ShipJob.Create("online", new[] { "StandaloneLinux64", "Android" }, "/out", true, "1.17.2.1");
+				up.Advance();
+				Check(runs.Count == 0 && !up.UploadOk, "ShipDoesNotUploadOnFailure: a failed platform means nothing is uploaded");
+				runs.Clear();
+				ShipJob.BuildStep = (mode, platform, outDir) => new ShipJob.StepResult { Platform = platform, Ok = true };
+				up = ShipJob.Create("offline", new[] { "StandaloneLinux64" }, "/out", true, "1.17.2");
+				up.Advance();
+				Check(runs.Count == 0, "ShipDoesNotUploadOffline: an offline ship has no base to upload");
+				ShipJob.PathOverride = savedPath;
+			}
+			finally
+			{
+				ContentUploader.RunProcess = savedRun;
+				ContentUploader.Settings = savedSettings;
+				ShipJob.ResetInjection();
+				File.Delete(fakeUploader);
+			}
+		}
+		finally
+		{
+			ForceDelete(root);
 		}
 	}
 }

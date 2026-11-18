@@ -33,6 +33,8 @@ public sealed class ShipJob
 	public string StartedUtc;
 	public int Index;
 	public bool Failed;
+	public bool UploadOk;
+	public string UploadError;
 	public List<StepResult> Results = new List<StepResult>();
 
 	// ---- seams the checks replace ----
@@ -132,7 +134,19 @@ public sealed class ShipJob
 			}
 			Save();
 		}
+		if (!Failed && Upload && Mode == "online")
+		{
+			UploadBase();
+		}
 		Finish();
+	}
+
+	// One upload for every platform's base, after the last platform built.
+	private void UploadBase()
+	{
+		UploadResult result = ContentUploader.Upload("base", Version, null, Path.Combine(OutDir, "base"), line => Debug.Log("Iceberg upload: " + line));
+		UploadOk = result.Ok;
+		UploadError = result.Error;
 	}
 
 	private void Finish()
@@ -160,11 +174,20 @@ public sealed class ShipJob
 		StepResult result = new StepResult { Platform = platform };
 		try
 		{
+			string log = ShipVerify.EditorLogPath();
+			long logOffset = ShipVerify.LogLength(log);
 			IcebergBuild.BuildPlayer(mode, platform, outDir);
 			string player = Path.Combine(outDir, "player", IcebergBuild.PlayerFileName(IcebergBuild.ParseTarget(platform)));
-			if (!File.Exists(player) || new FileInfo(player).Length < 1024 * 1024)
+			string problem = ShipVerify.PlayerError(player) ?? ShipVerify.LogErrors(log, logOffset);
+			if (problem == null && mode == "online")
 			{
-				throw new InvalidOperationException("The player file is missing or too small: " + player);
+				string baseFolder = Path.Combine(outDir, "base", platform);
+				problem = ShipVerify.BaseError(baseFolder);
+				result.BaseBytes = ShipVerify.FolderBytes(baseFolder);
+			}
+			if (problem != null)
+			{
+				throw new InvalidOperationException(problem);
 			}
 			result.PlayerBytes = new FileInfo(player).Length;
 			result.Ok = true;
