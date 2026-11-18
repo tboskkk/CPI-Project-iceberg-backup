@@ -80,3 +80,6 @@ CPI Project/Assets/StreamingAssets/assetbundles/generated/standaloneosx.meta
 /CPI Project/Assets/StreamingAssets/assetbundles/generated/standaloneosx
 
 CPI-Check-*.log
+
+# Release artifacts: a shipped client's content state and catalogs (never committed)
+/ContentArchive/
