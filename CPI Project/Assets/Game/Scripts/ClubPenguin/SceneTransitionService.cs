@@ -235,26 +235,22 @@ namespace ClubPenguin
 			{
 				targetSceneParts.UnionWith(getCurrentAdditiveScenes(sceneDefinition));
 			}
-			HashSet<string> intersection = new HashSet<string>(currentSceneParts);
-			intersection.IntersectWith(targetSceneParts);
-			if (intersection.Count == 0)
+			SceneSwapPlan plan = SceneSwapPlan.Compute(currentSceneParts, targetSceneParts);
+			if (!plan.HasCommon)
 			{
 				Log.LogErrorFormatted(this, "No common scene parts between {0} and {1}, scene swapping not supported", currentScene, scene);
 				yield return loadScene(scene, "Loading", sceneArgs, true);
 				yield break;
 			}
-			currentSceneParts.ExceptWith(intersection);
-			targetSceneParts.ExceptWith(intersection);
-			if (currentSceneParts.Count > 0)
+			targetSceneParts = new HashSet<string>(plan.ToLoad);
+			SceneSwapPlan.Outcome outcome = new SceneSwapPlan.Outcome();
+			yield return SceneSwapPlan.PrepareThenUnload(plan, ContentSceneLoader.PrepareAsync, unloadSwapPart, onSceneContentFailed, outcome);
+			if (outcome.Failed)
 			{
-				foreach (string unloadScene in currentSceneParts)
-				{
-					yield return ContentSceneLoader.UnloadAsync(unloadScene);
-					if (sceneAudio.SceneName == unloadScene)
-					{
-						unpinCurrentAudioPrefab();
-					}
-				}
+				yield break;
+			}
+			if (plan.ToUnload.Count > 0)
+			{
 				yield return Resources.UnloadUnusedAssets();
 			}
 			if (targetSceneParts.Count > 0)
@@ -270,6 +266,15 @@ namespace ClubPenguin
 			}
 			SceneManager.SetActiveScene(SceneManager.GetSceneByName(scene));
 			currentScene = scene;
+		}
+
+		private IEnumerator unloadSwapPart(string unloadScene)
+		{
+			yield return ContentSceneLoader.UnloadAsync(unloadScene);
+			if (sceneAudio.SceneName == unloadScene)
+			{
+				unpinCurrentAudioPrefab();
+			}
 		}
 
 		private IEnumerator loadScene(string scene, string transitionScene, Dictionary<string, object> sceneArgs, bool allowActivation)

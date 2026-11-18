@@ -55,6 +55,7 @@ public static class IcebergContentChecks
 			PacksMeasure();
 			FinalReviewFixes();
 			LeavesSettingsAsFound();
+			SwapSafety();
 		}
 		catch (Exception e)
 		{
@@ -540,4 +541,69 @@ public static class IcebergContentChecks
 		string build = File.ReadAllText(Path.Combine(Application.dataPath, "Editor/Iceberg/IcebergBuild.cs"));
 		Check(build.Contains("ManifestWasWritten(") && build.Contains("stale"), "the build engine refuses a stale manifest");
 	}
+
+	// A scene swap (igloo, lots) must not leave the player in neither scene when a new part's content can't be downloaded:
+	// every new part is prepared (downloaded) before anything is unloaded.
+	private static void SwapSafety()
+	{
+		string buildScene = System.IO.Path.GetFileNameWithoutExtension(EditorBuildSettings.scenes.First(scene => scene.enabled).path);
+		Func<string, bool> savedInBuild = ContentSceneLoader.InBuildCheck;
+		ContentSceneLoader.InBuildCheck = name => name == buildScene;
+		try
+		{
+		ContentSceneOperation inBuild = ContentSceneLoader.PrepareAsync(buildScene);
+		Check(inBuild.IsDone && !inBuild.Failed, "PrepareInBuildSceneIsDone: a scene in Build Settings needs nothing downloaded");
+		ContentSceneOperation unknown = ContentSceneLoader.PrepareAsync("NoSuchScene_" + Guid.NewGuid().ToString("N"));
+		Check(unknown.IsDone && unknown.Failed && unknown.Error.Contains("NoSuchScene_"), "PrepareUnknownSceneFails: the error names the scene (" + unknown.Error + ")");
+
+		var current = new HashSet<string> { "Igloo", "IglooUI" };
+		var target = new HashSet<string> { "IglooLot", "IglooUI" };
+		SceneSwapPlan plan = SceneSwapPlan.Compute(current, target);
+		Check(plan.HasCommon && string.Join(",", plan.ToUnload) == "Igloo" && string.Join(",", plan.ToLoad) == "IglooLot", "SwapPlanParts: the common part stays, the rest unloads and loads (" + string.Join(",", plan.ToUnload) + " / " + string.Join(",", plan.ToLoad) + ")");
+		Check(!SceneSwapPlan.Compute(new HashSet<string> { "A" }, new HashSet<string> { "B" }).HasCommon, "SwapPlanParts: no common part is reported");
+
+		var calls = new List<string>();
+		Func<string, ContentSceneOperation> prepareOk = part => { calls.Add("prepare " + part); return ContentSceneLoader.PrepareAsync(buildScene); };
+		Func<string, ContentSceneOperation> prepareFailsOnLot = part => { calls.Add("prepare " + part); return part == "IglooLot" ? ContentSceneOperation.Failing("download failed") : ContentSceneLoader.PrepareAsync(buildScene); };
+		Func<string, System.Collections.IEnumerator> unload = part => UnloadRecorder(calls, part);
+
+		SceneSwapPlan.Outcome failed = new SceneSwapPlan.Outcome();
+		string failedPart = null;
+		Drain(SceneSwapPlan.PrepareThenUnload(plan, prepareFailsOnLot, unload, (part, error) => failedPart = part + ": " + error, failed));
+		Check(failed.Failed && failedPart == "IglooLot: download failed" && !calls.Any(c => c.StartsWith("unload")), "SwapPrepareFailureUnloadsNothing: a part that can't be downloaded leaves the current scene alone (" + string.Join(";", calls) + ")");
+
+		calls.Clear();
+		SceneSwapPlan.Outcome good = new SceneSwapPlan.Outcome();
+		Drain(SceneSwapPlan.PrepareThenUnload(plan, prepareOk, unload, (part, error) => { }, good));
+		Check(!good.Failed && string.Join(";", calls) == "prepare IglooLot;unload Igloo", "SwapPrepareThenUnload: every new part is prepared before anything is unloaded (" + string.Join(";", calls) + ")");
+		}
+		finally
+		{
+			ContentSceneLoader.InBuildCheck = savedInBuild;
+		}
+	}
+
+	private static System.Collections.IEnumerator UnloadRecorder(List<string> calls, string part)
+	{
+		calls.Add("unload " + part);
+		yield break;
+	}
+
+	private static void Drain(System.Collections.IEnumerator routine)
+	{
+		int guard = 0;
+		while (routine.MoveNext() && guard++ < 1000)
+		{
+			object current = routine.Current;
+			if (current is System.Collections.IEnumerator)
+			{
+				Drain((System.Collections.IEnumerator)current);
+			}
+			if (current is CustomYieldInstruction)
+			{
+				while (((CustomYieldInstruction)current).keepWaiting && guard++ < 1000) { }
+			}
+		}
+	}
 }
+

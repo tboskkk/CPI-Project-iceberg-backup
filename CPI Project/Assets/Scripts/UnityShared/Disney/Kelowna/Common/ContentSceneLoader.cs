@@ -26,7 +26,8 @@ namespace Disney.Kelowna.Common
 			Failed,
 			Build,
 			Load,
-			Unload
+			Unload,
+			Prepare
 		}
 
 		private readonly Kind kind;
@@ -36,6 +37,8 @@ namespace Disney.Kelowna.Common
 		private bool loaded;
 		private bool activated;
 		private bool failed;
+		private bool prepareDone;
+		private AsyncOperationHandle prepare;
 		private string error;
 		private Action onFailure;
 
@@ -75,6 +78,8 @@ namespace Disney.Kelowna.Common
 					return buildOperation.isDone;
 				case Kind.Load:
 					return failed || activated;
+				case Kind.Prepare:
+					return prepareDone;
 				default:
 					return !handle.IsValid() || handle.IsDone;
 				}
@@ -86,6 +91,15 @@ namespace Disney.Kelowna.Common
 		{
 			get
 			{
+				if (kind == Kind.Prepare)
+				{
+					if (prepareDone || !prepare.IsValid())
+					{
+						return false;
+					}
+					DownloadStatus prepareStatus = prepare.GetDownloadStatus();
+					return prepareStatus.TotalBytes > 0 && prepareStatus.DownloadedBytes < prepareStatus.TotalBytes;
+				}
 				if (kind != Kind.Load || failed || loaded || !handle.IsValid())
 				{
 					return false;
@@ -106,6 +120,8 @@ namespace Disney.Kelowna.Common
 					return 0f;
 				case Kind.Build:
 					return buildOperation.progress;
+				case Kind.Prepare:
+					return prepareDone ? 1f : (prepare.IsValid() ? prepare.GetDownloadStatus().Percent : 0f);
 				case Kind.Load:
 					if (failed)
 					{
@@ -171,6 +187,37 @@ namespace Disney.Kelowna.Common
 			return operation;
 		}
 
+		// Nothing to download (an in-build scene): already finished, not failed.
+		internal static ContentSceneOperation Completed()
+		{
+			ContentSceneOperation operation = new ContentSceneOperation(Kind.Prepare, null);
+			operation.prepareDone = true;
+			return operation;
+		}
+
+		// A download of a scene's bundles with no load: done when they are cached, failed when they can't be fetched.
+		internal static ContentSceneOperation ForPrepare(AsyncOperationHandle download)
+		{
+			ContentSceneOperation operation = new ContentSceneOperation(Kind.Prepare, null);
+			operation.prepare = download;
+			download.Completed += operation.OnPrepared;
+			return operation;
+		}
+
+		private void OnPrepared(AsyncOperationHandle done)
+		{
+			prepareDone = true;
+			if (done.Status != AsyncOperationStatus.Succeeded)
+			{
+				failed = true;
+				error = done.OperationException != null ? done.OperationException.Message : "the content could not be downloaded";
+			}
+			if (done.IsValid())
+			{
+				Addressables.Release(done);
+			}
+		}
+
 		internal static ContentSceneOperation ForUnload(AsyncOperationHandle<SceneInstance> handle)
 		{
 			ContentSceneOperation operation = new ContentSceneOperation(Kind.Unload, null);
@@ -228,9 +275,12 @@ namespace Disney.Kelowna.Common
 			return address != null ? SceneRoute.Addressables : SceneRoute.Missing;
 		}
 
+		// A seam for the editor checks (public: they live in another assembly): the editor outside Play mode can't say which scenes a player would have.
+		public static Func<string, bool> InBuildCheck = Application.CanStreamedLevelBeLoaded;
+
 		public static bool IsInBuild(string sceneName)
 		{
-			return Application.CanStreamedLevelBeLoaded(sceneName);
+			return InBuildCheck(sceneName);
 		}
 
 		// The Addressables key of the scene with this file name, or null when there is none or more than one (a guess could load
@@ -332,6 +382,30 @@ namespace Disney.Kelowna.Common
 			}
 			Debug.LogWarning("Scene " + sceneName + " is not in the build; loading it asynchronously.");
 			LoadAsync(sceneName, mode);
+		}
+
+		// Downloads what a scene needs without loading it. A scene in Build Settings needs nothing. A scene that is in no
+		// catalog fails, naming the scene.
+		public static ContentSceneOperation PrepareAsync(string sceneName)
+		{
+			if (string.IsNullOrEmpty(sceneName))
+			{
+				return ContentSceneOperation.Failing("no scene name");
+			}
+			if (IsInBuild(sceneName))
+			{
+				return ContentSceneOperation.Completed();
+			}
+			string address = AddressFor(sceneName);
+			if (RouteFor(false, address) != SceneRoute.Addressables)
+			{
+				return ContentSceneOperation.Failing("scene " + sceneName + " is not in the build and not in any content catalog");
+			}
+			if (Addressables.InternalIdTransformFunc == null)
+			{
+				RemoteCatalogRedirect.Install();
+			}
+			return ContentSceneOperation.ForPrepare(Addressables.DownloadDependenciesAsync(address));
 		}
 
 		public static ContentSceneOperation UnloadAsync(string sceneName)
