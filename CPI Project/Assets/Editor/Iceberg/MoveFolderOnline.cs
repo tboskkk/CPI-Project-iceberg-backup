@@ -135,6 +135,67 @@ public static class MoveFolderOnline
 		return report;
 	}
 
+	// Scenes-only variant for folders that are not under a Resources folder (the classic minigames): every scene under
+	// <folder> becomes addressable in online-<area> where it is (nothing is renamed), leaves Build Settings, and Addressables
+	// pulls in the dependencies. A scene already in another online group is left alone and noted in Duplicates.
+	public static MoveReport MoveScenes(string folder, string area)
+	{
+		string label = ContentProfiles.PackLabel(area);
+		folder = (folder ?? "").Replace('\\', '/').TrimEnd('/');
+		if (!folder.StartsWith("Assets/", StringComparison.Ordinal) || !AssetDatabase.IsValidFolder(folder))
+		{
+			throw new ArgumentException("the folder must be an existing folder inside Assets: " + folder);
+		}
+		MoveReport report = new MoveReport();
+		AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		AddressableAssetGroup group = ContentProfiles.EnsureGroup(settings, area);
+		if (!settings.GetLabels().Contains(label))
+		{
+			settings.AddLabel(label);
+		}
+		HashSet<string> sceneGuids = new HashSet<string>();
+		foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { folder }))
+		{
+			string path = AssetDatabase.GUIDToAssetPath(guid);
+			AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+			if (entry != null && entry.parentGroup != group && entry.parentGroup.Name.StartsWith("online-", StringComparison.Ordinal))
+			{
+				report.Duplicates.Add("already in " + entry.parentGroup.Name + ", left alone: " + path);
+				continue;
+			}
+			sceneGuids.Add(guid);
+			string address = path.ToLowerInvariant();
+			if (entry != null && entry.parentGroup == group && entry.address == address && entry.labels.Contains(label))
+			{
+				continue;
+			}
+			entry = settings.CreateOrMoveEntry(guid, group, false, false);
+			if (entry == null)
+			{
+				Debug.LogWarning("Not addressable, left where it is: " + path);
+				sceneGuids.Remove(guid);
+				continue;
+			}
+			entry.address = address;
+			entry.SetLabel(label, true, false, false);
+			report.Moved++;
+		}
+		settings.SetDirty(AddressableAssetSettings.ModificationEvent.BatchModification, null, true, true);
+
+		List<EditorBuildSettingsScene> kept = new List<EditorBuildSettingsScene>();
+		foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+		{
+			if (sceneGuids.Contains(scene.guid.ToString())) report.RemovedScenes.Add(scene.path);
+			else kept.Add(scene);
+		}
+		if (report.RemovedScenes.Count > 0)
+		{
+			EditorBuildSettings.scenes = kept.ToArray();
+		}
+		AssetDatabase.SaveAssets();
+		return report;
+	}
+
 	// Headless twin of the window. The report is logged between MOVE REPORT markers.
 	//   Unity -batchmode -nographics -quit -projectPath <proj> -executeMethod MoveFolderOnline.MoveFromArgs -folder Assets/... -area <area> [-duplicates] -logFile <log>
 	public static void MoveFromArgs()
@@ -275,6 +336,17 @@ public class MoveFolderOnlineWindow : EditorWindow
 			{
 				string[] sources = Directory.GetFiles(Application.dataPath, "*.cs", SearchOption.AllDirectories);
 				result = MoveFolderOnline.Move(folder, area, sources, analyzeDuplicates).ToString();
+			}
+			catch (Exception e)
+			{
+				result = "Failed: " + e.Message;
+			}
+		}
+		if (GUILayout.Button("Move scenes only (no Resources folder)"))
+		{
+			try
+			{
+				result = MoveFolderOnline.MoveScenes(folder, area).ToString();
 			}
 			catch (Exception e)
 			{

@@ -44,6 +44,7 @@ public static class IcebergContentChecks
 			ManifestOnlineLines();
 			ManifestOrientationKeys();
 			MoveFolder();
+			ScenesOnlyMove();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -270,6 +271,65 @@ public static class IcebergContentChecks
 			EditorBuildSettings.scenes = originalScenes;
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 			if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+		}
+	}
+
+	// MoveScenes puts every scene of a folder into online-<area> without renaming anything, takes the scenes out of
+	// Build Settings, and is idempotent; a bad area changes nothing and a scene already in another online group is left alone.
+	private static void ScenesOnlyMove()
+	{
+		const string root = "Assets/IcebergTest/Mg";
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		ContentProfiles.Ensure(s);
+		EditorBuildSettingsScene[] originalScenes = EditorBuildSettings.scenes;
+		try
+		{
+			Directory.CreateDirectory(root);
+			Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+			EditorSceneManager.SaveScene(scene, root + "/A.unity");
+			EditorSceneManager.SaveScene(scene, root + "/B.unity");
+			File.WriteAllText(root + "/tex.txt", "t");
+			AssetDatabase.Refresh();
+			string aGuid = AssetDatabase.AssetPathToGUID(root + "/A.unity");
+			string bGuid = AssetDatabase.AssetPathToGUID(root + "/B.unity");
+			EditorBuildSettings.scenes = originalScenes.Concat(new[] { new EditorBuildSettingsScene(root + "/A.unity", true), new EditorBuildSettingsScene(root + "/B.unity", true) }).ToArray();
+
+			Check(Throws(() => MoveFolderOnline.MoveScenes(root, "Bad_Area")), "scenes-only: a bad area is refused");
+			Check(s.FindGroup("online-Bad_Area") == null && EditorBuildSettings.scenes.Count(sc => sc.path.StartsWith(root)) == 2, "scenes-only: a refused move changes nothing");
+			Check(Throws(() => MoveFolderOnline.MoveScenes("Assets/IcebergTest/NoSuchFolder", "mgtest")), "scenes-only: a missing folder is refused");
+
+			MoveReport report = MoveFolderOnline.MoveScenes(root, "mgtest");
+			Check(report.Moved == 2, "scenes-only: Moved counts the two scenes (got " + report.Moved + ")");
+			Check(File.Exists(root + "/A.unity") && File.Exists(root + "/B.unity") && AssetDatabase.GUIDToAssetPath(aGuid) == root + "/A.unity", "scenes-only: nothing is renamed, GUIDs unchanged");
+			foreach (string guid in new[] { aGuid, bGuid })
+			{
+				AddressableAssetEntry entry = s.FindAssetEntry(guid);
+				string path = AssetDatabase.GUIDToAssetPath(guid);
+				Check(entry != null && entry.parentGroup.Name == "online-mgtest" && entry.address == path.ToLowerInvariant() && entry.labels.Contains("pack:mgtest"), "scenes-only: group, address and label are set: " + path);
+			}
+			Check(s.FindAssetEntry(AssetDatabase.AssetPathToGUID(root + "/tex.txt")) == null, "scenes-only: a non-scene file is not made addressable by hand");
+			Check(EditorBuildSettings.scenes.All(sc => !sc.path.StartsWith(root)) && report.RemovedScenes.Count == 2, "scenes-only: both scenes are out of Build Settings and listed");
+			Check(MoveFolderOnline.MoveScenes(root, "mgtest").Moved == 0, "scenes-only: a re-run moves nothing");
+
+			// A scene that already lives in another online group is reported and left there.
+			EditorSceneManager.SaveScene(scene, root + "/C.unity");
+			AssetDatabase.Refresh();
+			AddressableAssetGroup other = ContentProfiles.EnsureGroup(s, "mgother");
+			s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID(root + "/C.unity"), other, false, false);
+			MoveReport third = MoveFolderOnline.MoveScenes(root, "mgtest");
+			Check(third.Moved == 0 && s.FindAssetEntry(AssetDatabase.AssetPathToGUID(root + "/C.unity")).parentGroup.Name == "online-mgother", "scenes-only: a scene in another online group is left alone");
+		}
+		finally
+		{
+			foreach (string name in new[] { "online-mgtest", "online-mgother" })
+			{
+				AddressableAssetGroup group = s.FindGroup(name);
+				if (group != null) s.RemoveGroup(group);
+			}
+			s.RemoveLabel("pack:mgtest");
+			s.RemoveLabel("pack:mgother");
+			EditorBuildSettings.scenes = originalScenes;
+			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 		}
 	}
 
