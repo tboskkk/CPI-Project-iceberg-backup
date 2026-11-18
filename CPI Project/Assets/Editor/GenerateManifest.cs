@@ -133,6 +133,10 @@ public class GenerateManifest
                     if (AssetDatabase.IsValidFolder(assetPath))
                         continue;
 
+                    // An online asset never routes to the www-bundle device, even when it still sits under a Resources folder.
+                    if (IsOnlineAsset(AddressableAssetSettingsDefaultObject.Settings, guid))
+                        continue;
+
                     string lowerPath = assetPath.ToLower();
                     if (lowerPath.Contains("textmesh pro/resources") || lowerPath.Contains("zfbrowser/"))
                         continue;
@@ -196,7 +200,7 @@ public class GenerateManifest
                 {
                     if (group == null ||
                         group.Name.StartsWith("CDN/", StringComparison.OrdinalIgnoreCase) ||
-                        group.Name.IndexOf(".sa.unity3d.txt", StringComparison.OrdinalIgnoreCase) < 0)
+                        (group.Name.IndexOf(".sa.unity3d.txt", StringComparison.OrdinalIgnoreCase) < 0 && !ContentProfiles.IsOnlineGroup(group)))
                     {
                         continue;
                     }
@@ -216,43 +220,19 @@ public class GenerateManifest
                     int groupAssetCount = 0;
                     foreach (AddressableAssetEntry entry in group.entries)
                     {
-                        string entryAssetPath = entry.AssetPath;
-                        if (string.IsNullOrEmpty(entryAssetPath) || AssetDatabase.IsValidFolder(entryAssetPath))
+                        List<string> entryLines = EntryLines(entry, platformFolder, groupBundlePath, out string bundlePathForManifest);
+                        if (entryLines.Count == 0)
                         {
                             continue;
                         }
-                        if (!entryAssetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
-                        {
-                            throw new InvalidOperationException("Addressable asset path is outside the Assets folder: " + entryAssetPath);
-                        }
-
-                        string assetPath = entryAssetPath.Replace("\\", "/");
-                        string assetPart = GetAssetPart(assetPath);
-
-                        string extForX = Path.GetExtension(assetPath).TrimStart('.').ToLowerInvariant();
-                        string pFolder = assetPath.Substring("Assets/".Length).ToLowerInvariant()
-                            .Replace("/" + assetPart + "." + extForX, "");
-                        string bundlePathForManifest = GetLegacyBundlePath(entry, platformFolder);
-                        if (string.IsNullOrEmpty(bundlePathForManifest))
-                        {
-                            bundlePathForManifest = groupBundlePath;
-                        }
                         bundlePaths.Add(bundlePathForManifest);
-                        bool isLocalizedAddressableAsset = TryGetLocalizedResourceGenericKey(assetPart, out string genericLocalizedKey);
-                        if (isLocalizedAddressableAsset)
-                        {
-                            string localizedAssetLine = GetLocalizedAddressableManifestLine(genericLocalizedKey, extForX, bundlePathForManifest, pFolder);
-                            if (writtenLines.Add(localizedAssetLine))
-                            {
-                                writer.WriteLine(localizedAssetLine);
-                            }
-                        }
-                        string assetLine = $"asset:{assetPart}?dl=bundle:sa-bundle&x={extForX}&b={bundlePathForManifest}&p={pFolder}";
                         groupAssetCount++;
-
-                        if (writtenLines.Add(assetLine))
+                        foreach (string entryLine in entryLines)
                         {
-                            writer.WriteLine(assetLine);
+                            if (writtenLines.Add(entryLine))
+                            {
+                                writer.WriteLine(entryLine);
+                            }
                         }
                     }
 
@@ -300,6 +280,53 @@ public class GenerateManifest
             EditorUtility.ClearProgressBar();
             Debug.LogError("Error generating manifest file: " + e.Message);
         }
+    }
+
+    // True when the asset is an entry of an online-<area> group.
+    internal static bool IsOnlineAsset(AddressableAssetSettings settings, string guid)
+    {
+        AddressableAssetEntry entry = settings == null ? null : settings.FindAssetEntry(guid);
+        return entry != null && ContentProfiles.IsOnlineGroup(entry.parentGroup);
+    }
+
+    internal static List<string> EntryLines(AddressableAssetEntry entry, string platformFolder)
+    {
+        return EntryLines(entry, platformFolder, null, out _);
+    }
+
+    // The manifest lines for one Addressables entry: a localized line first when its key is a localized resource, then its
+    // own asset line (dl=bundle:sa-bundle). The entry's bundle is the one its .sa.unity3d.txt label names, else
+    // fallbackBundlePath, else the bundle named after its group. Empty for entries without an asset path (and for folders).
+    internal static List<string> EntryLines(AddressableAssetEntry entry, string platformFolder, string fallbackBundlePath, out string bundlePath)
+    {
+        List<string> lines = new List<string>();
+        bundlePath = null;
+        string entryAssetPath = entry.AssetPath;
+        if (string.IsNullOrEmpty(entryAssetPath) || AssetDatabase.IsValidFolder(entryAssetPath))
+        {
+            return lines;
+        }
+        if (!entryAssetPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException("Addressable asset path is outside the Assets folder: " + entryAssetPath);
+        }
+
+        string assetPath = entryAssetPath.Replace("\\", "/");
+        string assetPart = GetAssetPart(assetPath);
+        string extForX = Path.GetExtension(assetPath).TrimStart('.').ToLowerInvariant();
+        string pFolder = assetPath.Substring("Assets/".Length).ToLowerInvariant()
+            .Replace("/" + assetPart + "." + extForX, "");
+        bundlePath = GetLegacyBundlePath(entry, platformFolder);
+        if (string.IsNullOrEmpty(bundlePath))
+        {
+            bundlePath = !string.IsNullOrEmpty(fallbackBundlePath) ? fallbackBundlePath : GetLegacyBundlePath(entry.parentGroup.Name, platformFolder);
+        }
+        if (TryGetLocalizedResourceGenericKey(assetPart, out string genericLocalizedKey))
+        {
+            lines.Add(GetLocalizedAddressableManifestLine(genericLocalizedKey, extForX, bundlePath, pFolder));
+        }
+        lines.Add($"asset:{assetPart}?dl=bundle:sa-bundle&x={extForX}&b={bundlePath}&p={pFolder}");
+        return lines;
     }
 
     // The manifest line for an Addressables asset: its key, extension, bundle and path prefix (the address is the lowercased asset path).

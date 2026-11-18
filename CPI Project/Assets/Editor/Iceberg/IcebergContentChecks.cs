@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Disney.Kelowna.Common;
@@ -34,6 +35,7 @@ public static class IcebergContentChecks
 			ContentMode();
 			Profiles();
 			OnlineGroups();
+			ManifestOnlineLines();
 		}
 		catch (Exception e)
 		{
@@ -136,6 +138,49 @@ public static class IcebergContentChecks
 		finally
 		{
 			if (group != null) s.RemoveGroup(group);
+		}
+	}
+
+	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
+	// core groups keep the line they always had.
+	private static void ManifestOnlineLines()
+	{
+		const string platform = "standalonelinux64";
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		ContentProfiles.Ensure(s);
+		AddressableAssetGroup online = null, core = null;
+		try
+		{
+			Directory.CreateDirectory("Assets/IcebergTest/AssetBundles");
+			Directory.CreateDirectory("Assets/IcebergTest/Resources");
+			File.WriteAllText("Assets/IcebergTest/AssetBundles/a.txt", "a");
+			File.WriteAllText("Assets/IcebergTest/AssetBundles/c.txt", "c");
+			File.WriteAllText("Assets/IcebergTest/Resources/b.txt", "b");
+			File.WriteAllText("Assets/IcebergTest/Resources/d.txt", "d");
+			AssetDatabase.Refresh();
+			online = ContentProfiles.EnsureGroup(s, "selftest");
+			core = s.CreateGroup("selftest-core.sa.unity3d.txt", false, false, true, null, typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
+			AddressableAssetEntry onlineEntry = s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/AssetBundles/a.txt"), online, false, false);
+			AddressableAssetEntry coreEntry = s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/AssetBundles/c.txt"), core, false, false);
+			s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/Resources/b.txt"), online, false, false);
+			s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/Resources/d.txt"), core, false, false);
+
+			List<string> lines = GenerateManifest.EntryLines(onlineEntry, platform);
+			Check(lines.Count == 1, "an online entry yields exactly one line (got " + lines.Count + ")");
+			Check(lines.Count == 1 && lines[0] == GenerateManifest.BuildBundleAssetLine("Assets/IcebergTest/AssetBundles/a.txt", "assetbundles/generated/" + platform + "/online-selftest"), "the online line is the bundle line keyed by the path after AssetBundles/ and bound to online-<area>'s bundle");
+			Check(lines.Count == 1 && lines[0].StartsWith("asset:a?dl=bundle:sa-bundle&"), "the online line is asset:<key>?dl=bundle:sa-bundle&...");
+			Check(!lines.Any(l => l.Contains("dl=res")), "no dl=res line for an online entry");
+			List<string> coreLines = GenerateManifest.EntryLines(coreEntry, platform);
+			Check(coreLines.Count == 1 && coreLines[0] == GenerateManifest.BuildBundleAssetLine("Assets/IcebergTest/AssetBundles/c.txt", "assetbundles/generated/" + platform + "/selftest-core.sa.unity3d"), "a core group's line is unchanged");
+			Check(GenerateManifest.IsOnlineAsset(s, AssetDatabase.AssetPathToGUID("Assets/IcebergTest/Resources/b.txt")), "an online asset still under a Resources folder is recognised, so it gets no dl=res line");
+			Check(!GenerateManifest.IsOnlineAsset(s, AssetDatabase.AssetPathToGUID("Assets/IcebergTest/Resources/d.txt")), "a core asset under Resources keeps its dl=res line");
+			Check(!GenerateManifest.IsOnlineAsset(s, AssetDatabase.AssetPathToGUID("Assets/Editor/Iceberg/IcebergContentChecks.cs")), "an asset in no group is not online");
+		}
+		finally
+		{
+			if (online != null) s.RemoveGroup(online);
+			if (core != null) s.RemoveGroup(core);
+			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 		}
 	}
 }
