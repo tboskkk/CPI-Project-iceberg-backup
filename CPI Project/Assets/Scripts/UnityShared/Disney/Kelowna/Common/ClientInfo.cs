@@ -23,6 +23,9 @@ namespace Disney.Kelowna.Common
 
 		public string BuildPhase;
 
+		// "online" for an Online build (non-core content streams from the CDN); empty or anything else is Offline.
+		public string ContentMode;
+
 		private static ClientInfo instance;
 
 		public string BuildTargetGroupWithPhase
@@ -42,6 +45,19 @@ namespace Disney.Kelowna.Common
 					instance = Resources.Load<ClientInfo>("Configuration/client_info");
 				}
 				return instance;
+			}
+		}
+
+		public static bool IsOnlineMode(string contentMode)
+		{
+			return contentMode == "online";
+		}
+
+		public static bool IsOnlineBuild
+		{
+			get
+			{
+				return Instance != null && IsOnlineMode(Instance.ContentMode);
 			}
 		}
 

@@ -19,7 +19,7 @@ public static class GenerateAddressables
         string platform = GetPlatformName(EditorUserBuildSettings.activeBuildTarget);
         string outputDirectory = Path.Combine(Application.dataPath, "StreamingAssets", "assetbundles", "generated", platform);
         EnsureDirectoryIsEmpty(outputDirectory);
-        ModifyClientInfoAsset(platform);
+        ModifyClientInfoAsset(platform, "offline");
         ModifyTextFile(platform);
 
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
@@ -242,7 +242,7 @@ public static class GenerateAddressables
         }
     }
 
-    private static void ModifyClientInfoAsset(string platform)
+    private static void ModifyClientInfoAsset(string platform, string contentMode)
     {
         const string assetPath = "Assets/Generated/Resources/Configuration/client_info.asset";
         ClientInfo clientInfo = AssetDatabase.LoadAssetAtPath<ClientInfo>(assetPath);
@@ -252,23 +252,25 @@ public static class GenerateAddressables
         }
 
         SerializedObject serializedObject = new SerializedObject(clientInfo);
-        StampClientInfo(serializedObject, platform, PlayerSettings.bundleVersion);
+        StampClientInfo(serializedObject, platform, PlayerSettings.bundleVersion, contentMode);
     }
 
     // The committed asset's version goes stale between releases, but the CDN directory row, the catalog file name and the
     // content archive are all keyed by the project's bundle version, so a build must report that one.
-    internal static void StampClientInfo(SerializedObject serializedObject, string platform, string version)
+    internal static void StampClientInfo(SerializedObject serializedObject, string platform, string version, string contentMode)
     {
         SerializedProperty platformProperty = serializedObject.FindProperty("Platform");
         SerializedProperty clientVersionProperty = serializedObject.FindProperty("ClientVersion");
         SerializedProperty buildVersionProperty = serializedObject.FindProperty("BuildVersion");
-        if (platformProperty == null || clientVersionProperty == null || buildVersionProperty == null)
+        SerializedProperty contentModeProperty = serializedObject.FindProperty("ContentMode");
+        if (platformProperty == null || clientVersionProperty == null || buildVersionProperty == null || contentModeProperty == null)
         {
-            throw new InvalidOperationException("Client info asset does not contain the Platform, ClientVersion and BuildVersion properties.");
+            throw new InvalidOperationException("Client info asset does not contain the Platform, ClientVersion, BuildVersion and ContentMode properties.");
         }
         platformProperty.stringValue = platform;
         clientVersionProperty.stringValue = version;
         buildVersionProperty.stringValue = version;
+        contentModeProperty.stringValue = contentMode;
         serializedObject.ApplyModifiedProperties();
     }
 

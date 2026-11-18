@@ -72,7 +72,7 @@ public static class RemoteCatalogChecks
         info.ClientVersion = "1.15.0";
         info.BuildVersion = "1.15.0";
         info.Platform = "standalonewindows64";
-        GenerateAddressables.StampClientInfo(new SerializedObject(info), "standalonelinux64", "1.17.0");
+        GenerateAddressables.StampClientInfo(new SerializedObject(info), "standalonelinux64", "1.17.0", "offline");
         Check(info.ClientVersion == "1.17.0" && info.BuildVersion == "1.17.0", "client info version follows the project's bundle version");
         Check(info.Platform == "standalonelinux64", "client info platform is set");
         UnityEngine.Object.DestroyImmediate(info);
