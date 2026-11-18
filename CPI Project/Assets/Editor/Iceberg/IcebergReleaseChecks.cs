@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -35,17 +36,30 @@ public static class IcebergReleaseChecks
 	{
 		failures = 0;
 		report.Clear();
+		// ICEBERG_CHECKS=UpdateChecks,ShipJobChecks runs only those groups (the full set builds twice and takes a while).
+		string only = Environment.GetEnvironmentVariable("ICEBERG_CHECKS");
+		var groups = new System.Collections.Generic.List<KeyValuePair<string, Action>>
+		{
+			new KeyValuePair<string, Action>("GuardChecks", GuardChecks),
+			new KeyValuePair<string, Action>("GeneratorLeavesTreeClean", GeneratorLeavesTreeClean),
+			new KeyValuePair<string, Action>("PreflightDirty", PreflightDirty),
+			new KeyValuePair<string, Action>("PreflightVersion", PreflightVersion),
+			new KeyValuePair<string, Action>("ZeroDiffTwoRuns", ZeroDiffTwoRuns),
+			new KeyValuePair<string, Action>("ShipJobChecks", ShipJobChecks),
+			new KeyValuePair<string, Action>("UploaderChecks", UploaderChecks),
+			new KeyValuePair<string, Action>("VerifyChecks", VerifyChecks),
+			new KeyValuePair<string, Action>("ShipRunnerChecks", ShipRunnerChecks),
+			new KeyValuePair<string, Action>("UpdateChecks", UpdateChecks),
+		};
 		try
 		{
-			GuardChecks();
-			GeneratorLeavesTreeClean();
-			PreflightDirty();
-			PreflightVersion();
-			ZeroDiffTwoRuns();
-			ShipJobChecks();
-			UploaderChecks();
-			VerifyChecks();
-			ShipRunnerChecks();
+			foreach (var group in groups)
+			{
+				if (string.IsNullOrEmpty(only) || only.Split(',').Contains(group.Key))
+				{
+					group.Value();
+				}
+			}
 		}
 		catch (Exception e)
 		{
@@ -500,6 +514,105 @@ public static class IcebergReleaseChecks
 		finally
 		{
 			ForceDelete(repo);
+		}
+	}
+
+	// ---- Task 7 ----
+	private static System.Collections.Generic.List<BaseInfo> Bases(string version, params string[] platforms)
+	{
+		return new System.Collections.Generic.List<BaseInfo> { new BaseInfo { clientVersion = version, platforms = platforms } };
+	}
+
+	private static void UpdateChecks()
+	{
+		string repo = TempFolder();
+		string root = TempFolder();
+		string[] linux = { "StandaloneLinux64" };
+		string[] installed = { "StandaloneLinux64", "Android" };
+		try
+		{
+			Action<string> git = args => { Process.Start(new ProcessStartInfo("git", "-C \"" + repo + "\" " + args) { UseShellExecute = false, RedirectStandardOutput = true }).WaitForExit(); };
+			git("init -q"); git("config user.email t@t"); git("config user.name t");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "1");
+			git("add ."); git("commit -q -m init");
+			FreshScene();
+			UpdateArgs ok = new UpdateArgs { Version = "1.17.2.1", Platforms = linux, ReleaseId = "r1", OutDir = "/o" };
+			var goodBases = Bases("1.17.2.1", "StandaloneLinux64");
+			Check(BuildContentUpdate.Refusals(ok, repo, "1.17.2.1", goodBases, installed).Count == 0, "UpdateRefusals: a matching version with a base and a clean tree has none");
+			string mismatch = string.Join("|", BuildContentUpdate.Refusals(ok, repo, "1.17.2", goodBases, installed));
+			Check(mismatch.Contains("1.17.2.1") && mismatch.Contains("1.17.2 ") || mismatch.Contains("this project is 1.17.2"), "UpdateRefusesVersionMismatch: names both versions (" + mismatch + ")");
+			string noBase = string.Join("|", BuildContentUpdate.Refusals(ok, repo, "1.17.2.1", Bases("1.17.0.1", "StandaloneLinux64"), installed));
+			Check(noBase.Contains("no base content"), "UpdateRefusesUnknownVersion: a version the server has no base for (" + noBase + ")");
+			string noPlatform = string.Join("|", BuildContentUpdate.Refusals(new UpdateArgs { Version = "1.17.2.1", Platforms = new[] { "Android" }, ReleaseId = "r1", OutDir = "/o" }, repo, "1.17.2.1", goodBases, installed));
+			Check(noPlatform.Contains("Android") && noPlatform.Contains("base"), "UpdateRefusesUnknownVersion: a platform the base doesn't have (" + noPlatform + ")");
+			Check(BuildContentUpdate.Refusals(new UpdateArgs { Version = "1.17.2.1", Platforms = linux, ReleaseId = "bad id!", OutDir = "/o" }, repo, "1.17.2.1", goodBases, installed).Any(r => r.Contains("release id")), "UpdateRefusals: a release id the server would refuse");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "2");
+			Check(BuildContentUpdate.Refusals(ok, repo, "1.17.2.1", goodBases, installed).Any(r => r.Contains("a.txt")), "UpdateRefusesDirtyTree: uncommitted files are listed");
+			git("checkout -- a.txt");
+
+			// The build runs inside the state guard: whatever it does to the Addressables data is undone.
+			string settingsAsset = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", ProjectStateGuard.AddressablesFolder, "AddressableAssetSettings.asset"));
+			byte[] settingsBefore = File.ReadAllBytes(settingsAsset);
+			var savedDownload = BuildContentUpdate.DownloadState;
+			var savedBuilder = BuildContentUpdate.Builder;
+			var savedUpload = ContentUploader.RunProcess;
+			var savedSettings = ContentUploader.Settings;
+			string savedPath = ShipJob.PathOverride;
+			string fakeUploader = Path.GetTempFileName();
+			try
+			{
+				ContentUploader.Settings = () => ("https://example.test", "tok", fakeUploader);
+				var uploads = new System.Collections.Generic.List<string>();
+				ContentUploader.RunProcess = (info, line) => { uploads.Add(string.Join(" ", info.ArgumentList)); return 0; };
+				BuildContentUpdate.DownloadState = (version, platform, dest) => { File.WriteAllText(dest, "state"); return null; };
+				ShipJob.PathOverride = Path.Combine(root, "job.json");
+				ShipJob.ActiveTargetName = () => "StandaloneLinux64";
+				ShipJob.SwitchTo = p => false;
+				string outDir = Path.Combine(root, "out");
+				BuildContentUpdate.Builder = (version, target, state) =>
+				{
+					File.AppendAllText(settingsAsset, " ");
+					string serverData = Path.Combine(root, "serverdata", target.ToString());
+					Directory.CreateDirectory(serverData);
+					File.WriteAllText(Path.Combine(serverData, "catalog_1.17.2.1.bin"), "c");
+					File.WriteAllText(Path.Combine(serverData, "catalog_1.17.2.1.hash"), "h");
+					File.WriteAllText(Path.Combine(serverData, "contentupdate_assets_all_x.bundle"), "b");
+					return serverData;
+				};
+				ShipJob job = ShipJob.CreateUpdate("1.17.2.1", linux, outDir, "r1");
+				job.Advance();
+				Check(File.ReadAllBytes(settingsAsset).AsSpan().SequenceEqual(settingsBefore), "UpdateRestoresAddressablesData: the build's edits to the Addressables data are undone");
+				Check(File.Exists(Path.Combine(outDir, "update", "StandaloneLinux64", "contentupdate_assets_all_x.bundle")) && !job.Failed, "UpdateLaysOutOneFolderPerPlatform: <out>/update/<Platform>/ holds the update files");
+				Check(uploads.Count == 1 && uploads[0].EndsWith("release 1.17.2.1 r1 " + Path.Combine(outDir, "update")) && job.UploadOk, "UpdateUploadsOneRelease: " + string.Join(";", uploads));
+
+				uploads.Clear();
+				BuildContentUpdate.Builder = (version, target, state) => null;
+				job = ShipJob.CreateUpdate("1.17.2.1", linux, outDir, "r2");
+				job.Advance();
+				Check(uploads.Count == 0 && !job.Failed && job.Results.Count == 1 && job.Results[0].Skipped, "UpdateNothingChangedIsNotAnUpload: nothing to build means no upload and no failure");
+
+				BuildContentUpdate.DownloadState = (version, platform, dest) => "the server has no content state";
+				BuildContentUpdate.Builder = (version, target, state) => { throw new Exception("must not build without a state"); };
+				job = ShipJob.CreateUpdate("1.17.2.1", linux, outDir, "r3");
+				job.Advance();
+				Check(job.Failed && job.Results[0].Error.Contains("content state") && uploads.Count == 0, "UpdateStateDownloadFailureStopsBeforeBuilding: " + job.Results[0].Error);
+			}
+			finally
+			{
+				BuildContentUpdate.DownloadState = savedDownload;
+				BuildContentUpdate.Builder = savedBuilder;
+				ContentUploader.RunProcess = savedUpload;
+				ContentUploader.Settings = savedSettings;
+				ShipJob.PathOverride = savedPath;
+				ShipJob.ResetInjection();
+				File.Delete(fakeUploader);
+				File.WriteAllBytes(settingsAsset, settingsBefore);
+			}
+		}
+		finally
+		{
+			ForceDelete(repo);
+			ForceDelete(root);
 		}
 	}
 }

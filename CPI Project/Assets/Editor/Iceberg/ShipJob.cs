@@ -20,6 +20,8 @@ public sealed class ShipJob
 		public long PlayerBytes;
 		public long BaseBytes;
 		public double Seconds;
+		// A content update with nothing changed: not a failure, nothing to upload.
+		public bool Skipped;
 	}
 
 	public const double StaleHours = 6;
@@ -34,6 +36,7 @@ public sealed class ShipJob
 	public int Index;
 	public bool Failed;
 	public bool Headless;
+	public string ReleaseId;
 	public bool UploadOk;
 	public string UploadError;
 	public List<StepResult> Results = new List<StepResult>();
@@ -44,12 +47,14 @@ public sealed class ShipJob
 	// Starts a switch to the platform's build target; true when a script reload follows (the job then resumes after it).
 	internal static Func<string, bool> SwitchTo = SwitchToTarget;
 	internal static Func<string, string, string, StepResult> BuildStep = BuildPlatform;
+	internal static Func<ShipJob, string, StepResult> UpdateStep = BuildContentUpdate.BuildOne;
 
 	internal static void ResetInjection()
 	{
 		ActiveTargetName = () => EditorUserBuildSettings.activeBuildTarget.ToString();
 		SwitchTo = SwitchToTarget;
 		BuildStep = BuildPlatform;
+		UpdateStep = BuildContentUpdate.BuildOne;
 	}
 
 	public static string JobPath
@@ -74,6 +79,13 @@ public sealed class ShipJob
 		job.Headless = headless;
 		job.Save();
 		job.Advance();
+		return job;
+	}
+
+	public static ShipJob CreateUpdate(string version, string[] platforms, string outDir, string releaseId)
+	{
+		ShipJob job = Create("update", platforms, outDir, true, version);
+		job.ReleaseId = releaseId;
 		return job;
 	}
 
@@ -126,7 +138,7 @@ public sealed class ShipJob
 					return;
 				}
 			}
-			StepResult result = BuildStep(Mode, platform, OutDir);
+			StepResult result = Mode == "update" ? UpdateStep(this, platform) : BuildStep(Mode, platform, OutDir);
 			Results.Add(result);
 			Index++;
 			if (!result.Ok)
@@ -140,7 +152,19 @@ public sealed class ShipJob
 		{
 			UploadBase();
 		}
+		else if (!Failed && Mode == "update" && Results.Any(r => !r.Skipped))
+		{
+			UploadRelease();
+		}
 		Finish();
+	}
+
+	// A content update: one release upload for every platform's update folder; it lands ready, not live.
+	private void UploadRelease()
+	{
+		UploadResult result = ContentUploader.Upload("release", Version, ReleaseId, Path.Combine(OutDir, "update"), line => Debug.Log("Iceberg upload: " + line));
+		UploadOk = result.Ok;
+		UploadError = result.Error;
 	}
 
 	// One upload for every platform's base, after the last platform built.
@@ -159,7 +183,7 @@ public sealed class ShipJob
 			File.Delete(JobPath);
 		}
 		string summary = ShipVerify.Summary(this);
-		if (Failed || (Upload && !UploadOk && Mode == "online"))
+		if (Failed || (Upload && !UploadOk && Mode == "online") || (Mode == "update" && Results.Any(r => !r.Skipped) && !UploadOk))
 		{
 			Debug.LogError(summary);
 		}
@@ -170,7 +194,7 @@ public sealed class ShipJob
 		// A headless run ends with the job (which may have been resumed after a platform switch): exit 0 only if everything worked.
 		if (Headless && Application.isBatchMode)
 		{
-			EditorApplication.Exit(Failed || (Upload && Mode == "online" && !UploadOk) ? 1 : 0);
+			EditorApplication.Exit(Failed || (Upload && Mode == "online" && !UploadOk) || (Mode == "update" && Results.Any(r => !r.Skipped) && !UploadOk) ? 1 : 0);
 		}
 	}
 

@@ -167,6 +167,20 @@ public static class IcebergBuild
 		}
 	}
 
+	// The headless twin of Iceberg/Build Content Update (flags: see UpdateArgs).
+	public static void ContentUpdateFromArgs()
+	{
+		try
+		{
+			BuildContentUpdate.Begin(UpdateArgs.Parse(Environment.GetCommandLineArgs()), true);
+		}
+		catch (Exception e)
+		{
+			Debug.LogError("Content update refused: " + e.Message);
+			EditorApplication.Exit(1);
+		}
+	}
+
 	public static void BuildPlayerFromArgs()
 	{
 		try

@@ -166,12 +166,21 @@ public static class ShipVerify
 	public static string Summary(ShipJob job)
 	{
 		StringBuilder text = new StringBuilder();
-		text.AppendLine("Ship " + job.Mode + " " + job.Version + ": " + (job.Failed ? "FAILED" : "OK"));
+		text.AppendLine(job.Mode == "update" ? "Content update " + job.Version + " as release " + job.ReleaseId + ": " + (job.Failed ? "FAILED" : "OK") : "Ship " + job.Mode + " " + job.Version + ": " + (job.Failed ? "FAILED" : "OK"));
 		foreach (ShipJob.StepResult step in job.Results)
 		{
+			if (step.Skipped)
+			{
+				text.AppendLine("  " + step.Platform + ": nothing changed since the base, nothing to build");
+				continue;
+			}
 			text.AppendLine("  " + step.Platform + ": " + (step.Ok ? "ok, player " + Mb(step.PlayerBytes) + (step.BaseBytes > 0 ? ", base " + Mb(step.BaseBytes) : "") + ", " + step.Seconds.ToString("F0") + " s" : "FAILED: " + step.Error));
 		}
-		if (job.Upload)
+		if (job.Mode == "update" && job.UploadOk)
+		{
+			text.AppendLine("  uploaded as a ready release: go live from the panel's CDN page");
+		}
+		else if (job.Upload)
 		{
 			text.AppendLine("  upload: " + (job.UploadOk ? "done" : string.IsNullOrEmpty(job.UploadError) ? "not run" : "FAILED: " + job.UploadError));
 		}

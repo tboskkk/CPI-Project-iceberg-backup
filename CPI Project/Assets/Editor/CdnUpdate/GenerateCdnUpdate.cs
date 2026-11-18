@@ -22,6 +22,13 @@ public static class GenerateCdnUpdate
 	// Returns the zip's path, or null when no asset changed since the state file was saved.
 	public static string BuildUpdate(string clientVersion, BuildTarget target, string statePath, string outZipPath)
 	{
+		string folder = BuildUpdateFolder(clientVersion, target, statePath);
+		return folder == null ? null : ZipUpdate(folder, outZipPath);
+	}
+
+	// The same build, left as ServerData/<Platform> (the folder the server's release upload takes). null when nothing changed.
+	public static string BuildUpdateFolder(string clientVersion, BuildTarget target, string statePath)
+	{
 		if (PlayerSettings.bundleVersion != clientVersion)
 		{
 			throw new InvalidOperationException("this project is version " + PlayerSettings.bundleVersion + " but the update is for client " + clientVersion + "; check out the shipped client's version first");
@@ -108,7 +115,7 @@ public static class GenerateCdnUpdate
 		{
 			throw new InvalidOperationException("content update build failed: " + result.Error);
 		}
-		return ZipUpdate(outputFolder, outZipPath);
+		return outputFolder;
 	}
 
 	// Zips <outputFolder> as <folder name>/<file>. Checks the folder has exactly one catalog with its hash.
