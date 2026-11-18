@@ -18,7 +18,7 @@ public sealed class UpdateArgs
 	public List<string> AllowDirty = new List<string>();
 
 	//   Unity -batchmode -nographics -buildTarget <Platform> -projectPath <proj> -executeMethod IcebergBuild.ContentUpdateFromArgs
-	//         -version 1.17.2.1 [-platforms StandaloneLinux64,Android] [-id <release id>] [-out <folder>] [-allow-dirty <substring>]...
+	//         -client-version 1.17.2.1 [-platforms StandaloneLinux64,Android] [-id <release id>] [-out <folder>] [-allow-dirty <substring>]...
 	public static UpdateArgs Parse(string[] args)
 	{
 		UpdateArgs parsed = new UpdateArgs();
@@ -28,7 +28,7 @@ public sealed class UpdateArgs
 			string next = i + 1 < args.Length ? args[i + 1] : null;
 			switch (args[i])
 			{
-			case "-version": parsed.Version = next; break;
+			case "-client-version": parsed.Version = next; break;
 			case "-platforms": platforms = next; break;
 			case "-id": parsed.ReleaseId = next; break;
 			case "-out": parsed.OutDir = next; break;
@@ -39,7 +39,7 @@ public sealed class UpdateArgs
 		}
 		if (string.IsNullOrEmpty(parsed.Version))
 		{
-			throw new ArgumentException("-version <client version> is required");
+			throw new ArgumentException("-client-version <client version> is required");
 		}
 		parsed.Platforms = platforms == null ? new[] { EditorUserBuildSettings.activeBuildTarget.ToString() } : platforms.Split(',').Select(p => p.Trim()).Where(p => p.Length > 0).ToArray();
 		if (string.IsNullOrEmpty(parsed.ReleaseId))

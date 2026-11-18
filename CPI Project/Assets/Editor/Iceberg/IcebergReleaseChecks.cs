@@ -526,6 +526,12 @@ public static class IcebergReleaseChecks
 
 	private static void UpdateChecks()
 	{
+		UpdateArgs parsed = UpdateArgs.Parse(new[] { "Unity", "-batchmode", "-client-version", "1.17.2.1", "-platforms", "StandaloneLinux64,Android", "-id", "r9", "-out", "/o", "-allow-dirty", "Packages/" });
+		Check(parsed.Version == "1.17.2.1" && string.Join(",", parsed.Platforms) == "StandaloneLinux64,Android" && parsed.ReleaseId == "r9" && parsed.OutDir == "/o" && parsed.AllowDirty.Count == 1, "UpdateArgsParse: every flag is read (-client-version, because Unity itself takes -version and exits)");
+		UpdateArgs defaults = UpdateArgs.Parse(new[] { "-client-version", "1.17.2.1" });
+		Check(defaults.ReleaseId.StartsWith("1.17.2.1-") && defaults.OutDir.Contains(defaults.ReleaseId) && defaults.Platforms.Length == 1, "UpdateArgsParse: release id and output folder default from the version");
+		Check(Throws(() => UpdateArgs.Parse(new[] { "-version", "1.17.2.1" })), "UpdateArgsParse: -version alone is not accepted");
+		Check(Throws(() => UpdateArgs.Parse(new string[0])), "UpdateArgsParse: a missing version throws");
 		string repo = TempFolder();
 		string root = TempFolder();
 		string[] linux = { "StandaloneLinux64" };
