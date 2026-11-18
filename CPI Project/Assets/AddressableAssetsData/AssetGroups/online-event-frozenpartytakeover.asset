@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-frozenpartytakeover
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-frozenpartytakeover
+  m_GUID: 402651bcdc09cbed5b8b046d0a2a703c
+  m_SerializeEntries:
+  - m_GUID: 33aaa4801407077bb9db10b885f6a198
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozentakeover_town_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fde81b1d66826260a4f29349c5df1ee
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/fsms/global_frozenpartytakeover_fsm.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b13060d8c029d6249b2973af5e1f333
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozentakeover_mtblizzard_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cbc759507c18122dbfef2f2453f0b99
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozenpartytakeover_beach_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb943f51cf18fcb0fb6187fd61f85de5
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozentakeoverparty_boardwalk_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4c6742a4031c0914194c0ad51b5c6d74, type: 2}
+    - {fileID: 11400000, guid: 50455d45171b9dc63b3df3596b421920, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-frozenpartytakeover_BundledAssetGroupSchema
+    - online-event-frozenpartytakeover_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

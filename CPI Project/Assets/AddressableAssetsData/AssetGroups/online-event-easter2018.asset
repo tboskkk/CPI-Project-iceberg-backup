@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-easter2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-easter2018
+  m_GUID: c65c4642fd6ab14e682923c698f0edc0
+  m_SerializeEntries:
+  - m_GUID: 156c3dcb811099241b3a1e640f333c32
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/additivescenes/easter2018_mtblizzard_dailychallenge.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 28b73810629cbad44bfb4017d4afbea6
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/animations/eastereggidle.anim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3dcc024c427250347885f8b26bf576cb
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/animations/easteregg.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 744381a23df9ca54da6b24109372545c
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/additivescenes/easter2018_boardwalk_dailychallenge.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cde64d82bc404fa48a5d4d5777c3da16
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/additivescenes/easter2018_town_dailychallenge.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d802e4ac131ec7f43a67960b7d9f00a6
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/animations/eastereggdiscovered.anim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d919c5b4fa0e00b4ca32126b210c08eb
+    m_Address: assets/game/world/scenes/events/easter2018/assetbundles/additivescenes/easter2018_beach_dailychallenge.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-easter2018
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 822ba4bd7d490c6a79aef68cc9fbdb98, type: 2}
+    - {fileID: 11400000, guid: e196dd9b19b4dea13b052f249ab0296e, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-easter2018_BundledAssetGroupSchema
+    - online-event-easter2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

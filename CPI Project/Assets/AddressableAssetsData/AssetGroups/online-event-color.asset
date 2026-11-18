@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-color
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-color
+  m_GUID: 9ede2c8d1cb38bf8f9f02ffa730b4a1b
+  m_SerializeEntries:
+  - m_GUID: 0ae839396af028f4e833654dd1a32ab6
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/dot/dotrainbowmaterial.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f427614ffc571e4ebef9de5f2d0860b
+    m_Address: assets/game/world/scenes/events/color/assetbundles/additivescenes/colorparty2018_town_empty.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ce8961ce572da94cb836dd3505143fe
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/rainbowcubemap.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2760ef39cefb9d246b81f8ce5e39bac6
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/snowballtrail_colorparty.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 315737c12a3947b48aeb5da449ca41d9
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/entrancebeachbgcolorparty.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fdd306d1cdbec34f80c5a1e7400c28b
+    m_Address: assets/game/world/scenes/events/color/assetbundles/cinematics/color2017_scene1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6285fa93615eee843b4afef4ccbaf01a
+    m_Address: assets/game/world/scenes/events/color/assetbundles/additivescenes/colorparty2018_town_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76088bc6e4e531449918950fcae6d916
+    m_Address: assets/game/world/scenes/events/color/assetbundles/cinematics/fsms/color2017_scene1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e4bc7467b4b4e04e8c87d51aefe8794
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/rainbowskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b50a9d97f5eaa154bb46b6e8f267b378
+    m_Address: assets/game/world/scenes/events/color/assetbundles/additivescenes/colorparty2018_town_cutscene01.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcb9fe9af2622914db93e9219156f847
+    m_Address: assets/game/world/scenes/events/color/assetbundles/additivescenes/colorparty2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3787a05f8fc07043aeaf449f07e4998
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/entrycaveexitcardcolorparty.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef4feaae3db4f07ee91997a0ad91478a
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/walllamponnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f53d0148186d3ab4291ba999f3d23f6f
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/snowballtrail_colorpartytexture.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f89a61d234228bf44b4d848fe7326eec
+    m_Address: assets/game/world/scenes/events/color/assetbundles/additivescenes/colorparty2018_mtblizzard_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9ba31c727ceaa54790a59a8b192a85a
+    m_Address: assets/game/world/scenes/events/color/assetbundles/materials/dot/dotrainbow.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-color
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 350d3ebd6f95a17dd86bcecbdfe09a1d, type: 2}
+    - {fileID: 11400000, guid: 7dd037d98609e5341a13073fa22b88dd, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-color_BundledAssetGroupSchema
+    - online-event-color_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

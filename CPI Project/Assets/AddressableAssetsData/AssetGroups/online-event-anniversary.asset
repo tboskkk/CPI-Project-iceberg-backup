@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-anniversary
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-anniversary
+  m_GUID: 721b010525c7c034eb582e2740eab81e
+  m_SerializeEntries:
+  - m_GUID: 097e675a2ff133e4d9b269b30dd9874c
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/cinematics/anniversary_scene1_prefab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1921ba8cbbaa21f44a172cfdad6b7478
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/cinematics/fsms/anniversary2018_auntarcticidles.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 725c1e6f14210494a835dbfb0036ed6d
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/additivescenes/anniversary2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0dfb18dd239a3e4faf49853e1a2a2fc
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/additivescenes/anniversary2018_town_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3aef128fbaac9146b7c5236f041a0c5
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/events/anniversary2018_town_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa758eb4192a052499b6f7f4058a6fd8
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/additivescenes/anniversary2018_town_scene1.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd27476709113a04e9fb9fec582b4419
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/events/anniversary2018_boardwalk_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb2e628482e746c4c88b9f2aa60d029c
+    m_Address: assets/game/world/scenes/events/anniversary/assetbundles/cinematics/fsms/anniversary2018_scene1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-anniversary
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fbb8fc6996780969db0a1b7b424380f1, type: 2}
+    - {fileID: 11400000, guid: c19e3b413d602444c8ed99606e168233, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-anniversary_BundledAssetGroupSchema
+    - online-event-anniversary_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -120,69 +120,6 @@ EditorBuildSettings:
     path: Assets/ClassicMiniGames/Minigames/BeanCounter/mg_bc_GameScene.unity
     guid: 17b4247b9604c354fb2b4bb0c1e132c2
   - enabled: 1
-    path: Assets/Game/World/Scenes/Events/WorldPenguinDay2018/Resources/AdditiveScenes/WorldPenguinDay2018_Town_Scene1.unity
-    guid: 2edf28b9fd661bf48b212e1962f47168
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/WorldPenguinDay/Resources/AdditiveScenes/WorldPenguinDay2018_Town_Decorations.unity
-    guid: c65eab28c148d8e4eaae3075faa5cffc
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/SummerBeach2018/Resources/AdditiveScenes/SummerBeach2018_Boardwalk_Decorations.unity
-    guid: f054ad832b6e8b84eaef45a60975bbd8
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/SummerBeach2018/Resources/AdditiveScenes/SummerBeach2018_MtBlizzard_Decorations.unity
-    guid: 43de8199d2b5bfc41adb5f94807e9e61
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/SummerBeach2018/Resources/AdditiveScenes/SummerBeach2018_Town_Decorations.unity
-    guid: 8df2c930a0aa3734aaae5ff745f3da36
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/MedievalParty2018/Resources/Scenes/EventMedievalDungeon1.unity
-    guid: e662475fe32017d4cb9084e5c1101759
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/MedievalParty2018/Resources/AdditiveScenes/MedievalParty2018_Boardwalk_Decorations.unity
-    guid: de27b735ae6c61b4a9e89396e1391c27
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Easter2018/Resources/AdditiveScenes/Easter2018_Town_DailyChallenge.unity
-    guid: cde64d82bc404fa48a5d4d5777c3da16
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Easter2018/Resources/AdditiveScenes/Easter2018_MtBlizzard_DailyChallenge.unity
-    guid: 156c3dcb811099241b3a1e640f333c32
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Easter2018/Resources/AdditiveScenes/Easter2018_Boardwalk_DailyChallenge.unity
-    guid: 744381a23df9ca54da6b24109372545c
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Easter2018/Resources/AdditiveScenes/Easter2018_Beach_DailyChallenge.unity
-    guid: d919c5b4fa0e00b4ca32126b210c08eb
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Color/Resources/AdditiveScenes/ColorParty2018_Town_Empty.unity
-    guid: 0f427614ffc571e4ebef9de5f2d0860b
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Color/Resources/AdditiveScenes/ColorParty2018_Town_Decorations.unity
-    guid: 6285fa93615eee843b4afef4ccbaf01a
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Color/Resources/AdditiveScenes/ColorParty2018_Town_Cutscene01.unity
-    guid: b50a9d97f5eaa154bb46b6e8f267b378
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Color/Resources/AdditiveScenes/ColorParty2018_MtBlizzard_Decorations.unity
-    guid: f89a61d234228bf44b4d848fe7326eec
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Color/Resources/AdditiveScenes/ColorParty2018_Boardwalk_Decorations.unity
-    guid: dcb9fe9af2622914db93e9219156f847
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/AprilFools/Resources/AdditiveScenes/AprilFoolsParty2018_Town_Decorations.unity
-    guid: 461bbeb6d09bc6c4b94b2c8fed73c96d
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/AprilFools/Resources/AdditiveScenes/AprilFoolsParty2018_Boardwalk_Decorations.unity
-    guid: ee6802cc68d174f498a304016a80c52a
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Anniversary/Resources/AdditiveScenes/Anniversary2018_Town_Scene1.unity
-    guid: aa758eb4192a052499b6f7f4058a6fd8
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Anniversary/Resources/AdditiveScenes/Anniversary2018_Town_Decorations.unity
-    guid: a0dfb18dd239a3e4faf49853e1a2a2fc
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/Anniversary/Resources/AdditiveScenes/Anniversary2018_Boardwalk_Decorations.unity
-    guid: 725c1e6f14210494a835dbfb0036ed6d
-  - enabled: 1
     path: Assets/Game/World/Scenes/Events/Halloween/AdditiveScenes/Town_Halloween2018_Decorations.unity
     guid: 9b88c7fa7198173428681afc5d1e8623
   - enabled: 1
@@ -254,12 +191,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/World/Scenes/Events/FrozenPartyTakeover/AdditiveScenes/MtBlizzard_FrozenTakeover_Decorations.unity
     guid: 6bb5c9066866ea19ab29424bf33485dc
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/SummerBeach2018/Resources/AdditiveScenes/SummerBeach2026_MtBlizzard_LeadUp_Decorations.unity
-    guid: ced29d2a371aaa348ac26865c3074bef
-  - enabled: 1
-    path: Assets/Game/World/Scenes/Events/SummerBeach2018/Resources/AdditiveScenes/SummerBeach2026_Town_LeadUp_Decorations.unity
-    guid: 37e186714769c2b4884354818175c96c
   - enabled: 1
     path: Assets/Game/World/Scenes/Events/Halloween/AdditiveScenes/Town_Halloween2026_Decorations.unity
     guid: f23590269455a7f40ad16f2aca738804

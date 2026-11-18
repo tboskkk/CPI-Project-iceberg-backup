@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-summerbeach2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-summerbeach2018
+  m_GUID: 8b004888ef163b6f9a3a37697fd0808f
+  m_SerializeEntries:
+  - m_GUID: 03344a4850d82b54d97a348efdfa3a9f
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2026_town_leadup_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 153686b1b765e6b40a08ce6fc174ff9d
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2012dde5fa120bd4e92ae65b4a0ea3b1
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/townsand.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2141b2ff6d324d24ba7e1a2b312d87db
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/summerbeachrailcameras.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 234213700284134488383bb940f99164
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/fsms/summerbeach2018_cutscene1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37e186714769c2b4884354818175c96c
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2026_town_leadup_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43de8199d2b5bfc41adb5f94807e9e61
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_mtblizzard_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4717a793ad8acf64e91fa7504ddad7af
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-3_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 603c8e90de753d141ad76cd98795a8fd
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-2_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62089837713d4c34db9de64228c4c2ae
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/fsms/summerbeach2018_town_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bee9db942cfc7140a7a50010497406a
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/summersplashdowncollisionv1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76de87f2a6775b7419524cf28a31029f
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenemodifiers/disablecameras.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8df2c930a0aa3734aaae5ff745f3da36
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f30c674d6715e2478d98d0a6700666c
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/townsnow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 924faf6ec1d126e48b6174ca3a4fe5ee
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/secretsewerentrancecollision.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 939bbad082f13164b850dcf6ec5a5f39
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-1_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94b92568ce440a54c9d4a38578fe1989
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-5_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b00a7a08dc8d2f40b155f91548e054a
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/splashdownchattriggerset.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9df85b1be8b1dcc4db0418bd5d526324
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenes/sceneassets/summersplashdowncollisionv2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab1ff690c30e75d47a9c2517433914d5
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2026_town_leadup_decorations/lightmap-1_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b77755c58812a9c4ca90f47308d2e933
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2026_town_leadup_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6cbb0c7630337b4fad680d1d7b57444
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ced29d2a371aaa348ac26865c3074bef
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2026_mtblizzard_leadup_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3986947a2efbd64da01b070ff55e10e
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/fsms/summerbeach_cutscenecontainer.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d45b78a6f150c2647932721cf05bf654
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenemodifiers/disablesewer.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb77faa834790764fa49a4f105a226c2
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/scenemodifiers/summerbeach2018_town_modifyscenefsm.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f054ad832b6e8b84eaef45a60975bbd8
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f48ab254453178349bd25a562038bc9a
+    m_Address: assets/game/world/scenes/events/summerbeach2018/assetbundles/additivescenes/summerbeach2018_town_decorations/lightmap-4_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-summerbeach2018
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 3e9a2fdeedad82d2c818b0869ea25f55, type: 2}
+    - {fileID: 11400000, guid: efbe659801c23e73c89f4b7505980aec, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-summerbeach2018_BundledAssetGroupSchema
+    - online-event-summerbeach2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

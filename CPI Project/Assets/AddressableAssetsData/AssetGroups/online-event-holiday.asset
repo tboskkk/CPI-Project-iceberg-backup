@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-holiday
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-holiday
+  m_GUID: 12aecd39df252220896885e86eb29d1a
+  m_SerializeEntries:
+  - m_GUID: 0ad84a2e06d00084a838e4c48b6747cc
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/globalinteractivenofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e85c5796a27d1b4b8418b2a3d6e6bf4
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/entrycaveexitcardholiday.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13ac0d6068952fcb682ce58302ff8505
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/auntarctic/sourceassets/auntartic_holiday_costume.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20153e5289e961d4cafc7e1c198496f1
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidaymaterialnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2fcea42a0022e9a428a5a1bc8c75d76a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/djcadence/sourceassets/santahat.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33342c5cae6d4804c88186b1b39890c8
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/trainnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d31b6fdcd7f3346f94c11b59d2d0529
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/auntarctic/sourceassets/auntarctic_reindeerantlers_costume.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 432b129dd89a5b644adf08d79841868a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/beachball1nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 444184e49db406647b6d0a26d4c0758c
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidaymaterialdarknofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4530de1b6d7ea5848aa99291dabce398
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/disneystorelampnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51af0b11745a4181284d090036763475
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/auntarctic/auntarctic_holiday_costume.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 59cf700900e4a84f6a02bbd78f7f8871
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/auntarctic/auntarctic_reindeerantlers_neck_jnt.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d020bbde881db24e91be8acd6e80be8
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/costumefbxs/santahat_costume.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dcf53b11b96a1e4e810b2fd96acc457
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidayskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e5460a96d8030b4dbca7e509c7d3855
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidayexchangecollectiblesignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 629ab274a8ed9304681e47541cfb2890
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/entrancebeachbgholiday.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 634c8e316595b794bb622324a8210ee8
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/trampoline2nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f464daf979d7934191b6cf08dacab3a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/globalunlitatlasnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 723a9466a324e1756a50a5fc30c1fb9a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/auntarctic/sourceassets/reindeerantlers_texture.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 756fe0cea28213c4cab059d6442e5085
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidaymaterialfog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 767f54c2bbf3b3445bfb2f0a82e0e4f0
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidaysky.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78185b6c422305541906422b08830a6f
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/cavegem_tealnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ece73ca4b9bd1e46b0e3d5a0175532c
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/toigloosignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87fcb4ab566a3a44891e40bdb672a218
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/djcadence/sourceassets/santahat_djcadence.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ac117f564fc91d4fbf68e25aacf1e4a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/cavegem_pinknofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c900b129631b6847a29bf5187d18e9b
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/animateuvsdancefoorholiday.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97004f0f19d2b0c48a5a49cfa044b699
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/dance2nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0cc10251865cf1448e13931011df4a0
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/trampoline1nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3f1cc0fa975f294e9cdc3f05cc78643
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/partysuppliessignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcef4b0363de5b24ea6277c20450b13e
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/dance1nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c4b15a3184c51384aa4bb930ec1c139d
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/vertexobjectdynamicnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c613546b8a7331649afc30cbdc6cad49
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/walllamponnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca6f57dde4f131b40bdc10872057a8ce
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/restaurantsignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc608da54bb488e4e834a2fc34facd1f
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/cavegem_rednofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e0fb915d53bc76a418249cc0abc470e0
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/beachball2nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e733d79cab565c645b4bcc2457fca778
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/unlitdynamicobjectnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9dfe4c3d3c95f140994ca889feeea89
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/djcadence/djcadence_santahat_neck_jnt.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9ffb7bf473a96848aa00acf24da5955
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/rescuestationsignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb430cbf245933d4db6a3636429c042a
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/boardwalkshimmeratlasnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f087de3e9940086468b4c58b3ed68e78
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/holidayplainmaterials/holidaydancefloor.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1f0c554be88df648b34aae9707114ec
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/cinematics/holiday2025_town_cutscene.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f54a6134be1e5bbfca62ec6205fa59fd
+    m_Address: assets/game/world/scenes/events/holiday/assetbundles/costumes/costumefbxs/reindeerantlers_costume.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-holiday
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 34b9a3ec9a4fc9aadad30c7c96564ae6, type: 2}
+    - {fileID: 11400000, guid: e51c091f99b96cf91817c3167d290d71, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-holiday_BundledAssetGroupSchema
+    - online-event-holiday_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

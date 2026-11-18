@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-aprilfools
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-aprilfools
+  m_GUID: 6c4dff34b4e5ce355896999ae345580b
+  m_SerializeEntries:
+  - m_GUID: 461bbeb6d09bc6c4b94b2c8fed73c96d
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_town_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78925d6e35aec854a806f93d7159d2a1
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_boardwalk_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9ee7a837f806dd459c9ff6d9a3cc2a1
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_town_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e425deca0f816cd4684f63741360779c
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_boardwalk_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee6802cc68d174f498a304016a80c52a
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f527406b138a71e4fbe6eb543fd21e50
+    m_Address: assets/game/world/scenes/events/aprilfools/assetbundles/additivescenes/aprilfoolsparty2018_town_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-aprilfools
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a89df5ea82250cb429642b99cc1a11a2, type: 2}
+    - {fileID: 11400000, guid: b5842666281ff871fb9a1a647f36f85f, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-aprilfools_BundledAssetGroupSchema
+    - online-event-aprilfools_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

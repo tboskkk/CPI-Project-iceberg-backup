@@ -1,0 +1,748 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-medievalparty2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-medievalparty2018
+  m_GUID: dfabe05d674efea70b981f065f47e22e
+  m_SerializeEntries:
+  - m_GUID: 00348c1c52f49914993a7f1c315605aa
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/questbossscorn.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 00582decf6bdd794595097a4c8d80e97
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_3.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 019987f1c17f2c741b394fd452fe8795
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/scornsscepterpedestal.tga
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0254cdee4c722d449a1aa98c9e588d45
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/platformchatphrases.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0372295f84d75ec4fb68c5ebe7570a7c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1scornfireballhopperver.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03c67e91887b2bf4793796d660430028
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bosscutscenes.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b94193dd9b70124fbd728a9076f0167
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievaldecorations.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0d7ee981bfec07e4ab15ee98fef126eb
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1introcinematic.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f7d227c6893bb742a890b607df31cb2
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1scornbattledirector.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0fdd772333261904bb2a05c914ce6324
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeongeyser.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14f6eb7f90949f849a1acfed92034a4d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievalchattriggers.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16adca01f18bc764fb4959c05a04b8b9
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonquestorbroom.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 176767a127016814f8ce598362edbcd4
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievalpartyrailcameras.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c0931fb6570cad4784c9efaa9de567c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonquestbattleroom.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c1e736c917e7ef48ac917de1ea8125d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/boulderhitv2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c321da3cc81d1d43b9ea7a060ffa707
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/medievaldungeonskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 207ca45a93baf0948ac2c78726e31142
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_arena_2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25d0410929ba5f44ca8c1cc3c9bfd35a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/lairchatphrases.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29248cb711331bb4b8962dd0142dddc6
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_platforms_2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 330b2075ee0c3284da196f6afc152f16
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_platforms_5.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3449a398b61b6204f9a199ff76eb00c1
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/waterfallacidmaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36298895f70b235458b34223524bf9e0
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1/lightmap-2_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38bcc42a714fd3144a964f4d1459b311
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/questorbroom.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3af13f195c67f49418daac77c14f18ca
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greensplash/greensplashmed.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b9ee17d7df485340a107871acda336a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonscornfollowplayer.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c2c7686764d6a34ab3bdebc0ff37be3
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/interactionzone_dungeonswords.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3fd7e1485d422934fb6a172b241d844a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/dungeonwoodropedarker.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41e0d17e03a50ad409c9049f93ef795e
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/introcutsceneassets/introcutsceneobjects.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 424c0413b89fd4b42bc69e195df95ecc
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1/lightmap-1_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 439eb94d57296fc46853a5789a5c77f6
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievalpartydungeon1lightrig.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43f00601c7d25224286b4fb5a77d8ac5
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_arena_4.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a7699422fdaa614483f1871d91e0d13
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_5.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a8499d94a3aed04db7208349387d362
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_4.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b5c4a95cebaa82429d3bca0ec3db872
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greengeyserassets/greengeysertease.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c24edbf4d840234fac7395e44238c16
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_platforms_4.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4cd507225e1714c409c51cc22e6e66fb
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e3c52faeeb29ce40a371872ec9641b0
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/animations/bigbadboulderpositionsounds.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fe94c7f12507b54fa68a905d0ed6182
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_7.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50aee23cce45526478ef5558adcd8505
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medieval2018_dungeon1_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56711833e06bb5c46be85c24d9763376
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievaldungeon1introcinematic.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56d8e62f07aed144bb337e9fa9843f73
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medieval2018_dungeon1_modifyscenefsm.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5981ae829958fe8448b2a247627a162e
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1scornfireball.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 599c1d8c6f0ea00448da87e2e1e5090b
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medieval2018_boardwalk_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ba0035f179dff742b63880b8249c7df
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/transitionmedievaldungeon1toboardwalk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c7553dfb6ba1fe44acb9533c6741bb4
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/dungeonskull.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ec61f63cf3ecb44597d2ba1f3751538
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6016978863d0e724d99b1a42945a0fbe
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonminionslimesmallhit.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6526c2021a9dd62409c76c71b05fab30
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6546aa444cab7b84b84391dcec6144dd
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonorbcheckpoint.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 689ddc227ecbafc46ab997904e055d67
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/animations/bigbadbouldersplashsoundnode.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a8bd6baa564c4d4ba411eb54ddd0546
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonminionslimebosshit.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b8fa671a6f17d3468d252b5ba046d3e
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greengeyserassets/greengeyserwaterleak.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bc9f1791124f544da5744c595c6f5d6
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/animations/bigbadboulder.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d8d1e4b91b41a64d9216ec99c713bc8
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportorbtomain.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e9bc936279974143ba62b8516cd773c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_3.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73116d2a43bc1a447b431134499430c0
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/isplayerpresentinbattlefsm.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74c020bea62397b13b8eb32d3ab95d22
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1/occlusioncullingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7759f1e72081f304ab0e181862f288e2
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonattachpenguinflametrailhopperver.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79672e4fc699e8046a2291afd6d370bf
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_5.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79df2e2a3b9268d4eb1d3a1c499d8a66
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/isplayerpresentforscorn.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7cbb26ad6167e744085ba8b6d6b32a06
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/introcutsceneassets/introcutsceneobjectsprefabloader.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 835102150281ea44a852238e3f825585
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medieval_introcutscene.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8433ea287fb31e3459e695d939703314
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/waterfallacid.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8916688952014f44e95e5946fd18d5a9
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonattachpenguinflametrail.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 897a0cf30c777c743bbd4606c65eb3e7
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_arena_1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b3410e707b4bc94ea798471db0d374a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportmaintobattle.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f0e5e5d1c4dad3478afac742320dd84
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonquestbossscorn.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90c4ca54718a5db4084e11c14a3807f4
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1isplayerpresentforscorn.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90f6db13b57fdc8408fe5f7afb3e9366
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/scepterslot.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9402f0a42e3e10a479c927763d092339
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/additivescenes/medievalparty2018_boardwalk_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 973f39318b21531459f0d5c9dfda3a29
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonscornhit.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9881bff88b63011418017686dc31e15c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonbigbadbouldersquishrespawn.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a515d2fd170bfd40ae7c9c2cfe3115d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_platforms_3.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9baada6a9b27adb4fba58827f2de2217
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/cavegem_scorngreen.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d8388f488e239648b0401775b4e8486
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_arena_3.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0e932f7cc0b1424186d8f93634e6e1e
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/arenachatphrases.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a52969f743b67a1488381c70402899ea
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greensplash/greensplashmedmaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6e41b58e9807a947ad49051692a9a07
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/additivescenes/medievalparty2018_boardwalk_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a72ec46d3a337d940b6a77aff31db92a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/introcutsceneassets/animations/aapuppeteer.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab65d522c1ebe294ea73bbef119ae9c5
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/roomdetector.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abac49827db422042bae88b5edbc9275
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medieval2018dungeon1dooropenclose.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae360c4b60eeeba40a1af56ab8706b3c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/scornsscepterpedistalmaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aebfefc45b3832f47b7d0081494cb7b0
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/garylockline.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b191927f6b0d53743bbc825471ddbdab
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/bigbadboulder.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b1bdb1c3d407c8d46a73bfe024df470a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/scornbattledirector.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b280428e385465c459b3d61e8a2480fb
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4c50c5d4f685f74ebc5aa32c6addda5
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1roomdetector.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b85c89af11b8ec143aa6d08398bfc9bc
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportmaintoorb.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9bc5ce15ffbb0d47b4c1502b634957b
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/dungeonuniversalunlit.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2238bf9da0bd424198fa8919916669d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/savewall.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c368a13730e35a64dba68d27961e11f8
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c477faf8f33c1fb409e28d9c9d44e1d0
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1isplayerpresentinbattle.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c510b7bc34d454d479bc5d927bdf7f40
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportmaintoboss.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c52dee8d7d68cc440ad2d6394b43deba
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1isplayercaptiveofscorn.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6180c5f6e2564a4aac0143f03996f87
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/medievalscornwater.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c67e4f9204008c44da300242f407a5da
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/hubchatphrases.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6d72a06857be4e43b254c46ba8d9bf5
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_lair_6.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7dd5ad57e2f96342887ca87f16bdb0d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_4.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc91fe6f85ce5a64c8f28ef5f1a5b431
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/medievaldoortriggers.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cca36996aca13244996899d02c1dd860
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonminionslimesmallfollowplayer.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf2bf7f7981415c4b8c6649b1adfd671
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/medievaldungeoncubemap.tga
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9185aaac672a0b4ebe42aa51193028e
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/questbattleroom.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddb9b871614710e478519622c289904c
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/bigbadboulder/sourceassets/bigbadbouldermaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de27b735ae6c61b4a9e89396e1391c27
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/additivescenes/medievalparty2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de2b109a5be32914a9dabac9f4980b10
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/isplayercaptiveofscornfsm.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de53766db3787354496a95f37d8bf09a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_platforms_1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e36f6ff0f44dfa74ca710541c504e5e5
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greengeyserassets/greengeyserblast.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e662475fe32017d4cb9084e5c1101759
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/eventmedievaldungeon1.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6cf17199dcfe734a9b83a4801c8e241
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_6.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7e5db95daf43fc49af417225c417074
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportbattletomain.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9657136360ac374c950defe14a2a53b
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greengeyserassets/greengeysermaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea8663c238fcbbe4aa1927c5f3dd8792
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonminionslimebossfollowplayer.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eaf041ee0aad34c48b91a108042394ee
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeonsplashbacktorespawn.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f03d3a48f45556648b4a79beafc62610
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/introcutsceneassets/animations/dragoncave.controller
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f31650c8044542843a20c365fe1d4648
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_hub_1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4ec2b76ab4001d4f8d8eefea06d354a
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/greengeyserassets/greengeysertexture.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9e4731ea0411a3478848a9e3d025d83
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/chatphrasedefinitions/medievalchatphrasedefinitions/chatphrasedefinition_dungeon_arena_5.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fbf81c8034b60fd4381fe7548a897d8d
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/scenes/sceneassets/orbroomrespawntrigger.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd9fd23648936a54bb36e04fe05be081
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/fsms/medievaldungeon1doorteleportbosstomain.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fdb2c31c47ec14f4387cbaf3969a8d17
+    m_Address: assets/game/world/scenes/events/medievalparty2018/assetbundles/materials/woodropedarker.tga
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-medievalparty2018
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 122f4fe9e4990d2ddb84399c71d5dc40, type: 2}
+    - {fileID: 11400000, guid: b579a4a4dc40bb19fb9ef9ccef58cdbc, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-medievalparty2018_BundledAssetGroupSchema
+    - online-event-medievalparty2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

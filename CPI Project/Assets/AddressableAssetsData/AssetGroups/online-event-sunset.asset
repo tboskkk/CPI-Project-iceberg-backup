@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-sunset
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-sunset
+  m_GUID: cafaec02a52c27f2c8157b9d2a841b5a
+  m_SerializeEntries:
+  - m_GUID: 17ae3ee193ba1f94da2f76e9664bab76
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_yetipeeking.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20b8be4394bef8541af0303b8a7e082c
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/definitions/sunsetpartyevergreenprompt.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b4f852158ed13343a8e382d59a8034a
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/sunsetcubemap.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3689219cfbb14c940a2063fe3791de07
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/definitions/showcreditsprompt.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40995d7170e96ac479a50b6533dbca3d
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/prefabs/waddleonbutton.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78290f02cd5a232419ae65c6634a3205
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_beach.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d4f8706744e9284dbf2100556ef2771
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_shellbeardjewel.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8be20a9b102929440b0daf5fbba4bf90
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_klutzyinteractions.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c903f6f3c94ece4f9ca59ae0162f912
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_boardwalk.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e0045eb55f080647878208b0133bc73
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/definitions/sunsetpartyprompt.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 978a939074c75874c81b74e69e2f854f
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/definitions/resetsunsetquestprompt.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8af20daabd5c88498ea1132563b2249
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_mtblizzard.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3b4f5e14458fa04fb333cdfb7074dc5
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_questhints.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b491c71ef101ef649940b04dceec2699
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_diving.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b86cd7728680c5b448c6937d020a87f0
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/deletesunset2018playerprefs.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb56fe17895d76840a3bdc920262269a
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_quest.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d02a76bcea2867547884f17a7f37ef55
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/fsms/sunset2018_town.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec2d3f6111aab8a4ca4db636b6f235dc
+    m_Address: assets/game/world/scenes/events/sunset/assetbundles/sunsetskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 63ff58aeb667089e3a3bf68f6a6c9b82, type: 2}
+    - {fileID: 11400000, guid: 5c2fa006f10114a7e9d0e964b6aaccc2, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-sunset_BundledAssetGroupSchema
+    - online-event-sunset_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
