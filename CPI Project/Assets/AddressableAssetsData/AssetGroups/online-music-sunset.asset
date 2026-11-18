@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-sunset
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-sunset
+  m_GUID: 10a763c10d64e279db6de3874479b37f
+  m_SerializeEntries:
+  - m_GUID: 58a9f7d9bdaaa674f8f17489932f4c7b
+    m_Address: assets/game/audio/online/sunset/assetbundles/audio/sunset/audio.sunset.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 836fb0b42e21b1443ae0f155b8ed3989
+    m_Address: assets/game/audio/online/sunset/assetbundles/audio/sunset/audio.endcredits.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-sunset
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1da67eae256c4ad52adedacc4812be09, type: 2}
+    - {fileID: 11400000, guid: e9e3690324c1fdd7196d8d491263fc6c, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-sunset_BundledAssetGroupSchema
+    - online-music-sunset_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

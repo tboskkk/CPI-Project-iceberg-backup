@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-diving
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-diving
+  m_GUID: 2a671044acf4aa735965ad813135d4e9
+  m_SerializeEntries:
+  - m_GUID: 29ddcb8f4d57a754e9fcf4d561fd8aaf
+    m_Address: assets/game/audio/online/diving/assetbundles/audio/diving/audio.diving.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: bf8a11ef84f04470dbc5973bfda05fdf, type: 2}
+    - {fileID: 11400000, guid: 9e14389ce786459558cd0045080cd513, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-diving_BundledAssetGroupSchema
+    - online-music-diving_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

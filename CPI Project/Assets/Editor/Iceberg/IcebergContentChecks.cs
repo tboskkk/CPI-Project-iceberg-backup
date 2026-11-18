@@ -48,6 +48,7 @@ public static class IcebergContentChecks
 			LoadFeedback();
 			MinigameScenesOnline();
 			SceneAudioPolicyChecks();
+			MusicPacksOnline();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -442,6 +443,50 @@ public static class IcebergContentChecks
 		Check(!Application.isPlaying || Content.ContainsKey(SceneAudioPolicy.FallbackKey), "the fallback key is a real content key (checked in play mode only)");
 		string text = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
 		Check(text.Contains("SceneAudioPolicy.Decide(") && text.Contains("SceneAudioPolicy.ShouldStartFallback(") && text.Contains("SceneAudioPolicy.ShouldKeepResult("), "SceneTransitionService uses the policy");
+	}
+
+	// Music packs: the heavy areas live in online-music-<area> with their content keys unchanged (key = lowercased path under
+	// Audio/...), the hub rooms and small areas stay in Resources, and the embedded fallback prefab is not in a pack.
+	private static void MusicPacksOnline()
+	{
+		// pack area -> folder (under Game/Audio/Resources/Audio) it came from, and where its files live now
+		string[][] packs =
+		{
+			new[] { "music-igloo", "Igloo/Music", "Igloo" },
+			new[] { "music-events", "TemporaryContent", "Events" },
+			new[] { "music-mtblizzard", "MtBlizzard", "MtBlizzard" },
+			new[] { "music-diving", "Diving", "Diving" },
+			new[] { "music-sunset", "SunSet", "SunSet" }
+		};
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		System.Reflection.MethodInfo entryLines = typeof(GenerateManifest).GetMethod("EntryLines", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new[] { typeof(AddressableAssetEntry), typeof(string) }, null);
+		foreach (string[] pack in packs)
+		{
+			string oldFolder = "Assets/Game/Audio/Resources/Audio/" + pack[1];
+			string newRoot = "Assets/Game/Audio/Online/" + pack[2] + "/AssetBundles/Audio/" + pack[1];
+			Check(!AssetDatabase.IsValidFolder(oldFolder), "pack folder left Resources: " + pack[1]);
+			Check(AssetDatabase.IsValidFolder(newRoot), "pack folder exists under Online: " + pack[1]);
+			AddressableAssetGroup group = s.FindGroup("online-" + pack[0]);
+			Check(group != null && group.entries.Count > 0, "pack group exists and is not empty: online-" + pack[0]);
+			if (group == null) continue;
+			int wrong = 0;
+			foreach (AddressableAssetEntry entry in group.entries)
+			{
+				string rel = entry.AssetPath.Substring(("Assets/Game/Audio/Online/" + pack[2] + "/AssetBundles/").Length);
+				int dot = rel.LastIndexOf('.');
+				string expected = "asset:" + (dot > 0 ? rel.Substring(0, dot) : rel).ToLowerInvariant() + "?";
+				string line = ((List<string>)entryLines.Invoke(null, new object[] { entry, "standalonelinux64" }))[0];
+				if (!line.StartsWith(expected, StringComparison.Ordinal) || !entry.labels.Contains("pack:" + pack[0])) wrong++;
+			}
+			Check(wrong == 0, "every entry of online-" + pack[0] + " keeps its Resources key and label (wrong: " + wrong + ")");
+		}
+		foreach (string kept in new[] { "Default", "Settings", "DotsShop", "Games", "HerbertBase", "BoxDimension", "ClothingDesigner", "Town", "Beach", "Boardwalk", "Igloo/Ambience" })
+		{
+			Check(AssetDatabase.IsValidFolder("Assets/Game/Audio/Resources/Audio/" + kept), "core audio stays in Resources: " + kept);
+		}
+		Check(File.Exists(Path.Combine(Application.dataPath, "Game/Audio/Resources/Audio/Igloo/Audio.Igloo.prefab")), "the igloo base prefab stays embedded");
+		AddressableAssetEntry fallback = s.FindAssetEntry(AssetDatabase.AssetPathToGUID("Assets/Game/Audio/Resources/Audio/Boardwalk/Audio.Boardwalk.prefab"));
+		Check(fallback == null || fallback.parentGroup.Name.StartsWith("online-") == false, "the fallback prefab is not in an online pack");
 	}
 
 	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two

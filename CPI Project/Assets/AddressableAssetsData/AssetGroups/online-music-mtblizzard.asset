@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-mtblizzard
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-mtblizzard
+  m_GUID: 045924ae3c82bbcb9a972fd42cb6ae90
+  m_SerializeEntries:
+  - m_GUID: b17352b0050080a4eb6b271366853ad9
+    m_Address: assets/game/audio/online/mtblizzard/assetbundles/audio/mtblizzard/audio.mtblizzard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e24ea1e54efc63742a4d79b46a223d17
+    m_Address: assets/game/audio/online/mtblizzard/assetbundles/audio/mtblizzard/audio.mtblizzardsummit.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 25e8a1b5217d9ca06a5031ce4547e4bd, type: 2}
+    - {fileID: 11400000, guid: f3db09187383d3bfba0c6a685924925c, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-mtblizzard_BundledAssetGroupSchema
+    - online-music-mtblizzard_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
