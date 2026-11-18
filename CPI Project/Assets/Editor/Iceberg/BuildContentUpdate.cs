@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Settings;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -54,8 +56,7 @@ public sealed class UpdateArgs
 
 // Iceberg/Build Content Update: a content update against a shipped client's base, uploaded as a ready (not live) release.
 // The build runs inside a ProjectStateGuard, so the temporary "Content Update" group and label changes it makes to the
-// Addressables data are undone. (The Plan C spike showed the update build writes nothing into StreamingAssets, so the
-// local build path needs no redirect.)
+// Addressables data are undone, and the local build path is redirected to a temp folder (see BuildOne).
 public static class BuildContentUpdate
 {
 	private static readonly Regex releaseId = new Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$");
@@ -151,9 +152,24 @@ public static class BuildContentUpdate
 				throw new InvalidOperationException("Could not get the base's content state: " + error);
 			}
 			string folder;
-			using (ProjectStateGuard.Snapshot())
+			// The update build also writes the unchanged "donor" bundles to the local build path. The committed profile holds a
+			// Windows path (G:/...), which on Linux becomes a junk folder inside the project: send them to a temp folder instead.
+			string localBuild = Path.Combine(Path.GetTempPath(), "iceberg-update-local-" + Guid.NewGuid().ToString("N"));
+			try
 			{
-				folder = Builder(job.Version, IcebergBuild.ParseTarget(platform), statePath);
+				using (ProjectStateGuard.Snapshot())
+				{
+					AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+					settings.profileSettings.SetValue(settings.activeProfileId, AddressableAssetSettings.kLocalBuildPath, localBuild);
+					folder = Builder(job.Version, IcebergBuild.ParseTarget(platform), statePath);
+				}
+			}
+			finally
+			{
+				if (Directory.Exists(localBuild))
+				{
+					Directory.Delete(localBuild, true);
+				}
 			}
 			if (folder == null)
 			{

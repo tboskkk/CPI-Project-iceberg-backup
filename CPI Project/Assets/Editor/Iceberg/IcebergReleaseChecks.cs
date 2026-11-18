@@ -570,8 +570,11 @@ public static class IcebergReleaseChecks
 				ShipJob.ActiveTargetName = () => "StandaloneLinux64";
 				ShipJob.SwitchTo = p => false;
 				string outDir = Path.Combine(root, "out");
+				string localPathSeen = null;
 				BuildContentUpdate.Builder = (version, target, state) =>
 				{
+					var live = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.GetSettings(true);
+					localPathSeen = live.profileSettings.GetValueByName(live.activeProfileId, UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.kLocalBuildPath);
 					File.AppendAllText(settingsAsset, " ");
 					string serverData = Path.Combine(root, "serverdata", target.ToString());
 					Directory.CreateDirectory(serverData);
@@ -580,9 +583,14 @@ public static class IcebergReleaseChecks
 					File.WriteAllText(Path.Combine(serverData, "contentupdate_assets_all_x.bundle"), "b");
 					return serverData;
 				};
+				var memory = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.GetSettings(true);
+				string localBefore = memory.profileSettings.GetValueByName(memory.activeProfileId, UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.kLocalBuildPath);
 				ShipJob job = ShipJob.CreateUpdate("1.17.2.1", linux, outDir, "r1");
 				job.Advance();
+				string localAfter = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.GetSettings(true).profileSettings.GetValueByName(memory.activeProfileId, UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.kLocalBuildPath);
+				Check(localBefore == localAfter, "UpdateRestoresInMemorySettings: the in-memory profile is back to the committed value, so nothing saves the redirect later (" + localAfter + ")");
 				Check(File.ReadAllBytes(settingsAsset).AsSpan().SequenceEqual(settingsBefore), "UpdateRestoresAddressablesData: the build's edits to the Addressables data are undone");
+				Check(localPathSeen != null && localPathSeen.StartsWith(Path.GetTempPath().TrimEnd('/')) && localPathSeen.Contains("iceberg-update-local") && !Directory.Exists(localPathSeen), "UpdateRedirectsTheLocalBuildPath: donor bundles go to a temp folder (a committed Windows path would litter the project), removed afterwards (" + localPathSeen + ")");
 				Check(File.Exists(Path.Combine(outDir, "update", "StandaloneLinux64", "contentupdate_assets_all_x.bundle")) && !job.Failed, "UpdateLaysOutOneFolderPerPlatform: <out>/update/<Platform>/ holds the update files");
 				Check(uploads.Count == 1 && uploads[0].EndsWith("release 1.17.2.1 r1 " + Path.Combine(outDir, "update")) && job.UploadOk, "UpdateUploadsOneRelease: " + string.Join(";", uploads));
 
