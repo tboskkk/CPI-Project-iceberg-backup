@@ -205,7 +205,7 @@ public sealed class ShipJob
 			{
 				throw new InvalidOperationException(problem);
 			}
-			result.PlayerBytes = new FileInfo(player).Length;
+			result.PlayerBytes = ShipVerify.PlayerBytes(player);
 			result.Ok = true;
 		}
 		catch (Exception e)

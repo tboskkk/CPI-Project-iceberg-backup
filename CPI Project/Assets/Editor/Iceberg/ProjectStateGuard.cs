@@ -13,6 +13,9 @@ public sealed class ProjectStateGuard : IDisposable
 {
 	public const string AddressablesFolder = "Assets/AddressableAssetsData";
 	public const string ClientInfoAsset = "Assets/Generated/Resources/Configuration/client_info.asset";
+	// A player build adds an entry to each of these (preloaded assets, render pipeline global settings).
+	public const string ProjectSettingsAsset = "ProjectSettings/ProjectSettings.asset";
+	public const string UrpGlobalSettingsAsset = "Assets/UniversalRenderPipelineGlobalSettings.asset";
 
 	private readonly List<string> folders = new List<string>();
 	private readonly Dictionary<string, byte[]> files = new Dictionary<string, byte[]>();
@@ -48,7 +51,7 @@ public sealed class ProjectStateGuard : IDisposable
 	// With no paths: the Addressables folder and the client_info asset.
 	public static ProjectStateGuard Snapshot(params string[] paths)
 	{
-		return new ProjectStateGuard(paths.Length == 0 ? new[] { AddressablesFolder, ClientInfoAsset } : paths);
+		return new ProjectStateGuard(paths.Length == 0 ? new[] { AddressablesFolder, ClientInfoAsset, ProjectSettingsAsset, UrpGlobalSettingsAsset } : paths);
 	}
 
 	private IEnumerable<string> CurrentFiles()

@@ -78,13 +78,32 @@ public static class ShipVerify
 		return null;
 	}
 
+	// What ships: an apk is one file; a Linux or Windows player is a small launcher plus the files beside it (GameAssembly,
+	// UnityPlayer, the _Data folder). The IL2CPP symbol folders (..._BackUpThisFolder_ButDontShipItWithYourGame, ..._DoNotShip) don't ship.
+	public static long PlayerBytes(string playerPath)
+	{
+		if (!File.Exists(playerPath))
+		{
+			return 0;
+		}
+		string extension = Path.GetExtension(playerPath).ToLowerInvariant();
+		if (extension == ".apk" || extension == ".aab")
+		{
+			return new FileInfo(playerPath).Length;
+		}
+		string folder = Path.GetDirectoryName(playerPath);
+		return Directory.GetFiles(folder, "*", SearchOption.AllDirectories)
+			.Where(file => !file.Substring(folder.Length).Split(Path.DirectorySeparatorChar).Any(part => part.EndsWith("_ButDontShipItWithYourGame") || part.EndsWith("_DoNotShip")))
+			.Sum(file => new FileInfo(file).Length);
+	}
+
 	public static string PlayerError(string playerPath)
 	{
 		if (!File.Exists(playerPath))
 		{
 			return "The player file is missing: " + playerPath;
 		}
-		return new FileInfo(playerPath).Length < 1024 * 1024 ? "The player file is too small to be a player: " + playerPath : null;
+		return PlayerBytes(playerPath) < 1024 * 1024 ? "The player is too small to be a player: " + playerPath : null;
 	}
 
 	// A base folder as the server's base upload takes it (one platform's files). null when complete.

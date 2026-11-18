@@ -384,12 +384,24 @@ public static class IcebergReleaseChecks
 			Check(ShipVerify.LogErrors(log, 0) != null && ShipVerify.LogErrors(log, 0).Contains("Build failed"), "VerifyLogErrors: 'Build failed' is reported");
 			Check(ShipVerify.LogErrors(Path.Combine(root, "missing.log"), 0) == null, "VerifyLogErrors: a missing log is not an error (it is reported as not scanned by the summary)");
 
-			string player = Path.Combine(root, "CPIsland.x86_64");
+			string player = Path.Combine(root, "single", "CPIsland.apk");
+			Directory.CreateDirectory(Path.GetDirectoryName(player));
 			Check(ShipVerify.PlayerError(player) != null, "VerifyPlayerMissingOrTiny: missing file");
 			File.WriteAllBytes(player, new byte[100]);
 			Check(ShipVerify.PlayerError(player) != null, "VerifyPlayerMissingOrTiny: a 100 byte file is not a player");
 			File.WriteAllBytes(player, new byte[2 * 1024 * 1024]);
 			Check(ShipVerify.PlayerError(player) == null, "VerifyPlayerMissingOrTiny: a 2 MB file passes");
+			// Linux and Windows players: a tiny launcher next to the big files that hold the code.
+			string folderPlayer = Path.Combine(root, "launcher", "CPIsland.x86_64");
+			Directory.CreateDirectory(Path.GetDirectoryName(folderPlayer));
+			File.WriteAllBytes(folderPlayer, new byte[4472]);
+			Check(ShipVerify.PlayerError(folderPlayer) != null, "VerifyPlayerFolder: a launcher alone is not a player");
+			File.WriteAllBytes(Path.Combine(Path.GetDirectoryName(folderPlayer), "GameAssembly.so"), new byte[3 * 1024 * 1024]);
+			Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(folderPlayer), "CPIsland_BackUpThisFolder_ButDontShipItWithYourGame"));
+			File.WriteAllBytes(Path.Combine(Path.GetDirectoryName(folderPlayer), "CPIsland_BackUpThisFolder_ButDontShipItWithYourGame", "symbols.bin"), new byte[5 * 1024 * 1024]);
+			Check(ShipVerify.PlayerError(folderPlayer) == null, "VerifyPlayerFolder: a launcher with its big siblings passes");
+			Check(ShipVerify.PlayerBytes(folderPlayer) == 4472 + 3 * 1024 * 1024, "VerifyPlayerFolder: the shippable size leaves out the BackUpThisFolder symbols (" + ShipVerify.PlayerBytes(folderPlayer) + ")");
+			Check(ShipVerify.PlayerBytes(player) == 2 * 1024 * 1024, "VerifyPlayerFolder: a single-file player (apk) is its own size");
 
 			Check(ShipVerify.BaseError(MakeBase(root)) == null, "VerifyBaseComplete: a complete base passes");
 			Check((ShipVerify.BaseError(MakeBase(root, hash: false)) ?? "").Contains(".hash"), "VerifyBaseComplete: a missing catalog hash is named");
