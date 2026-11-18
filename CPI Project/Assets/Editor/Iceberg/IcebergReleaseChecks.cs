@@ -47,6 +47,7 @@ public static class IcebergReleaseChecks
 			new KeyValuePair<string, Action>("ZeroDiffTwoRuns", ZeroDiffTwoRuns),
 			new KeyValuePair<string, Action>("ShipJobChecks", ShipJobChecks),
 			new KeyValuePair<string, Action>("UploaderChecks", UploaderChecks),
+			new KeyValuePair<string, Action>("SettingsEnvChecks", SettingsEnvChecks),
 			new KeyValuePair<string, Action>("VerifyChecks", VerifyChecks),
 			new KeyValuePair<string, Action>("ShipRunnerChecks", ShipRunnerChecks),
 			new KeyValuePair<string, Action>("UpdateChecks", UpdateChecks),
@@ -613,6 +614,30 @@ public static class IcebergReleaseChecks
 		{
 			ForceDelete(repo);
 			ForceDelete(root);
+		}
+	}
+
+	// Headless and CI runs have no Editor prefs worth touching: environment variables win over them and are never saved.
+	private static void SettingsEnvChecks()
+	{
+		string[] names = { "ICEBERG_SERVER_URL", "ICEBERG_UPLOAD_TOKEN", "ICEBERG_UPLOADER" };
+		string[] saved = names.Select(Environment.GetEnvironmentVariable).ToArray();
+		string savedUrl = EditorPrefs.GetString("Iceberg.ServerUrl", "");
+		try
+		{
+			EditorPrefs.SetString("Iceberg.ServerUrl", "https://prefs.example");
+			Environment.SetEnvironmentVariable("ICEBERG_SERVER_URL", null);
+			Check(IcebergSettings.ServerUrl == "https://prefs.example", "SettingsEnvOverridesPrefs: with no variable the prefs value is used");
+			Environment.SetEnvironmentVariable("ICEBERG_SERVER_URL", "http://127.0.0.1:3055/");
+			Environment.SetEnvironmentVariable("ICEBERG_UPLOAD_TOKEN", "icb_from_env");
+			Environment.SetEnvironmentVariable("ICEBERG_UPLOADER", "/x/cdn-upload.ts");
+			Check(IcebergSettings.ServerUrl == "http://127.0.0.1:3055" && IcebergSettings.Token == "icb_from_env" && IcebergSettings.UploaderPath == "/x/cdn-upload.ts", "SettingsEnvOverridesPrefs: the variables win over the prefs, a trailing slash is dropped");
+			Check(EditorPrefs.GetString("Iceberg.ServerUrl", "") == "https://prefs.example", "SettingsEnvOverridesPrefs: reading the variables doesn't write the prefs");
+		}
+		finally
+		{
+			for (int i = 0; i < names.Length; i++) Environment.SetEnvironmentVariable(names[i], saved[i]);
+			EditorPrefs.SetString("Iceberg.ServerUrl", savedUrl);
 		}
 	}
 }

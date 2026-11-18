@@ -3,6 +3,8 @@ using UnityEditor;
 using UnityEngine;
 
 // Where this machine uploads to. Stored in EditorPrefs only: never in the repo, never in a process argument or a log.
+// For headless and CI runs the environment variables ICEBERG_SERVER_URL, ICEBERG_UPLOAD_TOKEN and ICEBERG_UPLOADER win
+// over the prefs (and are never saved to them).
 public static class IcebergSettings
 {
 	private const string UrlKey = "Iceberg.ServerUrl";
@@ -11,13 +13,13 @@ public static class IcebergSettings
 
 	public static string ServerUrl
 	{
-		get { return EditorPrefs.GetString(UrlKey, ""); }
+		get { return FromEnvironment("ICEBERG_SERVER_URL")?.Trim().TrimEnd('/') ?? EditorPrefs.GetString(UrlKey, ""); }
 		set { EditorPrefs.SetString(UrlKey, (value ?? "").Trim().TrimEnd('/')); }
 	}
 
 	public static string Token
 	{
-		get { return EditorPrefs.GetString(TokenKey, ""); }
+		get { return FromEnvironment("ICEBERG_UPLOAD_TOKEN")?.Trim() ?? EditorPrefs.GetString(TokenKey, ""); }
 		set { EditorPrefs.SetString(TokenKey, (value ?? "").Trim()); }
 	}
 
@@ -26,7 +28,7 @@ public static class IcebergSettings
 	{
 		get
 		{
-			string saved = EditorPrefs.GetString(UploaderKey, "");
+			string saved = FromEnvironment("ICEBERG_UPLOADER") ?? EditorPrefs.GetString(UploaderKey, "");
 			if (saved.Length > 0)
 			{
 				return saved;
@@ -35,6 +37,12 @@ public static class IcebergSettings
 			return File.Exists(guess) ? guess : "";
 		}
 		set { EditorPrefs.SetString(UploaderKey, (value ?? "").Trim()); }
+	}
+
+	private static string FromEnvironment(string name)
+	{
+		string value = System.Environment.GetEnvironmentVariable(name);
+		return string.IsNullOrWhiteSpace(value) ? null : value;
 	}
 
 	[MenuItem("Iceberg/Server Settings")]
