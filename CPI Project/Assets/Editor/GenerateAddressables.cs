@@ -16,13 +16,21 @@ public static class GenerateAddressables
     [MenuItem("Project/AssetBundles/Generated/Generate client side AssetBundles")]
     private static void BuildAllAddressables()
     {
+        Build("offline");
+    }
+
+    // contentMode is "online" or "offline": it picks the Addressables profile and is stamped into client_info.
+    internal static void Build(string contentMode)
+    {
         string platform = GetPlatformName(EditorUserBuildSettings.activeBuildTarget);
         string outputDirectory = Path.Combine(Application.dataPath, "StreamingAssets", "assetbundles", "generated", platform);
         EnsureDirectoryIsEmpty(outputDirectory);
-        ModifyClientInfoAsset(platform, "offline");
+        ModifyClientInfoAsset(platform, contentMode);
         ModifyTextFile(platform);
 
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+        ContentProfiles.Ensure(settings);
+        ContentProfiles.Select(settings, ClientInfo.IsOnlineMode(contentMode) ? ContentProfiles.Online : ContentProfiles.Offline, platform);
         NormalizePathBasedAddresses(settings);
         ConfigureLocalGroups(settings, new List<AddressableAssetGroup>(settings.groups), platform);
         ConfigureRemoteCatalog(settings);
@@ -181,7 +189,7 @@ public static class GenerateAddressables
             : BundledAssetGroupSchema.BundleCompressionMode.LZMA;
         foreach (AddressableAssetGroup group in groups)
         {
-            if (group == null || IsCdnGroup(group))
+            if (group == null || IsCdnGroup(group) || ContentProfiles.IsOnlineGroup(group))
             {
                 continue;
             }
