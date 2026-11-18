@@ -39,6 +39,7 @@ public static class IcebergContentChecks
 			OnlineGroups();
 			ManifestOnlineLines();
 			MoveFolder();
+			SceneRouting();
 		}
 		catch (Exception e)
 		{
@@ -253,5 +254,27 @@ public static class IcebergContentChecks
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 			if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
 		}
+	}
+
+	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two
+	// different scenes must not silently pick one.
+	private static void SceneRouting()
+	{
+		Check(ContentSceneLoader.RouteFor(true, null) == SceneRoute.Build, "in Build Settings, no address: Build");
+		Check(ContentSceneLoader.RouteFor(true, "assets/x.unity") == SceneRoute.Build, "in Build Settings wins over an address");
+		Check(ContentSceneLoader.RouteFor(false, "assets/x.unity") == SceneRoute.Addressables, "not in the build, with an address: Addressables");
+		Check(ContentSceneLoader.RouteFor(false, null) == SceneRoute.Missing, "not in the build, no address: Missing");
+
+		string[] keys = { "assets/a/pirateparty2018.unity", "assets/a/other.unity", "assets/a/pirateparty2018.prefab", "7f3e0c1d2b4a" };
+		Check(ContentSceneLoader.PickAddress("PirateParty2018", keys) == "assets/a/pirateparty2018.unity", "the scene key is found by file name");
+		Check(ContentSceneLoader.PickAddress("pirateparty2018", keys) == "assets/a/pirateparty2018.unity", "the name match ignores case");
+		Check(ContentSceneLoader.PickAddress("Nope", keys) == null, "no matching scene: null");
+		Check(ContentSceneLoader.PickAddress("Dup", new[] { "assets/a/dup.unity", "assets/b/dup.unity" }) == null, "two scenes with one file name: null, not a guess");
+		Check(ContentSceneLoader.PickAddress("Dup", new[] { "assets/a/dup.unity", "Assets/A/Dup.unity" }) == "assets/a/dup.unity", "the same key listed by two catalogs is one scene");
+		Check(ContentSceneLoader.PickAddress("x", new string[0]) == null && ContentSceneLoader.PickAddress("", keys) == null && ContentSceneLoader.PickAddress(null, keys) == null, "empty inputs: null");
+
+		ContentSceneOperation failing = ContentSceneOperation.Failing("boom");
+		Check(failing.IsDone && failing.Failed && failing.Error == "boom" && failing.Progress == 0f, "a failing operation is done, failed, with its error");
+		Check(!failing.keepWaiting, "a failing operation doesn't make a coroutine wait");
 	}
 }
