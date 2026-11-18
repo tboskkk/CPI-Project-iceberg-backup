@@ -49,6 +49,21 @@ public static class ContentUploader
 		return info;
 	}
 
+	// null for https, or http to this machine (the scratch server); anything else would send the token in the clear or isn't a URL.
+	public static string UrlError(string url)
+	{
+		Uri uri;
+		if (!Uri.TryCreate(url, UriKind.Absolute, out uri))
+		{
+			return "The server URL is not a valid URL: " + url;
+		}
+		if (uri.Scheme == Uri.UriSchemeHttps || (uri.Scheme == Uri.UriSchemeHttp && (uri.IsLoopback || uri.Host == "localhost")))
+		{
+			return null;
+		}
+		return "The server URL must be https (or http to localhost): " + url;
+	}
+
 	public static string Redact(string line, string token)
 	{
 		return string.IsNullOrEmpty(token) ? line : line.Replace(token, "***");
@@ -61,6 +76,10 @@ public static class ContentUploader
 		if (string.IsNullOrEmpty(settings.url))
 		{
 			return new UploadResult { Error = "Set the server URL in Iceberg > Server Settings." };
+		}
+		if (UrlError(settings.url) != null)
+		{
+			return new UploadResult { Error = UrlError(settings.url) };
 		}
 		if (string.IsNullOrEmpty(settings.token))
 		{
@@ -137,10 +156,15 @@ public static class ContentUploader
 		{
 			throw new InvalidOperationException("Set the server URL and upload token in Iceberg > Server Settings.");
 		}
+		if (UrlError(settings.url) != null)
+		{
+			throw new InvalidOperationException(UrlError(settings.url));
+		}
 		using (UnityWebRequest request = UnityWebRequest.Get(settings.url + path))
 		{
 			request.SetRequestHeader("Authorization", "Bearer " + settings.token);
 			request.timeout = 30;
+			request.redirectLimit = 0;
 			request.SendWebRequest();
 			while (!request.isDone)
 			{

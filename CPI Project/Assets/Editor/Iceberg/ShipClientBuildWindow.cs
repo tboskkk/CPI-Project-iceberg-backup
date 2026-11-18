@@ -78,13 +78,25 @@ public sealed class ShipClientBuildWindow : EditorWindow
 			return;
 		}
 		ShipArgs args = new ShipArgs { Mode = mode, Platforms = platforms, OutDir = outDir, Upload = upload && online };
+		AssetDatabase.SaveAssets();
 		refusals = ShipRunner.Refusals(args, ShipRunner.RepoRoot(), PlayerSettings.bundleVersion).ToArray();
 		if (refusals.Length > 0)
 		{
 			return;
 		}
-		ShipRunner.Begin(args);
-		string[] lastSummary = File.Exists(ShipJob.JobPath + ".last") && !File.Exists(ShipJob.JobPath) ? new[] { "Done: see the Console for the summary." } : new string[0];
-		refusals = lastSummary;
+		// Not inside OnGUI: a build there leaves GUILayout errors behind.
+		EditorApplication.delayCall += () =>
+		{
+			try
+			{
+				ShipRunner.Begin(args);
+			}
+			catch (Exception e)
+			{
+				refusals = e.Message.Split('\n');
+			}
+			Repaint();
+		};
+		refusals = new[] { "Started: progress shows here, the summary is in the Console." };
 	}
 }

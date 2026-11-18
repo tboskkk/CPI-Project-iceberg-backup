@@ -65,6 +65,18 @@ public static class ShipRunner
 		return Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
 	}
 
+	// null when the folder is fine to write builds into: absolute, and not inside the Unity project or the repo.
+	public static string OutputFolderError(string outDir)
+	{
+		if (string.IsNullOrWhiteSpace(outDir) || !Path.IsPathRooted(outDir))
+		{
+			return "The output folder must be an absolute path (it is '" + outDir + "').";
+		}
+		string full = Path.GetFullPath(outDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+		string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..")).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+		return full.StartsWith(project, StringComparison.Ordinal) ? "The output folder must be outside the Unity project (" + outDir + ")." : null;
+	}
+
 	// Everything that stops a ship before it starts, as messages. Empty means go.
 	public static List<string> Refusals(ShipArgs args, string repoRoot, string version, string[] installed = null)
 	{
@@ -73,6 +85,11 @@ public static class ShipRunner
 		if (versionError != null)
 		{
 			refusals.Add(versionError);
+		}
+		string outputError = OutputFolderError(args.OutDir);
+		if (outputError != null)
+		{
+			refusals.Add(outputError);
 		}
 		foreach (string line in ShipPreflight.DirtyFiles(repoRoot))
 		{
@@ -102,6 +119,8 @@ public static class ShipRunner
 	// Throws with every refusal, else starts the job (which may switch platform and resume after a reload).
 	public static ShipJob Begin(ShipArgs args, bool headless = false)
 	{
+		// Unsaved editor changes (the version in Player Settings, say) would otherwise pass the clean-tree check and be shipped.
+		AssetDatabase.SaveAssets();
 		List<string> refusals = Refusals(args, RepoRoot(), PlayerSettings.bundleVersion);
 		if (refusals.Count > 0)
 		{

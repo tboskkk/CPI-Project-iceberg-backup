@@ -51,6 +51,7 @@ public static class IcebergReleaseChecks
 			new KeyValuePair<string, Action>("VerifyChecks", VerifyChecks),
 			new KeyValuePair<string, Action>("ShipRunnerChecks", ShipRunnerChecks),
 			new KeyValuePair<string, Action>("UpdateChecks", UpdateChecks),
+			new KeyValuePair<string, Action>("ReviewFixChecks", ReviewFixChecks),
 		};
 		try
 		{
@@ -552,7 +553,7 @@ public static class IcebergReleaseChecks
 			var goodBases = Bases("1.17.2.1", "StandaloneLinux64");
 			Check(BuildContentUpdate.Refusals(ok, repo, "1.17.2.1", goodBases, installed).Count == 0, "UpdateRefusals: a matching version with a base and a clean tree has none");
 			string mismatch = string.Join("|", BuildContentUpdate.Refusals(ok, repo, "1.17.2", goodBases, installed));
-			Check(mismatch.Contains("1.17.2.1") && mismatch.Contains("1.17.2 ") || mismatch.Contains("this project is 1.17.2"), "UpdateRefusesVersionMismatch: names both versions (" + mismatch + ")");
+			Check(mismatch.Contains("1.17.2.1") && mismatch.Contains("This project is version 1.17.2 "), "UpdateRefusesVersionMismatch: names both versions (" + mismatch + ")");
 			string noBase = string.Join("|", BuildContentUpdate.Refusals(ok, repo, "1.17.2.1", Bases("1.17.0.1", "StandaloneLinux64"), installed));
 			Check(noBase.Contains("no base content"), "UpdateRefusesUnknownVersion: a version the server has no base for (" + noBase + ")");
 			string noPlatform = string.Join("|", BuildContentUpdate.Refusals(new UpdateArgs { Version = "1.17.2.1", Platforms = new[] { "Android" }, ReleaseId = "r1", OutDir = "/o" }, repo, "1.17.2.1", goodBases, installed));
@@ -657,6 +658,102 @@ public static class IcebergReleaseChecks
 		{
 			for (int i = 0; i < names.Length; i++) Environment.SetEnvironmentVariable(names[i], saved[i]);
 			EditorPrefs.SetString("Iceberg.ServerUrl", savedUrl);
+		}
+	}
+
+	// ---- Final review fixes ----
+	private static void ReviewFixChecks()
+	{
+		string root = TempFolder();
+		string savedPath = ShipJob.PathOverride;
+		string[] two = { "StandaloneLinux64", "Android" };
+		try
+		{
+			ShipJob.PathOverride = Path.Combine(root, "job.json");
+
+			// 1. A job is resumed only by the editor session that started it: SessionState survives a script reload, not a restart.
+			ShipJob.ActiveTargetName = () => "StandaloneLinux64";
+			ShipJob.SwitchTo = platform => true;
+			ShipJob.BuildStep = (mode, platform, outDir) => Ok(platform);
+			ShipJob job = ShipJob.Create("offline", two, Path.Combine(root, "out"), false, "1.17.2");
+			job.Advance();
+			Check(ShipJob.TryResume() != null, "ResumeNeedsTheSameSession: a reload in the same session resumes");
+			SessionState.EraseString("Iceberg.ShipJob");
+			Check(ShipJob.TryResume() == null && File.Exists(ShipJob.JobPath + ".stale") && !File.Exists(ShipJob.JobPath), "ResumeNeedsTheSameSession: a job left by a killed session is renamed .stale, not resumed");
+			ShipJob.ResetInjection();
+
+			// 3. Whatever throws inside a run ends the job as failed; nothing escapes (a headless process would hang, a window stay locked).
+			ShipJob.ActiveTargetName = () => "StandaloneLinux64";
+			ShipJob.SwitchTo = platform => { throw new InvalidOperationException("no module"); };
+			ShipJob.BuildStep = (mode, platform, outDir) => Ok(platform);
+			job = ShipJob.Create("offline", two, Path.Combine(root, "out"), false, "1.17.2");
+			bool threw = false;
+			try { job.Advance(); } catch (Exception) { threw = true; }
+			Check(!threw && job.Failed && job.Results.Any(r => !r.Ok && r.Error.Contains("no module")) && !File.Exists(ShipJob.JobPath), "AdvanceSurvivesExceptions: a failed target switch fails the job and removes the job file");
+			var savedRun = ContentUploader.RunProcess;
+			var savedSettings = ContentUploader.Settings;
+			string fakeUploader = Path.GetTempFileName();
+			try
+			{
+				ContentUploader.Settings = () => ("https://example.test", "tok", fakeUploader);
+				ContentUploader.RunProcess = (info, line) => { throw new System.ComponentModel.Win32Exception("bun not found"); };
+				ShipJob.SwitchTo = platform => false;
+				ShipJob.ActiveTargetName = () => "StandaloneLinux64";
+				job = ShipJob.Create("online", new[] { "StandaloneLinux64" }, Path.Combine(root, "out"), true, "1.17.2.1");
+				threw = false;
+				try { job.Advance(); } catch (Exception) { threw = true; }
+				Check(!threw && !job.UploadOk && (job.UploadError ?? "").Contains("bun not found") && !File.Exists(ShipJob.JobPath), "AdvanceSurvivesExceptions: an uploader that can't start is a recorded upload failure, not a crash");
+
+				// 4. The upload folder holds only this run's platforms.
+				string outDir = Path.Combine(root, "out2");
+				Directory.CreateDirectory(Path.Combine(outDir, "base", "Android"));
+				File.WriteAllText(Path.Combine(outDir, "base", "Android", "old.bundle"), "stale");
+				Directory.CreateDirectory(Path.Combine(outDir, "update", "Android"));
+				File.WriteAllText(Path.Combine(outDir, "update", "Android", "old.bundle"), "stale");
+				ContentUploader.RunProcess = (info, line) => 0;
+				job = ShipJob.Create("online", new[] { "StandaloneLinux64" }, outDir, true, "1.17.2.1");
+				job.Advance();
+				Check(!Directory.Exists(Path.Combine(outDir, "base", "Android")) && !Directory.Exists(Path.Combine(outDir, "update", "Android")), "UploadFolderHoldsOnlyThisRun: a platform folder left by an earlier run is cleared before the first step");
+			}
+			finally
+			{
+				ContentUploader.RunProcess = savedRun;
+				ContentUploader.Settings = savedSettings;
+				File.Delete(fakeUploader);
+				ShipJob.ResetInjection();
+			}
+
+			// 5. Each platform's player has its own folder (Linux and Windows both have a CPIsland_Data).
+			string linuxPlayer = IcebergBuild.PlayerPath("/o", UnityEditor.BuildTarget.StandaloneLinux64);
+			string windowsPlayer = IcebergBuild.PlayerPath("/o", UnityEditor.BuildTarget.StandaloneWindows64);
+			Check(linuxPlayer == Path.Combine("/o", "player", "StandaloneLinux64", "CPIsland.x86_64") && Path.GetDirectoryName(linuxPlayer) != Path.GetDirectoryName(windowsPlayer), "PlayerPathPerPlatform: " + linuxPlayer + " vs " + windowsPlayer);
+
+			// 7. The tree check fails closed.
+			string notRepo = Path.Combine(root, "plain");
+			Directory.CreateDirectory(notRepo);
+			Check(Throws(() => ShipPreflight.DirtyFiles(notRepo)), "PreflightFailsClosed: a folder git can't read is an error, not a clean tree");
+			string repo = Path.Combine(root, "repo");
+			Directory.CreateDirectory(repo);
+			Action<string> git = args => { Process.Start(new ProcessStartInfo("git", "-C \"" + repo + "\" " + args) { UseShellExecute = false, RedirectStandardOutput = true }).WaitForExit(); };
+			git("init -q"); git("config user.email t@t"); git("config user.name t"); git("config status.showUntrackedFiles no");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "1");
+			git("add ."); git("commit -q -m init");
+			File.WriteAllText(Path.Combine(repo, "new.txt"), "x");
+			Check(string.Join("|", ShipPreflight.DirtyFiles(repo)).Contains("new.txt"), "PreflightFailsClosed: untracked files count even when the user's git config hides them");
+
+			// Output folder and server URL sanity.
+			var args1 = ShipArgs.Parse(new[] { "-mode", "offline", "-out", "relative/dir" });
+			Check(ShipRunner.Refusals(args1, repo, "1.17.2", new[] { "StandaloneLinux64" }).Any(r => r.Contains("output folder")), "OutputFolderMustBeAbsoluteAndOutsideTheProject: a relative folder is refused");
+			var args2 = ShipArgs.Parse(new[] { "-mode", "offline", "-out", Path.Combine(UnityEngine.Application.dataPath, "..", "out") });
+			Check(ShipRunner.Refusals(args2, repo, "1.17.2", new[] { "StandaloneLinux64" }).Any(r => r.Contains("output folder")), "OutputFolderMustBeAbsoluteAndOutsideTheProject: a folder inside the Unity project is refused");
+			Check(ContentUploader.UrlError("https://iceberg.example") == null && ContentUploader.UrlError("http://127.0.0.1:3055") == null && ContentUploader.UrlError("http://localhost:3055") == null, "ServerUrlIsHttpsOrLocal: https and local http are fine");
+			Check(ContentUploader.UrlError("http://iceberg.example") != null && ContentUploader.UrlError("ftp://x") != null && ContentUploader.UrlError("not a url") != null, "ServerUrlIsHttpsOrLocal: plain http to another host (it would send the token in the clear) and junk are refused");
+		}
+		finally
+		{
+			ShipJob.PathOverride = savedPath;
+			ShipJob.ResetInjection();
+			ForceDelete(root);
 		}
 	}
 }

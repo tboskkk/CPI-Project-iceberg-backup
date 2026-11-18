@@ -104,6 +104,11 @@ public static class BuildContentUpdate
 				refusals.Add("The Unity module for " + platform + " is not installed.");
 			}
 		}
+		string outputError = ShipRunner.OutputFolderError(args.OutDir);
+		if (outputError != null)
+		{
+			refusals.Add(outputError);
+		}
 		foreach (string line in ShipPreflight.DirtyFiles(repoRoot))
 		{
 			if (!args.AllowDirty.Any(allowed => line.Contains(allowed)))
@@ -124,6 +129,7 @@ public static class BuildContentUpdate
 	// Throws with every refusal (including a server that can't be reached), else starts the job.
 	public static ShipJob Begin(UpdateArgs args, bool headless = false)
 	{
+		AssetDatabase.SaveAssets();
 		List<BaseInfo> bases = ContentUploader.ListBases();
 		List<string> refusals = Refusals(args, ShipRunner.RepoRoot(), PlayerSettings.bundleVersion, bases, ShipJob.InstalledPlatforms());
 		if (refusals.Count > 0)
@@ -295,14 +301,18 @@ public sealed class BuildContentUpdateWindow : EditorWindow
 	{
 		UpdateArgs args = new UpdateArgs { Version = bases[versionIndex].clientVersion, Platforms = installed.Where((p, i) => selected[i]).ToArray(), ReleaseId = releaseId };
 		args.OutDir = BuildContentUpdate.DefaultOutDir(args.ReleaseId);
-		try
+		refusals = new[] { "Started: progress shows in the Console." };
+		EditorApplication.delayCall += () =>
 		{
-			BuildContentUpdate.Begin(args);
-			refusals = new string[0];
-		}
-		catch (Exception e)
-		{
-			refusals = e.Message.Split('\n');
-		}
+			try
+			{
+				BuildContentUpdate.Begin(args);
+			}
+			catch (Exception e)
+			{
+				refusals = e.Message.Split('\n');
+			}
+			Repaint();
+		};
 	}
 }

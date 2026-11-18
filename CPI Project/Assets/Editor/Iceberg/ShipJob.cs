@@ -95,10 +95,14 @@ public sealed class ShipJob
 		return all.Where(p => BuildPipeline.IsBuildTargetSupported(p.Item2, p.Item3)).Select(p => p.Item1).ToArray();
 	}
 
+	// SessionState survives a script reload but not an editor restart: only the session that started a job may resume it.
+	private const string SessionKey = "Iceberg.ShipJob";
+
 	public void Save()
 	{
 		Directory.CreateDirectory(Path.GetDirectoryName(JobPath));
 		File.WriteAllText(JobPath, JsonUtility.ToJson(this, true));
+		SessionState.SetString(SessionKey, StartedUtc ?? "");
 	}
 
 	public static ShipJob Load()
@@ -115,10 +119,12 @@ public sealed class ShipJob
 			return null;
 		}
 		DateTime started;
-		if (!DateTime.TryParse(job.StartedUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out started) || (DateTime.UtcNow - started).TotalHours > StaleHours)
+		bool sameSession = SessionState.GetString(SessionKey, "") == job.StartedUtc;
+		if (!sameSession || !DateTime.TryParse(job.StartedUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out started) || (DateTime.UtcNow - started).TotalHours > StaleHours)
 		{
 			File.Copy(JobPath, JobPath + ".stale", true);
 			File.Delete(JobPath);
+			Debug.LogWarning("Iceberg: a ship job from an earlier or interrupted run was found and dropped (" + JobPath + ".stale). Check 'git status': an interrupted build can leave Addressables files modified.");
 			return null;
 		}
 		return job;
@@ -127,6 +133,34 @@ public sealed class ShipJob
 	// Builds the remaining platforms. Returns when done, failed, or when a target switch has started a reload.
 	public void Advance()
 	{
+		try
+		{
+			AdvanceSteps();
+		}
+		catch (Exception e)
+		{
+			// Nothing may escape: a headless process would hang without its exit, a window would stay locked on a dead job.
+			Failed = true;
+			Results.Add(new StepResult { Platform = Index < Platforms.Length ? Platforms[Index] : "(finishing)", Error = e.Message });
+			Debug.LogException(e);
+		}
+		Finish();
+	}
+
+	private void AdvanceSteps()
+	{
+		if (Index == 0 && Results.Count == 0)
+		{
+			// The upload takes whole <out>/base and <out>/update folders: nothing from an earlier run may ride along.
+			foreach (string stale in new[] { "base", "update" })
+			{
+				string folder = Path.Combine(OutDir, stale);
+				if (Directory.Exists(folder))
+				{
+					Directory.Delete(folder, true);
+				}
+			}
+		}
 		while (Index < Platforms.Length)
 		{
 			string platform = Platforms[Index];
@@ -135,6 +169,7 @@ public sealed class ShipJob
 				Save();
 				if (SwitchTo(platform))
 				{
+					reloadPending = true;
 					return;
 				}
 			}
@@ -156,27 +191,44 @@ public sealed class ShipJob
 		{
 			UploadRelease();
 		}
-		Finish();
 	}
+
+	[NonSerialized]
+	private bool reloadPending;
 
 	// A content update: one release upload for every platform's update folder; it lands ready, not live.
 	private void UploadRelease()
 	{
-		UploadResult result = ContentUploader.Upload("release", Version, ReleaseId, Path.Combine(OutDir, "update"), line => Debug.Log("Iceberg upload: " + line));
-		UploadOk = result.Ok;
-		UploadError = result.Error;
+		RunUpload("release", ReleaseId, "update");
 	}
 
 	// One upload for every platform's base, after the last platform built.
 	private void UploadBase()
 	{
-		UploadResult result = ContentUploader.Upload("base", Version, null, Path.Combine(OutDir, "base"), line => Debug.Log("Iceberg upload: " + line));
-		UploadOk = result.Ok;
-		UploadError = result.Error;
+		RunUpload("base", null, "base");
+	}
+
+	private void RunUpload(string kind, string releaseId, string folder)
+	{
+		try
+		{
+			UploadResult result = ContentUploader.Upload(kind, Version, releaseId, Path.Combine(OutDir, folder), line => Debug.Log("Iceberg upload: " + line));
+			UploadOk = result.Ok;
+			UploadError = result.Error;
+		}
+		catch (Exception e)
+		{
+			UploadOk = false;
+			UploadError = e.Message;
+		}
 	}
 
 	private void Finish()
 	{
+		if (reloadPending)
+		{
+			return;
+		}
 		if (File.Exists(JobPath))
 		{
 			File.Copy(JobPath, JobPath + ".last", true);
@@ -217,7 +269,7 @@ public sealed class ShipJob
 			string log = ShipVerify.EditorLogPath();
 			long logOffset = ShipVerify.LogLength(log);
 			IcebergBuild.BuildPlayer(mode, platform, outDir);
-			string player = Path.Combine(outDir, "player", IcebergBuild.PlayerFileName(IcebergBuild.ParseTarget(platform)));
+			string player = IcebergBuild.PlayerPath(outDir, IcebergBuild.ParseTarget(platform));
 			string problem = ShipVerify.PlayerError(player) ?? ShipVerify.LogErrors(log, logOffset);
 			if (problem == null && mode == "online")
 			{

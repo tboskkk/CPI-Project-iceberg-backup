@@ -107,7 +107,7 @@ public static class IcebergBuild
 		}
 		AssetDatabase.SaveAssets();
 
-		string playerPath = Path.Combine(outDir, "player", PlayerFileName(target));
+		string playerPath = PlayerPath(outDir, target);
 		BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
 		{
 			scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
@@ -221,6 +221,12 @@ public static class IcebergBuild
 		default:
 			throw new ArgumentException("platform must be StandaloneLinux64, StandaloneWindows64 or Android: " + platform);
 		}
+	}
+
+	// Each platform builds into its own folder: Linux and Windows players both have a CPIsland_Data and would overwrite each other.
+	internal static string PlayerPath(string outDir, BuildTarget target)
+	{
+		return Path.Combine(outDir, "player", target.ToString(), PlayerFileName(target));
 	}
 
 	internal static string PlayerFileName(BuildTarget target)

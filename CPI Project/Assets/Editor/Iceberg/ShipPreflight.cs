@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
@@ -11,12 +12,20 @@ public static class ShipPreflight
 	// Every uncommitted path: modified, staged and untracked. Ignored files don't count.
 	public static IReadOnlyList<string> DirtyFiles(string repoRoot)
 	{
-		ProcessStartInfo info = new ProcessStartInfo("git", "-C \"" + repoRoot + "\" status --porcelain") { RedirectStandardOutput = true, UseShellExecute = false };
+		// --untracked-files=all: the user's git config may hide them. A git failure is an error, never "clean".
+		ProcessStartInfo info = new ProcessStartInfo("git", "-C \"" + repoRoot + "\" status --porcelain --untracked-files=all") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
 		List<string> dirty = new List<string>();
 		using (Process process = Process.Start(info))
 		{
+			string errors = null;
+			process.ErrorDataReceived += (sender, e) => { if (e.Data != null) errors = (errors ?? "") + e.Data; };
+			process.BeginErrorReadLine();
 			string output = process.StandardOutput.ReadToEnd();
 			process.WaitForExit();
+			if (process.ExitCode != 0)
+			{
+				throw new InvalidOperationException("git status failed in " + repoRoot + " (exit " + process.ExitCode + "): " + errors);
+			}
 			foreach (string line in output.Split('\n'))
 			{
 				if (line.Trim().Length > 0)
