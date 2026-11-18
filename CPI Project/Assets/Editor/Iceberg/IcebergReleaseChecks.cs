@@ -43,6 +43,7 @@ public static class IcebergReleaseChecks
 			PreflightVersion();
 			ZeroDiffTwoRuns();
 			ShipJobChecks();
+			UploaderChecks();
 		}
 		catch (Exception e)
 		{
@@ -308,5 +309,48 @@ public static class IcebergReleaseChecks
 	private static bool Throws(Action action)
 	{
 		try { action(); return false; } catch (Exception) { return true; }
+	}
+
+	// ---- Task 4 ----
+	private static void UploaderChecks()
+	{
+		string token = "icb_secret_token_value";
+		ProcessStartInfo baseInfo = ContentUploader.BuildStartInfo("base", "1.17.2.1", null, "/tmp/base", "https://example.test", token, "/x/cdn-upload.ts", "bun");
+		Check(string.Join(" ", baseInfo.ArgumentList) == "/x/cdn-upload.ts https://example.test base 1.17.2.1 /tmp/base", "UploadArgsHaveNoToken: base args are exactly script, server, kind, version, folder (" + string.Join(" ", baseInfo.ArgumentList) + ")");
+		ProcessStartInfo releaseInfo = ContentUploader.BuildStartInfo("release", "1.17.2.1", "r1", "/tmp/rel", "https://example.test", token, "/x/cdn-upload.ts", "bun");
+		Check(string.Join(" ", releaseInfo.ArgumentList) == "/x/cdn-upload.ts https://example.test release 1.17.2.1 r1 /tmp/rel", "UploadArgsHaveNoToken: release args carry the id before the folder");
+		Check(!baseInfo.ArgumentList.Any(a => a.Contains(token)) && !baseInfo.FileName.Contains(token) && baseInfo.Environment["ICEBERG_UPLOAD_TOKEN"] == token, "UploadArgsHaveNoToken: the token is only in the environment");
+
+		var savedSettings = ContentUploader.Settings;
+		var savedRun = ContentUploader.RunProcess;
+		try
+		{
+			bool started = false;
+			ContentUploader.RunProcess = (info, line) => { started = true; return 0; };
+			ContentUploader.Settings = () => ("", token, "/x/cdn-upload.ts");
+			UploadResult noUrl = ContentUploader.Upload("base", "1.17.2.1", null, "/tmp/base", s2 => { });
+			ContentUploader.Settings = () => ("https://example.test", "", "/x/cdn-upload.ts");
+			UploadResult noToken = ContentUploader.Upload("base", "1.17.2.1", null, "/tmp/base", s2 => { });
+			ContentUploader.Settings = () => ("https://example.test", token, "");
+			UploadResult noTool = ContentUploader.Upload("base", "1.17.2.1", null, "/tmp/base", s2 => { });
+			Check(!noUrl.Ok && noUrl.Error.Contains("server URL") && !noToken.Ok && noToken.Error.Contains("token") && !noTool.Ok && noTool.Error.Contains("uploader") && !started, "UploadRefusesWithoutSettings: each missing setting is named and no process starts");
+
+			string fakeUploader = Path.GetTempFileName();
+			ContentUploader.Settings = () => ("https://example.test", token, fakeUploader);
+			var lines = new System.Collections.Generic.List<string>();
+			ContentUploader.RunProcess = (info, line) => { line("sending with " + token + " ok"); line("done"); return 0; };
+			UploadResult redacted = ContentUploader.Upload("base", "1.17.2.1", null, "/tmp/base", lines.Add);
+			Check(redacted.Ok && lines.Count == 2 && !string.Join("\n", lines).Contains(token) && lines[0].Contains("***"), "UploadLogRedactsToken: the log callback never sees the token (" + lines[0] + ")");
+
+			ContentUploader.RunProcess = (info, line) => { line("upload failed: HTTP 401"); return 1; };
+			UploadResult failed = ContentUploader.Upload("base", "1.17.2.1", null, "/tmp/base", s2 => { });
+			Check(!failed.Ok && failed.Error.Contains("401"), "UploadFailureCarriesTheLastLine: " + failed.Error);
+			File.Delete(fakeUploader);
+		}
+		finally
+		{
+			ContentUploader.Settings = savedSettings;
+			ContentUploader.RunProcess = savedRun;
+		}
 	}
 }
