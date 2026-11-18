@@ -8,7 +8,9 @@ using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Headless checks for the Iceberg content model and runtime (Plan B):
 //   tools/iceberg-checks.sh IcebergContentChecks
@@ -36,6 +38,7 @@ public static class IcebergContentChecks
 			Profiles();
 			OnlineGroups();
 			ManifestOnlineLines();
+			MoveFolder();
 		}
 		catch (Exception e)
 		{
@@ -181,6 +184,74 @@ public static class IcebergContentChecks
 			if (online != null) s.RemoveGroup(online);
 			if (core != null) s.RemoveGroup(core);
 			AssetDatabase.DeleteAsset("Assets/IcebergTest");
+		}
+	}
+
+	// Move Folder Online renames <folder>/Resources to AssetBundles (GUIDs and keys unchanged), puts the assets in
+	// online-<area> with address = lowercased path and label pack:<area>, takes the scenes out of Build Settings,
+	// and reports Resources.Load calls that would no longer resolve. Re-running moves whatever was re-added.
+	private static void MoveFolder()
+	{
+		const string root = "Assets/IcebergTest/Area";
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		ContentProfiles.Ensure(s);
+		EditorBuildSettingsScene[] originalScenes = EditorBuildSettings.scenes;
+		string tempDir = Path.Combine(Path.GetTempPath(), "iceberg-move-" + Guid.NewGuid().ToString("N"));
+		try
+		{
+			Directory.CreateDirectory(root + "/Resources/Scenes");
+			File.WriteAllText(root + "/Resources/a.txt", "a");
+			Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+			EditorSceneManager.SaveScene(scene, root + "/Resources/Scenes/s.unity");
+			AssetDatabase.Refresh();
+			string aGuid = AssetDatabase.AssetPathToGUID(root + "/Resources/a.txt");
+			string sGuid = AssetDatabase.AssetPathToGUID(root + "/Resources/Scenes/s.unity");
+			EditorBuildSettings.scenes = originalScenes.Concat(new[] { new EditorBuildSettingsScene(root + "/Resources/Scenes/s.unity", true) }).ToArray();
+			Directory.CreateDirectory(tempDir);
+			string source = Path.Combine(tempDir, "Loader.cs");
+			File.WriteAllText(source, "class L {\nvoid M() { Resources.Load(\"Scenes/s\"); }\nvoid N() { Resources.Load<Texture>(\"Elsewhere/x\"); }\n}\n");
+
+			// Nothing is touched when the request is bad.
+			File.WriteAllText(root + "/Resources/c.txt", "c");
+			AssetDatabase.Refresh();
+			Check(Throws(() => MoveFolderOnline.Move(root, "Bad_Area", new[] { source })), "a bad area is refused");
+			Check(File.Exists(root + "/Resources/c.txt") && s.FindGroup("online-Bad_Area") == null, "a refused move changes nothing");
+			Check(Throws(() => MoveFolderOnline.Move("Assets/IcebergTest/NoSuchFolder", "selftest", new[] { source })), "a folder with no Resources or AssetBundles is refused");
+			AssetDatabase.DeleteAsset(root + "/Resources/c.txt");
+
+			MoveReport report = MoveFolderOnline.Move(root, "selftest", new[] { source });
+			Check(!Directory.Exists(root + "/Resources") && File.Exists(root + "/AssetBundles/a.txt") && File.Exists(root + "/AssetBundles/Scenes/s.unity"), "Resources became AssetBundles");
+			Check(AssetDatabase.GUIDToAssetPath(aGuid) == root + "/AssetBundles/a.txt" && AssetDatabase.GUIDToAssetPath(sGuid) == root + "/AssetBundles/Scenes/s.unity", "GUIDs are unchanged");
+			Check(report.Moved == 2, "Moved counts the two assets (got " + report.Moved + ")");
+			foreach (string guid in new[] { aGuid, sGuid })
+			{
+				AddressableAssetEntry entry = s.FindAssetEntry(guid);
+				string path = AssetDatabase.GUIDToAssetPath(guid);
+				Check(entry != null && entry.parentGroup.Name == "online-selftest", "the asset is in online-selftest: " + path);
+				Check(entry != null && entry.address == path.ToLowerInvariant() && entry.labels.Contains("pack:selftest"), "address is the lowercased path with label pack:selftest: " + path);
+			}
+			Check(s.FindAssetEntry(aGuid) != null && GenerateManifest.EntryLines(s.FindAssetEntry(aGuid), "standalonelinux64")[0].StartsWith("asset:a?dl=bundle:sa-bundle&"), "the key for a.txt is still a");
+			Check(s.FindAssetEntry(sGuid) != null && GenerateManifest.EntryLines(s.FindAssetEntry(sGuid), "standalonelinux64")[0].StartsWith("asset:scenes/s?dl=bundle:sa-bundle&"), "the key for the scene is still scenes/s");
+			Check(EditorBuildSettings.scenes.All(sc => !sc.path.StartsWith("Assets/IcebergTest/")), "the scene is out of Build Settings");
+			Check(report.RemovedScenes.Count == 1, "the report lists the removed scene");
+			Check(report.ResourcesLoadCalls.Count == 1 && report.ResourcesLoadCalls[0].Contains("Loader.cs:2") && report.ResourcesLoadCalls[0].Contains("Scenes/s"), "one Resources.Load call is reported, with file and line");
+			Check(!report.ResourcesLoadCalls.Any(c => c.Contains("Elsewhere")), "a Resources.Load that resolves elsewhere is not reported");
+
+			// An upstream merge puts a file back under the old path: moving again takes just that file.
+			Directory.CreateDirectory(root + "/Resources");
+			File.WriteAllText(root + "/Resources/b.txt", "b");
+			AssetDatabase.Refresh();
+			MoveReport again = MoveFolderOnline.Move(root, "selftest", new[] { source });
+			Check(again.Moved == 1 && File.Exists(root + "/AssetBundles/b.txt") && !Directory.Exists(root + "/Resources"), "a re-run moves only what was re-added (Moved=" + again.Moved + ")");
+			Check(s.FindAssetEntry(AssetDatabase.AssetPathToGUID(root + "/AssetBundles/b.txt")) != null && s.FindAssetEntry(aGuid).parentGroup.Name == "online-selftest", "the re-added file is online and earlier entries are untouched");
+		}
+		finally
+		{
+			AddressableAssetGroup group = s.FindGroup("online-selftest");
+			if (group != null) s.RemoveGroup(group);
+			EditorBuildSettings.scenes = originalScenes;
+			AssetDatabase.DeleteAsset("Assets/IcebergTest");
+			if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
 		}
 	}
 }
