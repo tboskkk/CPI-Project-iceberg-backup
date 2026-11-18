@@ -42,6 +42,7 @@ public static class IcebergContentChecks
 			Profiles();
 			OnlineGroups();
 			ManifestOnlineLines();
+			ManifestOrientationKeys();
 			MoveFolder();
 			SceneRouting();
 			CallSitesUseLoader();
@@ -462,6 +463,44 @@ public static class IcebergContentChecks
 		{
 			foreach (AddressableAssetGroup group in new[] { a, b, empty }) if (group != null) s.RemoveGroup(group);
 			if (Directory.Exists(dir)) Directory.Delete(dir, true);
+		}
+	}
+
+	// Assets in a Resources_Landscape / Resources_Portrait folder are keyed relative to that folder, and only the platform's
+	// orientation is in its manifest: an online asset keeps both rules after its Resources folder became AssetBundles.
+	private static void ManifestOrientationKeys()
+	{
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		ContentProfiles.Ensure(s);
+		AddressableAssetGroup online = null;
+		try
+		{
+			Directory.CreateDirectory("Assets/IcebergTest/AssetBundles/Resources_Landscape/Prefabs");
+			Directory.CreateDirectory("Assets/IcebergTest/AssetBundles/Resources_Portrait/Prefabs");
+			Directory.CreateDirectory("Assets/IcebergTest/AssetBundles/Plain");
+			File.WriteAllText("Assets/IcebergTest/AssetBundles/Resources_Landscape/Prefabs/p.txt", "p");
+			File.WriteAllText("Assets/IcebergTest/AssetBundles/Resources_Portrait/Prefabs/q.txt", "q");
+			File.WriteAllText("Assets/IcebergTest/AssetBundles/Plain/r.txt", "r");
+			AssetDatabase.Refresh();
+			online = ContentProfiles.EnsureGroup(s, "selftest");
+			AddressableAssetEntry landscape = s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/AssetBundles/Resources_Landscape/Prefabs/p.txt"), online, false, false);
+			AddressableAssetEntry portrait = s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/AssetBundles/Resources_Portrait/Prefabs/q.txt"), online, false, false);
+			AddressableAssetEntry plain = s.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID("Assets/IcebergTest/AssetBundles/Plain/r.txt"), online, false, false);
+
+			List<string> landscapeOnLinux = GenerateManifest.EntryLines(landscape, "standalonelinux64");
+			Check(landscapeOnLinux.Count == 1 && landscapeOnLinux[0].StartsWith("asset:prefabs/p?dl=bundle:sa-bundle&"), "a landscape asset is keyed relative to Resources_Landscape on a desktop platform");
+			Check(landscapeOnLinux.Count == 1 && landscapeOnLinux[0].EndsWith("&p=icebergtest/assetbundles/resources_landscape"), "its path prefix still rebuilds the asset path");
+			Check(GenerateManifest.EntryLines(portrait, "standalonelinux64").Count == 0, "a portrait asset is not in a desktop manifest");
+			List<string> portraitOnAndroid = GenerateManifest.EntryLines(portrait, "android");
+			Check(portraitOnAndroid.Count == 1 && portraitOnAndroid[0].StartsWith("asset:prefabs/q?dl=bundle:sa-bundle&"), "a portrait asset is keyed relative to Resources_Portrait on Android");
+			Check(GenerateManifest.EntryLines(landscape, "android").Count == 0, "a landscape asset is not in an Android manifest");
+			List<string> plainLines = GenerateManifest.EntryLines(plain, "android");
+			Check(plainLines.Count == 1 && plainLines[0].StartsWith("asset:plain/r?"), "an asset in no orientation folder is unaffected");
+		}
+		finally
+		{
+			if (online != null) s.RemoveGroup(online);
+			AssetDatabase.DeleteAsset("Assets/IcebergTest");
 		}
 	}
 }

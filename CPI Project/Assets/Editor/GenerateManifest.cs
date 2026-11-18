@@ -313,6 +313,20 @@ public class GenerateManifest
 
         string assetPath = entryAssetPath.Replace("\\", "/");
         string assetPart = GetAssetPart(assetPath);
+        // Like a Resources_Landscape / Resources_Portrait asset's dl=res line: only the platform's orientation is in the
+        // manifest, and its key is relative to the orientation folder.
+        if (TryGetOrientationResourceFolder(assetPath, out string orientation, out string orientationFolder))
+        {
+            if (!string.Equals(orientation, GetOrientationForPlatform(platformFolder), StringComparison.OrdinalIgnoreCase))
+            {
+                return lines;
+            }
+            string relative = GetRelativePathInOrientationResourceFolder(assetPath, orientationFolder);
+            if (!string.IsNullOrEmpty(relative))
+            {
+                assetPart = Path.Combine(Path.GetDirectoryName(relative) ?? "", Path.GetFileNameWithoutExtension(relative)).Replace("\\", "/").ToLowerInvariant();
+            }
+        }
         string extForX = Path.GetExtension(assetPath).TrimStart('.').ToLowerInvariant();
         string pFolder = assetPath.Substring("Assets/".Length).ToLowerInvariant()
             .Replace("/" + assetPart + "." + extForX, "");
