@@ -81,6 +81,11 @@ namespace Disney.Kelowna.Common
 
 		public static string Transform(string internalId)
 		{
+			string spikeRoot = System.Environment.GetEnvironmentVariable("CPI_SPIKE_CDN");
+			if (ReleaseId == null && !string.IsNullOrEmpty(spikeRoot) && internalId != null && internalId.StartsWith(PlaceholderHost + "/", StringComparison.Ordinal))
+			{
+				return spikeRoot.TrimEnd('/') + internalId.Substring(PlaceholderHost.Length);
+			}
 			if (ReleaseId == null || internalId == null || !internalId.StartsWith(PlaceholderHost + "/", StringComparison.Ordinal))
 			{
 				return internalId;

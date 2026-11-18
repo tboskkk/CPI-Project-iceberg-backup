@@ -196,7 +196,7 @@ public class GenerateManifest
                 {
                     if (group == null ||
                         group.Name.StartsWith("CDN/", StringComparison.OrdinalIgnoreCase) ||
-                        group.Name.IndexOf(".sa.unity3d.txt", StringComparison.OrdinalIgnoreCase) < 0)
+                        (group.Name.IndexOf(".sa.unity3d.txt", StringComparison.OrdinalIgnoreCase) < 0 && !group.Name.StartsWith("CDN-", StringComparison.OrdinalIgnoreCase)))
                     {
                         continue;
                     }

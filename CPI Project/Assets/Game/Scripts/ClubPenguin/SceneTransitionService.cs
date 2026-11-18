@@ -88,6 +88,8 @@ namespace ClubPenguin
 
 		private bool overrideSceneActivation = false;
 
+		private List<IEnumerator> spikeSceneHandles = new List<IEnumerator>();
+
 		[Tweakable("SceneLoader.SceneTransitions.EnableAsyncSceneLoad", Description = "Disable loading scenes asynchronously. This will cause the loading screen to freeze while loading a scene.")]
 		private static bool enableAsyncSceneLoad = true;
 
@@ -555,6 +557,11 @@ namespace ClubPenguin
 					yield return null;
 				}
 			}
+			while (spikeSceneHandles.Count > 0)
+			{
+				yield return spikeSceneHandles[0];
+				spikeSceneHandles.RemoveAt(0);
+			}
 			while (asyncLoadingScenes.Count > 0)
 			{
 				yield return asyncLoadingScenes.First.Value.Operation;
@@ -572,7 +579,11 @@ namespace ClubPenguin
 				sceneAssetKeys.Add(sceneName);
 			}
 			Crittercism.LeaveBreadcrumb(string.Format("Begin load scene '{0}' loadingMode= '{1}'", sceneName, loadingMode));
-			if (enableAsyncSceneLoad)
+			if (!SpikeSceneLoader.InBuild(sceneName))
+			{
+				spikeSceneHandles.Add(SpikeSceneLoader.LoadBoxed(sceneName, loadingMode));
+			}
+			else if (enableAsyncSceneLoad)
 			{
 				AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(sceneName, loadingMode);
 				asyncOperation.allowSceneActivation = (allowActivation || overrideSceneActivation);

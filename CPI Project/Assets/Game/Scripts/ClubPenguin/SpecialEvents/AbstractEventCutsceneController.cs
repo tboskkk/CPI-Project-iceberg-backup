@@ -333,7 +333,7 @@ namespace ClubPenguin.SpecialEvents
 				Service.Get<LoadingController>().AddLoadingSystem(this);
 				additiveSceneTimer = new Stopwatch();
 				additiveSceneTimer.Start();
-				yield return SceneManager.LoadSceneAsync(additiveScene, LoadSceneMode.Additive);
+				yield return SpikeSceneLoader.LoadEither(additiveScene, LoadSceneMode.Additive);
 				Service.Get<LoadingController>().RemoveLoadingSystem(this);
 				additiveSceneTimer.Stop();
 				if (onLoadCallBack != null)

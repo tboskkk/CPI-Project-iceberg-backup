@@ -1,0 +1,413 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: CDN-pirateparty2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: CDN-pirateparty2018
+  m_GUID: c5577b2dd7ee176f7becef9d350f5bf8
+  m_SerializeEntries:
+  - m_GUID: 06bf126bda0b9c6459c11bc67034296c
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorationsbeach/waterfallcolliderpiratepartyprefab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08301f527afd2194194c02dda414c169
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-6_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 095abdc7028726a4a8103709fcb23fd6
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/cutsceneassets/roryscaryskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0cec593753e859f4fa5b5e550e967109
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_boardwalk_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0df510f984cbfb649b5cfc20f4cddd9c
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_cutscene03.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 108bfdd0c5db40748a4e1cb8a95277b6
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/doorteleporttosecretdancecave.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 113c31cc96ec09845a70511997a05b3b
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/cutscenes/eventpirateparty2018_boardwalk_cutscene03.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16450d9dfcfe2364f8f068c9a60c314b
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-8_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16d08275a4b758546b7468fa132973d3
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/woodroperottedtexture.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d2c2051a3aacc649a20b51cb8ddb76b
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorationsbeach/waterfallcolliderpirateparty.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f603de4a6237ef4d95aec7c64bafbb7
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_cutscene03trigger.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2138def864c76cf4d9ba2a0adf12210c
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_setplayerprefforboardwalk.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24fd9199f9e1d904c87c8bbde7176dd7
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/piratepartycovercloud.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25328f3f77a2b0f458cb4ab4a553bca3
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/sceneassets/piratepartyrailcameras.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2885f87db88fdcf40927bfe887265337
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/characters/rockhopper/animations/epp_rockhopper.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e6afab07eda8604d838ea8980e7e63f
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/cutscenes/eventpirateparty2018_boardwalk_cutscene03trigger.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 300339d80881ac048b210dba19d6bcc3
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-7_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 329f9d19348bfc24780cbad89e3ee7c6
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_setplayerprefforbeach.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3914e1b1f76ed63499eaa85d6345beac
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b579fce200980142aa20968c368c33b
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_cutscene01.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40d8473add44e04428d0f9c52ef4005a
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/characters/rockhopper/eventpirateparty_rockhopper_position.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42700138148d7fa419570f361231aa49
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/doorteleporttomaze.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43d6331929a0ca04f9b969a077ad7b2a
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-4_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a0da6f8a0478334f8e85821f1d6a73f
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_eventpirateparty_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a15e65b03d44d8409a695fcc244b6f6
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/prizeruins/animations/piratepartyprizeruinsbelowwater.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f22bfcd6a754144e86a0d746ed81020
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/mazelightmapstatic.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fdc9766caf373842b23f63fdeb6e3b9
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_secretdooremojidetection.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 582eae99c1f9fe845a0cb226478d838c
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/beachportal/animations/gatewayfx_controller.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d899827569e09a4eb8cdaaa8916c4be
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5fcf8ad463283444cac2981ec9407abb
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/rockmossnodepth.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 617dfdd86d78f9b49bbf1fd1bd0fdae5
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/eventpiratepartyskybox.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61ecf2e51edde734ea70dce4bbaeaf78
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/spawnwaterfallcolliderpirateparty.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6460d7e2b59fd684885f792cc0a94756
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/eventpirateparty2018_eventpirateparty_prefab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67c4ca17b7a62fe4d9148dfa08a44561
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/prizeruins/piratepartyprizeruins.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67e04339804dcf649bafbc06667973bb
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-10_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dca86d64f3f24b45af72be711465c02
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/cutsceneassets/roryscaryskycubemap.tga
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 71f57e5da16384944a812e0f17b82a9e
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/woodroperottedmaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73fd2a3abb88f6440973388b0c92dad0
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/characters/rory/eventpirateparty_rory.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7842a246ab4fba34b9885d1be5048074
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_boardwalk_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ce4a7f805dc5c447ba679c6a74f67d4
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_beach_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d84560768f13a44a937fdd141d26fb9
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_eventpirateparty_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89674d079f05c4644b35337d35350c65
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/prizeruins/animations/piratepartyprizeruinsraisingup.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a44a06a40d81db4fb7cb63bf3616a92
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-5_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f3a12edf12d55b478e3166c516154c5
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/piratepartyskyboxforbakinglightmaps.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fb23649114882343a1d11548b5b5a09
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_beach_decorations/lightingdata.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90268f24ccff2f44cbb9c8fc65b46e04
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-2_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96e44c7b4ff6a264a9aaf2392f32028e
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/eventpirateparty2018_beach_notonquestdecor.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9de0209bd047a43498049d21093c6856
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/prizeruins/animations/piratepartyprizeruinsanimatorcontroller.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e10c909e6f921749b22d0f0554debdb
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ec02d81fe3428049af145a38192cc87
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/speakerslightmap.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ef1d43ed53abaf4b974f871d305a378
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-12_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9fd1c18cbf5da74479b7dac5915edde3
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_beach_decorations/lightmap-0_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a000e9b811356334893b66cd28b7f8ec
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/characters/rory/animations/epp_rory.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a01a614186937894984d24eabdd03746
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_eventpirateparty_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a1f18499f40e05d4181e68221e8d6b23
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_cutscene02.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9fc28ea39a926045be8c22701659552
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/eventpirateparty2018_beach_prefab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abfb0a72ab66082499bbe626be6ca9a7
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/cutsceneassets/teleportationparticles.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b13385b96fe116b4f834895fac4726b8
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/eventpiratepartycubemap.tga
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3528806d0cb7ef47854aad1355aa1c1
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/prizeruins/animations/piratepartyprizeruinsdefault.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5ce6785e8f8a47408a53c8dad336ae9
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_secretcrabactiondetection.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2a16c154a3f21647a2f27282497d3ca
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-3_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8a8fdd3e4e284a4d94f877eeefb10b1
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/cutscenes/eventpirateparty2018_eventpirateparty_cutscene02.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cbe3ba03608acfa41b8f3307a72dad26
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/cutscenes/eventpirateparty2018_beach_cutscene01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc2a07e975147d14598e3967b5cb5885
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/whitetexturerottedmaterial.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cfd79c0396838434ea0b1d202e2fdbcc
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_boardwalk_modify.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4baa348a448b73479f50bb816a8e6a5
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-1_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e274a326110f0664dbf02a6cff47aacb
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-11_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5bafe21bed4e6144849596ccff4adc6
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_beach_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6b29fbf4d41f0843b5171ae56f7a5fc
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/fsms/eventpirateparty2018_cutscene03integratedtrigger.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ed0d57ed44236ac4aa90f2e6f0d6e818
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/cutsceneassets/treasureshine.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee942f1498e14f241bf089952d72addc
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/eventpirateparty/lightmap-9_comp_light.exr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef735af8dc8bf0c43abd0daab227c2e4
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/scenes/sceneassets/playerwalls_eventpirateparty.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f66d7a1230b610247b4248cac680509f
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_boardwalk_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6f1c7f2842208b4d91668542174ff6a
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/eventpirateparty2018_boardwalk_notonquestdecor.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8862fc3006c55f4fa3cbcd560479391
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/materials/whitetexturerottedtexture.tga
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9e7e188b3b771340b867b15c5b03131
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/globalassets/decorations/eventpirateparty2018_boardwalk_prefab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc46ea0c8571fd641abb15a2b29a6d41
+    m_Address: assets/game/world/scenes/events/pirateparty2018/assetbundles/additivescenes/eventpirateparty2018_eventpirateparty_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 13517d8ccdee37ffe9e2ce88b3e8ef25, type: 2}
+    - {fileID: 11400000, guid: 45862832d6fe4644c89cc4cf1757ee48, type: 2}
+    m_SchemaDisplayOrder:
+    - CDN-pirateparty2018_BundledAssetGroupSchema
+    - CDN-pirateparty2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
