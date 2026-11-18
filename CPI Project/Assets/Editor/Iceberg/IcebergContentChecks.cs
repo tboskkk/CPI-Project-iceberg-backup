@@ -99,6 +99,9 @@ public static class IcebergContentChecks
 		ContentProfiles.Ensure(s);
 		ContentProfiles.Select(s, ContentProfiles.Offline, "android");
 		Check(Clean(s, null), "Ensure and Select only write values that differ");
+		// Leave the committed asset as it was found.
+		ContentProfiles.Select(s, ContentProfiles.Offline, "standalonelinux64");
+		AssetDatabase.SaveAssets();
 	}
 
 	private static void OnlineGroups()
