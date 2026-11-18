@@ -85,7 +85,7 @@ namespace ClubPenguin
 			buttons.SetActive(false);
 		}
 
-		internal static void NewButton(Transform parent, string text, Vector2 anchorMin, Vector2 anchorMax, Action onClick)
+		internal static Text NewButton(Transform parent, string text, Vector2 anchorMin, Vector2 anchorMax, Action onClick)
 		{
 			RectTransform rect = NewRect(text + "Button", parent, anchorMin, anchorMax, Vector2.zero, Vector2.zero);
 			Image image = rect.gameObject.AddComponent<Image>();
@@ -93,7 +93,7 @@ namespace ClubPenguin
 			Button button = rect.gameObject.AddComponent<Button>();
 			button.targetGraphic = image;
 			button.onClick.AddListener(() => onClick());
-			NewText("Text", rect, text, 30, Vector2.zero, Vector2.one);
+			return NewText("Text", rect, text, 30, Vector2.zero, Vector2.one);
 		}
 
 		// Called every frame by the launch step.

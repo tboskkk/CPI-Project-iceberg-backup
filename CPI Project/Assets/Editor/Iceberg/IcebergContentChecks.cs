@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using ClubPenguin;
+using ClubPenguin.UI;
 using Disney.Kelowna.Common;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
@@ -48,6 +49,7 @@ public static class IcebergContentChecks
 			UpdateFlow();
 			BootCarriesLaunchStep();
 			FailingOperation();
+			SettingsRows();
 		}
 		catch (Exception e)
 		{
@@ -399,5 +401,17 @@ public static class IcebergContentChecks
 		Check(transition.Contains("ContentProgress") && transition.Contains("IsDownloadingContent"), "SceneTransitionService exposes the content download progress");
 		Check(transition.Contains("ContentNoticePopup.Show(ContentNoticePopup.DownloadFailedText)"), "SceneTransitionService shows the could-not-download popup");
 		Check(ContentNoticePopup.DownloadFailedText == "Couldn't download content", "the popup says Couldn't download content");
+	}
+
+	// Online builds get two settings actions: download everything (with its size) and clear what was downloaded.
+	private static void SettingsRows()
+	{
+		Check(SettingsContentPanel.DownloadLabel(1) == "Download all content (1 MB)", "under a megabyte rounds up to 1 MB");
+		Check(SettingsContentPanel.DownloadLabel(5242880L) == "Download all content (5 MB)" && SettingsContentPanel.DownloadLabel(5242881L) == "Download all content (6 MB)", "the size is in whole megabytes, rounded up");
+		Check(SettingsContentPanel.DownloadLabel(0) == null && SettingsContentPanel.DownloadLabel(-5) == null, "nothing to download: no label");
+		string panel = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/UI/SettingsContentPanel.cs"));
+		Check(panel.Contains("Download all content (") && panel.Contains("Clear downloaded content"), "the panel has both actions' literal text");
+		string controller = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/UI/SettingsController.cs"));
+		Check(controller.Contains("SettingsContentPanel") && controller.Contains("ClientInfo.IsOnlineBuild"), "the settings screen adds the panel in Online builds only");
 	}
 }

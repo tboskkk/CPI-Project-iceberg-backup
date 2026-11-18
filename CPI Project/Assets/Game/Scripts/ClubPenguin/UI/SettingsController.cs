@@ -1,6 +1,7 @@
 using ClubPenguin.Accessibility;
 using ClubPenguin.Analytics;
 using ClubPenguin.CellPhone;
+using Disney.Kelowna.Common;
 using Disney.Kelowna.Common.SEDFSM;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
@@ -33,6 +34,8 @@ namespace ClubPenguin.UI
 
 		private StateMachineContext smContext;
 
+		private SettingsContentPanel contentPanel;
+
 		private void Start()
 		{
 			settingsTweener = GetComponentInChildren<SettingsTweener>();
@@ -40,6 +43,15 @@ namespace ClubPenguin.UI
 			Service.Get<ICPSwrveService>().Action("view.settings", "start");
 			Service.Get<EventDispatcher>().AddListener<AccessibilityEvents.AccessibilityScaleUpdated>(onTextScaleChanged);
 			Service.Get<EventDispatcher>().DispatchEvent(default(CellPhoneEvents.HideLoadingScreen));
+			if (ClientInfo.IsOnlineBuild)
+			{
+				Canvas canvas = GetComponentInParent<Canvas>();
+				Transform parent = (transform is RectTransform) ? transform : ((canvas != null) ? canvas.transform : null);
+				if (parent != null)
+				{
+					contentPanel = SettingsContentPanel.Create(parent);
+				}
+			}
 		}
 
 		private void OnDestroy()
@@ -49,6 +61,10 @@ namespace ClubPenguin.UI
 
 		public void OnStateChanged(string state)
 		{
+			if (contentPanel != null)
+			{
+				contentPanel.SetVisible(state == SettingsStates.Main.ToString());
+			}
 			switch ((SettingsStates)Enum.Parse(typeof(SettingsStates), state))
 			{
 			case SettingsStates.Main:
