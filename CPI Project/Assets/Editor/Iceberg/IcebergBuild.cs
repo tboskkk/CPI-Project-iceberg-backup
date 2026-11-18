@@ -68,7 +68,17 @@ public static class PacksJson
 //   Unity -batchmode -nographics -quit -buildTarget <Platform> -projectPath <proj> -executeMethod IcebergBuild.BuildPlayerFromArgs -mode online|offline -platform StandaloneLinux64 -out <folder> -logFile <log>
 public static class IcebergBuild
 {
+	// The Addressables settings and the client_info stamp are put back when the build ends (player and base included: both
+	// read the stamp), so a build leaves the tree as it found it except for the regenerated manifest, which is committed on purpose.
 	public static void BuildPlayer(string mode, string platform, string outDir)
+	{
+		using (ProjectStateGuard.Snapshot())
+		{
+			BuildPlayerUnguarded(mode, platform, outDir);
+		}
+	}
+
+	private static void BuildPlayerUnguarded(string mode, string platform, string outDir)
 	{
 		if (mode != "online" && mode != "offline")
 		{

@@ -38,7 +38,7 @@ public static class RemoteCatalogChecks
             failures++;
         }
         Debug.Log("CHECKS DONE failures=" + failures);
-        EditorApplication.Exit(failures == 0 ? 0 : 1);
+        if (Application.isBatchMode) EditorApplication.Exit(failures == 0 ? 0 : 1);
     }
 
     // Addressables loads a cached remote catalog at startup even when the remote host can't be reached, so a

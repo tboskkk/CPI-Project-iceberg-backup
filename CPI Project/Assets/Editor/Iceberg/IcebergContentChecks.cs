@@ -62,7 +62,7 @@ public static class IcebergContentChecks
 			failures++;
 		}
 		Debug.Log("CHECKS DONE failures=" + failures);
-		EditorApplication.Exit(failures == 0 ? 0 : 1);
+		if (Application.isBatchMode) EditorApplication.Exit(failures == 0 ? 0 : 1);
 	}
 
 	// client_info records which kind of build this is; only the exact word "online" means Online.
