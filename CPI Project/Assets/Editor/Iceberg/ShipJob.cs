@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+// A multi-platform ship, persisted so it survives the script reload that switching the build target causes.
+// The job file lives in Library/ (never committed). It holds no token: uploads read the token from EditorPrefs when they run.
+// Advance() builds the platforms in order; before a platform whose target isn't active it saves the job and switches,
+// and the resume hook at the bottom of this file continues it after the reload.
+public sealed class ShipJob
+{
+	[Serializable]
+	public sealed class StepResult
+	{
+		public string Platform;
+		public bool Ok;
+		public string Error;
+		public long PlayerBytes;
+		public long BaseBytes;
+		public double Seconds;
+	}
+
+	public const double StaleHours = 6;
+
+	public string Kind = "ship";
+	public string Mode;
+	public string[] Platforms;
+	public string OutDir;
+	public bool Upload;
+	public string Version;
+	public string StartedUtc;
+	public int Index;
+	public bool Failed;
+	public List<StepResult> Results = new List<StepResult>();
+
+	// ---- seams the checks replace ----
+	internal static string PathOverride;
+	internal static Func<string> ActiveTargetName = () => EditorUserBuildSettings.activeBuildTarget.ToString();
+	// Starts a switch to the platform's build target; true when a script reload follows (the job then resumes after it).
+	internal static Func<string, bool> SwitchTo = SwitchToTarget;
+	internal static Func<string, string, string, StepResult> BuildStep = BuildPlatform;
+
+	internal static void ResetInjection()
+	{
+		ActiveTargetName = () => EditorUserBuildSettings.activeBuildTarget.ToString();
+		SwitchTo = SwitchToTarget;
+		BuildStep = BuildPlatform;
+	}
+
+	public static string JobPath
+	{
+		get { return PathOverride ?? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", "IcebergShipJob.json")); }
+	}
+
+	public static ShipJob Create(string mode, string[] platforms, string outDir, bool upload, string version)
+	{
+		return new ShipJob { Mode = mode, Platforms = platforms, OutDir = outDir, Upload = upload, Version = version, StartedUtc = DateTime.UtcNow.ToString("o") };
+	}
+
+	// Refuses (throws, writes nothing) when the version doesn't fit the mode; the git and scene checks live in the window and twin.
+	public static ShipJob Start(string mode, string[] platforms, string outDir, bool upload)
+	{
+		string error = ShipPreflight.VersionError(PlayerSettings.bundleVersion, mode);
+		if (error != null)
+		{
+			throw new InvalidOperationException(error);
+		}
+		ShipJob job = Create(mode, platforms, outDir, upload, PlayerSettings.bundleVersion);
+		job.Save();
+		job.Advance();
+		return job;
+	}
+
+	public static string[] InstalledPlatforms()
+	{
+		var all = new[] { ("StandaloneLinux64", BuildTargetGroup.Standalone, BuildTarget.StandaloneLinux64), ("StandaloneWindows64", BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64), ("Android", BuildTargetGroup.Android, BuildTarget.Android) };
+		return all.Where(p => BuildPipeline.IsBuildTargetSupported(p.Item2, p.Item3)).Select(p => p.Item1).ToArray();
+	}
+
+	public void Save()
+	{
+		Directory.CreateDirectory(Path.GetDirectoryName(JobPath));
+		File.WriteAllText(JobPath, JsonUtility.ToJson(this, true));
+	}
+
+	public static ShipJob Load()
+	{
+		return File.Exists(JobPath) ? JsonUtility.FromJson<ShipJob>(File.ReadAllText(JobPath)) : null;
+	}
+
+	// The job to resume after a reload, or null. A job older than StaleHours is a dead run: it is renamed .stale, never resumed.
+	public static ShipJob TryResume()
+	{
+		ShipJob job = Load();
+		if (job == null)
+		{
+			return null;
+		}
+		DateTime started;
+		if (!DateTime.TryParse(job.StartedUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out started) || (DateTime.UtcNow - started).TotalHours > StaleHours)
+		{
+			File.Copy(JobPath, JobPath + ".stale", true);
+			File.Delete(JobPath);
+			return null;
+		}
+		return job;
+	}
+
+	// Builds the remaining platforms. Returns when done, failed, or when a target switch has started a reload.
+	public void Advance()
+	{
+		while (Index < Platforms.Length)
+		{
+			string platform = Platforms[Index];
+			if (ActiveTargetName() != platform)
+			{
+				Save();
+				if (SwitchTo(platform))
+				{
+					return;
+				}
+			}
+			StepResult result = BuildStep(Mode, platform, OutDir);
+			Results.Add(result);
+			Index++;
+			if (!result.Ok)
+			{
+				Failed = true;
+				break;
+			}
+			Save();
+		}
+		Finish();
+	}
+
+	private void Finish()
+	{
+		if (File.Exists(JobPath))
+		{
+			File.Copy(JobPath, JobPath + ".last", true);
+			File.Delete(JobPath);
+		}
+	}
+
+	private static bool SwitchToTarget(string platform)
+	{
+		BuildTarget target = IcebergBuild.ParseTarget(platform);
+		if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target))
+		{
+			throw new InvalidOperationException("Could not switch the editor to " + platform + " (is its Unity module installed?).");
+		}
+		return true;
+	}
+
+	private static StepResult BuildPlatform(string mode, string platform, string outDir)
+	{
+		DateTime started = DateTime.UtcNow;
+		StepResult result = new StepResult { Platform = platform };
+		try
+		{
+			IcebergBuild.BuildPlayer(mode, platform, outDir);
+			string player = Path.Combine(outDir, "player", IcebergBuild.PlayerFileName(IcebergBuild.ParseTarget(platform)));
+			if (!File.Exists(player) || new FileInfo(player).Length < 1024 * 1024)
+			{
+				throw new InvalidOperationException("The player file is missing or too small: " + player);
+			}
+			result.PlayerBytes = new FileInfo(player).Length;
+			result.Ok = true;
+		}
+		catch (Exception e)
+		{
+			result.Error = e.Message;
+		}
+		result.Seconds = (DateTime.UtcNow - started).TotalSeconds;
+		return result;
+	}
+}
+
+[InitializeOnLoad]
+internal static class ShipJobResume
+{
+	static ShipJobResume()
+	{
+		// Not delayCall: it can be starved after a reload; update fires on the first editor tick and unsubscribes itself.
+		EditorApplication.CallbackFunction resume = null;
+		resume = () =>
+		{
+			EditorApplication.update -= resume;
+			ShipJob job = ShipJob.TryResume();
+			if (job != null)
+			{
+				Debug.Log("Iceberg: resuming the ship job at platform " + job.Index + " of " + job.Platforms.Length);
+				job.Advance();
+			}
+		};
+		EditorApplication.update += resume;
+	}
+}

@@ -42,6 +42,7 @@ public static class IcebergReleaseChecks
 			PreflightDirty();
 			PreflightVersion();
 			ZeroDiffTwoRuns();
+			ShipJobChecks();
 		}
 		catch (Exception e)
 		{
@@ -219,5 +220,93 @@ public static class IcebergReleaseChecks
 			bool onlyExpected = paths.Split('\n').Where(l => l.Trim().Length > 0).All(l => l.Contains("embedded_content_manifest") || l.Contains("ContentVersion.txt") || l.Contains("AddressableAssetsData") || l.Contains("client_info.asset"));
 			Check(onlyExpected, "ZeroDiffTwoRuns: only the manifest, content version, Addressables data, client_info change (" + paths.Replace('\n', ' ') + ")");
 		}
+	}
+
+	// ---- Task 3 ----
+	private static ShipJob.StepResult Ok(string platform)
+	{
+		return new ShipJob.StepResult { Platform = platform, Ok = true, PlayerBytes = 10 };
+	}
+
+	private static void ShipJobChecks()
+	{
+		string folder = TempFolder();
+		string savedPath = ShipJob.PathOverride;
+		try
+		{
+			ShipJob.PathOverride = Path.Combine(folder, "job.json");
+			string active = "StandaloneLinux64";
+			bool reloadOnSwitch = false;
+			var built = new System.Collections.Generic.List<string>();
+			ShipJob.ActiveTargetName = () => active;
+			ShipJob.SwitchTo = platform => { active = platform; return reloadOnSwitch; };
+			ShipJob.BuildStep = (mode, platform, outDir) => { built.Add(mode + ":" + platform); return Ok(platform); };
+			string[] two = { "StandaloneLinux64", "Android" };
+
+			ShipJob job = ShipJob.Create("offline", two, "/out", false, "1.17.2");
+			job.Advance();
+			Check(string.Join(",", built) == "offline:StandaloneLinux64,offline:Android" && job.Results.Count == 2 && !File.Exists(ShipJob.JobPath), "JobRunsPlatformsInOrder: both platforms built in order, job file removed when done (" + string.Join(",", built) + ")");
+
+			built.Clear();
+			active = "StandaloneLinux64";
+			reloadOnSwitch = true;
+			job = ShipJob.Create("offline", two, "/out", false, "1.17.2");
+			job.Advance();
+			Check(built.Count == 1 && File.Exists(ShipJob.JobPath) && job.Index == 1, "JobResumesAtIndexAfterReload: stops at the switch with the job saved at index 1");
+			ShipJob resumed = ShipJob.Load();
+			resumed.Advance();
+			Check(built.Count == 2 && built[1] == "offline:Android" && resumed.Results.Count == 2 && !File.Exists(ShipJob.JobPath), "JobResumesAtIndexAfterReload: the reloaded job builds only the platform that was left, then finishes (" + string.Join(",", built) + ")");
+
+			built.Clear();
+			active = "StandaloneLinux64";
+			reloadOnSwitch = false;
+			ShipJob.BuildStep = (mode, platform, outDir) => platform == "StandaloneLinux64" ? new ShipJob.StepResult { Platform = platform, Ok = false, Error = "boom" } : Ok(platform);
+			job = ShipJob.Create("offline", two, "/out", false, "1.17.2");
+			job.Advance();
+			Check(job.Results.Count == 1 && !job.Results[0].Ok && job.Results[0].Error == "boom" && !File.Exists(ShipJob.JobPath) && job.Failed, "FailedPlatformStopsTheJob: later platforms don't run, the failure is recorded, the job file is gone");
+
+			ShipJob.BuildStep = (mode, platform, outDir) => Ok(platform);
+			active = "StandaloneLinux64";
+			reloadOnSwitch = true;
+			job = ShipJob.Create("offline", two, "/out", false, "1.17.2");
+			job.Advance();
+			File.WriteAllText(ShipJob.JobPath, File.ReadAllText(ShipJob.JobPath).Replace(job.StartedUtc, DateTime.UtcNow.AddHours(-7).ToString("o")));
+			Check(ShipJob.TryResume() == null && !File.Exists(ShipJob.JobPath) && File.Exists(ShipJob.JobPath + ".stale"), "StaleJobNotResumed: a 7 hour old job is renamed .stale and not resumed");
+			job = ShipJob.Create("offline", two, "/out", false, "1.17.2");
+			job.Advance();
+			Check(ShipJob.TryResume() != null, "StaleJobNotResumed: a fresh job is resumed");
+			File.Delete(ShipJob.JobPath);
+
+			string secret = "icb_secret_token_value";
+			string savedToken = EditorPrefs.GetString("Iceberg.UploadToken", "");
+			EditorPrefs.SetString("Iceberg.UploadToken", secret);
+			try
+			{
+				active = "StandaloneLinux64";
+				job = ShipJob.Create("offline", two, "/out", true, "1.17.2");
+				job.Advance();
+				Check(File.Exists(ShipJob.JobPath) && !File.ReadAllText(ShipJob.JobPath).Contains(secret), "JobFileHasNoToken");
+				File.Delete(ShipJob.JobPath);
+			}
+			finally
+			{
+				EditorPrefs.SetString("Iceberg.UploadToken", savedToken);
+			}
+
+			string[] installed = ShipJob.InstalledPlatforms();
+			Check(installed.Contains("StandaloneLinux64"), "InstalledPlatformsIncludesActive: " + string.Join(",", installed));
+			Check(Throws(() => ShipJob.Start("online", new[] { "StandaloneLinux64" }, "/out", false)) && !File.Exists(ShipJob.JobPath), "StartRefusesThreePartOnlineVersion: no job is written");
+		}
+		finally
+		{
+			ShipJob.PathOverride = savedPath;
+			ShipJob.ResetInjection();
+			ForceDelete(folder);
+		}
+	}
+
+	private static bool Throws(Action action)
+	{
+		try { action(); return false; } catch (Exception) { return true; }
 	}
 }

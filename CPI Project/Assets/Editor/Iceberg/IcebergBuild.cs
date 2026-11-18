@@ -179,7 +179,7 @@ public static class IcebergBuild
 		throw new ArgumentException("missing argument " + name);
 	}
 
-	private static BuildTarget ParseTarget(string platform)
+	internal static BuildTarget ParseTarget(string platform)
 	{
 		switch (platform)
 		{
@@ -194,7 +194,7 @@ public static class IcebergBuild
 		}
 	}
 
-	private static string PlayerFileName(BuildTarget target)
+	internal static string PlayerFileName(BuildTarget target)
 	{
 		switch (target)
 		{
