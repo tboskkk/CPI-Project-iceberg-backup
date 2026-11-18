@@ -38,9 +38,9 @@ namespace ClubPenguin
 		{
 			public string Name;
 
-			public AsyncOperation Operation;
+			public ContentSceneOperation Operation;
 
-			public AsyncSceneLoadRequest(string name, AsyncOperation operation)
+			public AsyncSceneLoadRequest(string name, ContentSceneOperation operation)
 			{
 				Name = name;
 				Operation = operation;
@@ -118,7 +118,7 @@ namespace ClubPenguin
 			overrideSceneActivation = true;
 			for (LinkedListNode<AsyncSceneLoadRequest> linkedListNode = asyncLoadingScenes.First; linkedListNode != null; linkedListNode = linkedListNode.Next)
 			{
-				linkedListNode.Value.Operation.allowSceneActivation = true;
+				linkedListNode.Value.Operation.AllowSceneActivation = true;
 			}
 			return asyncLoadingScenes.Count > 0;
 		}
@@ -224,7 +224,7 @@ namespace ClubPenguin
 			{
 				foreach (string unloadScene in currentSceneParts)
 				{
-					yield return SceneManager.UnloadSceneAsync(unloadScene);
+					yield return ContentSceneLoader.UnloadAsync(unloadScene);
 					if (sceneAudio.SceneName == unloadScene)
 					{
 						unpinCurrentAudioPrefab();
@@ -339,11 +339,11 @@ namespace ClubPenguin
 			}
 			if (enableAsyncTranstionLoad)
 			{
-				yield return SceneManager.LoadSceneAsync(transitionScene, LoadingMode);
+				yield return ContentSceneLoader.LoadAsync(transitionScene, LoadingMode);
 			}
 			else
 			{
-				SceneManager.LoadScene(transitionScene, LoadingMode);
+				ContentSceneLoader.Load(transitionScene, LoadingMode);
 			}
 			if (transitionSceneDelay > 0)
 			{
@@ -574,13 +574,12 @@ namespace ClubPenguin
 			Crittercism.LeaveBreadcrumb(string.Format("Begin load scene '{0}' loadingMode= '{1}'", sceneName, loadingMode));
 			if (enableAsyncSceneLoad)
 			{
-				AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(sceneName, loadingMode);
-				asyncOperation.allowSceneActivation = (allowActivation || overrideSceneActivation);
-				asyncLoadingScenes.AddLast(new AsyncSceneLoadRequest(sceneName, asyncOperation));
+				ContentSceneOperation sceneOperation = ContentSceneLoader.LoadAsync(sceneName, loadingMode, allowActivation || overrideSceneActivation);
+				asyncLoadingScenes.AddLast(new AsyncSceneLoadRequest(sceneName, sceneOperation));
 			}
 			else
 			{
-				SceneManager.LoadScene(sceneName, loadingMode);
+				ContentSceneLoader.Load(sceneName, loadingMode);
 				Crittercism.LeaveBreadcrumb(string.Format("Finished loading scene '{0}' loadingMode= '{1}'", sceneName, loadingMode));
 			}
 		}

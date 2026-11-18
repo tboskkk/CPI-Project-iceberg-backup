@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using DisneyMobile.CoreUnitySystems;
 using UnityEngine.SceneManagement;
 
@@ -25,7 +26,7 @@ namespace JetpackReboot
 		{
 			if (SceneManager.GetActiveScene().name == "mg_jr_LoadScene")
 			{
-				SceneManager.LoadScene("mg_jr_GameScene");
+				ContentSceneLoader.Load("mg_jr_GameScene");
 			}
 			return false;
 		}

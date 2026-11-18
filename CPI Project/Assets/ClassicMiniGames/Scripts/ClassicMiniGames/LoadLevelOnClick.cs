@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,7 @@ public class LoadLevelOnClick : MonoBehaviour
 	{
 		if (!string.IsNullOrEmpty(levelName))
 		{
-			SceneManager.LoadScene(levelName);
+			ContentSceneLoader.Load(levelName);
 		}
 	}
 }

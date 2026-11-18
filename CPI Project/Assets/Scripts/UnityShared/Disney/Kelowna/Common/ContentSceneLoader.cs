@@ -321,6 +321,19 @@ namespace Disney.Kelowna.Common
 			}
 		}
 
+		// For call sites that can't wait (a button handler): a scene in Build Settings loads synchronously, as before. A scene that
+		// is only in the content catalogs can't, so it loads asynchronously and activates when ready.
+		public static void Load(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
+		{
+			if (IsInBuild(sceneName))
+			{
+				SceneManager.LoadScene(sceneName, mode);
+				return;
+			}
+			Debug.LogWarning("Scene " + sceneName + " is not in the build; loading it asynchronously.");
+			LoadAsync(sceneName, mode);
+		}
+
 		public static ContentSceneOperation UnloadAsync(string sceneName)
 		{
 			AsyncOperationHandle<SceneInstance> handle;

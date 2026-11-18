@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Classic;
 using DisneyMobile.CoreUnitySystems;
 using UnityEngine;
@@ -82,7 +83,7 @@ namespace MinigameFramework
         {
             string initialScene = MinigameFactory.GetInitialScene(_type);
             Debug.Log("Loading scene: " + initialScene);
-            SceneManager.LoadScene(initialScene);
+            ContentSceneLoader.Load(initialScene);
         }
 
         public void OnMiniGameLoaded(Minigame _minigame)
@@ -124,7 +125,7 @@ namespace MinigameFramework
             ClassicMiniGames.AddCoinsToAccount(Instance.PlayerCoins);
             Instance.PlayerCoins = 0;
             m_activeMinigame = null;
-            SceneManager.LoadScene("ClassicMiniGames");
+            ContentSceneLoader.Load("ClassicMiniGames");
             Resources.UnloadUnusedAssets();
         }
 

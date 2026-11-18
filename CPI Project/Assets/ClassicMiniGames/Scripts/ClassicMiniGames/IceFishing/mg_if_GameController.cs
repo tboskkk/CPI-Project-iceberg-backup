@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using DisneyMobile.CoreUnitySystems;
 using UnityEngine.SceneManagement;
 
@@ -25,7 +26,7 @@ namespace IceFishing
 		{
 			if (SceneManager.GetActiveScene().name == "mg_if_LoadScene")
 			{
-				SceneManager.LoadScene("mg_if_GameScene");
+				ContentSceneLoader.Load("mg_if_GameScene");
 			}
 			return false;
 		}

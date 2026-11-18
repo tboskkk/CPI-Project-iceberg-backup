@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using DisneyMobile.CoreUnitySystems;
 using UnityEngine.SceneManagement;
 
@@ -25,7 +26,7 @@ namespace Pizzatron
 		{
 			if (SceneManager.GetActiveScene().name == "mg_pt_LoadScene")
 			{
-				SceneManager.LoadScene("mg_pt_GameScene");
+				ContentSceneLoader.Load("mg_pt_GameScene");
 			}
 			return false;
 		}

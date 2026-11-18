@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Disney.Kelowna.Common;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
@@ -40,6 +41,7 @@ public static class IcebergContentChecks
 			ManifestOnlineLines();
 			MoveFolder();
 			SceneRouting();
+			CallSitesUseLoader();
 		}
 		catch (Exception e)
 		{
@@ -276,5 +278,35 @@ public static class IcebergContentChecks
 		ContentSceneOperation failing = ContentSceneOperation.Failing("boom");
 		Check(failing.IsDone && failing.Failed && failing.Error == "boom" && failing.Progress == 0f, "a failing operation is done, failed, with its error");
 		Check(!failing.keepWaiting, "a failing operation doesn't make a coroutine wait");
+	}
+
+	// The scene call sites go through ContentSceneLoader, so a scene that isn't in Build Settings can still be loaded.
+	// (PlayMaker actions, benchmarks and test runners keep SceneManager: they only ever touch in-build scenes.)
+	private static readonly string[] sceneCallSites =
+	{
+		"Game/Scripts/ClubPenguin/SceneTransitionService.cs",
+		"Game/Scripts/ClubPenguin/SpecialEvents/AbstractEventCutsceneController.cs",
+		"Game/Scripts/ClubPenguin/SpecialEvents/ScheduledAdjustments.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/MinigameFramework/MinigameManager.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/LoadLevelOnClick.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/SmoothieSmash/mg_ss_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/PuffleRoundup/mg_pr_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/Pizzatron/mg_pt_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/JetpackReboot/mg_jr_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/IceFishing/mg_if_GameController.cs",
+		"ClassicMiniGames/Scripts/ClassicMiniGames/BeanCounter/mg_bc_GameController.cs",
+	};
+
+	private static void CallSitesUseLoader()
+	{
+		Regex banned = new Regex("SceneManager\\s*\\.\\s*(LoadScene|LoadSceneAsync|UnloadSceneAsync)\\s*\\(");
+		foreach (string relative in sceneCallSites)
+		{
+			string path = Path.Combine(Application.dataPath, relative);
+			string text = File.Exists(path) ? File.ReadAllText(path) : "";
+			Check(text.Length > 0, "call site exists: " + relative);
+			Check(!banned.IsMatch(text), "no direct SceneManager load or unload left: " + relative);
+			Check(text.Contains("ContentSceneLoader."), "uses ContentSceneLoader: " + relative);
+		}
 	}
 }

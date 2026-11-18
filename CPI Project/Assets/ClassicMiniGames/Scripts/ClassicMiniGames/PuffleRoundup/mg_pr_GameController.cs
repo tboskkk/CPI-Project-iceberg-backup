@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using DisneyMobile.CoreUnitySystems;
 using UnityEngine.SceneManagement;
 
@@ -25,7 +26,7 @@ namespace PuffleRoundup
 		{
 			if (SceneManager.GetActiveScene().name == "mg_pr_LoadScene")
 			{
-				SceneManager.LoadScene("mg_pr_GameScene");
+				ContentSceneLoader.Load("mg_pr_GameScene");
 			}
 			return false;
 		}

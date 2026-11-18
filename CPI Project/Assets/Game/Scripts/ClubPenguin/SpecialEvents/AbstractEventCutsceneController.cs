@@ -307,7 +307,7 @@ namespace ClubPenguin.SpecialEvents
 			{
 				if (loadingCounts[key].Count == 0 && (!loadingCounts[key].IsDecoration || RemoveDecorationsAfterCutscene))
 				{
-					SceneManager.UnloadSceneAsync(key);
+					ContentSceneLoader.UnloadAsync(key);
 					list.Add(key);
 				}
 			}
@@ -333,7 +333,7 @@ namespace ClubPenguin.SpecialEvents
 				Service.Get<LoadingController>().AddLoadingSystem(this);
 				additiveSceneTimer = new Stopwatch();
 				additiveSceneTimer.Start();
-				yield return SceneManager.LoadSceneAsync(additiveScene, LoadSceneMode.Additive);
+				yield return ContentSceneLoader.LoadAsync(additiveScene, LoadSceneMode.Additive);
 				Service.Get<LoadingController>().RemoveLoadingSystem(this);
 				additiveSceneTimer.Stop();
 				if (onLoadCallBack != null)
