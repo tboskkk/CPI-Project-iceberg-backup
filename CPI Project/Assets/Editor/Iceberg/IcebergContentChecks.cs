@@ -53,6 +53,7 @@ public static class IcebergContentChecks
 			SettingsRows();
 			PacksJsonFormat();
 			PacksMeasure();
+			FinalReviewFixes();
 			LeavesSettingsAsFound();
 		}
 		catch (Exception e)
@@ -513,5 +514,30 @@ public static class IcebergContentChecks
 		Check(!s.GetLabels().Any(label => label.Contains("selftest")), "no scratch label is left in the Addressables settings");
 		Check(!s.groups.Any(group => group != null && group.Name.Contains("selftest")), "no scratch group is left in the Addressables settings");
 		Check(!Directory.Exists("Assets/IcebergTest"), "no scratch assets are left in the project");
+	}
+
+	// Final review: a scene whose content failed must not announce TransitionComplete; a build must not ship a manifest the
+	// generator failed to write (it logs and swallows its errors).
+	private static void FinalReviewFixes()
+	{
+		string transition = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
+		Check(Regex.IsMatch(transition, "if \\(!contentLoadFailed\\)\\s*\\{[^}]*TransitionComplete"), "TransitionComplete is only dispatched when no scene content failed");
+		Check(Regex.IsMatch(transition, "contentLoadFailed = true;"), "a content failure marks the transition");
+
+		string path = Path.Combine(Path.GetTempPath(), "iceberg-manifest-" + Guid.NewGuid().ToString("N") + ".txt");
+		try
+		{
+			DateTime now = DateTime.UtcNow;
+			Check(!IcebergBuild.ManifestWasWritten(path, now.AddMinutes(-1)), "a missing manifest file was not written");
+			File.WriteAllText(path, "x");
+			Check(IcebergBuild.ManifestWasWritten(path, now.AddMinutes(-1)), "a file written after the build started counts");
+			Check(!IcebergBuild.ManifestWasWritten(path, now.AddMinutes(5)), "a file older than the build start is stale");
+		}
+		finally
+		{
+			if (File.Exists(path)) File.Delete(path);
+		}
+		string build = File.ReadAllText(Path.Combine(Application.dataPath, "Editor/Iceberg/IcebergBuild.cs"));
+		Check(build.Contains("ManifestWasWritten(") && build.Contains("stale"), "the build engine refuses a stale manifest");
 	}
 }

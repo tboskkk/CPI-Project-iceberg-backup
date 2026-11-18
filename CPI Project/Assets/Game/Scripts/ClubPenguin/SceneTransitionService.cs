@@ -101,6 +101,8 @@ namespace ClubPenguin
 
 		private bool isLoadingScene;
 
+		private bool contentLoadFailed;
+
 		private float contentProgress;
 
 		private bool isDownloadingContent;
@@ -273,6 +275,7 @@ namespace ClubPenguin
 		private IEnumerator loadScene(string scene, string transitionScene, Dictionary<string, object> sceneArgs, bool allowActivation)
 		{
 			isLoadingScene = true;
+			contentLoadFailed = false;
 			stopCurrentRoomTimer();
 			startJoinRoomBI(scene);
 			yield return splashScreenController.LoadSplashScreen(scene, sceneArgs);
@@ -480,7 +483,10 @@ namespace ClubPenguin
 			Physics.SyncTransforms();
 			IsTransitioning = false;
 			dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(false));
-			dispatcher.DispatchEvent(new SceneTransitionEvents.TransitionComplete(sceneName));
+			if (!contentLoadFailed)
+			{
+				dispatcher.DispatchEvent(new SceneTransitionEvents.TransitionComplete(sceneName));
+			}
 			Service.Get<LoadingController>().RemoveLoadingSystem(this);
 		}
 
@@ -619,6 +625,7 @@ namespace ClubPenguin
 			ContentNoticePopup.Show(ContentNoticePopup.DownloadFailedText);
 			if (isLoadingScene)
 			{
+				contentLoadFailed = true;
 				if (Service.IsSet<ZoneTransitionService>())
 				{
 					Service.Get<ZoneTransitionService>().CancelTransition();

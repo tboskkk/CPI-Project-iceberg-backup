@@ -88,7 +88,13 @@ public static class IcebergBuild
 			Directory.Delete(serverData, true);
 		}
 		GenerateAddressables.Build(mode);
+		DateTime manifestStarted = DateTime.UtcNow.AddSeconds(-1);
 		GenerateManifest.GenerateManifestFile();
+		// The generator logs and swallows its own errors: a failed run would leave the previous manifest in the player and base.
+		if (!ManifestWasWritten(Path.Combine(Application.dataPath, "Game", "Resources", "Configuration", "ContentVersion.txt"), manifestStarted))
+		{
+			throw new InvalidOperationException("The content manifest was not regenerated (the generator reported an error): refusing to build with a stale one.");
+		}
 		AssetDatabase.SaveAssets();
 
 		string playerPath = Path.Combine(outDir, "player", PlayerFileName(target));
@@ -109,6 +115,12 @@ public static class IcebergBuild
 			string folder = WriteBase(outDir, target, serverData);
 			Debug.Log("Base content written: " + folder);
 		}
+	}
+
+	// True when the file exists and was written at or after since (UTC). ContentVersion.txt is the generator's last write.
+	public static bool ManifestWasWritten(string path, DateTime since)
+	{
+		return File.Exists(path) && File.GetLastWriteTimeUtc(path) >= since;
 	}
 
 	// <outDir>/base/<Platform>/: the remote catalog and bundles, content_state.bin and packs.json, as the server's base upload takes them.
