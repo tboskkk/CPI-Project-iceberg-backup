@@ -33,6 +33,7 @@ public sealed class ShipJob
 	public string StartedUtc;
 	public int Index;
 	public bool Failed;
+	public bool Headless;
 	public bool UploadOk;
 	public string UploadError;
 	public List<StepResult> Results = new List<StepResult>();
@@ -62,7 +63,7 @@ public sealed class ShipJob
 	}
 
 	// Refuses (throws, writes nothing) when the version doesn't fit the mode; the git and scene checks live in the window and twin.
-	public static ShipJob Start(string mode, string[] platforms, string outDir, bool upload)
+	public static ShipJob Start(string mode, string[] platforms, string outDir, bool upload, bool headless = false)
 	{
 		string error = ShipPreflight.VersionError(PlayerSettings.bundleVersion, mode);
 		if (error != null)
@@ -70,6 +71,7 @@ public sealed class ShipJob
 			throw new InvalidOperationException(error);
 		}
 		ShipJob job = Create(mode, platforms, outDir, upload, PlayerSettings.bundleVersion);
+		job.Headless = headless;
 		job.Save();
 		job.Advance();
 		return job;
@@ -155,6 +157,20 @@ public sealed class ShipJob
 		{
 			File.Copy(JobPath, JobPath + ".last", true);
 			File.Delete(JobPath);
+		}
+		string summary = ShipVerify.Summary(this);
+		if (Failed || (Upload && !UploadOk && Mode == "online"))
+		{
+			Debug.LogError(summary);
+		}
+		else
+		{
+			Debug.Log(summary);
+		}
+		// A headless run ends with the job (which may have been resumed after a platform switch): exit 0 only if everything worked.
+		if (Headless && Application.isBatchMode)
+		{
+			EditorApplication.Exit(Failed || (Upload && Mode == "online" && !UploadOk) ? 1 : 0);
 		}
 	}
 

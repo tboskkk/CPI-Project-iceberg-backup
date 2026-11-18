@@ -45,6 +45,7 @@ public static class IcebergReleaseChecks
 			ShipJobChecks();
 			UploaderChecks();
 			VerifyChecks();
+			ShipRunnerChecks();
 		}
 		catch (Exception e)
 		{
@@ -445,6 +446,48 @@ public static class IcebergReleaseChecks
 		finally
 		{
 			ForceDelete(root);
+		}
+	}
+
+	// ---- Task 6 ----
+	private static void ShipRunnerChecks()
+	{
+		ShipArgs a = ShipArgs.Parse(new[] { "Unity", "-batchmode", "-mode", "online", "-platforms", "StandaloneLinux64,Android", "-out", "/o", "-upload", "-allow-dirty", "Packages/", "-allow-dirty", "Prefs" });
+		Check(a.Mode == "online" && string.Join(",", a.Platforms) == "StandaloneLinux64,Android" && a.OutDir == "/o" && a.Upload && string.Join("|", a.AllowDirty) == "Packages/|Prefs", "ShipArgsParse: every flag is read");
+		ShipArgs d = ShipArgs.Parse(new[] { "-mode", "offline", "-out", "/o" });
+		Check(d.Platforms.Length == 1 && d.Platforms[0] == UnityEditor.EditorUserBuildSettings.activeBuildTarget.ToString() && !d.Upload, "ShipArgsParse: no -platforms means the active target only, no upload");
+		Check(Throws(() => ShipArgs.Parse(new[] { "-out", "/o" })), "ShipArgsParse: missing -mode throws");
+		Check(Throws(() => ShipArgs.Parse(new[] { "-mode", "online" })), "ShipArgsParse: missing -out throws");
+		Check(Throws(() => ShipArgs.Parse(new[] { "-mode", "online", "-out", "/o", "-platforms", "PlayStation" })), "ShipArgsParse: an unknown platform throws");
+		Check(Throws(() => ShipArgs.Parse(new[] { "-mode", "sideways", "-out", "/o" })), "ShipArgsParse: a bad mode throws");
+
+		string repo = TempFolder();
+		try
+		{
+			Action<string> git = args => { Process.Start(new ProcessStartInfo("git", "-C \"" + repo + "\" " + args) { UseShellExecute = false, RedirectStandardOutput = true }).WaitForExit(); };
+			git("init -q"); git("config user.email t@t"); git("config user.name t");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "1");
+			git("add ."); git("commit -q -m init");
+			FreshScene();
+			ShipArgs ok = ShipArgs.Parse(new[] { "-mode", "offline", "-out", "/o" });
+			Check(ShipRunner.Refusals(ok, repo, "1.17.2").Count == 0, "ShipRefusals: a clean tree and a fine version have none");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "2");
+			File.WriteAllText(Path.Combine(repo, "b.txt"), "new");
+			string dirty = string.Join("|", ShipRunner.Refusals(ok, repo, "1.17.2"));
+			Check(dirty.Contains("a.txt") && dirty.Contains("b.txt"), "ShipRefusals: uncommitted files are listed (" + dirty + ")");
+			ShipArgs allow = ShipArgs.Parse(new[] { "-mode", "offline", "-out", "/o", "-allow-dirty", "a.txt", "-allow-dirty", "b.txt" });
+			Check(ShipRunner.Refusals(allow, repo, "1.17.2").Count == 0, "ShipRefusals: -allow-dirty names exactly what may stay dirty");
+			git("checkout -- a.txt"); File.Delete(Path.Combine(repo, "b.txt"));
+			Check(ShipRunner.Refusals(ShipArgs.Parse(new[] { "-mode", "online", "-out", "/o" }), repo, "1.17.2").Any(r => r.Contains("4-part")), "ShipRefusals: a 3-part Online version is refused");
+			Check(ShipRunner.Refusals(ShipArgs.Parse(new[] { "-mode", "offline", "-out", "/o", "-platforms", "StandaloneWindows64" }), repo, "1.17.2", new[] { "StandaloneLinux64" }).Any(r => r.Contains("StandaloneWindows64")), "ShipRefusals: a platform whose module isn't installed is refused");
+			UnityEngine.GameObject dirtier = new UnityEngine.GameObject("dirty");
+			UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+			Check(ShipRunner.Refusals(ok, repo, "1.17.2").Any(r => r.ToLower().Contains("scene")), "ShipRefusals: an unsaved scene is refused (a build would stall on Unity's Unsaved Scenes dialog)");
+			FreshScene();
+		}
+		finally
+		{
+			ForceDelete(repo);
 		}
 	}
 }

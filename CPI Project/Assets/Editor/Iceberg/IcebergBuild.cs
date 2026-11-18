@@ -152,6 +152,21 @@ public static class IcebergBuild
 		return folder;
 	}
 
+	// The headless twin of Iceberg/Ship Client Build (flags: see ShipArgs). The process exits when the job ends, 0 only if
+	// every platform built and the upload (if asked for) worked.
+	public static void ShipFromArgs()
+	{
+		try
+		{
+			ShipRunner.Begin(ShipArgs.Parse(Environment.GetCommandLineArgs()), true);
+		}
+		catch (Exception e)
+		{
+			Debug.LogError("Ship refused: " + e.Message);
+			EditorApplication.Exit(1);
+		}
+	}
+
 	public static void BuildPlayerFromArgs()
 	{
 		try

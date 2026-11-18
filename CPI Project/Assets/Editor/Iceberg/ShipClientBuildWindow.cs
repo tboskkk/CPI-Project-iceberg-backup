@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+// Iceberg/Ship Client Build: one window to build Online or Offline players for the installed platforms and, for Online,
+// upload the base content. The headless twin is IcebergBuild.ShipFromArgs (same inputs, see ShipArgs).
+public sealed class ShipClientBuildWindow : EditorWindow
+{
+	private bool online = true;
+	private bool upload;
+	private string outDir;
+	private string[] installed;
+	private bool[] selected;
+	private string[] refusals = new string[0];
+
+	[MenuItem("Iceberg/Ship Client Build")]
+	private static void Open()
+	{
+		GetWindow<ShipClientBuildWindow>("Ship Client Build").Show();
+	}
+
+	private void OnEnable()
+	{
+		installed = ShipJob.InstalledPlatforms();
+		selected = installed.Select(p => p == EditorUserBuildSettings.activeBuildTarget.ToString()).ToArray();
+		RefreshOutDir();
+	}
+
+	private void RefreshOutDir()
+	{
+		string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		outDir = Path.Combine(home, "src", "CPI-Build-" + (online ? "online" : "offline") + "-" + PlayerSettings.bundleVersion);
+	}
+
+	private void OnGUI()
+	{
+		bool running = File.Exists(ShipJob.JobPath);
+		EditorGUILayout.LabelField("Version", PlayerSettings.bundleVersion);
+		using (new EditorGUI.DisabledScope(running))
+		{
+			bool wasOnline = online;
+			online = GUILayout.Toolbar(online ? 0 : 1, new[] { "Online", "Offline" }) == 0;
+			if (wasOnline != online) RefreshOutDir();
+			for (int i = 0; i < installed.Length; i++)
+			{
+				selected[i] = EditorGUILayout.ToggleLeft(installed[i], selected[i]);
+			}
+			outDir = EditorGUILayout.TextField("Output folder", outDir);
+			using (new EditorGUI.DisabledScope(!online || string.IsNullOrEmpty(IcebergSettings.Token) || string.IsNullOrEmpty(IcebergSettings.ServerUrl)))
+			{
+				upload = EditorGUILayout.ToggleLeft("Upload base content" + (online && string.IsNullOrEmpty(IcebergSettings.Token) ? " (set the server URL and token in Iceberg > Server Settings first)" : ""), upload && online);
+			}
+			if (GUILayout.Button("Start"))
+			{
+				Start();
+			}
+		}
+		if (running)
+		{
+			ShipJob job = ShipJob.Load();
+			EditorGUILayout.HelpBox(job == null ? "A ship job is running." : "Shipping " + job.Mode + " " + job.Version + ": platform " + Math.Min(job.Index + 1, job.Platforms.Length) + " of " + job.Platforms.Length + " (" + job.Platforms[Math.Min(job.Index, job.Platforms.Length - 1)] + ").", MessageType.Info);
+		}
+		foreach (string refusal in refusals)
+		{
+			EditorGUILayout.HelpBox(refusal, MessageType.Error);
+		}
+	}
+
+	private void Start()
+	{
+		string mode = online ? "online" : "offline";
+		string[] platforms = installed.Where((p, i) => selected[i]).ToArray();
+		if (platforms.Length == 0)
+		{
+			refusals = new[] { "Pick at least one platform." };
+			return;
+		}
+		ShipArgs args = new ShipArgs { Mode = mode, Platforms = platforms, OutDir = outDir, Upload = upload && online };
+		refusals = ShipRunner.Refusals(args, ShipRunner.RepoRoot(), PlayerSettings.bundleVersion).ToArray();
+		if (refusals.Length > 0)
+		{
+			return;
+		}
+		ShipRunner.Begin(args);
+		string[] lastSummary = File.Exists(ShipJob.JobPath + ".last") && !File.Exists(ShipJob.JobPath) ? new[] { "Done: see the Console for the summary." } : new string[0];
+		refusals = lastSummary;
+	}
+}
