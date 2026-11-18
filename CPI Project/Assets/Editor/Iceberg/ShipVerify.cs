@@ -174,7 +174,7 @@ public static class ShipVerify
 				text.AppendLine("  " + step.Platform + ": nothing changed since the base, nothing to build");
 				continue;
 			}
-			text.AppendLine("  " + step.Platform + ": " + (step.Ok ? "ok, player " + Mb(step.PlayerBytes) + (step.BaseBytes > 0 ? ", base " + Mb(step.BaseBytes) : "") + ", " + step.Seconds.ToString("F0") + " s" : "FAILED: " + step.Error));
+			text.AppendLine("  " + step.Platform + ": " + (step.Ok ? (job.Mode == "update" ? "ok, update " + Mb(step.BaseBytes) : "ok, player " + Mb(step.PlayerBytes) + (step.BaseBytes > 0 ? ", base " + Mb(step.BaseBytes) : "")) + ", " + step.Seconds.ToString("F0") + " s" : "FAILED: " + step.Error));
 		}
 		if (job.Mode == "update" && job.UploadOk)
 		{

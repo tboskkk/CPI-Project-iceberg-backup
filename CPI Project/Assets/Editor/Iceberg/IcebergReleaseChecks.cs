@@ -431,6 +431,11 @@ public static class IcebergReleaseChecks
 			job.Results.Add(new ShipJob.StepResult { Platform = "Android", Ok = false, Error = "module missing" });
 			job.Failed = true;
 			string summary = ShipVerify.Summary(job);
+			ShipJob update = ShipJob.CreateUpdate("1.17.2.1", new[] { "StandaloneLinux64" }, "/out", "r1");
+			update.Results.Add(new ShipJob.StepResult { Platform = "StandaloneLinux64", Ok = true, BaseBytes = 12L * 1048576, Seconds = 33 });
+			update.UploadOk = true;
+			string updateSummary = ShipVerify.Summary(update);
+			Check(updateSummary.Contains("update 12 MB") && !updateSummary.Contains("player") && updateSummary.Contains("go live"), "SummaryUpdateShowsUpdateSize: " + updateSummary.Replace('\n', '|'));
 			Check(summary.Contains("1971 MB") && summary.Contains("116 MB") && summary.Contains("FAILED") && summary.Contains("module missing") && summary.Contains("1.17.2.1"), "SummaryListsSizesAndFailures: " + summary.Replace('\n', '|'));
 
 			// The upload runs once after the last platform, only for an online ship that asked for it and didn't fail.
