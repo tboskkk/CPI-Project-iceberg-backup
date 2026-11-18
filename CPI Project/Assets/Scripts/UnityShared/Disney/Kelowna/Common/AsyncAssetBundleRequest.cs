@@ -24,6 +24,8 @@ namespace Disney.Kelowna.Common
 
 	public sealed class AddressableDependencyRequest<TAsset> : AssetRequest<TAsset> where TAsset : class
 	{
+		private readonly AsyncOperationHandle handle;
+
 		public override TAsset Asset
 		{
 			get
@@ -32,9 +34,23 @@ namespace Disney.Kelowna.Common
 			}
 		}
 
+		public override float? DownloadProgress
+		{
+			get
+			{
+				if (!handle.IsValid() || handle.IsDone)
+				{
+					return null;
+				}
+				DownloadStatus status = handle.GetDownloadStatus();
+				return status.TotalBytes > 0 ? (float?)status.Percent : null;
+			}
+		}
+
 		public AddressableDependencyRequest(string key, AsyncOperationHandle handle)
 			: base(key, new AddressableOperationReturn(handle))
 		{
+			this.handle = handle;
 		}
 	}
 

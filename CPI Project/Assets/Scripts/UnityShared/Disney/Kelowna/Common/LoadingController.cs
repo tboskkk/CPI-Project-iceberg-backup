@@ -102,7 +102,7 @@ namespace Disney.Kelowna.Common
 			{
 				if (activeDownloads.Count == 0)
 				{
-					return null;
+					return contentDownloadProgress;
 				}
 				float num = 0f;
 				float num2 = 0f;
@@ -132,6 +132,27 @@ namespace Disney.Kelowna.Common
 			set
 			{
 				hudIndicatorEnabled.Value = value;
+			}
+		}
+
+		// Progress of a content (Addressables) download that isn't a UnityWebRequest of ours, shown by the same download UI.
+		private float? contentDownloadProgress;
+
+		public void SetContentDownloadProgress(float? progress)
+		{
+			bool wasDownloading = contentDownloadProgress.HasValue;
+			contentDownloadProgress = progress;
+			if (activeDownloads.Count > 0)
+			{
+				return;
+			}
+			if (progress.HasValue && !wasDownloading && this.OnDownloadingStarted != null)
+			{
+				this.OnDownloadingStarted();
+			}
+			else if (!progress.HasValue && wasDownloading && this.OnDownloadingComplete != null)
+			{
+				this.OnDownloadingComplete();
 			}
 		}
 

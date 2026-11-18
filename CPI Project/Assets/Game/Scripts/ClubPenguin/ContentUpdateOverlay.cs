@@ -38,13 +38,13 @@ namespace ClubPenguin
 			return overlay;
 		}
 
-		private static Font DefaultFont()
+		internal static Font DefaultFont()
 		{
 			Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 			return font != null ? font : Font.CreateDynamicFontFromOSFont("Arial", 24);
 		}
 
-		private static RectTransform NewRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
+		internal static RectTransform NewRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
 		{
 			GameObject go = new GameObject(name, typeof(RectTransform));
 			RectTransform rect = (RectTransform)go.transform;
@@ -56,7 +56,7 @@ namespace ClubPenguin
 			return rect;
 		}
 
-		private static Text NewText(string name, Transform parent, string text, int size, Vector2 anchorMin, Vector2 anchorMax)
+		internal static Text NewText(string name, Transform parent, string text, int size, Vector2 anchorMin, Vector2 anchorMax)
 		{
 			RectTransform rect = NewRect(name, parent, anchorMin, anchorMax, Vector2.zero, Vector2.zero);
 			Text label = rect.gameObject.AddComponent<Text>();
@@ -85,7 +85,7 @@ namespace ClubPenguin
 			buttons.SetActive(false);
 		}
 
-		private static void NewButton(Transform parent, string text, Vector2 anchorMin, Vector2 anchorMax, Action onClick)
+		internal static void NewButton(Transform parent, string text, Vector2 anchorMin, Vector2 anchorMax, Action onClick)
 		{
 			RectTransform rect = NewRect(text + "Button", parent, anchorMin, anchorMax, Vector2.zero, Vector2.zero);
 			Image image = rect.gameObject.AddComponent<Image>();

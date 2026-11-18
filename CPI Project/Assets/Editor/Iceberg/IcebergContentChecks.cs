@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using ClubPenguin;
 using Disney.Kelowna.Common;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
@@ -46,6 +47,7 @@ public static class IcebergContentChecks
 			RequiredPacks();
 			UpdateFlow();
 			BootCarriesLaunchStep();
+			FailingOperation();
 		}
 		catch (Exception e)
 		{
@@ -382,5 +384,20 @@ public static class IcebergContentChecks
 		string guid = AssetDatabase.AssetPathToGUID("Assets/Game/Scripts/ClubPenguin/InitContentPacksAction.cs");
 		string boot = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Core/Scenes/Boot.unity"));
 		Check(!string.IsNullOrEmpty(guid) && boot.Contains(guid), "Boot.unity carries InitContentPacksAction");
+	}
+
+	// A scene whose content can't be downloaded fails fast and the transition falls back; it never waits on it.
+	private static void FailingOperation()
+	{
+		ContentSceneOperation failing = ContentSceneOperation.Failing("x");
+		Check(failing.IsDone && failing.Failed && failing.Error == "x" && failing.Progress == 0f && !failing.IsDownloading, "a failed scene operation is done, failed, not downloading, at 0 progress");
+		failing.AllowSceneActivation = true;
+		Check(failing.IsDone && failing.Failed, "allowing activation on a failed operation changes nothing");
+
+		string transition = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
+		Check(transition.Contains("Operation.Failed"), "SceneTransitionService reads Failed on its queued scene operations");
+		Check(transition.Contains("ContentProgress") && transition.Contains("IsDownloadingContent"), "SceneTransitionService exposes the content download progress");
+		Check(transition.Contains("ContentNoticePopup.Show(ContentNoticePopup.DownloadFailedText)"), "SceneTransitionService shows the could-not-download popup");
+		Check(ContentNoticePopup.DownloadFailedText == "Couldn't download content", "the popup says Couldn't download content");
 	}
 }

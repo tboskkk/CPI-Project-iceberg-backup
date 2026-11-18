@@ -99,10 +99,33 @@ namespace ClubPenguin
 
 		private bool isHardCancelRequested;
 
+		private bool isLoadingScene;
+
+		private float contentProgress;
+
+		private bool isDownloadingContent;
+
 		public bool IsTransitioning
 		{
 			get;
 			private set;
+		}
+
+		// 0..1 while the scene being loaded is downloading content from the CDN; read by the loading screen.
+		public float ContentProgress
+		{
+			get
+			{
+				return contentProgress;
+			}
+		}
+
+		public bool IsDownloadingContent
+		{
+			get
+			{
+				return isDownloadingContent;
+			}
 		}
 
 		public string CurrentScene
@@ -249,6 +272,7 @@ namespace ClubPenguin
 
 		private IEnumerator loadScene(string scene, string transitionScene, Dictionary<string, object> sceneArgs, bool allowActivation)
 		{
+			isLoadingScene = true;
 			stopCurrentRoomTimer();
 			startJoinRoomBI(scene);
 			yield return splashScreenController.LoadSplashScreen(scene, sceneArgs);
@@ -261,6 +285,7 @@ namespace ClubPenguin
 			{
 				yield return loadTargetScene(scene, allowActivation);
 			}
+			isLoadingScene = false;
 			if (isCancelRequested)
 			{
 				IsTransitioning = false;
@@ -524,8 +549,10 @@ namespace ClubPenguin
 			{
 				while (!mainSceneAssetRequest.Finished)
 				{
+					setContentProgress(mainSceneAssetRequest.DownloadProgress);
 					yield return null;
 				}
+				setContentProgress(null);
 			}
 			loadAvailableScene(sceneName, allowActivation, mainSceneLoadingMode);
 			while (assetRequests.Count > 0 || loadableScenes.Count > 0)
@@ -557,11 +584,47 @@ namespace ClubPenguin
 			}
 			while (asyncLoadingScenes.Count > 0)
 			{
-				yield return asyncLoadingScenes.First.Value.Operation;
-				Crittercism.LeaveBreadcrumb(string.Format("Finished loading scene '{0}'", asyncLoadingScenes.First.Value.Name));
+				AsyncSceneLoadRequest loadRequest = asyncLoadingScenes.First.Value;
+				while (!loadRequest.Operation.IsDone)
+				{
+					setContentProgress(loadRequest.Operation.IsDownloading ? (float?)loadRequest.Operation.Progress : null);
+					yield return null;
+				}
+				setContentProgress(null);
+				if (loadRequest.Operation.Failed)
+				{
+					onSceneContentFailed(loadRequest.Name, loadRequest.Operation.Error);
+				}
+				Crittercism.LeaveBreadcrumb(string.Format("Finished loading scene '{0}'", loadRequest.Name));
 				asyncLoadingScenes.RemoveFirst();
 			}
 			overrideSceneActivation = false;
+		}
+
+		private void setContentProgress(float? progress)
+		{
+			isDownloadingContent = progress.HasValue;
+			contentProgress = progress.HasValue ? progress.Value : 0f;
+			if (Service.IsSet<LoadingController>())
+			{
+				Service.Get<LoadingController>().SetContentDownloadProgress(progress);
+			}
+		}
+
+		// A scene's content couldn't be downloaded (server down, base never uploaded): say so, and when this is a room
+		// transition go back to where the player was. Never wait on it.
+		private void onSceneContentFailed(string sceneName, string error)
+		{
+			Log.LogErrorFormatted(this, "Could not load scene {0}: {1}", sceneName, error);
+			ContentNoticePopup.Show(ContentNoticePopup.DownloadFailedText);
+			if (isLoadingScene)
+			{
+				if (Service.IsSet<ZoneTransitionService>())
+				{
+					Service.Get<ZoneTransitionService>().CancelTransition();
+				}
+				CancelTransition(null);
+			}
 		}
 
 		private void loadAvailableScene(string sceneName, bool allowActivation, LoadSceneMode loadingMode)
