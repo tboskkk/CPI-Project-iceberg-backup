@@ -84,42 +84,6 @@ EditorBuildSettings:
     path: Assets/ClassicMiniGames/Harness/Scenes/ClassicMiniGames.unity
     guid: 3ca887a6263c436499f10f37b861ed00
   - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/SmoothieSmash/mg_ss_LoadScene.unity
-    guid: f34552b5728abe4408979aa3812ed9f8
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/SmoothieSmash/mg_ss_GameScene.unity
-    guid: cdc6e88016f493b46b832933026e7c73
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/PuffleRoundup/Scenes/mg_pr_LoadScene.unity
-    guid: 9f9dfd2e9179abb4588e482cb338f5d1
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/PuffleRoundup/Scenes/mg_pr_GameScene.unity
-    guid: c61e63346874f0c429fc4ef64ec403cb
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/Pizzatron/mg_pt_LoadScene.unity
-    guid: 0cbc64aab08c1a94db530a059337d2a2
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/Pizzatron/mg_pt_GameScene.unity
-    guid: 269b43c6a23d7d243b4bcbaf877fc851
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/JetpackReboot/mg_jr_LoadScene.unity
-    guid: 282f25f63db92664db39a1c9098ee353
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/JetpackReboot/mg_jr_GameScene.unity
-    guid: 5e93f23d8c9c94045a9160108ee05963
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/IceFishing/mg_if_LoadScene.unity
-    guid: 1e6cc48c6b6fe0d448caed33c9d834f5
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/IceFishing/mg_if_GameScene.unity
-    guid: a848dad202d4bce489db215429f63890
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/BeanCounter/mg_bc_LoadScene.unity
-    guid: 91bd71881d84d6e42a2fcd897333aef6
-  - enabled: 1
-    path: Assets/ClassicMiniGames/Minigames/BeanCounter/mg_bc_GameScene.unity
-    guid: 17b4247b9604c354fb2b4bb0c1e132c2
-  - enabled: 1
     path: Assets/Game/World/Scenes/Events/Halloween/AdditiveScenes/Town_Halloween2018_Decorations.unity
     guid: 9b88c7fa7198173428681afc5d1e8623
   - enabled: 1

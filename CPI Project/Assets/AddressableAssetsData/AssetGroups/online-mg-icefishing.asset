@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-mg-icefishing
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-mg-icefishing
+  m_GUID: 2f0a2fcff8a1fc61288273d44783d6ff
+  m_SerializeEntries:
+  - m_GUID: 1e6cc48c6b6fe0d448caed33c9d834f5
+    m_Address: assets/classicminigames/minigames/icefishing/mg_if_loadscene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-icefishing
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a848dad202d4bce489db215429f63890
+    m_Address: assets/classicminigames/minigames/icefishing/mg_if_gamescene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-icefishing
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b5b8b7a4c7f7f972b995bd2bb361b696, type: 2}
+    - {fileID: 11400000, guid: 320740be05a190f7db260c95e3f46cdf, type: 2}
+    m_SchemaDisplayOrder:
+    - online-mg-icefishing_BundledAssetGroupSchema
+    - online-mg-icefishing_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -46,6 +46,7 @@ public static class IcebergContentChecks
 			MoveFolder();
 			ScenesOnlyMove();
 			LoadFeedback();
+			MinigameScenesOnline();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -367,6 +368,54 @@ public static class IcebergContentChecks
 			string text = File.Exists(path) ? File.ReadAllText(path) : "";
 			Check(text.Length > 0 && !oldCall.IsMatch(text) && text.Contains("ContentSceneLoader.LoadWithFeedback("), "minigame start uses LoadWithFeedback: " + relative);
 		}
+	}
+
+	// The six classic minigames are on demand: both scenes of each are addressable in online-mg-<game>, out of Build Settings, and
+	// each scene name resolves to exactly one key (a clash would make the loader refuse it). Their Resources folder stays embedded:
+	// the games read it with plain Resources.Load/LoadAll and computed paths.
+	private static void MinigameScenesOnline()
+	{
+		string[][] games =
+		{
+			new[] { "mg-beancounter", "mg_bc_LoadScene", "mg_bc_GameScene" },
+			new[] { "mg-icefishing", "mg_if_LoadScene", "mg_if_GameScene" },
+			new[] { "mg-jetpackreboot", "mg_jr_LoadScene", "mg_jr_GameScene" },
+			new[] { "mg-pizzatron", "mg_pt_LoadScene", "mg_pt_GameScene" },
+			new[] { "mg-puffleroundup", "mg_pr_LoadScene", "mg_pr_GameScene" },
+			new[] { "mg-smoothiesmash", "mg_ss_LoadScene", "mg_ss_GameScene" }
+		};
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		List<string> keys = new List<string>();
+		foreach (AddressableAssetGroup group in s.groups)
+		{
+			if (group != null) keys.AddRange(group.entries.Select(e => e.address));
+		}
+		foreach (string[] game in games)
+		{
+			AddressableAssetGroup group = s.FindGroup("online-" + game[0]);
+			Check(group != null, "minigame group exists: online-" + game[0]);
+			for (int i = 1; i < game.Length; i++)
+			{
+				string address = ContentSceneLoader.PickAddress(game[i], keys);
+				string guid = address == null ? null : AssetDatabase.AssetPathToGUID(address.EndsWith(".unity") ? FindScenePath(game[i]) : "");
+				AddressableAssetEntry entry = string.IsNullOrEmpty(guid) ? null : s.FindAssetEntry(guid);
+				Check(address != null && entry != null && group != null && entry.parentGroup == group && entry.labels.Contains("pack:" + game[0]), "scene resolves to one key in its own pack: " + game[i]);
+				Check(!EditorBuildSettings.scenes.Any(sc => Path.GetFileNameWithoutExtension(sc.path) == game[i]), "scene is out of Build Settings: " + game[i]);
+			}
+		}
+		Check(EditorBuildSettings.scenes.Any(sc => Path.GetFileNameWithoutExtension(sc.path) == "ClassicMiniGames"), "the ClassicMiniGames hub scene stays in Build Settings");
+		Check(AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources") && !AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/AssetBundles"), "the minigame Resources folder stays where plain Resources.Load finds it");
+	}
+
+	private static string FindScenePath(string sceneName)
+	{
+		string[] guids = AssetDatabase.FindAssets(sceneName + " t:Scene");
+		foreach (string guid in guids)
+		{
+			string path = AssetDatabase.GUIDToAssetPath(guid);
+			if (Path.GetFileNameWithoutExtension(path) == sceneName) return path;
+		}
+		return "";
 	}
 
 	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two

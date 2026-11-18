@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-mg-jetpackreboot
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-mg-jetpackreboot
+  m_GUID: b64139217c844f0d499e22de5986e058
+  m_SerializeEntries:
+  - m_GUID: 282f25f63db92664db39a1c9098ee353
+    m_Address: assets/classicminigames/minigames/jetpackreboot/mg_jr_loadscene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-jetpackreboot
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e93f23d8c9c94045a9160108ee05963
+    m_Address: assets/classicminigames/minigames/jetpackreboot/mg_jr_gamescene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-jetpackreboot
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: df40684a48b951d509c632f28c5d3cc4, type: 2}
+    - {fileID: 11400000, guid: dce16e34e20a900b1862120cb8f53a9b, type: 2}
+    m_SchemaDisplayOrder:
+    - online-mg-jetpackreboot_BundledAssetGroupSchema
+    - online-mg-jetpackreboot_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

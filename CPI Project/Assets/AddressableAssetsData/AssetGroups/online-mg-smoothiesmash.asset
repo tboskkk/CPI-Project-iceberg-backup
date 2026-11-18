@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-mg-smoothiesmash
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-mg-smoothiesmash
+  m_GUID: 2cd356088f47d9d05a4d1349e23d03be
+  m_SerializeEntries:
+  - m_GUID: cdc6e88016f493b46b832933026e7c73
+    m_Address: assets/classicminigames/minigames/smoothiesmash/mg_ss_gamescene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-smoothiesmash
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f34552b5728abe4408979aa3812ed9f8
+    m_Address: assets/classicminigames/minigames/smoothiesmash/mg_ss_loadscene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-smoothiesmash
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 15a182910e80a134aab733c97de868e9, type: 2}
+    - {fileID: 11400000, guid: b367a8bfca28d146f85cf5e147c3ac2c, type: 2}
+    m_SchemaDisplayOrder:
+    - online-mg-smoothiesmash_BundledAssetGroupSchema
+    - online-mg-smoothiesmash_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
