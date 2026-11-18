@@ -25,9 +25,27 @@ namespace Disney.Kelowna.Common
 
 		private static readonly Regex releaseIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$");
 
+		// Online client versions have exactly four numbers (the server's base versions): 1.17.2.1.
+		private static readonly Regex baseVersionPattern = new Regex("^(0|[1-9][0-9]{0,5})(\\.(0|[1-9][0-9]{0,5})){3}$");
+
 		private static string cdnRoot;
 
+		private static string baseRoot;
+
+		private static string baseId;
+
+		// The live content release the directory row names, if any.
 		public static string ReleaseId { get; private set; }
+
+		// What the placeholder host is rewritten to: the live release, else (Online builds only) the base content
+		// client-<version>, else nothing.
+		public static string ContentId
+		{
+			get
+			{
+				return ReleaseId ?? baseId;
+			}
+		}
 
 		public static void SetRelease(string cdnRoot, string releaseId)
 		{
@@ -38,6 +56,44 @@ namespace Disney.Kelowna.Common
 				RemoteCatalogRedirect.cdnRoot = cdnRoot.TrimEnd('/');
 				ReleaseId = releaseId;
 			}
+		}
+
+		// An Online build always has its base content to fall back on. cdnRoot is "<origin>/cdn.disney.io"; an Offline
+		// build, a bad root or a version that isn't an Online one (four numbers) gets no base.
+		public static void UseBase(string cdnRoot, string clientVersion, bool online)
+		{
+			baseRoot = null;
+			baseId = null;
+			if (online && !string.IsNullOrEmpty(cdnRoot) && clientVersion != null && baseVersionPattern.IsMatch(clientVersion))
+			{
+				baseRoot = cdnRoot.TrimEnd('/');
+				baseId = "client-" + clientVersion;
+			}
+		}
+
+		// The CDN root when the directory URL isn't known: the iceberg origin the client already talks to. Null if the
+		// configuration has none.
+		public static string FallbackCdnRoot()
+		{
+			try
+			{
+				return ContentHelper.GetCdnUrl().TrimEnd('/') + "/cdn.disney.io";
+			}
+			catch (Exception e)
+			{
+				Debug.LogWarning("No CDN URL for the base content: " + e.Message);
+				return null;
+			}
+		}
+
+		// <cdnRoot>/<content id>/<file> for a file next to the catalog (iceberg.json), or null when there is no content id.
+		public static string ContentUrl(string file)
+		{
+			if (ContentId == null || string.IsNullOrEmpty(file) || file.Contains("..") || file.Contains("/"))
+			{
+				return null;
+			}
+			return (ReleaseId != null ? cdnRoot : baseRoot) + "/" + ContentId + "/" + file;
 		}
 
 		// Removes the remote catalogs Addressables cached from earlier releases (catalog_*.bin, .json, .hash), unless a
@@ -81,11 +137,11 @@ namespace Disney.Kelowna.Common
 
 		public static string Transform(string internalId)
 		{
-			if (ReleaseId == null || internalId == null || !internalId.StartsWith(PlaceholderHost + "/", StringComparison.Ordinal))
+			if (ContentId == null || internalId == null || !internalId.StartsWith(PlaceholderHost + "/", StringComparison.Ordinal))
 			{
 				return internalId;
 			}
-			return cdnRoot + "/" + ReleaseId + internalId.Substring(PlaceholderHost.Length);
+			return (ReleaseId != null ? cdnRoot : baseRoot) + "/" + ContentId + internalId.Substring(PlaceholderHost.Length);
 		}
 
 		// The CDN root is the manifest's cdnRoot, which is the directory URL minus

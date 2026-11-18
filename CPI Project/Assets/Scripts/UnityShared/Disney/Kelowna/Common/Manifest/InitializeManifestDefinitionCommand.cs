@@ -93,6 +93,10 @@ namespace Disney.Kelowna.Common.Manifest
 
         public IEnumerator loadContentManifest()
         {
+            // An Online build reaches its base content even when the directory can't be read (the 10 s timeout, a missing
+            // row, the CDN switch off): the base id is in place before anything is downloaded, and a release the row names replaces it below.
+            RemoteCatalogRedirect.UseBase(RemoteCatalogRedirect.FallbackCdnRoot(), ClientInfo.ParseClientVersion(ClientInfo.Instance.ClientVersion).ToString(), ClientInfo.IsOnlineBuild);
+            RemoteCatalogRedirect.Install();
             Stopwatch timer = new Stopwatch();
             timer.Start();
             yield return manifestDirectory_download();

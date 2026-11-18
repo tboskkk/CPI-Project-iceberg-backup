@@ -26,6 +26,7 @@ public static class RemoteCatalogChecks
         try
         {
             Redirect();
+            BaseFallback();
             BuildConfiguration();
             ClientInfoStamp();
             ManifestCompletesOnce();
@@ -87,6 +88,60 @@ public static class RemoteCatalogChecks
         complete.Invoke(command, new object[] { new ContentManifest(), false });
         complete.Invoke(command, new object[] { new ContentManifest(), false });
         Check(calls == 1, "a second completion (late release load after the timeout) doesn't call the game again (calls=" + calls + ")");
+    }
+
+    // An Online build always reaches its base content: with no live release the placeholder host is rewritten to the base id
+    // (client-<version>). An Offline build with no release is left exactly as before.
+    private static void BaseFallback()
+    {
+        const string root = "https://h.example/cdn.disney.io";
+        const string version = "1.17.2.1";
+        string bundle = "https://cdn.invalid/StandaloneLinux64/a.bundle";
+        RemoteCatalogRedirect.UseBase(null, null, false);
+        RemoteCatalogRedirect.SetRelease(null, null);
+
+        RemoteCatalogRedirect.UseBase(root, version, true);
+        Check(RemoteCatalogRedirect.Transform(bundle) == root + "/client-1.17.2.1/StandaloneLinux64/a.bundle", "Online build, no release: the placeholder goes to the base id");
+        Check(RemoteCatalogRedirect.ReleaseId == null && RemoteCatalogRedirect.ContentId == "client-1.17.2.1", "the base id is the content id, not a release");
+        Check(RemoteCatalogRedirect.ContentUrl("iceberg.json") == root + "/client-1.17.2.1/iceberg.json", "iceberg.json comes from the base id");
+        Check(RemoteCatalogRedirect.ContentUrl("") == null && RemoteCatalogRedirect.ContentUrl(null) == null && RemoteCatalogRedirect.ContentUrl("../x") == null, "a bad file name has no URL");
+
+        RemoteCatalogRedirect.SetRelease("https://other.example/cdn.disney.io", "r1");
+        Check(RemoteCatalogRedirect.Transform(bundle) == "https://other.example/cdn.disney.io/r1/StandaloneLinux64/a.bundle" && RemoteCatalogRedirect.ContentId == "r1" && RemoteCatalogRedirect.ReleaseId == "r1", "a live release wins over the base");
+        foreach (string none in new[] { "embedded", null, "" })
+        {
+            RemoteCatalogRedirect.SetRelease(root, none);
+            Check(RemoteCatalogRedirect.ReleaseId == null && RemoteCatalogRedirect.Transform(bundle) == root + "/client-1.17.2.1/StandaloneLinux64/a.bundle", "a withdrawn release (" + (none ?? "null") + ") falls back to the base");
+        }
+
+        string dir = Path.Combine(Path.GetTempPath(), "catalog-cache-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            File.WriteAllText(Path.Combine(dir, "catalog_r1.bin"), "x");
+            File.WriteAllText(Path.Combine(dir, "catalog_r1.hash"), "x");
+            RemoteCatalogRedirect.ClearCachedCatalogs(dir);
+            Check(!File.Exists(Path.Combine(dir, "catalog_r1.bin")) && !File.Exists(Path.Combine(dir, "catalog_r1.hash")), "an Online build with only a base still drops cached release catalogs");
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
+
+        RemoteCatalogRedirect.UseBase(root, version, false);
+        Check(RemoteCatalogRedirect.Transform(bundle) == bundle && RemoteCatalogRedirect.ContentId == null && RemoteCatalogRedirect.ContentUrl("iceberg.json") == null, "Offline build, no release: nothing is rewritten and there is no content id");
+        RemoteCatalogRedirect.SetRelease(root, "r1");
+        Check(RemoteCatalogRedirect.Transform(bundle) == root + "/r1/StandaloneLinux64/a.bundle", "Offline build with a release still takes it");
+        RemoteCatalogRedirect.SetRelease(null, null);
+
+        foreach (string bad in new[] { "1.17", "1.17.2", "01.17.2.1", "1.17.2.1.5", "../x.1.1", "1.17.2.x", "", null })
+        {
+            RemoteCatalogRedirect.UseBase(root, bad, true);
+            Check(RemoteCatalogRedirect.ContentId == null && RemoteCatalogRedirect.Transform(bundle) == bundle, "version " + (bad == null ? "null" : "\"" + bad + "\"") + " is not an Online version: no base");
+        }
+        RemoteCatalogRedirect.UseBase(null, version, true);
+        Check(RemoteCatalogRedirect.ContentId == null, "no CDN root: no base");
+        RemoteCatalogRedirect.UseBase(null, null, false);
     }
 
     private static void Redirect()
