@@ -45,6 +45,7 @@ public static class IcebergContentChecks
 			ManifestUniqueKeys();
 			OverlayInput();
 			OverlayDirectInput();
+			BakedServerMapping();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -171,6 +172,31 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void BakedServerMapping()
+	{
+		BakedServerValues a = BakedServer.Map("https://iceberg.luneorpg.com/");
+		Check(a != null && a.CPAPIServicehost == "https://iceberg.luneorpg.com" && a.GuestControllerHostUrl == a.CPAPIServicehost && a.GuestControllerCDNUrl == a.CPAPIServicehost && a.MixAPIHostUrl == a.CPAPIServicehost && a.CDN == a.CPAPIServicehost, "an https URL maps every web value to the URL without its trailing slash");
+		Check(a != null && a.GameServerHost == "iceberg.luneorpg.com", "the game server host is the URL's host name");
+		BakedServerValues b = BakedServer.Map("http://172.16.1.202:3055");
+		Check(b != null && b.MixAPIHostUrl == "http://172.16.1.202:3055" && b.GameServerHost == "172.16.1.202", "an http URL with a port keeps the port on web values, not on the game server host");
+		BakedServerValues c = BakedServer.Map("https://Iceberg.Example.com:8443");
+		Check(c != null && c.GameServerHost == "iceberg.example.com" && c.CDN.EndsWith(":8443"), "an uppercase host is lowercased and an explicit port is kept");
+		foreach (string bad in new[] { null, "", "iceberg.luneorpg.com", "ftp://x.y", "https://x.y/path", "https://x.y/?a=1", "https://x.y/#f" })
+		{
+			Check(BakedServer.Map(bad) == null, "Map refuses " + (bad ?? "null"));
+		}
+		string httpOff = BakedServer.UrlError("http://x.y", false);
+		Check(httpOff != null && httpOff.Contains("https"), "http with the debug menu off is refused, naming https");
+		Check(BakedServer.UrlError("http://x.y", true) == null && BakedServer.UrlError("https://x.y", false) == null, "http with the menu on and https with it off are accepted");
+		BakedServerValues current = new BakedServerValues { MixAPIHostUrl = "https://old", GameServerHost = "localhost", CPAPIServicehost = "", GuestControllerHostUrl = "", GuestControllerCDNUrl = "", CDN = "" };
+		BakedServerValues baked = BakedServer.Map("https://new.example");
+		BakedServerValues over = BakedServer.Apply(current, baked, true);
+		Check(over.MixAPIHostUrl == "https://new.example" && over.GameServerHost == "new.example" && over.CDN == "https://new.example" && over.CPAPIServicehost == "https://new.example", "overwrite replaces stale values with the baked ones");
+		BakedServerValues fill = BakedServer.Apply(current, baked, false);
+		Check(fill.MixAPIHostUrl == "https://old" && fill.GameServerHost == "localhost" && fill.CPAPIServicehost == "https://new.example" && fill.GuestControllerHostUrl == "https://new.example" && fill.GuestControllerCDNUrl == "https://new.example" && fill.CDN == "https://new.example", "fill-empty keeps set values and fills the empty ones");
+		Check(BakedServer.Apply(current, null, true) == current, "no baked values leaves the current ones as they are");
+	}
+
 	private static void OverlayDirectInput()
 	{
 		// Retry/Continue must work even when the boot EventSystem's module has no usable actions: the overlay hit-tests the
