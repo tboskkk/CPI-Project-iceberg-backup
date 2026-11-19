@@ -42,6 +42,7 @@ public static class IcebergContentChecks
 			Profiles();
 			OnlineGroups();
 			ManifestOnlineLines();
+			ManifestUniqueKeys();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -168,6 +169,22 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void ManifestUniqueKeys()
+	{
+		// Two online packs can hold same-named assets (Holiday and Halloween both have UnlitDynamicObjectNoFOG.mat); the
+		// runtime manifest is keyed by that name and throws on the second line, so the generator keeps the first per key.
+		const string a = "asset:unlitdynamicobjectnofog?dl=bundle:sa-bundle&x=mat&b=assetbundles/generated/p/online-event-holiday&p=x";
+		const string b = "asset:unlitdynamicobjectnofog?dl=bundle:sa-bundle&x=mat&b=assetbundles/generated/p/online-event-halloween&p=y";
+		const string other = "asset:other?dl=bundle:sa-bundle&x=mat&b=assetbundles/generated/p/online-event-holiday&p=x";
+		const string bundle = "bundle:assetbundles/generated/p/online-event-holiday?d=&p=0";
+		HashSet<string> seen = new HashSet<string>();
+		List<string> kept = GenerateManifest.UniqueKeyLines(new[] { a, other, b, bundle, bundle }, seen, out int dropped);
+		Check(kept.Count == 4 && kept[0] == a && kept[1] == other && kept[2] == bundle && kept[3] == bundle, "the first line per asset key is kept in order; bundle lines pass through untouched");
+		Check(dropped == 1, "exactly the second same-key line is reported dropped");
+		Check(GenerateManifest.UniqueKeyLines(new[] { b }, seen, out int dropped2).Count == 0 && dropped2 == 1, "the key set carries across calls (a later pack's duplicate is dropped too)");
+		Check(GenerateManifest.UniqueKeyLines(new[] { "asset:x?dl=res&x=mat", "asset:x?dl=res&x=mat" }, new HashSet<string>(), out int d3).Count == 1 && d3 == 1, "an identical repeated line collapses to one");
+	}
+
 	private static void ManifestOnlineLines()
 	{
 		const string platform = "standalonelinux64";

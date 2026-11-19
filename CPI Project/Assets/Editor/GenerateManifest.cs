@@ -120,6 +120,7 @@ public class GenerateManifest
         try
         {
             HashSet<string> writtenLines = new HashSet<string>();
+            HashSet<string> writtenAssetKeys = new HashSet<string>();
             List<string> assetLines = new List<string>();
             using (StreamWriter writer = new StreamWriter(manifestFilePath))
             {
@@ -191,6 +192,7 @@ public class GenerateManifest
                     assetLines.Add(forcedMissingResource);
                 }
 
+                UniqueKeyLines(assetLines, writtenAssetKeys, out int _);
                 AddressableAssetSettings addressableSettings = AddressableAssetSettingsDefaultObject.Settings;
                 if (addressableSettings == null)
                 {
@@ -227,12 +229,17 @@ public class GenerateManifest
                         }
                         bundlePaths.Add(bundlePathForManifest);
                         groupAssetCount++;
-                        foreach (string entryLine in entryLines)
+                        List<string> uniqueLines = UniqueKeyLines(entryLines, writtenAssetKeys, out int droppedForKey);
+                        foreach (string entryLine in uniqueLines)
                         {
                             if (writtenLines.Add(entryLine))
                             {
                                 writer.WriteLine(entryLine);
                             }
+                        }
+                        if (droppedForKey > 0)
+                        {
+                            Debug.LogWarning("Manifest: " + entry.AssetPath + " has the same key as an asset in an earlier group; the first one is kept");
                         }
                     }
 
@@ -283,6 +290,30 @@ public class GenerateManifest
     }
 
     // True when the asset is an entry of an online-<area> group.
+    // The runtime manifest map is keyed by the asset key and throws on a repeat, so two groups holding same-named assets
+    // (Holiday and Halloween both ship UnlitDynamicObjectNoFOG.mat) must not both write a line. First one per key wins.
+    // Non-asset lines (bundle:...) pass through untouched. seenKeys carries across calls.
+    internal static List<string> UniqueKeyLines(IEnumerable<string> lines, ISet<string> seenKeys, out int dropped)
+    {
+        List<string> kept = new List<string>();
+        dropped = 0;
+        foreach (string line in lines)
+        {
+            if (line.StartsWith("asset:", StringComparison.Ordinal))
+            {
+                int q = line.IndexOf('?');
+                string key = q > 0 ? line.Substring(0, q) : line;
+                if (!seenKeys.Add(key))
+                {
+                    dropped++;
+                    continue;
+                }
+            }
+            kept.Add(line);
+        }
+        return kept;
+    }
+
     internal static bool IsOnlineAsset(AddressableAssetSettings settings, string guid)
     {
         AddressableAssetEntry entry = settings == null ? null : settings.FindAssetEntry(guid);
