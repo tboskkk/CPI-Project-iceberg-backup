@@ -22,10 +22,16 @@ public static class GenerateAddressables
     // contentMode is "online" or "offline": it picks the Addressables profile and is stamped into client_info.
     internal static void Build(string contentMode)
     {
+        Build(contentMode, null, false);
+    }
+
+    // An Online build also stamps the player's server URL and whether the debug menu is in it (see BakedServer).
+    internal static void Build(string contentMode, string serverUrl, bool debugMenu)
+    {
         string platform = GetPlatformName(EditorUserBuildSettings.activeBuildTarget);
         string outputDirectory = Path.Combine(Application.dataPath, "StreamingAssets", "assetbundles", "generated", platform);
         EnsureDirectoryIsEmpty(outputDirectory);
-        ModifyClientInfoAsset(platform, contentMode);
+        ModifyClientInfoAsset(platform, contentMode, serverUrl, debugMenu);
         ModifyTextFile(platform);
 
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
@@ -250,7 +256,7 @@ public static class GenerateAddressables
         }
     }
 
-    private static void ModifyClientInfoAsset(string platform, string contentMode)
+    private static void ModifyClientInfoAsset(string platform, string contentMode, string serverUrl, bool debugMenu)
     {
         const string assetPath = "Assets/Generated/Resources/Configuration/client_info.asset";
         ClientInfo clientInfo = AssetDatabase.LoadAssetAtPath<ClientInfo>(assetPath);
@@ -260,13 +266,28 @@ public static class GenerateAddressables
         }
 
         SerializedObject serializedObject = new SerializedObject(clientInfo);
-        StampClientInfo(serializedObject, platform, PlayerSettings.bundleVersion, contentMode);
+        StampClientInfo(serializedObject, platform, PlayerSettings.bundleVersion, contentMode, serverUrl, debugMenu);
     }
 
     // The committed asset's version goes stale between releases, but the CDN directory row, the catalog file name and the
     // content archive are all keyed by the project's bundle version, so a build must report that one.
     internal static void StampClientInfo(SerializedObject serializedObject, string platform, string version, string contentMode)
     {
+        StampClientInfo(serializedObject, platform, version, contentMode, null, false);
+    }
+
+    // Offline builds stamp no server and no debug-menu flag, whatever is passed.
+    internal static void StampClientInfo(SerializedObject serializedObject, string platform, string version, string contentMode, string serverUrl, bool debugMenu)
+    {
+        bool online = ClientInfo.IsOnlineMode(contentMode);
+        SerializedProperty serverUrlProperty = serializedObject.FindProperty("ServerUrl");
+        SerializedProperty debugMenuProperty = serializedObject.FindProperty("DebugMenu");
+        if (serverUrlProperty == null || debugMenuProperty == null)
+        {
+            throw new InvalidOperationException("Client info asset does not contain the ServerUrl and DebugMenu properties.");
+        }
+        serverUrlProperty.stringValue = online ? (serverUrl ?? "").Trim() : "";
+        debugMenuProperty.boolValue = online && debugMenu;
         SerializedProperty platformProperty = serializedObject.FindProperty("Platform");
         SerializedProperty clientVersionProperty = serializedObject.FindProperty("ClientVersion");
         SerializedProperty buildVersionProperty = serializedObject.FindProperty("BuildVersion");

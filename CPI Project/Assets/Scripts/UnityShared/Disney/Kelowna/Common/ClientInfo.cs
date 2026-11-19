@@ -26,6 +26,11 @@ namespace Disney.Kelowna.Common
 		// "online" for an Online build (non-core content streams from the CDN); empty or anything else is Offline.
 		public string ContentMode;
 
+		// Online builds only: the server this build talks to (see BakedServer), and whether the debug menu (Tweaker) is in it.
+		public string ServerUrl;
+
+		public bool DebugMenu;
+
 		private static ClientInfo instance;
 
 		public string BuildTargetGroupWithPhase

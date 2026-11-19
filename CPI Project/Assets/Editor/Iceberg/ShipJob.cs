@@ -268,7 +268,7 @@ public sealed class ShipJob
 		{
 			string log = ShipVerify.EditorLogPath();
 			long logOffset = ShipVerify.LogLength(log);
-			IcebergBuild.BuildPlayer(mode, platform, outDir);
+			IcebergBuild.BuildPlayer(mode, platform, outDir, null, false);
 			string player = IcebergBuild.PlayerPath(outDir, IcebergBuild.ParseTarget(platform));
 			string problem = ShipVerify.PlayerError(player) ?? ShipVerify.LogErrors(log, logOffset);
 			if (problem == null && mode == "online")

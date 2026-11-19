@@ -70,15 +70,49 @@ public static class IcebergBuild
 {
 	// The Addressables settings and the client_info stamp are put back when the build ends (player and base included: both
 	// read the stamp), so a build leaves the tree as it found it except for the regenerated manifest, which is committed on purpose.
-	public static void BuildPlayer(string mode, string platform, string outDir)
+	// An Online build needs the player's server URL (https unless the debug menu is in the build); see BakedServer.
+	public static void BuildPlayer(string mode, string platform, string outDir, string serverUrl, bool debugMenu)
 	{
+		if (ClientInfo.IsOnlineMode(mode))
+		{
+			string urlError = BakedServer.UrlError(serverUrl, debugMenu);
+			if (urlError != null)
+			{
+				throw new ArgumentException("Server URL: " + urlError);
+			}
+		}
 		using (ProjectStateGuard.Snapshot())
 		{
-			BuildPlayerUnguarded(mode, platform, outDir);
+			WithInsecureHttp(InsecureHttpFor(mode, serverUrl), () => BuildPlayerUnguarded(mode, platform, outDir, serverUrl, debugMenu));
 		}
 	}
 
-	private static void BuildPlayerUnguarded(string mode, string platform, string outDir)
+	// ProjectStateGuard puts ProjectSettings.asset back on disk but not the editor's in-memory PlayerSettings, which a later
+	// save would write out again: so the setting is restored here, even when the build throws.
+	internal static void WithInsecureHttp(bool allow, Action build)
+	{
+		InsecureHttpOption previous = PlayerSettings.insecureHttpOption;
+		try
+		{
+			if (allow)
+			{
+				PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+			}
+			build();
+		}
+		finally
+		{
+			PlayerSettings.insecureHttpOption = previous;
+		}
+	}
+
+	// Only an Online build that bakes an http server (allowed only with the debug menu) may make plain HTTP requests.
+	internal static bool InsecureHttpFor(string mode, string serverUrl)
+	{
+		return ClientInfo.IsOnlineMode(mode) && serverUrl != null && serverUrl.Trim().StartsWith("http://", StringComparison.OrdinalIgnoreCase);
+	}
+
+	private static void BuildPlayerUnguarded(string mode, string platform, string outDir, string serverUrl, bool debugMenu)
 	{
 		if (mode != "online" && mode != "offline")
 		{
@@ -97,7 +131,7 @@ public static class IcebergBuild
 		{
 			Directory.Delete(serverData, true);
 		}
-		GenerateAddressables.Build(mode);
+		GenerateAddressables.Build(mode, serverUrl, debugMenu);
 		DateTime manifestStarted = DateTime.UtcNow.AddSeconds(-1);
 		GenerateManifest.GenerateManifestFile();
 		// The generator logs and swallows its own errors: a failed run would leave the previous manifest in the player and base.
@@ -185,7 +219,8 @@ public static class IcebergBuild
 	{
 		try
 		{
-			BuildPlayer(Argument("-mode"), Argument("-platform"), Argument("-out"));
+			string[] all = Environment.GetCommandLineArgs();
+			BuildPlayer(Argument("-mode"), Argument("-platform"), Argument("-out"), all.Contains("-server-url") ? Argument("-server-url") : null, all.Contains("-debug-menu"));
 			EditorApplication.Exit(0);
 		}
 		catch (Exception e)

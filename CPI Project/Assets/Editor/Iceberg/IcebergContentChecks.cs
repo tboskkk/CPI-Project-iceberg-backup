@@ -46,6 +46,7 @@ public static class IcebergContentChecks
 			OverlayInput();
 			OverlayDirectInput();
 			BakedServerMapping();
+			BakedServerStamp();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -172,6 +173,36 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void BakedServerStamp()
+	{
+		ClientInfo info = ScriptableObject.CreateInstance<ClientInfo>();
+		try
+		{
+			GenerateAddressables.StampClientInfo(new SerializedObject(info), "standalonelinux64", "1.17.2.1", "online", "https://a.b", false);
+			Check(info.ServerUrl == "https://a.b" && info.DebugMenu == false, "an Online stamp records the server URL and the debug-menu flag");
+			GenerateAddressables.StampClientInfo(new SerializedObject(info), "standalonelinux64", "1.17.2.1", "online", "http://a.b", true);
+			Check(info.ServerUrl == "http://a.b" && info.DebugMenu, "the debug-menu flag is stamped when on");
+			GenerateAddressables.StampClientInfo(new SerializedObject(info), "standalonelinux64", "1.17.2", "offline", "https://a.b", true);
+			Check(info.ServerUrl == "" && info.DebugMenu == false, "an Offline stamp records no server and no debug-menu flag");
+		}
+		finally
+		{
+			UnityEngine.Object.DestroyImmediate(info);
+		}
+		string tmp = Path.Combine(Path.GetTempPath(), "iceberg-baked-check");
+		Check(Throws(() => IcebergBuild.BuildPlayer("online", "StandaloneLinux64", tmp, null, false)), "an Online build without a server URL is refused");
+		Check(Throws(() => IcebergBuild.BuildPlayer("online", "StandaloneLinux64", tmp, "http://a.b", false)), "an Online build with http and no debug menu is refused");
+		Check(IcebergBuild.InsecureHttpFor("online", "http://a.b") && !IcebergBuild.InsecureHttpFor("online", "https://a.b") && !IcebergBuild.InsecureHttpFor("offline", "http://a.b"), "insecure HTTP is allowed only for an Online build with an http server URL");
+		// The state guard restores files on disk only; the in-memory PlayerSettings must be put back by the build itself.
+		InsecureHttpOption before = PlayerSettings.insecureHttpOption;
+		InsecureHttpOption inside = before;
+		IcebergBuild.WithInsecureHttp(true, () => { inside = PlayerSettings.insecureHttpOption; });
+		Check(inside == InsecureHttpOption.AlwaysAllowed && PlayerSettings.insecureHttpOption == before, "insecure HTTP is allowed during the build and put back after it");
+		Check(Throws(() => IcebergBuild.WithInsecureHttp(true, () => { throw new InvalidOperationException("build failed"); })) && PlayerSettings.insecureHttpOption == before, "a failed build still puts the insecure-HTTP setting back");
+		IcebergBuild.WithInsecureHttp(false, () => { inside = PlayerSettings.insecureHttpOption; });
+		Check(inside == before, "a build that doesn't need insecure HTTP leaves the setting as it was");
+	}
+
 	private static void BakedServerMapping()
 	{
 		BakedServerValues a = BakedServer.Map("https://iceberg.luneorpg.com/");
