@@ -237,7 +237,9 @@ public class GenerateManifest
                                 writer.WriteLine(entryLine);
                             }
                         }
-                        if (droppedForKey > 0)
+                        // An identical repeated line (the generic localized key of es_LA/fr_FR variants) is normal; only a
+                        // different line under the same key is a real conflict worth a warning.
+                        if (droppedForKey > 0 && entryLines.Any(l => !uniqueLines.Contains(l) && !writtenLines.Contains(l)))
                         {
                             Debug.LogWarning("Manifest: " + entry.AssetPath + " has the same key as an asset in an earlier group; the first one is kept");
                         }
