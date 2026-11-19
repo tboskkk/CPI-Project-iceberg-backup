@@ -109,6 +109,7 @@ public static class IcebergReleaseChecks
 		job.DebugMenu = true;
 		ShipJob back = UnityEngine.JsonUtility.FromJson<ShipJob>(UnityEngine.JsonUtility.ToJson(job));
 		Check(back.ServerUrl == "http://172.16.1.202:3055" && back.DebugMenu, "ShipServerUrl: the URL and the flag survive the saved job (target-switch resume)");
+		Check(System.Text.RegularExpressions.Regex.IsMatch(job.ContentVersion ?? "", "^[0-9a-f]{40}$") && back.ContentVersion == job.ContentVersion, "ShipServerUrl: a job picks one content version for all its platforms and keeps it across the reload");
 	}
 
 	// ---- helpers ----

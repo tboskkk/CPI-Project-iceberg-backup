@@ -48,6 +48,7 @@ public static class IcebergContentChecks
 			BakedServerMapping();
 			BakedServerStamp();
 			BakedServerRuntime();
+			ShipContentVersion();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -174,6 +175,19 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	// One ship gives every platform the same content version (the server takes a base only when all platforms agree).
+	private static void ShipContentVersion()
+	{
+		const string given = "0123456789abcdef0123456789abcdef01234567";
+		Check(GenerateManifest.ContentVersionFor(given, "1795000000") == given, "a given content version is used as is");
+		string fromTime = GenerateManifest.ContentVersionFor(null, "1795000000");
+		Check(fromTime != null && System.Text.RegularExpressions.Regex.IsMatch(fromTime, "^[0-9a-f]{40}$") && fromTime == GenerateManifest.ContentVersionFor(null, "1795000000") && fromTime != GenerateManifest.ContentVersionFor(null, "1795000001"), "with none given it is the SHA-1 of the timestamp, as before");
+		Check(Throws(() => GenerateManifest.ContentVersionFor("ABC", "1")) && Throws(() => GenerateManifest.ContentVersionFor(given.ToUpperInvariant(), "1")), "a malformed content version is refused");
+		string a = GenerateManifest.ShipContentVersion("1.17.2.1", "2026-11-19T06:00:00.0000000Z");
+		Check(System.Text.RegularExpressions.Regex.IsMatch(a, "^[0-9a-f]{40}$") && a == GenerateManifest.ShipContentVersion("1.17.2.1", "2026-11-19T06:00:00.0000000Z"), "a ship's content version is 40 hex and the same for the same job");
+		Check(a != GenerateManifest.ShipContentVersion("1.17.2.1", "2026-11-19T06:00:01.0000000Z") && a != GenerateManifest.ShipContentVersion("1.17.2.2", "2026-11-19T06:00:00.0000000Z"), "different jobs or versions get different content versions");
+	}
+
 	private static void BakedServerRuntime()
 	{
 		Func<string, string, bool, bool> allowed = (mode, url, menu) =>

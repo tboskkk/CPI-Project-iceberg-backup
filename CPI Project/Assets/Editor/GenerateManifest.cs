@@ -81,6 +81,34 @@ public class GenerateManifest
     [MenuItem("Project/Generate Client Content Manifest")]
     public static void GenerateManifestFile()
     {
+        GenerateManifestFile(null);
+    }
+
+    // The given content version (one per ship, shared by all its platforms), or, when none is given, the SHA-1 of the
+    // timestamp as before. A malformed one is refused.
+    internal static string ContentVersionFor(string given, string timestamp)
+    {
+        if (given != null)
+        {
+            if (!System.Text.RegularExpressions.Regex.IsMatch(given, "^[0-9a-f]{40}$"))
+            {
+                throw new ArgumentException("content version must be 40 lowercase hex characters: " + given);
+            }
+            return given;
+        }
+        using var sha = SHA1.Create();
+        return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(timestamp))).Replace("-", "").ToLower();
+    }
+
+    // A ship picks one content version when it starts, so every platform it builds carries the same one: the server takes a
+    // base only when all its platforms agree.
+    internal static string ShipContentVersion(string version, string startedUtc)
+    {
+        return ContentVersionFor(null, version + "|" + startedUtc);
+    }
+
+    public static void GenerateManifestFile(string contentVersion)
+    {
         string EmbeddedManifest = Application.dataPath + "/Generated/Resources/Configuration/";
         string manifestFilePath = Path.Combine(EmbeddedManifest, "embedded_content_manifest.txt");
         string manifestFileJsonPath = Path.Combine(EmbeddedManifest, "embedded_content_manifest.json.json");
@@ -112,10 +140,7 @@ public class GenerateManifest
                 bundleDependencies[k] = v;
         }
 
-        string timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-        using var sha1 = SHA1.Create();
-        byte[] hashBytes = sha1.ComputeHash(Encoding.UTF8.GetBytes(timestamp));
-        string hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLower();
+        string hash = ContentVersionFor(contentVersion, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
 
         try
         {

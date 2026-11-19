@@ -71,7 +71,7 @@ public static class IcebergBuild
 	// The Addressables settings and the client_info stamp are put back when the build ends (player and base included: both
 	// read the stamp), so a build leaves the tree as it found it except for the regenerated manifest, which is committed on purpose.
 	// An Online build needs the player's server URL (https unless the debug menu is in the build); see BakedServer.
-	public static void BuildPlayer(string mode, string platform, string outDir, string serverUrl, bool debugMenu)
+	public static void BuildPlayer(string mode, string platform, string outDir, string serverUrl, bool debugMenu, string contentVersion = null)
 	{
 		if (ClientInfo.IsOnlineMode(mode))
 		{
@@ -83,7 +83,7 @@ public static class IcebergBuild
 		}
 		using (ProjectStateGuard.Snapshot())
 		{
-			WithInsecureHttp(InsecureHttpFor(mode, serverUrl), () => BuildPlayerUnguarded(mode, platform, outDir, serverUrl, debugMenu));
+			WithInsecureHttp(InsecureHttpFor(mode, serverUrl), () => BuildPlayerUnguarded(mode, platform, outDir, serverUrl, debugMenu, contentVersion));
 		}
 	}
 
@@ -112,7 +112,7 @@ public static class IcebergBuild
 		return ClientInfo.IsOnlineMode(mode) && serverUrl != null && serverUrl.Trim().StartsWith("http://", StringComparison.OrdinalIgnoreCase);
 	}
 
-	private static void BuildPlayerUnguarded(string mode, string platform, string outDir, string serverUrl, bool debugMenu)
+	private static void BuildPlayerUnguarded(string mode, string platform, string outDir, string serverUrl, bool debugMenu, string contentVersion)
 	{
 		if (mode != "online" && mode != "offline")
 		{
@@ -133,7 +133,7 @@ public static class IcebergBuild
 		}
 		GenerateAddressables.Build(mode, serverUrl, debugMenu);
 		DateTime manifestStarted = DateTime.UtcNow.AddSeconds(-1);
-		GenerateManifest.GenerateManifestFile();
+		GenerateManifest.GenerateManifestFile(contentVersion);
 		// The generator logs and swallows its own errors: a failed run would leave the previous manifest in the player and base.
 		if (!ManifestWasWritten(Path.Combine(Application.dataPath, "Game", "Resources", "Configuration", "ContentVersion.txt"), manifestStarted))
 		{
@@ -220,7 +220,7 @@ public static class IcebergBuild
 		try
 		{
 			string[] all = Environment.GetCommandLineArgs();
-			BuildPlayer(Argument("-mode"), Argument("-platform"), Argument("-out"), all.Contains("-server-url") ? Argument("-server-url") : null, all.Contains("-debug-menu"));
+			BuildPlayer(Argument("-mode"), Argument("-platform"), Argument("-out"), all.Contains("-server-url") ? Argument("-server-url") : null, all.Contains("-debug-menu"), all.Contains("-content-version") ? Argument("-content-version") : null);
 			EditorApplication.Exit(0);
 		}
 		catch (Exception e)
