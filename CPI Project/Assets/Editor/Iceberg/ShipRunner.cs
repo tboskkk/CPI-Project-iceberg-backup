@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Disney.Kelowna.Common;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,6 +16,9 @@ public sealed class ShipArgs
 	public string[] Platforms;
 	public string OutDir;
 	public bool Upload;
+	// Online only: the server the player talks to, baked into the build, and whether the debug menu is in it.
+	public string ServerUrl;
+	public bool DebugMenu;
 	// Paths (substrings of a git status line) that may stay uncommitted. Empty for a real release.
 	public List<string> AllowDirty = new List<string>();
 
@@ -33,6 +37,8 @@ public sealed class ShipArgs
 			case "-platforms": platforms = next; break;
 			case "-out": parsed.OutDir = next; break;
 			case "-upload": parsed.Upload = true; break;
+			case "-server-url": parsed.ServerUrl = next; break;
+			case "-debug-menu": parsed.DebugMenu = true; break;
 			case "-allow-dirty":
 				if (next != null) parsed.AllowDirty.Add(next);
 				break;
@@ -86,6 +92,14 @@ public static class ShipRunner
 		{
 			refusals.Add(versionError);
 		}
+		if (ClientInfo.IsOnlineMode(args.Mode))
+		{
+			string urlError = BakedServer.UrlError(args.ServerUrl, args.DebugMenu);
+			if (urlError != null)
+			{
+				refusals.Add("Server URL: " + urlError);
+			}
+		}
 		string outputError = OutputFolderError(args.OutDir);
 		if (outputError != null)
 		{
@@ -126,6 +140,6 @@ public static class ShipRunner
 		{
 			throw new InvalidOperationException(string.Join("\n", refusals));
 		}
-		return ShipJob.Start(args.Mode, args.Platforms, args.OutDir, args.Upload, headless);
+		return ShipJob.Start(args.Mode, args.Platforms, args.OutDir, args.Upload, headless, args.ServerUrl, args.DebugMenu);
 	}
 }

@@ -10,6 +10,10 @@ public sealed class ShipClientBuildWindow : EditorWindow
 {
 	private bool online = true;
 	private bool upload;
+	// Not remembered: every ship decides again whether the debug menu goes in.
+	private bool debugMenu;
+	// The player's server (baked into Online builds); remembered on this machine.
+	private const string PlayerServerUrlKey = "Iceberg.PlayerServerUrl";
 	private string outDir;
 	private string[] installed;
 	private bool[] selected;
@@ -48,6 +52,12 @@ public sealed class ShipClientBuildWindow : EditorWindow
 				selected[i] = EditorGUILayout.ToggleLeft(installed[i], selected[i]);
 			}
 			outDir = EditorGUILayout.TextField("Output folder", outDir);
+			if (online)
+			{
+				string url = EditorGUILayout.TextField("Server URL", EditorPrefs.GetString(PlayerServerUrlKey, ""));
+				EditorPrefs.SetString(PlayerServerUrlKey, url.Trim());
+				debugMenu = EditorGUILayout.ToggleLeft("Include debug menu (allows an http:// server; never for a public release)", debugMenu);
+			}
 			using (new EditorGUI.DisabledScope(!online || string.IsNullOrEmpty(IcebergSettings.Token) || string.IsNullOrEmpty(IcebergSettings.ServerUrl)))
 			{
 				upload = EditorGUILayout.ToggleLeft("Upload base content" + (online && string.IsNullOrEmpty(IcebergSettings.Token) ? " (set the server URL and token in Iceberg > Server Settings first)" : ""), upload && online);
@@ -77,7 +87,7 @@ public sealed class ShipClientBuildWindow : EditorWindow
 			refusals = new[] { "Pick at least one platform." };
 			return;
 		}
-		ShipArgs args = new ShipArgs { Mode = mode, Platforms = platforms, OutDir = outDir, Upload = upload && online };
+		ShipArgs args = new ShipArgs { Mode = mode, Platforms = platforms, OutDir = outDir, Upload = upload && online, ServerUrl = online ? EditorPrefs.GetString(PlayerServerUrlKey, "") : null, DebugMenu = online && debugMenu };
 		AssetDatabase.SaveAssets();
 		refusals = ShipRunner.Refusals(args, ShipRunner.RepoRoot(), PlayerSettings.bundleVersion).ToArray();
 		if (refusals.Length > 0)

@@ -52,6 +52,7 @@ public static class IcebergReleaseChecks
 			new KeyValuePair<string, Action>("ShipRunnerChecks", ShipRunnerChecks),
 			new KeyValuePair<string, Action>("UpdateChecks", UpdateChecks),
 			new KeyValuePair<string, Action>("ReviewFixChecks", ReviewFixChecks),
+			new KeyValuePair<string, Action>("ShipServerUrl", ShipServerUrl),
 		};
 		try
 		{
@@ -72,6 +73,42 @@ public static class IcebergReleaseChecks
 		Debug.Log("CHECKS DONE failures=" + failures);
 		report.AppendLine("CHECKS DONE failures=" + failures);
 		return report.ToString();
+	}
+
+	// Online ships bake the player's server URL (see BakedServer); the inputs must parse, be refused when bad, and survive
+	// the job being saved and reloaded across a build-target switch.
+	private static void ShipServerUrl()
+	{
+		ShipArgs with = ShipArgs.Parse(new[] { "-mode", "online", "-out", "/o", "-server-url", "https://a.b", "-debug-menu" });
+		Check(with.ServerUrl == "https://a.b" && with.DebugMenu, "ShipServerUrl: -server-url and -debug-menu are parsed");
+		ShipArgs without = ShipArgs.Parse(new[] { "-mode", "online", "-out", "/o" });
+		Check(without.ServerUrl == null && !without.DebugMenu, "ShipServerUrl: without them there is no URL and no debug menu");
+
+		string repo = TempFolder();
+		try
+		{
+			Action<string> git = args => { Process.Start(new ProcessStartInfo("git", "-C \"" + repo + "\" " + args) { UseShellExecute = false, RedirectStandardOutput = true }).WaitForExit(); };
+			git("init -q"); git("config user.email t@t"); git("config user.name t");
+			File.WriteAllText(Path.Combine(repo, "a.txt"), "1");
+			git("add ."); git("commit -q -m init");
+			FreshScene();
+			Func<string[], List<string>> urlRefusals = argv => ShipRunner.Refusals(ShipArgs.Parse(argv), repo, "1.17.2.1").Where(r => r.StartsWith("Server URL")).ToList();
+			Check(urlRefusals(new[] { "-mode", "online", "-out", "/o" }).Count == 1, "ShipServerUrl: an Online ship without a URL is refused");
+			Check(urlRefusals(new[] { "-mode", "online", "-out", "/o", "-server-url", "http://a.b" }).Count == 1, "ShipServerUrl: http without the debug menu is refused");
+			Check(urlRefusals(new[] { "-mode", "online", "-out", "/o", "-server-url", "http://a.b", "-debug-menu" }).Count == 0, "ShipServerUrl: http with the debug menu is accepted");
+			Check(urlRefusals(new[] { "-mode", "online", "-out", "/o", "-server-url", "https://a.b" }).Count == 0, "ShipServerUrl: https without the debug menu is accepted");
+			Check(urlRefusals(new[] { "-mode", "offline", "-out", "/o" }).Count == 0, "ShipServerUrl: an Offline ship needs no URL");
+		}
+		finally
+		{
+			Directory.Delete(repo, true);
+		}
+
+		ShipJob job = ShipJob.Create("online", new[] { "Android" }, "/o", false, "1.17.2.1");
+		job.ServerUrl = "http://172.16.1.202:3055";
+		job.DebugMenu = true;
+		ShipJob back = UnityEngine.JsonUtility.FromJson<ShipJob>(UnityEngine.JsonUtility.ToJson(job));
+		Check(back.ServerUrl == "http://172.16.1.202:3055" && back.DebugMenu, "ShipServerUrl: the URL and the flag survive the saved job (target-switch resume)");
 	}
 
 	// ---- helpers ----

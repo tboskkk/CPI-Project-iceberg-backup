@@ -31,6 +31,8 @@ public sealed class ShipJob
 	public string[] Platforms;
 	public string OutDir;
 	public bool Upload;
+	public string ServerUrl;
+	public bool DebugMenu;
 	public string Version;
 	public string StartedUtc;
 	public int Index;
@@ -68,7 +70,7 @@ public sealed class ShipJob
 	}
 
 	// Refuses (throws, writes nothing) when the version doesn't fit the mode; the git and scene checks live in the window and twin.
-	public static ShipJob Start(string mode, string[] platforms, string outDir, bool upload, bool headless = false)
+	public static ShipJob Start(string mode, string[] platforms, string outDir, bool upload, bool headless = false, string serverUrl = null, bool debugMenu = false)
 	{
 		string error = ShipPreflight.VersionError(PlayerSettings.bundleVersion, mode);
 		if (error != null)
@@ -77,6 +79,8 @@ public sealed class ShipJob
 		}
 		ShipJob job = Create(mode, platforms, outDir, upload, PlayerSettings.bundleVersion);
 		job.Headless = headless;
+		job.ServerUrl = serverUrl;
+		job.DebugMenu = debugMenu;
 		job.Save();
 		job.Advance();
 		return job;
@@ -260,7 +264,15 @@ public sealed class ShipJob
 		return true;
 	}
 
+	// BuildStep keeps its three-argument shape (checks fake it); the server URL and debug-menu flag come from the saved job,
+	// which Start writes before the first step and which survives the build-target switch.
 	private static StepResult BuildPlatform(string mode, string platform, string outDir)
+	{
+		ShipJob job = Load();
+		return BuildPlatform(mode, platform, outDir, job != null ? job.ServerUrl : null, job != null && job.DebugMenu);
+	}
+
+	private static StepResult BuildPlatform(string mode, string platform, string outDir, string serverUrl, bool debugMenu)
 	{
 		DateTime started = DateTime.UtcNow;
 		StepResult result = new StepResult { Platform = platform };
@@ -268,7 +280,7 @@ public sealed class ShipJob
 		{
 			string log = ShipVerify.EditorLogPath();
 			long logOffset = ShipVerify.LogLength(log);
-			IcebergBuild.BuildPlayer(mode, platform, outDir, null, false);
+			IcebergBuild.BuildPlayer(mode, platform, outDir, serverUrl, debugMenu);
 			string player = IcebergBuild.PlayerPath(outDir, IcebergBuild.ParseTarget(platform));
 			string problem = ShipVerify.PlayerError(player) ?? ShipVerify.LogErrors(log, logOffset);
 			if (problem == null && mode == "online")
