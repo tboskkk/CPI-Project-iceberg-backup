@@ -44,6 +44,7 @@ public static class IcebergContentChecks
 			ManifestOnlineLines();
 			ManifestUniqueKeys();
 			OverlayInput();
+			OverlayDirectInput();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -170,6 +171,18 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void OverlayDirectInput()
+	{
+		// Retry/Continue must work even when the boot EventSystem's module has no usable actions: the overlay hit-tests the
+		// mouse itself (screen pixels, origin bottom-left) and also takes R / C from the keyboard.
+		Rect retry = new Rect(100, 100, 200, 80), cont = new Rect(400, 100, 200, 80);
+		Check(ContentUpdateOverlay.ButtonAt(new Vector2(150, 130), retry, cont) == ContentUpdateOverlay.Choice.Retry, "a click inside the Retry rectangle is Retry");
+		Check(ContentUpdateOverlay.ButtonAt(new Vector2(500, 150), retry, cont) == ContentUpdateOverlay.Choice.Continue, "a click inside the Continue rectangle is Continue");
+		Check(ContentUpdateOverlay.ButtonAt(new Vector2(350, 130), retry, cont) == ContentUpdateOverlay.Choice.None, "a click between the buttons is nothing");
+		Check(ContentUpdateOverlay.ButtonAt(new Vector2(99, 130), retry, cont) == ContentUpdateOverlay.Choice.None, "a click just outside is nothing");
+		Check(ContentUpdateOverlay.ButtonAt(new Vector2(100, 100), retry, cont) == ContentUpdateOverlay.Choice.Retry, "the rectangle's own corner counts");
+	}
+
 	private static void OverlayInput()
 	{
 		// The launch overlay's Retry/Continue need a live EventSystem with an input module; the launch step must not rely on
