@@ -379,6 +379,7 @@ namespace ClubPenguin
             MixAPIHostUrl = new CacheableType<string>("cp.network.MixAPIHostUrl", "");
             CDN = new CacheableType<string>("cp.network.CDN", "");
             CPWebsiteAPIServicehost = new CacheableType<string>("cp.network.CPWebsiteAPIServicehost", "");
+            applyBakedServer();
             AutoLogin = new DevCacheableType<bool>("cp.AutoLogin", true);
             resetableGenericSettings = new HashSet<ICachableType>();
             if (DateTime.UtcNow > new DateTime(2018, 12, 21))
@@ -508,6 +509,39 @@ namespace ClubPenguin
         public MembershipOverrideOption GetMembershipOverrideSetting()
         {
             return (MembershipOverrideOption)PlayerPrefs.GetInt(GetPlatformKey(MEMBERSHIP_OVERRIDE_KEY), (int)MembershipOverrideOption.Member);
+        }
+
+        // An Online build carries its server (Ship stamps it into client_info): without the debug menu it is written on every
+        // launch, so stale prefs can't repoint the client; with it, only empty values are filled and debug-menu values win.
+        private void applyBakedServer()
+        {
+            ClientInfo info = ClientInfo.Instance;
+            if (info == null || !ClientInfo.IsOnlineMode(info.ContentMode) || string.IsNullOrEmpty(info.ServerUrl))
+            {
+                return;
+            }
+            BakedServerValues baked = BakedServer.Map(info.ServerUrl);
+            if (baked == null)
+            {
+                Debug.LogWarning("[BakedServer] ignoring bad server URL in client_info: " + info.ServerUrl);
+                return;
+            }
+            BakedServerValues current = new BakedServerValues
+            {
+                GameServerHost = GameServerHost.Value,
+                CPAPIServicehost = CPAPIServicehost.Value,
+                GuestControllerHostUrl = GuestControllerHostUrl.Value,
+                GuestControllerCDNUrl = GuestControllerCDNUrl.Value,
+                MixAPIHostUrl = MixAPIHostUrl.Value,
+                CDN = CDN.Value
+            };
+            BakedServerValues result = BakedServer.Apply(current, baked, !info.DebugMenu);
+            GameServerHost.SetValue(result.GameServerHost);
+            CPAPIServicehost.SetValue(result.CPAPIServicehost);
+            GuestControllerHostUrl.SetValue(result.GuestControllerHostUrl);
+            GuestControllerCDNUrl.SetValue(result.GuestControllerCDNUrl);
+            MixAPIHostUrl.SetValue(result.MixAPIHostUrl);
+            CDN.SetValue(result.CDN);
         }
 
         private void ApplySavedMembershipOverride()

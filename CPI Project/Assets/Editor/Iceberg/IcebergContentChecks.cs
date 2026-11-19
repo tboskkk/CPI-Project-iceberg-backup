@@ -47,6 +47,7 @@ public static class IcebergContentChecks
 			OverlayDirectInput();
 			BakedServerMapping();
 			BakedServerStamp();
+			BakedServerRuntime();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -173,6 +174,38 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void BakedServerRuntime()
+	{
+		Func<string, string, bool, bool> allowed = (mode, url, menu) =>
+		{
+			ClientInfo info = ScriptableObject.CreateInstance<ClientInfo>();
+			try
+			{
+				info.ContentMode = mode;
+				info.ServerUrl = url;
+				info.DebugMenu = menu;
+				return ClientInfo.DebugMenuAllowed(info);
+			}
+			finally
+			{
+				UnityEngine.Object.DestroyImmediate(info);
+			}
+		};
+		Check(!allowed("online", "https://a.b", false), "a release Online build (server baked, no debug menu) has no debug menu");
+		Check(allowed("online", "https://a.b", true), "an Online build with the debug menu keeps it");
+		Check(allowed("online", "", false), "an Online build without a baked server keeps today's debug menu");
+		Check(allowed("offline", "https://a.b", false), "an Offline build keeps today's debug menu");
+		Check(ClientInfo.DebugMenuAllowed(null), "no client_info keeps today's debug menu");
+
+		string tweaker = File.ReadAllText("Assets/Game/Scripts/ClubPenguin/InitTweakerAction.cs");
+		int gate = tweaker.IndexOf("ClientInfo.DebugMenuAllowed(", StringComparison.Ordinal);
+		Check(gate >= 0 && gate < tweaker.IndexOf("LogManager.Set", StringComparison.Ordinal), "the Tweaker init checks the build's debug-menu switch before it starts");
+		Check(File.ReadAllText("Assets/Game/Scripts/ClubPenguin/UI/TweakerButton.cs").Contains("DebugMenuAllowed"), "the settings debug button hides when the build has no debug menu");
+		string settings = File.ReadAllText("Assets/Game/Scripts/ClubPenguin/GameSettings.cs");
+		int apply = settings.IndexOf("BakedServer.Apply(", StringComparison.Ordinal);
+		Check(apply > settings.IndexOf("CPWebsiteAPIServicehost = new CacheableType", StringComparison.Ordinal) && apply > 0, "GameSettings applies the baked server after its network values exist");
+	}
+
 	private static void BakedServerStamp()
 	{
 		ClientInfo info = ScriptableObject.CreateInstance<ClientInfo>();

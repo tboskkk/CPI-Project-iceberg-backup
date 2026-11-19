@@ -61,7 +61,8 @@ namespace ClubPenguin
 
 		public override IEnumerator PerformFirstPass()
 		{
-			if (!enableTweaker.Value || Service.Get<ContentSchedulerService>().IsBeforeScheduleEventDates(TweakerAvailableDate))
+			// A release Online build has no debug menu (Ship's switch), whatever the tweaker.enabled pref says.
+			if (!ClientInfo.DebugMenuAllowed(ClientInfo.Instance) || !enableTweaker.Value || Service.Get<ContentSchedulerService>().IsBeforeScheduleEventDates(TweakerAvailableDate))
 			{
 				yield break;
 			}
@@ -101,7 +102,7 @@ namespace ClubPenguin
 
 		public override IEnumerator PerformSecondPass()
 		{
-			if (enableTweaker.Value && !Service.Get<ContentSchedulerService>().IsBeforeScheduleEventDates(TweakerAvailableDate))
+			if (ClientInfo.DebugMenuAllowed(ClientInfo.Instance) && enableTweaker.Value && !Service.Get<ContentSchedulerService>().IsBeforeScheduleEventDates(TweakerAvailableDate))
 			{
 				HashSet<object> scannedInstances = new HashSet<object>();
 				foreach (object allService in Service.AllServices)

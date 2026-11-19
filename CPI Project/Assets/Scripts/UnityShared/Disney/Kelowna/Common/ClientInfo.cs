@@ -53,6 +53,13 @@ namespace Disney.Kelowna.Common
 			}
 		}
 
+		// A release Online build (server baked in, debug menu left out by Ship) has no debug menu; every other build keeps
+		// today's behaviour.
+		public static bool DebugMenuAllowed(ClientInfo info)
+		{
+			return info == null || !IsOnlineMode(info.ContentMode) || string.IsNullOrEmpty(info.ServerUrl) || info.DebugMenu;
+		}
+
 		public static bool IsOnlineMode(string contentMode)
 		{
 			return contentMode == "online";

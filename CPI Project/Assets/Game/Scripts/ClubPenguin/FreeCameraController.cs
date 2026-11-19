@@ -239,9 +239,9 @@ namespace ClubPenguin
                 eulerAngles.z = 0f;
                 Target.transform.rotation = Quaternion.Euler(eulerAngles);
             }
-            if (GetButtonDown(StartButton))
+            if (GetButtonDown(StartButton) && Service.IsSet<TweakerConsoleController>())
                 Service.Get<TweakerConsoleController>().gameObject.SetActive(true);
-            if (GetButtonDown(BButton))
+            if (GetButtonDown(BButton) && Service.IsSet<TweakerConsoleController>())
                 Service.Get<TweakerConsoleController>().gameObject.SetActive(false);
             if (GetButtonDown(XButton))
                 WorldRelativeZMotion = !WorldRelativeZMotion;

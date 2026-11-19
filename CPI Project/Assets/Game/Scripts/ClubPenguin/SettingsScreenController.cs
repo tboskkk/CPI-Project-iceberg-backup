@@ -21,6 +21,11 @@ namespace ClubPenguin
 
 		public void ShowTweakerConsole()
 		{
+			// No console in a build without the debug menu (or with Tweaker disabled).
+			if (!Service.IsSet<TweakerConsoleController>())
+			{
+				return;
+			}
 			Service.Get<TweakerConsoleController>().gameObject.SetActive(true);
 		}
 
