@@ -43,6 +43,7 @@ public static class IcebergContentChecks
 			OnlineGroups();
 			ManifestOnlineLines();
 			ManifestUniqueKeys();
+			OverlayInput();
 			ManifestOrientationKeys();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -169,6 +170,23 @@ public static class IcebergContentChecks
 
 	// An online group's entries get bundle lines (never dl=res, which would route to the www-bundle device and hang);
 	// core groups keep the line they always had.
+	private static void OverlayInput()
+	{
+		// The launch overlay's Retry/Continue need a live EventSystem with an input module; the launch step must not rely on
+		// whatever the boot scene happens to have enabled at that moment.
+		foreach (UnityEngine.EventSystems.EventSystem old in UnityEngine.Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+		{
+			Check(false, "precondition: no EventSystem in the open scene (found " + old.name + ")");
+			return;
+		}
+		GameObject made = ContentUpdateOverlay.EnsureEventSystem();
+		Check(made != null && made.GetComponent<UnityEngine.EventSystems.EventSystem>() != null, "with no EventSystem, the overlay creates one");
+		Check(made != null && made.GetComponent<UnityEngine.EventSystems.BaseInputModule>() != null, "the created EventSystem has an input module");
+		Check(made != null && made.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>() != null, "the module is the Input System one (the project uses the new input only)");
+		Check(ContentUpdateOverlay.EnsureEventSystem() == null, "when one already exists, none is created");
+		if (made != null) UnityEngine.Object.DestroyImmediate(made);
+	}
+
 	private static void ManifestUniqueKeys()
 	{
 		// Two online packs can hold same-named assets (Holiday and Halloween both have UnlitDynamicObjectNoFOG.mat); the

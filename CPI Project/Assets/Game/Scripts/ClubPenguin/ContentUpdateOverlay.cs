@@ -1,6 +1,8 @@
 using Disney.Kelowna.Common;
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 namespace ClubPenguin
@@ -20,6 +22,7 @@ namespace ClubPenguin
 		private Text title;
 		private RectTransform fill;
 		private GameObject buttons;
+		private GameObject ownedEventSystem;
 
 		public static ContentUpdateOverlay Create()
 		{
@@ -35,7 +38,27 @@ namespace ClubPenguin
 			root.AddComponent<GraphicRaycaster>();
 			ContentUpdateOverlay overlay = root.AddComponent<ContentUpdateOverlay>();
 			overlay.Build(root.transform);
+			overlay.ownedEventSystem = EnsureEventSystem();
 			return overlay;
+		}
+
+		// Retry/Continue must be clickable no matter what the boot scene has enabled at this moment: make sure a live EventSystem
+		// with the Input System module exists. Returns the one it made (to destroy on Close) or null if one was already live.
+		public static GameObject EnsureEventSystem()
+		{
+			EventSystem existing = FindFirstObjectByType<EventSystem>();
+			if (existing != null && existing.isActiveAndEnabled)
+			{
+				Debug.Log("[ContentUpdateOverlay] live EventSystem found: " + existing.name + ", module " + (existing.currentInputModule != null ? existing.currentInputModule.GetType().Name : "none yet"));
+				return null;
+			}
+			GameObject go = new GameObject("ContentUpdateEventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+			if (Application.isPlaying)
+			{
+				DontDestroyOnLoad(go);
+			}
+			Debug.Log("[ContentUpdateOverlay] no live EventSystem (" + (existing == null ? "none in scene" : existing.name + " disabled") + "): created one");
+			return go;
 		}
 
 		internal static Font DefaultFont()
@@ -108,6 +131,10 @@ namespace ClubPenguin
 
 		public void Close()
 		{
+			if (ownedEventSystem != null)
+			{
+				Destroy(ownedEventSystem);
+			}
 			Destroy(gameObject);
 		}
 	}
