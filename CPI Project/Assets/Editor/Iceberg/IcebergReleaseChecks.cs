@@ -809,7 +809,7 @@ public static class IcebergReleaseChecks
 		List<string> errors = PartiesJson.Validate(asset, labels, exists);
 		PartyEntry holidayDefault = asset.parties.FirstOrDefault(p => p.id == 0);
 		PartyEntry holidayParty = asset.parties.FirstOrDefault(p => p.id == 45);
-		Check(holidayDefault != null && holidayParty != null && !holidayDefault.inRotation && holidayParty.inRotation && holidayDefault.defaultStart == holidayParty.defaultStart, "PartyCatalog: Holiday (0) is out of rotation so it doesn't clash with Holiday Party 2026 (45)");
+		Check(holidayDefault != null && holidayParty != null && holidayDefault.inRotation && !holidayParty.inRotation && holidayDefault.defaultStart == "11-30" && asset.parties.All(p => p.id != 35), "PartyCatalog: Holiday 2017 (0) is the default Holiday from Nov 30 with Construction as a phase; Holiday Party 2026 (45) is out of rotation");
 		Check(errors.Count == 0, "PartyCatalog: catalog valid (" + string.Join("; ", errors) + ")");
 
 		Func<PartyCatalog> copy = () =>
@@ -842,7 +842,7 @@ public static class IcebergReleaseChecks
 		PartyEntry holiday = probe.parties.FirstOrDefault(p => p.id == 0);
 		PartyEntry h2017 = probe.parties.FirstOrDefault(p => p.id == 34);
 		Check(probe.version == 1 && probe.contentVersion == version, "PartyCatalog: parties.json has version 1 and the content version");
-		Check(holiday != null && holiday.name == "holidayevent" && string.Join(",", holiday.phases.Select(p => p.id)) == "36,37,38,39", "PartyCatalog: parties.json round-trip: Holiday with phases 36..39");
+		Check(holiday != null && holiday.name == "holidayevent" && string.Join(",", holiday.phases.Select(p => p.id)) == "35,36,37,38,39", "PartyCatalog: parties.json round-trip: Holiday with phases 35..39");
 		Check(h2017 != null && h2017.name == "halloween2017" && string.Join(",", h2017.phases.Select(p => p.id)) == "51,52,53", "PartyCatalog: parties.json round-trip: Halloween 2017 with phases 51..53");
 		Check(json.Contains("\"inRotation\":false") && json.Contains("\"defaultStart\":\"12-01\""), "PartyCatalog: parties.json carries inRotation and the default dates");
 		Check(Throws(() => PartiesJson.Build("nothex", asset)), "PartyCatalog: a bad content version is refused");

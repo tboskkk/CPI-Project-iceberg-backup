@@ -17,28 +17,32 @@ MonoBehaviour:
     name: holidayevent
     displayName: Holiday
     kind: main
-    inRotation: 0
+    inRotation: 1
     phases:
+    - id: 35
+      name: holidayconstruction
+      label: Construction (Nov 30)
+      defaultDay: 1
     - id: 36
       name: holidaydecember6
       label: December 6
-      defaultDay: 6
+      defaultDay: 7
     - id: 37
       name: holidaydecember9
       label: December 9
-      defaultDay: 9
+      defaultDay: 10
     - id: 38
       name: holidaydecember12
       label: December 12
-      defaultDay: 12
+      defaultDay: 13
     - id: 39
       name: holidaydecember19
       label: December 19
-      defaultDay: 19
+      defaultDay: 20
     packs:
     - pack:event-holiday
     - pack:music-events
-    defaultStart: 12-01
+    defaultStart: 11-30
     defaultEnd: 01-04
   - id: 1
     name: colorevent2018
@@ -182,16 +186,6 @@ MonoBehaviour:
     - pack:music-events
     defaultStart: 10-01
     defaultEnd: 10-24
-  - id: 35
-    name: holidayconstruction
-    displayName: Holiday Construction
-    kind: main
-    inRotation: 1
-    phases: []
-    packs:
-    - pack:event-holiday
-    defaultStart: 11-23
-    defaultEnd: 12-01
   - id: 40
     name: opencpi1stanniversary
     displayName: OpenCPI 1st Anniversary
@@ -235,7 +229,7 @@ MonoBehaviour:
     name: holidayparty2026
     displayName: Holiday Party 2026
     kind: main
-    inRotation: 1
+    inRotation: 0
     phases: []
     packs:
     - pack:event-holiday
