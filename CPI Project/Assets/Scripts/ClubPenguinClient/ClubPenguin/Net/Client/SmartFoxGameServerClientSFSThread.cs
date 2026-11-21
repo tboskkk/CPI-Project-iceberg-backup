@@ -340,6 +340,9 @@ namespace ClubPenguin.Net.Client
                             gameServerEvent = GameServerEvent.CHAT_MESSAGE_RECEIVED;
                             data = mt.JsonService.Deserialize<ReceivedChatMessage>(iSFSObject.GetString("msg"));
                             break;
+                        case SmartfoxCommand.PARTY_REFETCH:
+                            PartyRefetchSignal.Raise();
+                            break;
                         case SmartfoxCommand.SERVER_RESTARTING:
                             gameServerEvent = GameServerEvent.SERVER_RESTARTING;
                             data = iSFSObject.ContainsKey("message") ? iSFSObject.GetString("message") : null;
@@ -1221,6 +1224,9 @@ namespace ClubPenguin.Net.Client
                             
                             gameServerEvent = GameServerEvent.CHAT_MESSAGE_RECEIVED;
                             data = mt.JsonService.Deserialize<ReceivedChatMessage>(iSFSObject.GetString("msg"));
+                            break;
+                        case SmartfoxCommand.PARTY_REFETCH:
+                            PartyRefetchSignal.Raise();
                             break;
                         case SmartfoxCommand.SERVER_RESTARTING:
                             gameServerEvent = GameServerEvent.SERVER_RESTARTING;

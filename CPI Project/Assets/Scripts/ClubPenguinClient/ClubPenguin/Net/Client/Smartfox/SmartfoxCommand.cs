@@ -92,7 +92,9 @@ namespace ClubPenguin.Net.Client.Smartfox
 		[SmartfoxCommands("pgame.end")]
 		PARTY_GAME_END,
 		[SmartfoxCommands("pgame.message")]
-		PARTY_GAME_MESSAGE
+		PARTY_GAME_MESSAGE,
+		[SmartfoxCommands("party.refetch")]
+		PARTY_REFETCH
 	}
 	public static class SmartFoxCommand
 	{

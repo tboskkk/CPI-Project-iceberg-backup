@@ -2,6 +2,8 @@
 using UnityEngine.Networking;
 using System;
 using System.Collections;
+using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using System.Collections.Generic;
 using Disney.Kelowna.Common;
@@ -88,16 +90,30 @@ public class AnnualEventsController3000 : MonoBehaviour
     }
 
     [Serializable]
-    private class ServerSchedule
+    internal class ServerSchedule
     {
         public int version;
+        public int rev;
         public string mode;
         public string party;
         public ServerEntry[] calendar;
+        public ServerWindow[] dates;
+    }
+
+    // One dated window from a v2 schedule: the date asset it sets and when it runs (ISO UTC, end exclusive).
+    [Serializable]
+    internal class ServerWindow
+    {
+        public int dateId;
+        public string name;
+        public int partyId;
+        public string kind;
+        public string start;
+        public string end;
     }
 
     [Serializable]
-    private class ServerEntry
+    internal class ServerEntry
     {
         public int id;
         public string name;
@@ -238,7 +254,7 @@ public class AnnualEventsController3000 : MonoBehaviour
             ApplyEvents();
         }
 
-        if (!fetching && Time.time >= nextFetchTime && settingsSeen && !IsOffline())
+        if (!fetching && settingsSeen && !IsOffline() && (ShouldStartRefetch(false) || Time.time >= nextFetchTime))
         {
             string url = ServerScheduleUrl();
             if (url != null)
@@ -357,13 +373,13 @@ public class AnnualEventsController3000 : MonoBehaviour
         return month >= 1 && month <= 12 && day >= 1 && day <= DaysInMonth[month - 1];
     }
 
-    private static bool TryParseSchedule(string json, out ServerSchedule schedule)
+    internal static bool TryParseSchedule(string json, out ServerSchedule schedule)
     {
         schedule = null;
         try
         {
             ServerSchedule parsed = JsonUtility.FromJson<ServerSchedule>(json);
-            if (parsed == null || parsed.version != 1 || parsed.calendar == null || parsed.calendar.Length > SERVER_SCHEDULE_MAX_ENTRIES)
+            if (parsed == null || (parsed.version != 1 && parsed.version != 2) || parsed.calendar == null || (parsed.version == 2 && (parsed.dates == null || parsed.dates.Length > SERVER_SCHEDULE_MAX_ENTRIES)) || parsed.calendar.Length > SERVER_SCHEDULE_MAX_ENTRIES)
             {
                 return false;
             }
@@ -375,18 +391,197 @@ public class AnnualEventsController3000 : MonoBehaviour
             foreach (ServerEntry entry in parsed.calendar)
             {
                 int m, d;
-                if (entry != null && entry.id > 0 && !string.IsNullOrEmpty(entry.name) && TryMonthDay(entry.start, out m, out d) && TryMonthDay(entry.end, out m, out d))
+                if (entry != null && entry.id >= 0 && !string.IsNullOrEmpty(entry.name) && TryMonthDay(entry.start, out m, out d) && TryMonthDay(entry.end, out m, out d))
                 {
                     good.Add(entry);
                 }
             }
             parsed.calendar = good.ToArray();
+            if (parsed.version == 1)
+            {
+                parsed.dates = null;
+            }
             schedule = parsed;
             return true;
         }
         catch (Exception)
         {
             return false;
+        }
+    }
+
+    // The party schedule changed on the server (party.refetch): fetch it again now instead of waiting out the timer.
+    public static void RequestRefetch()
+    {
+        PartyRefetchSignal.Raise();
+    }
+
+    // True once per request, and only when no fetch is in flight (the request then waits for the next tick).
+    internal static bool ShouldStartRefetch(bool fetchInFlight)
+    {
+        return !fetchInFlight && PartyRefetchSignal.Take();
+    }
+
+    private static readonly HashSet<string> loggedOnce = new HashSet<string>();
+
+    private static void LogOnce(string key, string message, Action<string> log)
+    {
+        if (loggedOnce.Add(key))
+        {
+            log(message);
+        }
+    }
+
+    // The v2 windows that parse: UTC start and end, end after start. Bad ones are listed in dropped.
+    internal static List<(int id, string name, DateTimeOffset start, DateTimeOffset end)> WindowsFor(ServerSchedule s, out List<string> dropped)
+    {
+        dropped = new List<string>();
+        List<(int id, string name, DateTimeOffset start, DateTimeOffset end)> result = new List<(int id, string name, DateTimeOffset start, DateTimeOffset end)>();
+        if (s == null || s.dates == null)
+        {
+            return result;
+        }
+        foreach (ServerWindow w in s.dates)
+        {
+            DateTimeOffset start, end;
+            if (w == null || w.dateId < 0 || string.IsNullOrEmpty(w.name)
+                || !DateTimeOffset.TryParse(w.start, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out start)
+                || !DateTimeOffset.TryParse(w.end, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out end)
+                || end <= start)
+            {
+                dropped.Add(w == null ? "null" : w.dateId + "|" + w.name + " " + w.start + ".." + w.end);
+                continue;
+            }
+            result.Add((w.dateId, w.name, start, end));
+        }
+        return result;
+    }
+
+    private static ScriptableObject LoadDateAsset(int id, string name)
+    {
+        ScriptableObject asset = Resources.Load<ScriptableObject>($"definitions/scheduledeventdates/date_{id}_{name}");
+        if (asset == null)
+        {
+            asset = Resources.Load<ScriptableObject>($"definitions/scheduledeventdates/holiday/date_{id}_{name}");
+        }
+        return asset;
+    }
+
+    private static void WriteDateWindow(ScriptableObject asset, DateTimeOffset start, DateTimeOffset end)
+    {
+        FieldInfo datesField = asset.GetType().GetField("Dates", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        object dates = datesField != null ? datesField.GetValue(asset) : null;
+        if (dates == null)
+        {
+            return;
+        }
+        FieldInfo startField = dates.GetType().GetField("StartDate", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        FieldInfo endField = dates.GetType().GetField("EndDate", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        if (startField == null || endField == null)
+        {
+            return;
+        }
+        object startDate = startField.GetValue(dates);
+        object endDate = endField.GetValue(dates);
+        if (startDate == null || endDate == null)
+        {
+            return;
+        }
+        DateTimeOffset[] both = { start.ToUniversalTime(), end.ToUniversalTime() };
+        object[] targets = { startDate, endDate };
+        for (int i = 0; i < 2; i++)
+        {
+            SetFieldOrPropertyValue(targets[i], "day", both[i].Day);
+            SetFieldOrPropertyValue(targets[i], "month", both[i].Month);
+            SetFieldOrPropertyValue(targets[i], "year", both[i].Year);
+            SetFieldOrPropertyValue(targets[i], "TimeStampInMilliseconds", both[i].ToUnixTimeMilliseconds());
+        }
+    }
+
+    // Writes every date asset the schedule names: the window when there is one, else the "off" window
+    // (2024-01-01..02-01). Assets are found by id and name, in definitions/scheduledeventdates then .../holiday.
+    // "applied" remembers what was written, so a window that later leaves the schedule is switched off.
+    // Returns the "id|name" keys with no asset (each logged once).
+    internal static List<string> ApplyDateWindows(ServerSchedule s, DateTimeOffset now, List<KeyValuePair<int, string>> extra, HashSet<string> applied, Action<string> log)
+    {
+        List<string> dropped;
+        var windows = WindowsFor(s, out dropped);
+        foreach (string d in dropped)
+        {
+            LogOnce("dropped " + d, "party schedule: ignored a bad window " + d, log);
+        }
+
+        Dictionary<string, KeyValuePair<int, string>> targets = new Dictionary<string, KeyValuePair<int, string>>();
+        Action<int, string> add = (id, name) => { targets[id + "|" + name] = new KeyValuePair<int, string>(id, name); };
+        foreach (var w in windows) add(w.id, w.name);
+        if (s.calendar != null) foreach (ServerEntry e in s.calendar) add(e.id, e.name);
+        if (extra != null) foreach (var e in extra) if (!string.IsNullOrEmpty(e.Value)) add(e.Key, e.Value);
+        foreach (string key in applied)
+        {
+            int bar = key.IndexOf('|');
+            int id;
+            if (bar > 0 && int.TryParse(key.Substring(0, bar), out id)) add(id, key.Substring(bar + 1));
+        }
+
+        DateTimeOffset offStart = new DateTimeOffset(2024, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        DateTimeOffset offEnd = new DateTimeOffset(2024, 2, 1, 0, 0, 0, TimeSpan.Zero);
+        List<string> missing = new List<string>();
+        foreach (var kv in targets)
+        {
+            int id = kv.Value.Key;
+            string name = kv.Value.Value;
+            ScriptableObject asset = LoadDateAsset(id, name);
+            if (asset == null)
+            {
+                missing.Add(kv.Key);
+                LogOnce("missing " + kv.Key, "party schedule: no date asset for " + kv.Key + ", skipped", log);
+                continue;
+            }
+            var mine = windows.Where(w => w.id == id && w.name == name).OrderBy(w => w.start).ToList();
+            if (mine.Count > 0)
+            {
+                // One asset holds one range: the window running now, else the next one.
+                var pick = mine.FirstOrDefault(w => w.start <= now && now < w.end);
+                if (pick.name == null) pick = mine.FirstOrDefault(w => w.end > now);
+                if (pick.name == null) pick = mine[mine.Count - 1];
+                WriteDateWindow(asset, pick.start, pick.end);
+            }
+            else
+            {
+                WriteDateWindow(asset, offStart, offEnd);
+            }
+            applied.Add(kv.Key);
+        }
+        return missing;
+    }
+
+    private readonly HashSet<string> appliedWindowKeys = new HashSet<string>();
+
+    // Scene audio and snowball follow the windows: an event is on while a window with its id is running.
+    private void ApplyWindowSchedule(DateTimeOffset now)
+    {
+        List<KeyValuePair<int, string>> extra = new List<KeyValuePair<int, string>>();
+        if (events != null)
+        {
+            foreach (EventInfo e in events)
+            {
+                int id;
+                if (e != null && int.TryParse(e.eventID, out id)) extra.Add(new KeyValuePair<int, string>(id, e.eventName));
+            }
+        }
+        ApplyDateWindows(serverSchedule, now, extra, appliedWindowKeys, Debug.LogWarning);
+
+        List<string> dropped;
+        var windows = WindowsFor(serverSchedule, out dropped);
+        if (events != null)
+        {
+            foreach (EventInfo e in events)
+            {
+                int id;
+                if (e == null || !int.TryParse(e.eventID, out id)) continue;
+                bool active = windows.Any(w => w.id == id && w.start <= now && now < w.end);
+                ApplyEventVisuals(e, active);
+            }
         }
     }
 
@@ -619,6 +814,14 @@ public class AnnualEventsController3000 : MonoBehaviour
         activeSceneKeys.Clear();
         seenScenes.Clear();
 
+        if (ServerControlsParties && serverSchedule.dates != null)
+        {
+            LocalizedEventDateText.SetForcedEventId(-1);
+            ApplyWindowSchedule(CurrentTime());
+            ApplySceneAudioKeys();
+            return;
+        }
+
         bool server = ServerControlsParties;
         OverrideMode mode = overrideMode;
         string forced = forcedEventKey;
@@ -813,30 +1016,7 @@ public class AnnualEventsController3000 : MonoBehaviour
                                 isActive = scheduleActive;
                             }
 
-                            foreach (var mapping in eventInfo.SceneAudioMappings)
-                            {
-                                if (isActive)
-                                {
-                                    activeSceneKeys[mapping.SceneName] = mapping.EventAudioKey;
-                                }
-                                else
-                                {
-                                    if (!activeSceneKeys.ContainsKey(mapping.SceneName))
-                                    {
-                                        activeSceneKeys[mapping.SceneName] = mapping.DefaultAudioKey;
-                                    }
-                                }
-                                seenScenes.Add(mapping.SceneName);
-                            }
-
-                            if (eventInfo.SnowballPrefab != null)
-                            {
-                                var tr = eventInfo.SnowballPrefab.GetComponent<TrailRenderer>();
-                                if (tr != null)
-                                {
-                                    tr.material = isActive ? eventInfo.EventMaterial : eventInfo.OriginalMaterial;
-                                }
-                            }
+                            ApplyEventVisuals(eventInfo, isActive);
 
                         }
                     }
@@ -845,6 +1025,37 @@ public class AnnualEventsController3000 : MonoBehaviour
         }
 
         ApplySceneAudioKeys();
+    }
+
+    private void ApplyEventVisuals(EventInfo eventInfo, bool isActive)
+    {
+        if (eventInfo.SceneAudioMappings != null)
+        {
+            foreach (var mapping in eventInfo.SceneAudioMappings)
+            {
+                if (isActive)
+                {
+                    activeSceneKeys[mapping.SceneName] = mapping.EventAudioKey;
+                }
+                else
+                {
+                    if (!activeSceneKeys.ContainsKey(mapping.SceneName))
+                    {
+                        activeSceneKeys[mapping.SceneName] = mapping.DefaultAudioKey;
+                    }
+                }
+                seenScenes.Add(mapping.SceneName);
+            }
+        }
+
+        if (eventInfo.SnowballPrefab != null)
+        {
+            var tr = eventInfo.SnowballPrefab.GetComponent<TrailRenderer>();
+            if (tr != null)
+            {
+                tr.material = isActive ? eventInfo.EventMaterial : eventInfo.OriginalMaterial;
+            }
+        }
     }
 
     private void ApplySceneAudioKeys()
@@ -881,7 +1092,7 @@ public class AnnualEventsController3000 : MonoBehaviour
         }
     }
 
-    private void SetFieldOrPropertyValue(object target, string name, object newValue)
+    private static void SetFieldOrPropertyValue(object target, string name, object newValue)
     {
         var type = target.GetType();
 
