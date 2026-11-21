@@ -19,7 +19,27 @@ namespace ClubPenguin
 			CoroutineRunner.Start(Service.Get<GameData>().LoadDataForDefinitions(InitGameDataAction.DefinitionTypesToLoadAfterBoot, OnDefinitionsLoaded), this, "Service.Get<GameData>().LoadDataForDefinitions(InitGameDataAction.DefinitionTypesToLoadAfterBoot, OnDefinitionsLoaded)");
 		}
 
+		// The server's dated party windows decide which home screen runs. They are fetched once at launch; wait for that for a
+		// moment, or the screen would follow last session's cached schedule for one more launch.
+		private const float FIRST_FETCH_WAIT_SECONDS = 2.5f;
+
 		private void OnDefinitionsLoaded()
+		{
+			CoroutineRunner.Start(waitForScheduleThenPick(), this, "waitForScheduleThenPick");
+		}
+
+		private System.Collections.IEnumerator waitForScheduleThenPick()
+		{
+			float waited = 0f;
+			while (AnnualEventsController3000.Instance != null && AnnualEventsController3000.Instance.WaitingForFirstFetch && waited < FIRST_FETCH_WAIT_SECONDS)
+			{
+				waited += Time.unscaledDeltaTime;
+				yield return null;
+			}
+			pickHomeScreen();
+		}
+
+		private void pickHomeScreen()
 		{
 			PrefabContentKey key = DefaultHomeScreen;
 			Dictionary<string, HomeScreenTakeoverDefinition> dictionary = Service.Get<GameData>().Get<Dictionary<string, HomeScreenTakeoverDefinition>>();

@@ -139,6 +139,16 @@ public class AnnualEventsController3000 : MonoBehaviour
         get { return serverSchedule != null && !IsOffline(); }
     }
 
+    // True once the first schedule fetch of this launch has ended (any outcome). The home screen waits for it (briefly) so it
+    // does not show last session's party from the cached schedule.
+    public bool FirstFetchDone { get; private set; }
+
+    // True while a first fetch is still worth waiting for: online, not done, and a CDN address exists to fetch from.
+    public bool WaitingForFirstFetch
+    {
+        get { return !FirstFetchDone && !IsOffline() && Service.IsSet<ClubPenguin.GameSettings>() && ServerScheduleUrl() != null; }
+    }
+
     private static bool IsOffline()
     {
         return Service.IsSet<ClubPenguin.GameSettings>() && !ClubPenguin.DisableWhenNoGameServer.IsGameServerAvailable();
@@ -343,6 +353,7 @@ public class AnnualEventsController3000 : MonoBehaviour
             bool retrySoon = failure != null && serverSchedule == null && fetchFailures < 3;
             nextFetchTime = Time.time + (retrySoon ? 60f : refreshInterval);
             fetching = false;
+            FirstFetchDone = true;
         }
     }
 
