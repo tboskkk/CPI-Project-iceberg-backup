@@ -807,6 +807,9 @@ public static class IcebergReleaseChecks
 		HashSet<string> labels = PartiesJson.ProjectPackLabels();
 		Func<int, string, bool> exists = PartiesJson.DateAssetInProject;
 		List<string> errors = PartiesJson.Validate(asset, labels, exists);
+		PartyEntry holidayDefault = asset.parties.FirstOrDefault(p => p.id == 0);
+		PartyEntry holidayParty = asset.parties.FirstOrDefault(p => p.id == 45);
+		Check(holidayDefault != null && holidayParty != null && !holidayDefault.inRotation && holidayParty.inRotation && holidayDefault.defaultStart == holidayParty.defaultStart, "PartyCatalog: Holiday (0) is out of rotation so it doesn't clash with Holiday Party 2026 (45)");
 		Check(errors.Count == 0, "PartyCatalog: catalog valid (" + string.Join("; ", errors) + ")");
 
 		Func<PartyCatalog> copy = () =>

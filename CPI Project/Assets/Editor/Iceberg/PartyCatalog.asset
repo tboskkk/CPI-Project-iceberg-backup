@@ -17,7 +17,7 @@ MonoBehaviour:
     name: holidayevent
     displayName: Holiday
     kind: main
-    inRotation: 1
+    inRotation: 0
     phases:
     - id: 36
       name: holidaydecember6

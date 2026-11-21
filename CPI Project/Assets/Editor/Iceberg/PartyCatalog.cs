@@ -43,6 +43,7 @@ public class PartyCatalog : ScriptableObject
 
 // The starting catalog, from the Boot scene's annual events plus Holiday and Halloween 2017, which the server runs by phases.
 // Phase days for Halloween 2017 are guesses (1, 8, 15); set the real ones in the panel.
+// Holiday (0) is out of rotation by default: it has the same dates as Holiday Party 2026 (45), which is what runs.
 public static class PartyCatalogSeed
 {
 	private static PhaseEntry Ph(int id, string name, string label, int day)
@@ -62,7 +63,7 @@ public static class PartyCatalogSeed
 		string[] holiday = { "pack:event-holiday", "pack:music-events" };
 		return new[]
 		{
-			P(0, "holidayevent", "Holiday", "main", true, "12-01", "01-04", holiday,
+			P(0, "holidayevent", "Holiday", "main", false, "12-01", "01-04", holiday,
 				Ph(36, "holidaydecember6", "December 6", 6), Ph(37, "holidaydecember9", "December 9", 9), Ph(38, "holidaydecember12", "December 12", 12), Ph(39, "holidaydecember19", "December 19", 19)),
 			P(1, "colorevent2018", "Color Event 2018", "main", true, "01-10", "02-01", new[] { "pack:event-color" }),
 			P(12, "aprilfools", "April Fools", "main", true, "04-01", "04-08", new[] { "pack:event-aprilfools" }),
