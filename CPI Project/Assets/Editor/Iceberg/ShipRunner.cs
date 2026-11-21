@@ -105,6 +105,13 @@ public static class ShipRunner
 		{
 			refusals.Add(outputError);
 		}
+		if (ClientInfo.IsOnlineMode(args.Mode))
+		{
+			foreach (string error in PartiesJson.ProjectErrors())
+			{
+				refusals.Add("Party catalog: " + error);
+			}
+		}
 		foreach (string line in ShipPreflight.DirtyFiles(repoRoot))
 		{
 			if (!args.AllowDirty.Any(allowed => line.Contains(allowed)))

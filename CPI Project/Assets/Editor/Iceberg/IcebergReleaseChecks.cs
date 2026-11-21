@@ -53,6 +53,7 @@ public static class IcebergReleaseChecks
 			new KeyValuePair<string, Action>("UpdateChecks", UpdateChecks),
 			new KeyValuePair<string, Action>("ReviewFixChecks", ReviewFixChecks),
 			new KeyValuePair<string, Action>("ShipServerUrl", ShipServerUrl),
+			new KeyValuePair<string, Action>("PartyCatalogChecks", PartyCatalogChecks),
 		};
 		try
 		{
@@ -642,6 +643,7 @@ public static class IcebergReleaseChecks
 				Check(File.ReadAllBytes(settingsAsset).AsSpan().SequenceEqual(settingsBefore), "UpdateRestoresAddressablesData: the build's edits to the Addressables data are undone");
 				Check(localPathSeen != null && localPathSeen.StartsWith(Path.GetTempPath().TrimEnd('/')) && localPathSeen.Contains("iceberg-update-local") && !Directory.Exists(localPathSeen), "UpdateRedirectsTheLocalBuildPath: donor bundles go to a temp folder (a committed Windows path would litter the project), removed afterwards (" + localPathSeen + ")");
 				Check(File.Exists(Path.Combine(outDir, "update", "StandaloneLinux64", "contentupdate_assets_all_x.bundle")) && !job.Failed, "UpdateLaysOutOneFolderPerPlatform: <out>/update/<Platform>/ holds the update files");
+				Check(File.Exists(Path.Combine(outDir, "update", "StandaloneLinux64", "packs.json")) && File.ReadAllText(Path.Combine(outDir, "update", "StandaloneLinux64", "parties.json")).Contains("\"holidayevent\""), "UpdateWritesPartiesJson: each update platform folder carries packs.json and parties.json");
 				Check(uploads.Count == 1 && uploads[0].EndsWith("release 1.17.2.1 r1 " + Path.Combine(outDir, "update")) && job.UploadOk, "UpdateUploadsOneRelease: " + string.Join(";", uploads));
 
 				uploads.Clear();
@@ -793,5 +795,61 @@ public static class IcebergReleaseChecks
 			ShipJob.ResetInjection();
 			ForceDelete(root);
 		}
+	}
+
+	// The party catalog: the seeded asset is valid for this project, each way the server would drop an entry is refused at
+	// ship, and parties.json carries the catalog.
+	private static void PartyCatalogChecks()
+	{
+		PartyCatalog asset = PartyCatalog.Load();
+		Check(asset != null && asset.parties.Length > 0, "PartyCatalog: the seeded asset exists");
+		if (asset == null) return;
+		HashSet<string> labels = PartiesJson.ProjectPackLabels();
+		Func<int, string, bool> exists = PartiesJson.DateAssetInProject;
+		List<string> errors = PartiesJson.Validate(asset, labels, exists);
+		Check(errors.Count == 0, "PartyCatalog: catalog valid (" + string.Join("; ", errors) + ")");
+
+		Func<PartyCatalog> copy = () =>
+		{
+			PartyCatalog c = UnityEngine.ScriptableObject.CreateInstance<PartyCatalog>();
+			UnityEngine.JsonUtility.FromJsonOverwrite(UnityEngine.JsonUtility.ToJson(asset), c);
+			return c;
+		};
+		errors = PartiesJson.Validate(asset, labels, (id, name) => id != 36 && exists(id, name));
+		Check(errors.Any(e => e.Contains("36") && e.Contains("no date asset")), "PartyCatalog: a missing date asset is refused");
+		errors = PartiesJson.Validate(asset, labels, (id, name) => id != 37 && exists(id, name));
+		Check(errors.Any(e => e.Contains("phase 37") && e.Contains("no date asset")), "PartyCatalog: a phase without its date asset is refused");
+		PartyCatalog bad = copy();
+		bad.parties[1].packs = new[] { "pack:nosuchpack" };
+		Check(PartiesJson.Validate(bad, labels, exists).Any(e => e.Contains("unknown pack pack:nosuchpack")), "PartyCatalog: an unknown pack is refused");
+		bad = copy();
+		bad.parties[2].id = bad.parties[1].id;
+		Check(PartiesJson.Validate(bad, labels, exists).Any(e => e.Contains("duplicate id")), "PartyCatalog: a duplicate id is refused");
+		bad = copy();
+		bad.parties[0].phases[0].id = bad.parties[1].id;
+		Check(PartiesJson.Validate(bad, labels, exists).Any(e => e.Contains("id already used") || e.Contains("duplicate id")), "PartyCatalog: a phase reusing a party id is refused");
+		bad = copy();
+		bad.parties[1].defaultStart = "13-40";
+		Check(PartiesJson.Validate(bad, labels, exists).Any(e => e.Contains("bad start date")), "PartyCatalog: a bad date is refused");
+
+		string version = new string('b', 40);
+		string json = PartiesJson.Build(version, asset);
+		PartyCatalog parsed = UnityEngine.ScriptableObject.CreateInstance<PartyCatalog>();
+		PartiesFileProbe probe = UnityEngine.JsonUtility.FromJson<PartiesFileProbe>(json);
+		PartyEntry holiday = probe.parties.FirstOrDefault(p => p.id == 0);
+		PartyEntry h2017 = probe.parties.FirstOrDefault(p => p.id == 34);
+		Check(probe.version == 1 && probe.contentVersion == version, "PartyCatalog: parties.json has version 1 and the content version");
+		Check(holiday != null && holiday.name == "holidayevent" && string.Join(",", holiday.phases.Select(p => p.id)) == "36,37,38,39", "PartyCatalog: parties.json round-trip: Holiday with phases 36..39");
+		Check(h2017 != null && h2017.name == "halloween2017" && string.Join(",", h2017.phases.Select(p => p.id)) == "51,52,53", "PartyCatalog: parties.json round-trip: Halloween 2017 with phases 51..53");
+		Check(json.Contains("\"inRotation\":false") && json.Contains("\"defaultStart\":\"12-01\""), "PartyCatalog: parties.json carries inRotation and the default dates");
+		Check(Throws(() => PartiesJson.Build("nothex", asset)), "PartyCatalog: a bad content version is refused");
+	}
+
+	[Serializable]
+	private class PartiesFileProbe
+	{
+		public int version;
+		public string contentVersion;
+		public PartyEntry[] parties;
 	}
 }

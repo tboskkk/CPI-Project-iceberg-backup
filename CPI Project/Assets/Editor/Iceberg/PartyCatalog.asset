@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd6be5314e1c89ce2aaf2d5e6749952d, type: 3}
+  m_Name: PartyCatalog
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::PartyCatalog
+  parties:
+  - id: 0
+    name: holidayevent
+    displayName: Holiday
+    kind: main
+    inRotation: 1
+    phases:
+    - id: 36
+      name: holidaydecember6
+      label: December 6
+      defaultDay: 6
+    - id: 37
+      name: holidaydecember9
+      label: December 9
+      defaultDay: 9
+    - id: 38
+      name: holidaydecember12
+      label: December 12
+      defaultDay: 12
+    - id: 39
+      name: holidaydecember19
+      label: December 19
+      defaultDay: 19
+    packs:
+    - pack:event-holiday
+    - pack:music-events
+    defaultStart: 12-01
+    defaultEnd: 01-04
+  - id: 1
+    name: colorevent2018
+    displayName: Color Event 2018
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-color
+    defaultStart: 01-10
+    defaultEnd: 02-01
+  - id: 12
+    name: aprilfools
+    displayName: April Fools
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-aprilfools
+    defaultStart: 04-01
+    defaultEnd: 04-08
+  - id: 13
+    name: 1stanniversary
+    displayName: 1st Anniversary
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-anniversary
+    defaultStart: 03-08
+    defaultEnd: 04-01
+  - id: 17
+    name: worldpenguinday
+    displayName: World Penguin Day
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-worldpenguinday
+    defaultStart: 04-08
+    defaultEnd: 05-01
+  - id: 18
+    name: pirateparty2018
+    displayName: Pirate Party 2018
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-pirateparty2018
+    defaultStart: 06-06
+    defaultEnd: 06-27
+  - id: 20
+    name: summerparty2018
+    displayName: Summer Party 2018
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-summerbeach2018
+    defaultStart: 07-04
+    defaultEnd: 08-09
+  - id: 21
+    name: medievalparty2018
+    displayName: Medieval Party 2018
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-medievalparty2018
+    - pack:music-events
+    defaultStart: 08-15
+    defaultEnd: 09-06
+  - id: 22
+    name: halloween2018
+    displayName: Halloween 2018
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-halloween
+    - pack:music-events
+    defaultStart: 10-01
+    defaultEnd: 10-24
+  - id: 23
+    name: waddleon
+    displayName: Waddle On
+    kind: side
+    inRotation: 0
+    phases: []
+    packs: []
+    defaultStart: 08-15
+    defaultEnd: 09-06
+  - id: 27
+    name: rdma
+    displayName: RDMA
+    kind: side
+    inRotation: 1
+    phases: []
+    packs: []
+    defaultStart: 04-08
+    defaultEnd: 05-01
+  - id: 29
+    name: worldpenguinday2017
+    displayName: World Penguin Day 2017
+    kind: side
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-worldpenguinday
+    defaultStart: 04-08
+    defaultEnd: 04-19
+  - id: 30
+    name: blizzardbeach
+    displayName: Blizzard Beach
+    kind: main
+    inRotation: 1
+    phases: []
+    packs: []
+    defaultStart: 02-01
+    defaultEnd: 03-01
+  - id: 34
+    name: halloween2017
+    displayName: Halloween 2017
+    kind: main
+    inRotation: 0
+    phases:
+    - id: 51
+      name: halloween2017cutscene1
+      label: Cutscene 1
+      defaultDay: 1
+    - id: 52
+      name: halloween2017cutscene2
+      label: Cutscene 2
+      defaultDay: 8
+    - id: 53
+      name: halloween2017cutscene3
+      label: Cutscene 3
+      defaultDay: 15
+    packs:
+    - pack:event-halloween
+    - pack:music-events
+    defaultStart: 10-01
+    defaultEnd: 10-24
+  - id: 35
+    name: holidayconstruction
+    displayName: Holiday Construction
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-holiday
+    defaultStart: 11-23
+    defaultEnd: 12-01
+  - id: 40
+    name: opencpi1stanniversary
+    displayName: OpenCPI 1st Anniversary
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-anniversary
+    defaultStart: 05-01
+    defaultEnd: 05-09
+  - id: 41
+    name: 20thanniversary
+    displayName: 20th Anniversary
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:music-events
+    defaultStart: 11-02
+    defaultEnd: 11-07
+  - id: 43
+    name: waddleon2026
+    displayName: Waddle On 2026
+    kind: main
+    inRotation: 0
+    phases: []
+    packs: []
+    defaultStart: 08-15
+    defaultEnd: 09-06
+  - id: 44
+    name: halloween2025leadup
+    displayName: Halloween Lead-up
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-halloween
+    defaultStart: 09-24
+    defaultEnd: 10-01
+  - id: 45
+    name: holidayparty2026
+    displayName: Holiday Party 2026
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-holiday
+    - pack:music-events
+    defaultStart: 12-01
+    defaultEnd: 01-04
+  - id: 46
+    name: summersplashleadup
+    displayName: Summer Splash Lead-up
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-summerbeach2018
+    defaultStart: 06-27
+    defaultEnd: 07-04
+  - id: 47
+    name: halloween2026
+    displayName: Halloween 2026
+    kind: main
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-halloween
+    - pack:music-events
+    defaultStart: 10-24
+    defaultEnd: 11-02
+  - id: 48
+    name: wpd2017week2
+    displayName: World Penguin Day 2017, Week 2
+    kind: side
+    inRotation: 1
+    phases: []
+    packs:
+    - pack:event-worldpenguinday
+    defaultStart: 04-19
+    defaultEnd: 05-01
+  - id: 50
+    name: mtblizzardgrandopening
+    displayName: Mt. Blizzard Grand Opening
+    kind: side
+    inRotation: 0
+    phases: []
+    packs: []
+    defaultStart: 08-15
+    defaultEnd: 09-06
+  - id: 54
+    name: minifireworks
+    displayName: Mini Fireworks
+    kind: side
+    inRotation: 1
+    phases: []
+    packs: []
+    defaultStart: 07-03
+    defaultEnd: 07-06
+  - id: 55
+    name: carworld
+    displayName: Car World
+    kind: side
+    inRotation: 0
+    phases: []
+    packs: []
+    defaultStart: 07-03
+    defaultEnd: 07-06

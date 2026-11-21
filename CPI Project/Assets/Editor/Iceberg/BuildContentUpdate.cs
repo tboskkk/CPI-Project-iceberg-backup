@@ -109,6 +109,10 @@ public static class BuildContentUpdate
 		{
 			refusals.Add(outputError);
 		}
+		foreach (string error in PartiesJson.ProjectErrors())
+		{
+			refusals.Add("Party catalog: " + error);
+		}
 		foreach (string line in ShipPreflight.DirtyFiles(repoRoot))
 		{
 			if (!args.AllowDirty.Any(allowed => line.Contains(allowed)))
@@ -198,6 +202,8 @@ public static class BuildContentUpdate
 				{
 					File.Copy(file, Path.Combine(destination, Path.GetFileName(file)));
 				}
+				string contentVersion = File.ReadAllText(Path.Combine(Application.dataPath, "Game", "Resources", "Configuration", "ContentVersion.txt")).Trim();
+				IcebergBuild.WritePackMetadata(destination, contentVersion, false);
 				result.BaseBytes = ShipVerify.FolderBytes(destination);
 			}
 			result.Ok = true;

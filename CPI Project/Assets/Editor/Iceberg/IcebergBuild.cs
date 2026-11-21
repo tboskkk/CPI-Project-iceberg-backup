@@ -182,8 +182,25 @@ public static class IcebergBuild
 		}
 		File.Copy(ContentUpdateScript.GetContentStateDataPath(false), Path.Combine(folder, "content_state.bin"));
 		string contentVersion = File.ReadAllText(Path.Combine(Application.dataPath, "Game", "Resources", "Configuration", "ContentVersion.txt")).Trim();
-		File.WriteAllText(Path.Combine(folder, "packs.json"), PacksJson.Build(contentVersion, PacksJson.Measure(folder, AddressableAssetSettingsDefaultObject.GetSettings(true))));
+		WritePackMetadata(folder, contentVersion, true);
 		return folder;
+	}
+
+	// packs.json and parties.json for a folder of built bundles (a base or a content update). A base holds every pack, so the
+	// catalog is checked against the packs actually built (the server drops any party naming a pack the release lacks). An update
+	// holds only what changed; the server adds the base's packs, so it is checked against every online group in the project.
+	internal static void WritePackMetadata(string folder, string contentVersion, bool isBase)
+	{
+		var packs = PacksJson.Measure(folder, AddressableAssetSettingsDefaultObject.GetSettings(true));
+		PartyCatalog catalog = PartyCatalog.Load();
+		HashSet<string> known = isBase ? new HashSet<string>(packs.Select(pack => pack.label)) : PartiesJson.ProjectPackLabels();
+		List<string> errors = PartiesJson.Validate(catalog, known, PartiesJson.DateAssetInProject);
+		if (errors.Count > 0)
+		{
+			throw new InvalidOperationException("The party catalog can't ship: " + string.Join("; ", errors));
+		}
+		File.WriteAllText(Path.Combine(folder, "packs.json"), PacksJson.Build(contentVersion, packs));
+		File.WriteAllText(Path.Combine(folder, "parties.json"), PartiesJson.Build(contentVersion, catalog));
 	}
 
 	// The headless twin of Iceberg/Ship Client Build (flags: see ShipArgs). The process exits when the job ends, 0 only if
