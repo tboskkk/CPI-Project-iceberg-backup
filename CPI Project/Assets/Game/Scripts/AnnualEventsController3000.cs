@@ -379,7 +379,7 @@ public class AnnualEventsController3000 : MonoBehaviour
         try
         {
             ServerSchedule parsed = JsonUtility.FromJson<ServerSchedule>(json);
-            if (parsed == null || (parsed.version != 1 && parsed.version != 2) || parsed.calendar == null || (parsed.version == 2 && (parsed.dates == null || parsed.dates.Length > SERVER_SCHEDULE_MAX_ENTRIES)) || parsed.calendar.Length > SERVER_SCHEDULE_MAX_ENTRIES)
+            if (parsed == null || (parsed.version != 1 && parsed.version != 2) || parsed.calendar == null || (parsed.dates != null && parsed.dates.Length > SERVER_SCHEDULE_MAX_ENTRIES) || parsed.calendar.Length > SERVER_SCHEDULE_MAX_ENTRIES)
             {
                 return false;
             }
@@ -397,10 +397,6 @@ public class AnnualEventsController3000 : MonoBehaviour
                 }
             }
             parsed.calendar = good.ToArray();
-            if (parsed.version == 1)
-            {
-                parsed.dates = null;
-            }
             schedule = parsed;
             return true;
         }

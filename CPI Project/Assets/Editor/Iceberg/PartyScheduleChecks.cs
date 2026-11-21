@@ -112,6 +112,10 @@ public static class PartyScheduleChecks
 			object v1 = Parse("{\"version\":1,\"mode\":\"auto\",\"party\":null,\"calendar\":[" + Cal22 + "]}");
 			Check(v1 != null && Field(v1, "dates") == null, "v1 still parses (no dates)");
 
+			// The server keeps version 1 so older clients still accept the file; the dates key marks the dated format.
+			object v1dates = Parse(V2(Cal22, Win(22, "halloween2018", "party", "2026-10-01T00:00:00.000Z", "2026-10-24T00:00:00.000Z")).Replace("\"version\":2", "\"version\":1"));
+			Check(v1dates != null && Field(v1dates, "dates") != null, "version 1 with dates keeps the dates (dated windows)");
+
 			string good = Win(22, "halloween2018", "party", "2026-10-01T00:00:00.000Z", "2026-10-24T00:00:00.000Z");
 			string phase = Win(36, "holidaydecember6", "phase", "2026-12-06T00:00:00.000Z", "2026-12-08T00:00:00.000Z");
 			object v2 = Parse(V2(Cal22, good, phase));
