@@ -42,7 +42,7 @@ public class PartyCatalog : ScriptableObject
 }
 
 // The starting catalog, from the Boot scene's annual events plus Holiday and Halloween 2017, which the server runs by phases.
-// Phase days for Halloween 2017 are guesses (1, 8, 15); set the real ones in the panel.
+// Real windows from Disney's ServerData (Holiday 2017 Nov 30 to Jan 3, Halloween 2017 Oct 18 to Nov 1). Phase days for Halloween 2017 are guesses (1, 8, 15); set the real ones in the panel.
 // Holiday (0) is the original 2017 party and the default Holiday: its Town, Beach and Boardwalk content gates on date 2017 (the id of date asset 0),
 // which has to be open for every phase, so it starts with Construction (phase 35, day 1 = Nov 30). Holiday Party 2026 (45) is out of rotation.
 public static class PartyCatalogSeed
@@ -64,7 +64,7 @@ public static class PartyCatalogSeed
 		string[] holiday = { "pack:event-holiday", "pack:music-events" };
 		return new[]
 		{
-			P(0, "holidayevent", "Holiday", "main", true, "11-30", "01-04", holiday,
+			P(0, "holidayevent", "Holiday", "main", true, "11-30", "01-03", holiday,
 				Ph(35, "holidayconstruction", "Construction (Nov 30)", 1), Ph(36, "holidaydecember6", "December 6", 7), Ph(37, "holidaydecember9", "December 9", 10), Ph(38, "holidaydecember12", "December 12", 13), Ph(39, "holidaydecember19", "December 19", 20)),
 			P(1, "colorevent2018", "Color Event 2018", "main", true, "01-10", "02-01", new[] { "pack:event-color" }),
 			P(12, "aprilfools", "April Fools", "main", true, "04-01", "04-08", new[] { "pack:event-aprilfools" }),
@@ -78,7 +78,7 @@ public static class PartyCatalogSeed
 			P(27, "rdma", "RDMA", "side", true, "04-08", "05-01", none),
 			P(29, "worldpenguinday2017", "World Penguin Day 2017", "side", true, "04-08", "04-19", new[] { "pack:event-worldpenguinday" }),
 			P(30, "blizzardbeach", "Blizzard Beach", "main", true, "02-01", "03-01", none),
-			P(34, "halloween2017", "Halloween 2017", "main", false, "10-01", "10-24", halloween,
+			P(34, "halloween2017", "Halloween 2017", "main", false, "10-18", "11-01", halloween,
 				Ph(51, "halloween2017cutscene1", "Cutscene 1", 1), Ph(52, "halloween2017cutscene2", "Cutscene 2", 8), Ph(53, "halloween2017cutscene3", "Cutscene 3", 15)),
 			P(40, "opencpi1stanniversary", "OpenCPI 1st Anniversary", "main", true, "05-01", "05-09", new[] { "pack:event-anniversary" }),
 			P(41, "20thanniversary", "20th Anniversary", "main", true, "11-02", "11-07", new[] { "pack:music-events" }),

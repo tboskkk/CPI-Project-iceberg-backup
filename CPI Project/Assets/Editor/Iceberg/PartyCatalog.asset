@@ -43,7 +43,7 @@ MonoBehaviour:
     - pack:event-holiday
     - pack:music-events
     defaultStart: 11-30
-    defaultEnd: 01-04
+    defaultEnd: 01-03
   - id: 1
     name: colorevent2018
     displayName: Color Event 2018
@@ -184,8 +184,8 @@ MonoBehaviour:
     packs:
     - pack:event-halloween
     - pack:music-events
-    defaultStart: 10-01
-    defaultEnd: 10-24
+    defaultStart: 10-18
+    defaultEnd: 11-01
   - id: 40
     name: opencpi1stanniversary
     displayName: OpenCPI 1st Anniversary
