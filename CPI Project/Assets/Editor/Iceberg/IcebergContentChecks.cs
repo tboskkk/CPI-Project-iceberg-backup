@@ -57,6 +57,7 @@ public static class IcebergContentChecks
 			MinigameScenesOnline();
 			MinigameVideosOnWeb();
 			MinigameVideosLeftOut();
+			IntroVideoLeftOut();
 			PartyScenesOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
@@ -615,6 +616,26 @@ public static class IcebergContentChecks
 		{
 			if (Directory.Exists(temp)) Directory.Delete(temp, true);
 		}
+	}
+
+	// A web build plays the intro from its own file, so the copy in Resources is left out while it is built, and put back.
+	private static void IntroVideoLeftOut()
+	{
+		Func<bool> embedded = () => Resources.Load<UnityEngine.Video.VideoClip>("IntroVideo/IntroVideo") != null;
+		string file = WebGLIntroVideo.Folder + "/IntroVideo.webm";
+		string guid = AssetDatabase.AssetPathToGUID(file);
+		using (WebGLIntroVideo.LeaveOut(BuildTarget.StandaloneWindows64))
+		{
+			Check(embedded(), "a desktop build keeps the intro video in Resources");
+		}
+		using (WebGLIntroVideo.LeaveOut(BuildTarget.WebGL))
+		{
+			Check(!embedded() && File.Exists(WebGLIntroVideo.Aside + "/IntroVideo.webm"), "a web build leaves the intro video out of Resources");
+		}
+		Check(embedded() && File.Exists(file) && AssetDatabase.AssetPathToGUID(file) == guid && !AssetDatabase.IsValidFolder(WebGLIntroVideo.Aside), "the intro video is put back after a web build");
+		string game = File.ReadAllText(Path.Combine(Application.dataPath, "Scripts/Video/ClubPenguin/Video/Video.cs"));
+		int web = game.IndexOf("#if UNITY_WEBGL && !UNITY_EDITOR", StringComparison.Ordinal);
+		Check(web >= 0 && game.IndexOf("ResolveClip(", web, StringComparison.Ordinal) > game.IndexOf("#else", web, StringComparison.Ordinal), "the web player never asks for the copy in Resources");
 	}
 
 	// The web packs leave those videos out, other platforms keep them, and the lists are put back afterwards.

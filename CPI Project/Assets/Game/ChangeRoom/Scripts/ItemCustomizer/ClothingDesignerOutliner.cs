@@ -128,7 +128,11 @@ namespace ClubPenguin.ClothingDesigner.ItemCustomizer
 			outlineRtt = new RenderTexture(num2, num3, 24);
 			if (flag)
 			{
+				#if UNITY_WEBGL
+				outlineRtt.antiAliasing = 4;
+				#else
 				outlineRtt.antiAliasing = 8;
+				#endif
 			}
 			outlineCamera.targetTexture = outlineRtt;
 			ClothingOutlinerImageEffect component2 = referenceCamera.gameObject.GetComponent<ClothingOutlinerImageEffect>();

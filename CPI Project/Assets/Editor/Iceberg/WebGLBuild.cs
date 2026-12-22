@@ -30,14 +30,18 @@ public static class WebGLBuild
 			GenerateAddressables.Build("offline");
 			Debug.Log("WEBGL packs built in " + (int)(DateTime.UtcNow - started).TotalSeconds + "s");
 
-			BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+			BuildReport report;
+			using (WebGLIntroVideo.LeaveOut(BuildTarget.WebGL))
 			{
-				scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
-				locationPathName = site,
-				target = BuildTarget.WebGL,
-				targetGroup = BuildTargetGroup.WebGL,
-				options = BuildOptions.None
-			});
+				report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+				{
+					scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
+					locationPathName = site,
+					target = BuildTarget.WebGL,
+					targetGroup = BuildTargetGroup.WebGL,
+					options = BuildOptions.None
+				});
+			}
 			WriteReport(report, Path.Combine(Path.GetDirectoryName(site), "build-report.txt"));
 			if (report.summary.result != BuildResult.Succeeded)
 			{

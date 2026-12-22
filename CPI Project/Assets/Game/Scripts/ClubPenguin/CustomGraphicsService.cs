@@ -169,7 +169,16 @@ namespace ClubPenguin
 			gameSettings.RegisterSetting(AntiAliasLevel, true);
 			gameSettings.RegisterSetting(CameraPostEnabled, true);
 			int savedAntiAlias = AntiAliasLevel;
+#if UNITY_WEBGL && !UNITY_EDITOR
+			// Every visit starts at the default level, so a level the player picked earlier has to be put back.
+			if (!string.IsNullOrEmpty(QualityConditionalTier) && !string.Equals(QualityConditionalTier, text, StringComparison.OrdinalIgnoreCase))
+			{
+				setQualityLevel(QualityConditionalTier);
+			}
+			SetAntialiasing(savedAntiAlias);
+#else
 			SetAntialiasing((savedAntiAlias > 0) ? antiAlias : 0);
+#endif
 			SetCameraPostEffects(CameraPostEnabled);
 			SetLodPenguinQualityLevel(LodPenguinQualityLevel);
 			SetFullscreen(Screen.fullScreen);
@@ -319,7 +328,7 @@ namespace ClubPenguin
 		public void SetAntialiasing(int samples)
 		{
 			int requiredAntiAliasing = 8;
-#if UNITY_ANDROID || UNITY_IOS
+#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
 			requiredAntiAliasing = 4;
 #endif
 			int antiAliasing = (samples <= 0) ? 0 : ((samples == AntiAliasSamplesLow) ? AntiAliasSamplesLow : requiredAntiAliasing);
