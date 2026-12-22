@@ -28,7 +28,7 @@ namespace Disney.MobileNetwork
 
         private static readonly byte[] tempInitializationVector = new byte[16];
 
-        private readonly AesManaged symmetricAlgorithm;
+        private readonly Aes symmetricAlgorithm;
 
         public static byte[] getChainKey;
 
@@ -39,7 +39,7 @@ namespace Disney.MobileNetwork
 
         public KeyChainWindowsManager()
         {
-            symmetricAlgorithm = new AesManaged();
+            symmetricAlgorithm = Disney.Kelowna.Common.PortableCrypto.CreateAes();
         }
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
@@ -306,7 +306,7 @@ namespace Disney.MobileNetwork
             byte[] bytes = rfc2898DeriveBytes.GetBytes(32);
             byte[] bytes2 = rfc2898DeriveBytes.GetBytes(16);
 
-            using (AesManaged aesManaged = new AesManaged())
+            using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
             {
                 aesManaged.Mode = CipherMode.CBC;
                 aesManaged.Padding = PaddingMode.PKCS7;
@@ -365,7 +365,7 @@ namespace Disney.MobileNetwork
             byte[] bytes = rfc2898DeriveBytes.GetBytes(32);
             byte[] bytes2 = rfc2898DeriveBytes.GetBytes(16);
 
-            using (AesManaged aesManaged = new AesManaged())
+            using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
             {
                 aesManaged.Mode = CipherMode.CBC;
                 aesManaged.Padding = PaddingMode.PKCS7;

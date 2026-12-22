@@ -22,7 +22,7 @@ namespace Disney.Manimal.Common.Util
 			byte[] array = rfc2898DeriveBytes.Salt;
 			byte[] bytes = rfc2898DeriveBytes.GetBytes(32);
 			byte[] bytes2 = rfc2898DeriveBytes.GetBytes(16);
-			using (AesManaged aesManaged = new AesManaged())
+			using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
 			{
 				aesManaged.Mode = CipherMode.CBC;
 				aesManaged.Padding = PaddingMode.PKCS7;
@@ -64,7 +64,7 @@ namespace Disney.Manimal.Common.Util
 			Rfc2898DeriveBytes rfc2898DeriveBytes = new Rfc2898DeriveBytes(key, array2);
 			byte[] bytes = rfc2898DeriveBytes.GetBytes(32);
 			byte[] bytes2 = rfc2898DeriveBytes.GetBytes(16);
-			using (AesManaged aesManaged = new AesManaged())
+			using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
 			{
 				aesManaged.Mode = CipherMode.CBC;
 				aesManaged.Padding = PaddingMode.PKCS7;

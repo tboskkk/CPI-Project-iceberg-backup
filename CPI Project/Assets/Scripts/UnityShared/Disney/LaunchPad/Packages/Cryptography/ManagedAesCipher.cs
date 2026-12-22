@@ -47,7 +47,7 @@ namespace Disney.LaunchPad.Packages.Cryptography
 			Rfc2898DeriveBytes rfc2898DeriveBytes = new Rfc2898DeriveBytes(m_password, m_salt, m_iterations);
 			byte[] bytes = rfc2898DeriveBytes.GetBytes(16);
 			byte[] bytes2 = Encoding.Default.GetBytes(unencryptedText);
-			using (AesManaged aesManaged = new AesManaged())
+			using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
 			{
 				aesManaged.BlockSize = 128;
 				aesManaged.KeySize = 128;
@@ -80,7 +80,7 @@ namespace Disney.LaunchPad.Packages.Cryptography
 			Buffer.BlockCopy(encryptedData, 0, array, 0, array.Length);
 			byte[] array2 = new byte[encryptedData.Length - array.Length];
 			Buffer.BlockCopy(encryptedData, array.Length, array2, 0, encryptedData.Length - array.Length);
-			using (AesManaged aesManaged = new AesManaged())
+			using (Aes aesManaged = Disney.Kelowna.Common.PortableCrypto.CreateAes())
 			{
 				aesManaged.BlockSize = 128;
 				aesManaged.KeySize = 128;

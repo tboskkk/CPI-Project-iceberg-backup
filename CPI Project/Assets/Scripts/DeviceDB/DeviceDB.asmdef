@@ -1,7 +1,9 @@
 {
     "name": "DeviceDB",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "Foundation"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": true,
