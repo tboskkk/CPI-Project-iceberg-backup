@@ -57,13 +57,11 @@ namespace ClubPenguin.SpecialEvents
 
 		private List<GameObject> spawnedObjects;
 
-		private Stopwatch swapMaterialsLoadTimer;
-
 		private List<ScheduledSwapMaterialData> materialsToSwap;
 
-		private Stopwatch spawnPrefabsLoadTimer;
-
 		private List<ScheduledSpawnData> prefabsToSpawn;
+
+		private ScheduledContentLoader contentLoader;
 
 		private Stopwatch additiveSceneTimer;
 
@@ -85,6 +83,7 @@ namespace ClubPenguin.SpecialEvents
 
 		private void Awake()
 		{
+			contentLoader = new ScheduledContentLoader(this);
 			eventChannel = new EventChannel(Service.Get<EventDispatcher>());
 			dateDefinition = Service.Get<IGameData>().Get<Dictionary<int, ScheduledEventDateDefinition>>()[DateDefinitionKey.Id];
 			eventChannel.AddListener<PlayerSpawnedEvents.LocalPlayerSpawned>(onLocalPlayerSpawned);
@@ -275,21 +274,13 @@ namespace ClubPenguin.SpecialEvents
 					Log.LogError(this, string.Format("Error: {0} has a Spawn data field with a null prefab entry", base.gameObject.GetPath()));
 				}
 			}
-			if (prefabsToSpawn.Count > 0)
+			foreach (ScheduledSpawnData item in prefabsToSpawn)
 			{
-				Service.Get<LoadingController>().AddLoadingSystem(this);
-				spawnPrefabsLoadTimer = new Stopwatch();
-				spawnPrefabsLoadTimer.Start();
-				foreach (ScheduledSpawnData item in prefabsToSpawn)
+				ScheduledSpawnData data = item;
+				contentLoader.Load(data.SpawnPrefabKey, delegate(GameObject prefab)
 				{
-					GameObject result;
-					if (Content.TryLoadImmediate(out result, item.SpawnPrefabKey))
-					{
-						onSpawnPrefabLoaded(result, item);
-					}
-				}
-				Service.Get<LoadingController>().RemoveLoadingSystem(this);
-				spawnPrefabsLoadTimer.Stop();
+					onSpawnPrefabLoaded(prefab, data);
+				});
 			}
 		}
 
@@ -302,6 +293,11 @@ namespace ClubPenguin.SpecialEvents
 			}
 			GameObject gameObject = Object.Instantiate(prefab, parent);
 			spawnedObjects.Add(gameObject);
+			// A quest may have started while this was loading.
+			if (isQuestActive)
+			{
+				gameObject.SetActive(false);
+			}
 			if (data.SpawnOffset != Vector3.zero)
 			{
 				gameObject.transform.localPosition = data.SpawnOffset;
@@ -365,32 +361,33 @@ namespace ClubPenguin.SpecialEvents
 					Log.LogError(this, string.Format("Error: {0} has a no renderer component attached", base.gameObject.GetPath()));
 				}
 			}
-			if (materialsToSwap.Count > 0)
+			foreach (ScheduledSwapMaterialData item in materialsToSwap)
 			{
-				Service.Get<LoadingController>().AddLoadingSystem(this);
-				swapMaterialsLoadTimer = new Stopwatch();
-				swapMaterialsLoadTimer.Start();
-				foreach (ScheduledSwapMaterialData item in materialsToSwap)
+				ScheduledSwapMaterialData data = item;
+				contentLoader.Load(data.SwapMaterialKey, delegate(Material material)
 				{
-					Renderer component = item.SwapTarget.GetComponent<Renderer>();
-					Material material = component.material;
-					Texture mainTexture = component.material.mainTexture;
-					component.material.mainTexture = null;
-					component.material = null;
-					if (item.DestroyTexture)
-					{
-						ComponentExtensions.DestroyResource(mainTexture);
-					}
-					ComponentExtensions.DestroyResource(material);
-					Material result;
-					if (Content.TryLoadImmediate(out result, item.SwapMaterialKey))
-					{
-						component.material = result;
-					}
-				}
-				Service.Get<LoadingController>().RemoveLoadingSystem(this);
-				swapMaterialsLoadTimer.Stop();
+					onSwapMaterialLoaded(material, data);
+				});
 			}
+		}
+
+		// The old material stays until the new one is here, so a slow or failed load never leaves the object without one.
+		private void onSwapMaterialLoaded(Material newMaterial, ScheduledSwapMaterialData data)
+		{
+			if (data.SwapTarget == null)
+			{
+				return;
+			}
+			Renderer component = data.SwapTarget.GetComponent<Renderer>();
+			Material material = component.material;
+			Texture mainTexture = material.mainTexture;
+			material.mainTexture = null;
+			component.material = newMaterial;
+			if (data.DestroyTexture)
+			{
+				ComponentExtensions.DestroyResource(mainTexture);
+			}
+			ComponentExtensions.DestroyResource(material);
 		}
 
 		private void adjustSceneForQuest(bool questActive)
