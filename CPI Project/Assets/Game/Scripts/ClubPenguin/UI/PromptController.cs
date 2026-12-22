@@ -114,7 +114,18 @@ namespace ClubPenguin.UI
 				createButton(data, i, callback, ref btnAccept, ref btnCancel);
 			}
 			inputHandler.Initialize(btnAccept, btnCancel);
+			animateWhilePaused();
 			playAccessibilityText();
+		}
+
+		// Prompts open by growing from nothing. A paused minigame stops time, which would leave only the background, on top of
+		// everything.
+		private void animateWhilePaused()
+		{
+			foreach (Animator animator in GetComponentsInChildren<Animator>(true))
+			{
+				animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+			}
 		}
 
 		protected virtual void createButton(DPrompt data, int buttonIndex, Action<DPrompt.ButtonFlags> callback, ref ButtonClickListener btnAccept, ref ButtonClickListener btnCancel)
