@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b3b5b6a9b22cc90521febee05e3726, type: 3}
+  m_Name: IceFishing
+  m_EditorClassIdentifier: UnityShared::Disney.Kelowna.Common.MinigameAssetList
+  Items:
+  - Path: IceFishing/mg_if_Variables
+    Assets:
+    - {fileID: 4900000, guid: 72681091214d7294d9131a9645deb1ba, type: 3}
+  - Path: IceFishing/mg_if_pf_Barrel
+    Assets:
+    - {fileID: 1013377063463086, guid: 10cbc317ab6f8714fb04b49c84f838dd, type: 3}
+  - Path: IceFishing/mg_if_pf_Boot
+    Assets:
+    - {fileID: 1712604090014082, guid: 4cacc64776f24c34e816def7b5f9ec1a, type: 3}
+  - Path: IceFishing/mg_if_pf_Crab
+    Assets:
+    - {fileID: 1160655398301120, guid: 67ed5801703fa0f4381745954677b027, type: 3}
+  - Path: IceFishing/mg_if_pf_FreeLife
+    Assets:
+    - {fileID: 1899579693820075, guid: a8c3260772e785145bb7073ea712fee4, type: 3}
+  - Path: IceFishing/mg_if_pf_IceFishing
+    Assets:
+    - {fileID: 1881118196034941, guid: dc5ffd18d6048c443a5773bd9910fd34, type: 3}
+  - Path: IceFishing/mg_if_pf_JellyFish
+    Assets:
+    - {fileID: 1074790409255612, guid: e1a5c2e504f79de429eed3932a02a926, type: 3}
+  - Path: IceFishing/mg_if_pf_Puffle
+    Assets:
+    - {fileID: 1344231490247565, guid: 6483849411c924349b4b51cce0d18a65, type: 3}
+  - Path: IceFishing/mg_if_pf_SharkFar
+    Assets:
+    - {fileID: 1867704788105210, guid: 0bffc10119d4667428b49ce1018961cc, type: 3}
+  - Path: IceFishing/mg_if_pf_SharkNear
+    Assets:
+    - {fileID: 1420717759875902, guid: 5ef8deaf48a70d74d802ec3f47fbea5d, type: 3}
+  - Path: IceFishing/mg_if_pf_Title
+    Assets:
+    - {fileID: 1308576374341743, guid: 5a5803755edceaa48820b6d4f25e32b8, type: 3}
+  - Path: IceFishing/mg_if_pf_YellowFish
+    Assets:
+    - {fileID: 1285571465043991, guid: a8622101d915ece488676a2cd3a31eb1, type: 3}
+  - Path: IceFishing/mg_if_pf_game_sounds
+    Assets:
+    - {fileID: 1774432958260733, guid: af8be1bcf0954da4ab4b6efcc01f6304, type: 3}
+  - Path: IceFishing/mg_if_pf_game_sounds_single
+    Assets:
+    - {fileID: 1224142896770307, guid: 9cd7296aa53b76747a2b752524e2a3d3, type: 3}

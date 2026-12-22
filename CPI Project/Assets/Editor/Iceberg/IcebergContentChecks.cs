@@ -537,7 +537,11 @@ public static class IcebergContentChecks
 			new[] { "mg-jetpackreboot", "mg_jr_LoadScene", "mg_jr_GameScene" },
 			new[] { "mg-pizzatron", "mg_pt_LoadScene", "mg_pt_GameScene" },
 			new[] { "mg-puffleroundup", "mg_pr_LoadScene", "mg_pr_GameScene" },
-			new[] { "mg-smoothiesmash", "mg_ss_LoadScene", "mg_ss_GameScene" }
+			new[] { "mg-smoothiesmash", "mg_ss_LoadScene", "mg_ss_GameScene" },
+			new[] { "mg-sushidrop", "mg_sd_LoadScene", "mg_sd_GameScene" },
+			new[] { "mg-pufflerescue", "mg_pres_LoadScene", "mg_pres_GameScene" },
+			new[] { "mg-hydrohopper", "mg_hh_LoadScene", "mg_hh_GameScene" },
+			new[] { "mg-systemdefender", "mg_sdef_LoadScene", "mg_sdef_GameScene" }
 		};
 		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
 		List<string> keys = new List<string>();
@@ -559,7 +563,37 @@ public static class IcebergContentChecks
 			}
 		}
 		Check(EditorBuildSettings.scenes.Any(sc => Path.GetFileNameWithoutExtension(sc.path) == "ClassicMiniGames"), "the ClassicMiniGames hub scene stays in Build Settings");
-		Check(AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources") && !AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/AssetBundles"), "the minigame Resources folder stays where plain Resources.Load finds it");
+		Check(AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources/ScreenElements") && AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources/Screens"), "the screens the minigames share stay embedded");
+		MinigameAssetChecks(games.Select(game => game[0]).ToArray());
+	}
+
+	// Each game's own assets are out of Resources and in one list, in the game's pack, that is up to date and answers like
+	// Resources did.
+	private static void MinigameAssetChecks(string[] areas)
+	{
+		Check(MinigameAssetLists.Games.Select(MinigameAssetLists.AreaOf).OrderBy(a => a, StringComparer.Ordinal).SequenceEqual(areas.OrderBy(a => a, StringComparer.Ordinal)), "every minigame pack has an asset list");
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		foreach (string game in MinigameAssetLists.Games)
+		{
+			Check(!AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources/" + game), "no minigame assets are embedded: " + game);
+			MinigameAssetList list = AssetDatabase.LoadAssetAtPath<MinigameAssetList>(MinigameAssetLists.ListPath(game));
+			AddressableAssetEntry entry = s.FindAssetEntry(AssetDatabase.AssetPathToGUID(MinigameAssetLists.ListPath(game)));
+			string area = MinigameAssetLists.AreaOf(game);
+			Check(list != null && entry != null && entry.address == MinigameAssets.ListAddress(area) && entry.parentGroup.Name == "online-" + area && entry.labels.Contains("pack:" + area), "the asset list is in its pack: " + game);
+			if (list == null) continue;
+			List<MinigameAssetList.Item> now = MinigameAssetLists.Collect(game);
+			bool same = now.Count > 0 && now.Count == list.Items.Count;
+			for (int i = 0; same && i < now.Count; i++)
+			{
+				same = now[i].Path == list.Items[i].Path && now[i].Assets.SequenceEqual(list.Items[i].Assets) && now[i].Assets.All(asset => asset != null);
+			}
+			Check(same, "the asset list is up to date (Iceberg/Content/Update Minigame Asset Lists): " + game);
+		}
+		MinigameAssetList rescue = AssetDatabase.LoadAssetAtPath<MinigameAssetList>(MinigameAssetLists.ListPath("PuffleRescue"));
+		MinigameAssetList jetpack = AssetDatabase.LoadAssetAtPath<MinigameAssetList>(MinigameAssetLists.ListPath("JetpackReboot"));
+		if (rescue == null || jetpack == null) return;
+		Check(rescue.Find<Sprite>("pufflerescue/MG_PRES_life_empty") != null && rescue.Find<Sprite>("PuffleRescue/mg_pres_life") == null && rescue.Find<GameObject>("PuffleRescue/mg_pres_life_empty") == null, "a minigame asset is found by path and type");
+		Check(jetpack.FindAll<TextAsset>("JetpackReboot/Levels/forest/").Count > 0 && jetpack.FindAll<TextAsset>("JetpackReboot/Levels/fore").Count == 0, "a minigame folder is found whole");
 	}
 
 	// Party scenes are on demand: none is left in Build Settings, each resolves to one key in an online-event pack, and the party

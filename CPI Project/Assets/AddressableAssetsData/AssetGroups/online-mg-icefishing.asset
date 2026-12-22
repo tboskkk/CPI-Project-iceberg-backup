@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:mg-icefishing
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 276268086b5b3a5e0a79e7ae82bc4d6b
+    m_Address: minigame-assets/mg-icefishing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-icefishing
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a848dad202d4bce489db215429f63890
     m_Address: assets/classicminigames/minigames/icefishing/mg_if_gamescene.unity
     m_ReadOnly: 0

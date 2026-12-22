@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b3b5b6a9b22cc90521febee05e3726, type: 3}
+  m_Name: SushiDrop
+  m_EditorClassIdentifier: UnityShared::Disney.Kelowna.Common.MinigameAssetList
+  Items:
+  - Path: SushiDrop/mg_sd_pf_BubbleBumper
+    Assets:
+    - {fileID: 146005297860509681, guid: aafc93b30bc272fabd19a7e3a72b480b, type: 3}
+  - Path: SushiDrop/mg_sd_pf_CoinBubble
+    Assets:
+    - {fileID: 1142593900423995297, guid: 317870e044fc5ce36c837b4346aa8702, type: 3}
+  - Path: SushiDrop/mg_sd_pf_CoinSpew
+    Assets:
+    - {fileID: 957547465990728058, guid: d45380aaa110b12798d8b364e2fc7131, type: 3}
+  - Path: SushiDrop/mg_sd_pf_GameBG
+    Assets:
+    - {fileID: 16975754466639129, guid: b022d08d3b94c291858409c0b2cde44d, type: 3}
+  - Path: SushiDrop/mg_sd_pf_GameSounds
+    Assets:
+    - {fileID: 919573298752286051, guid: 5e13ca16789095095ab75b6c07e37fa6, type: 3}
+  - Path: SushiDrop/mg_sd_pf_GameSounds_Single
+    Assets:
+    - {fileID: 919573298752286051, guid: b1972adb0717f7a552a0849000bde40a, type: 3}
+  - Path: SushiDrop/mg_sd_pf_Splash
+    Assets:
+    - {fileID: 59559841363302853, guid: 18b122b4bf5cd9ad4b87b2379178fc80, type: 3}
+  - Path: SushiDrop/mg_sd_pf_TitleBG
+    Assets:
+    - {fileID: 249584296746044861, guid: b3066a44ecc9007cb2ed684eb87d3afe, type: 3}

@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:mg-pizzatron
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5dc290c9501cac53bdda6cb917c081a
+    m_Address: minigame-assets/mg-pizzatron
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-pizzatron
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
   m_SchemaSet:

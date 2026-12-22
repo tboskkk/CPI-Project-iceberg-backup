@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b3b5b6a9b22cc90521febee05e3726, type: 3}
+  m_Name: BeanCounter
+  m_EditorClassIdentifier: UnityShared::Disney.Kelowna.Common.MinigameAssetList
+  Items:
+  - Path: BeanCounter/mg_bc_pf_CoffeeGameRoot
+    Assets:
+    - {fileID: 1092435379791980, guid: f94dc4f5c17989b46a2abf171ff9b475, type: 3}
+  - Path: BeanCounter/mg_bc_pf_JellyGameRoot
+    Assets:
+    - {fileID: 1089297595944910, guid: af569cb35d1e62040912222672350bcc, type: 3}
+  - Path: BeanCounter/mg_bc_pf_coffee_bag
+    Assets:
+    - {fileID: 1165536903628179, guid: 48a2820b51fd9574db2b9b215d05f878, type: 3}
+  - Path: BeanCounter/mg_bc_pf_coffee_hazard
+    Assets:
+    - {fileID: 1937594844575184, guid: 555d6eb1be21e23469f71f591de02902, type: 3}
+  - Path: BeanCounter/mg_bc_pf_game_background
+    Assets:
+    - {fileID: 1434479465103041, guid: 852f21814134d514bad2768e84240d91, type: 3}
+  - Path: BeanCounter/mg_bc_pf_game_sounds
+    Assets:
+    - {fileID: 1956232975051091, guid: a0f9b392a563fa74faea651367584a7d, type: 3}
+  - Path: BeanCounter/mg_bc_pf_jelly_bag
+    Assets:
+    - {fileID: 1163753315123043, guid: 7bcf77eb713779f44ae0a07f3e763763, type: 3}
+  - Path: BeanCounter/mg_bc_pf_jelly_hazard
+    Assets:
+    - {fileID: 1730072973640418, guid: 2f9dd0b8de2479e4a98f38cb0eedc15a, type: 3}
+  - Path: BeanCounter/mg_bc_pf_life_powerup
+    Assets:
+    - {fileID: 1294685950004611, guid: f4615b86f88511b409ed17a3da9f1afe, type: 3}
+  - Path: BeanCounter/mg_bc_pf_object_sounds
+    Assets:
+    - {fileID: 1311500356674486, guid: 8b0db96a193bb70439b457ec4268a9cd, type: 3}
+  - Path: BeanCounter/mg_bc_pf_shield_powerup
+    Assets:
+    - {fileID: 1616735494336691, guid: a1c42b44b79065046822aaed51ecff5e, type: 3}
+  - Path: BeanCounter/mg_bc_pf_single_sounds
+    Assets:
+    - {fileID: 1867261264741098, guid: 9458ac0ac19d5e2459c28fc80c409a5a, type: 3}
+  - Path: BeanCounter/mg_bc_pf_title_background
+    Assets:
+    - {fileID: 1508042842048698, guid: 1f861b33653ccc648abeba14d96b5d46, type: 3}
+  - Path: BeanCounter/mg_bc_pf_title_sounds
+    Assets:
+    - {fileID: 1265004763266684, guid: b4db351faaa030143a8c96a2abc5b5a1, type: 3}

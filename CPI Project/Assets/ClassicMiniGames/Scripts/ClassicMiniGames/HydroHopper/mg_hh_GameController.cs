@@ -25,7 +25,7 @@ namespace HydroHopper
 		{
 			if (SceneManager.GetActiveScene().name == "mg_hh_LoadScene")
 			{
-				SceneManager.LoadScene("mg_hh_GameScene");
+				Disney.Kelowna.Common.ContentSceneLoader.LoadWithFeedback("mg_hh_GameScene");
 			}
 			return false;
 		}

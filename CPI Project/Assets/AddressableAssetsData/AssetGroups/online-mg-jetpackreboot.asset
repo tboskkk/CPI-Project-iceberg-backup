@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:mg-jetpackreboot
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 431c955295c82c717a4bdf56126d3594
+    m_Address: minigame-assets/mg-jetpackreboot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-jetpackreboot
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5e93f23d8c9c94045a9160108ee05963
     m_Address: assets/classicminigames/minigames/jetpackreboot/mg_jr_gamescene.unity
     m_ReadOnly: 0

@@ -25,7 +25,7 @@ namespace SystemDefender
 		{
 			if (SceneManager.GetActiveScene().name == "mg_sdef_LoadScene")
 			{
-				SceneManager.LoadScene("mg_sdef_GameScene");
+				Disney.Kelowna.Common.ContentSceneLoader.LoadWithFeedback("mg_sdef_GameScene");
 			}
 			return false;
 		}

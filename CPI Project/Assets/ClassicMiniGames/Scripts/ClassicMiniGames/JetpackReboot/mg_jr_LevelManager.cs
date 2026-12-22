@@ -178,11 +178,11 @@ namespace JetpackReboot
 			m_resources = active.Resources;
 			m_fillLevelsTillX = Camera.main.RightEdgeInWorld() * 2f;
 			m_availableDifficulties = new Dictionary<EnvironmentType, DifficultyRange>();
-			LoadLevelDeffinitions(Resources.LoadAll<TextAsset>("JetpackReboot/Levels/forest/"));
-			LoadLevelDeffinitions(Resources.LoadAll<TextAsset>("JetpackReboot/Levels/cave/"));
-			LoadLevelDeffinitions(Resources.LoadAll<TextAsset>("JetpackReboot/Levels/town/"));
-			LoadLevelDeffinitions(Resources.LoadAll<TextAsset>("JetpackReboot/Levels/water/"));
-			LoadLevelDeffinitions(Resources.LoadAll<TextAsset>("JetpackReboot/Levels/common/"));
+			LoadLevelDeffinitions(Disney.Kelowna.Common.MinigameAssets.LoadAll<TextAsset>("JetpackReboot/Levels/forest/"));
+			LoadLevelDeffinitions(Disney.Kelowna.Common.MinigameAssets.LoadAll<TextAsset>("JetpackReboot/Levels/cave/"));
+			LoadLevelDeffinitions(Disney.Kelowna.Common.MinigameAssets.LoadAll<TextAsset>("JetpackReboot/Levels/town/"));
+			LoadLevelDeffinitions(Disney.Kelowna.Common.MinigameAssets.LoadAll<TextAsset>("JetpackReboot/Levels/water/"));
+			LoadLevelDeffinitions(Disney.Kelowna.Common.MinigameAssets.LoadAll<TextAsset>("JetpackReboot/Levels/common/"));
 			Resources.UnloadUnusedAssets();
 		}
 

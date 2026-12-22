@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b3b5b6a9b22cc90521febee05e3726, type: 3}
+  m_Name: PuffleRoundup
+  m_EditorClassIdentifier: UnityShared::Disney.Kelowna.Common.MinigameAssetList
+  Items:
+  - Path: PuffleRoundup/mg_pr_pf_GameBG
+    Assets:
+    - {fileID: 1751627691673887, guid: c12fa5ce4de19404ea1bd957fc3c38f8, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_InstructionsBG
+    Assets:
+    - {fileID: 1802661231973389, guid: ee7060a0fbda11745b1202b1ec6a79da, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_TitleBG
+    Assets:
+    - {fileID: 1813728625749099, guid: 87b2eb91ec069534f82854c112f40aed, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_pen
+    Assets:
+    - {fileID: 1990613040056943, guid: 8518f9b1fc9035f4ea7afa97e6b11474, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_pieTimer
+    Assets:
+    - {fileID: 1155979394637559, guid: d444a343dbebddd4a8743133c05aabf0, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_black
+    Assets:
+    - {fileID: 1341875281310417, guid: d7e481dc30e5897428f272a848f18a48, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_blue
+    Assets:
+    - {fileID: 1196115443400542, guid: 5db8b8f6aaa485044b8a6d61fc2d269f, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_brown
+    Assets:
+    - {fileID: 1358482714379928, guid: d51ead2154efef843be9cd3edcc87eb4, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_green
+    Assets:
+    - {fileID: 1545783204695222, guid: d41ec9a86ac3dee44899ea05c9a55a2e, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_orange
+    Assets:
+    - {fileID: 1457534772363043, guid: 40eb7ba334c1bc34e94f614108dd1a0d, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_pink
+    Assets:
+    - {fileID: 1185855059929580, guid: cf93959173af826448276994c921e616, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_purple
+    Assets:
+    - {fileID: 1372267633942841, guid: e9f224fe05130634fbecdedb76a047e8, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_red
+    Assets:
+    - {fileID: 1577842036698539, guid: 69754da8ad6bca347ba66317cea8995d, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_white
+    Assets:
+    - {fileID: 1695757410492185, guid: 0285a81a7bdba0341ab740bb266656b7, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_puffle_yellow
+    Assets:
+    - {fileID: 1730366322868939, guid: 9568238fe468e2e4d87cc4ee8794a8e9, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_rock1
+    Assets:
+    - {fileID: 1514527039438452, guid: 15c9658f43980344b85616fba15fb8e0, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_rock2
+    Assets:
+    - {fileID: 1787671194860125, guid: 84329434ff25c1b4888e2f4bb1579732, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_snowPuff
+    Assets:
+    - {fileID: 1482195135961314, guid: 3be2d2e753b415f478921e38a23d618c, type: 3}
+  - Path: PuffleRoundup/mg_pr_pf_stump
+    Assets:
+    - {fileID: 1941751115335490, guid: 6ec369cdf01fa5f4eb750ab258fac262, type: 3}

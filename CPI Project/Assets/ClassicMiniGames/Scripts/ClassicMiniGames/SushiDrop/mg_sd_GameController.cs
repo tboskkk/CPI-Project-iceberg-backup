@@ -25,7 +25,7 @@ namespace SushiDrop
 		{
 			if (SceneManager.GetActiveScene().name == "mg_sd_LoadScene")
 			{
-				SceneManager.LoadScene("mg_sd_GameScene");
+				Disney.Kelowna.Common.ContentSceneLoader.LoadWithFeedback("mg_sd_GameScene");
 			}
 			return false;
 		}
