@@ -11,7 +11,7 @@ namespace DeviceDB
 
 		public const uint RoundingMultiple = 16u;
 
-		private readonly AesManaged symmetricAlgorithm;
+		private readonly Aes symmetricAlgorithm;
 
 		public byte[] Key
 		{
@@ -37,12 +37,10 @@ namespace DeviceDB
 			}
 			Key = key;
 			InitializationVector = initializationVector;
-			symmetricAlgorithm = new AesManaged
-			{
-				KeySize = 256,
-				Key = key,
-				IV = initializationVector
-			};
+			symmetricAlgorithm = Disney.Kelowna.Common.PortableCrypto.CreateAes();
+			symmetricAlgorithm.KeySize = 256;
+			symmetricAlgorithm.Key = key;
+			symmetricAlgorithm.IV = initializationVector;
 		}
 
 		public byte[] Encrypt(byte[] bytes)

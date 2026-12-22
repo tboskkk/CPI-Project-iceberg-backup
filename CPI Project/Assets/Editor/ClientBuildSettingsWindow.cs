@@ -27,6 +27,7 @@ public sealed class ClientBuildSettingsWindow : EditorWindow
         DrawRunStatus();
 
         scroll = EditorGUILayout.BeginScrollView(scroll);
+        DrawCacheSettings();
         DrawBackgroundSettings();
         EditorGUILayout.Space();
 
@@ -62,6 +63,16 @@ public sealed class ClientBuildSettingsWindow : EditorWindow
             {
                 ClientPlatformBuilder.Cancel();
             }
+        }
+    }
+
+    private void DrawCacheSettings()
+    {
+        EditorGUI.BeginChangeCheck();
+        bool clean = EditorGUILayout.Toggle(new GUIContent("Clean Build (slow)", "Clears Unity's build caches first and rebuilds everything. Use it for a release, or when a build has old content in it."), ClientPlatformBuilder.CleanBuild);
+        if (EditorGUI.EndChangeCheck())
+        {
+            ClientPlatformBuilder.CleanBuild = clean;
         }
     }
 

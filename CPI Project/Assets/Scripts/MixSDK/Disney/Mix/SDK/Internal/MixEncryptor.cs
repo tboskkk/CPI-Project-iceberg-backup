@@ -14,15 +14,13 @@ namespace Disney.Mix.SDK.Internal
 
 		private static readonly byte[] tempInitializationVector = new byte[16];
 
-		private readonly AesManaged symmetricAlgorithm;
+		private readonly Aes symmetricAlgorithm;
 
 		public MixEncryptor()
 		{
-			symmetricAlgorithm = new AesManaged
-			{
-				Mode = CipherMode.CBC,
-				Padding = PaddingMode.PKCS7
-			};
+			symmetricAlgorithm = Disney.Kelowna.Common.PortableCrypto.CreateAes();
+			symmetricAlgorithm.Mode = CipherMode.CBC;
+			symmetricAlgorithm.Padding = PaddingMode.PKCS7;
 		}
 
 		public byte[] Encrypt(byte[] bytes, byte[] key)

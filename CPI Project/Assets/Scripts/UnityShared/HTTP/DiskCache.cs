@@ -69,7 +69,7 @@ namespace HTTP
 		public DiskCacheOperation Fetch(Request request)
 		{
 			string text = "";
-			using (MD5 mD = MD5.Create())
+			using (MD5 mD = Disney.Kelowna.Common.PortableCrypto.CreateMD5())
 			{
 				byte[] array = mD.ComputeHash(Encoding.ASCII.GetBytes(request.uri.ToString()));
 				foreach (byte b in array)

@@ -55,8 +55,8 @@ namespace ClubPenguin.Launcher
 			localizer.LanguageString = LocalizationLanguage.GetLanguageString(localizer.Language);
 			string languageStringOneID = LocalizationLanguage.GetOneIDLanguageString(localizer.Language);
 			localizer.LanguageStringOneID = languageStringOneID;
-			Thread.CurrentThread.CurrentCulture = new CultureInfo(LocalizationLanguage.GetCultureLanguageString(localizer.Language));
-			Thread.CurrentThread.CurrentUICulture = new CultureInfo(LocalizationLanguage.GetCultureLanguageString(localizer.Language));
+			Thread.CurrentThread.CurrentCulture = LocalizationLanguage.GetCulture(localizer.Language);
+			Thread.CurrentThread.CurrentUICulture = LocalizationLanguage.GetCulture(localizer.Language);
 			tokensLoaded = false;
 			ILocalizedTokenFilePath tokensFilePath = new AppTokensFilePath(Localizer.DEFAULT_TOKEN_LOCATION, Platform.global);
 			DateTime cutOffTime = DateTime.Now.AddMinutes(1.0);
