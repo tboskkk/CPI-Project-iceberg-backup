@@ -1,0 +1,1148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-mtblizzard-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-mtblizzard-shared
+  m_GUID: d3a96b6e22ac47c6681d4d54a49ccaab
+  m_SerializeEntries:
+  - m_GUID: 0175d7ad34466234fad031d8173d3a67
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0303f3d6dd9b13145a718a5cd0618d82
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_bell_round1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 087c99490866dbb4f9de4d18926fc2bb
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_werenuclear_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0e611894d09248449a435cc5625c7ff4
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0f3864e1fdce781478d1bf959f9f82bd
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_collectable_race_winpoints_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 124f4942f9c7b06468689d63fe3d62a0
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_pressureisland_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 12ac4b37f130f7546a022b86a6a92a6c
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 12ed3d17938aba44ebfee126d6448602
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_gears_closeloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1476f5ab3c04df4419d5dbb79ece7bb9
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_mtntop_cpsnracestart.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 154e7dea2c562524db9fee158ba56a95
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 19340eeb237bcbe48b3aec6727dab74b
+    m_Address: assets/game/audio/amb/amb_wind_whisp_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b9080259f7ff8944a911dff5bc8b19d
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_cannon_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1be11e5cb389eec43aa304d77ec2ec1e
+    m_Address: assets/game/audio/dia/rk_ch1/dia_rk_rkc001q001_obj0_1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1c9a2f55a0cb89942b13cd0c912a5b93
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_runnin_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1fc289cb2fe03c5489cb1571090ec3db
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_racelights_finish_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ff22d4d8aa572e4b9b91a8b720a3135
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 21a38f62d107f1941af9a4d8511f5373
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_outofcontrol_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 22de4cf4ca0034048926301fac7308c0
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardsides_popdown_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 23385d52f9f2cc74cadb452429aeaf61
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 28e5d9b2bcd4b8d47beac00d3385ac77
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 28efd4e9dee54bb40bc44b65e0aff9c1
+    m_Address: assets/game/audio/amb/amb_air_windcold_heavy.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2cd9dcb8e1588e343a235a96f2d34945
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_09.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 33d691a4018c74f4fb6fbe3f120f9676
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 36cf662065301b542bbdb377d9bca0e6
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_collectable_race_losepoints_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 391db65599436e0438aa592335e1fca5
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_overdrive_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 395cd563f57986d47a596c6c546b346e
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 397ed588030b3df4b8599d25186a1eed
+    m_Address: assets/game/audio/sfx/player/sfx_player_sled_snow_impact_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3b4a2c1fb4cc0d64fb07403332903e0a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4063525ecf1245c4db8b86260148b59d
+    m_Address: assets/game/audio/amb/amb_wind_whisp_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 43eee97872633434ea6f010f2827aa18
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_intro_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 44b37c88e8e5de845b0b596df2ba0a3d
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofclose.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 44feff4c173ec8440aca870eb136836b
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardsides_popdown_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4674657788005d148ada6ff1cc6be30e
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopenfull.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 47f25130b01f7a249a23ab37b37e94a0
+    m_Address: assets/game/audio/amb/amb_crowd_racedistant.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 482396a2497a77242be7bb270ff8cc0b
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_timecountdown.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4aaa28f5928cb1b40934d5a0a270019e
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardmiddle_popup.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4febce4b6bb530b4d96a6cca7923e2f9
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_lose_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 52e51fcf1a7ee244a91a323b97012440
+    m_Address: assets/game/audio/amb/amb_cave_lavabubbles.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 54b2e732465c9a146b536df3a12f6f0b
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_outofcontrol_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 55eee9f0ec7e8804c98bb7b2e58634c4
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_aspectrodeo_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 56a67713b6ce4674c8d96e5fddb03b09
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_scooterboost_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 598b157459b84f64895e2780627031a6
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_win_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5c82dc5458333944c877165fafc29c96
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5cd541906f3bc324fb628f4968eaead7
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_cratesuckin.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d03f57eb0e4c504091930cfe2d869b2
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_racelights_count2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d384d7421098c24eb966a87aae23c96
+    m_Address: assets/game/audio/amb/amb_bird_woodpecker_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d83cc1e7971fc2418fecb58a9e9ca50
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_cannon_mtblizzardsweetener_down.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5e7361eacf406654a94dfb35e8be6d53
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5e9ad7047137d5243bb106a34fb31713
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_rewardexplode_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5fda914555a949a4e944525db04f6b9d
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_idle3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6059a6aabe836ca42b49985c998717a1
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 60723fed673fb2640841bb66d8f9678f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_bell_round3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 61d3f0bc872fb6a43a545d4b9a0476b2
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6258b890e46eea64f906b834eaef9e7d
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_win_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 62d9987a082cb1841bf4ecacd322744f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelrotate_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 644da7e4302d05d4089ee46f5723810f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_start.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6640625e3a2a3c04cb47e941d49594c6
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopen_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67b085c6849fb4347b26621af0a3a133
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_rewardexplode_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6aa33124bfc3dd3439b5f846a734c340
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_quest_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6df1e4c07d16c074d81cb1681b90413c
+    m_Address: assets/game/audio/sfx/player/sfx_player_sled_airborne_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e6c1913a7ecb5843b7a018b8f0ee155
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_outofcontrol_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6fba39c391aba2b42960d2b3f3b1454f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_run_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 70f05b8a57510d04499a87a8eb946095
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_racelights_initialize.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 710450d93fe489240b18e9783ce76aa9
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardsides_popup_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 72f71ffe382801b4b8ab1983ef7bbf0a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_decrease.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 74394e041109f934f9ce60fe594c0faa
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_08.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 744c7b4fe777e71469954cc1c486f61c
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76f053100b7310c47bf113dafbb911cf
+    m_Address: assets/game/audio/amb/amb_air_winterwind_birds.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76f939d2e5572be46b47eed90a131b39
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7778e969f77dd174983ea39c82aa8b9e
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 77ecb70db75a27c4c9e3338a04beda71
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_racelights_go.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 78eb4c640c4b6a840938238fc7599386
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7cdb816372df99c4f9cdbe0ed22fe726
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_bell_lose.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8000f3a1d8716534c8b469478d53d76e
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 814b398a379821949a4cd0cac2c2af59
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 820c2ddc4b2acbe4fa8046c390a93a80
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_intro_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 834a4a7b861aa2f46966a9e892330375
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopen_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 835ef6814ac6c514db4bdc35dd9b0964
+    m_Address: assets/game/audio/sfx/player/sfx_player_sled_snow_impact_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8487ee3e63c945b41821eaef3d9fd0db
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopen_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 84d59e73bf208ec4eb9e61a8513aa297
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_idle4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 85a3c4900d45ac146a3a12a8d3535cfa
+    m_Address: assets/game/audio/amb/amb_wind_sledtube_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8788e84149973944182574c09e967439
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopen_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8c4b3925f6bd94549a13f408516c8394
+    m_Address: assets/game/audio/amb/amb_bird_woodpecker_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f090f9466987fb4da083b89fc4983ec
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 910df44991829864c8d0a2df56cefa2d
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_pressureisland_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 92fafe17d7736d14ebf6e96f012cf13c
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_round1_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 94e76803720b98545bb595a64d9963dc
+    m_Address: assets/game/audio/amb/amb_mtblizzard_garyshop_droneloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 952d8507f68d02044b1703869a3b0ccd
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_gears_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96bd97a46454032498e8652d3c57c808
+    m_Address: assets/game/audio/sfx/player/sfx_player_sled_default_impact_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 978e6e25864d8984391286927f5d688c
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_07.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98b9f2cd101c06546b6b2a487f605b04
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_cannon_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 99a4b91e61efb0d40b3bf5a36ca77661
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_aspectrodeo_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 99fdea64e16519b4c8f2238d9c64a5c2
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardmiddle_popdown.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9afbbd00af058174bb7f31270a007082
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_intro_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9d33db028ebeb244e8034fb1664429d6
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_scooterboost_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9daad411d57afe948a6e9cdcb6b9557c
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_win_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9e155d2ee2ff66d418655ed5f1c6b2f6
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_bell_round5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9e9479977edfcae489b6c6a1ff7770ae
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_flagdown.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9f6b9f5583613e04d8675f63f461c657
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_roofopen_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a2170e66fb5fc704ab24f67eedf3b7c4
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a31db202d1cb01b449a03755127e7461
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_werenuclear_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a3de756eddd8cdd4085c542aede820c6
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_runnin_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a5961be90c432fc4fad02fb6cc995b9f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_tubefly_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a71838dd9370a314eaa09974c3fb1b26
+    m_Address: assets/game/audio/amb/amb_wind_whisp_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a77ba96a93a499f4a8bf528fe90f4bbb
+    m_Address: assets/game/audio/amb/amb_mtblizzard_cave_creaturegrowl_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af2798321c937a442b7296f863d46ad6
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_scoreboardsides_popup_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b21ae9a819c1ae54693e5be8db1bc52f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2636d11cd79a014c84e2803f06b3bf3
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_werenuclear_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b26e0c90f6a2e044ea0ab4f30333a801
+    m_Address: assets/game/audio/amb/amb_wind_whisp_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2cac4a87e474da4986b2b4ad90170be
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b3524cdcc3081714995520a7f641e31a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5105f3d038ba2647a98594cc2d8edfa
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b826adbc67cd10547a048d95c7c8e21a
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_runnin_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ba957569b10c247418503eaec87c953e
+    m_Address: assets/game/audio/sfx/player/sfx_player_sled_airborne_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc42d40fff50b34498f2cfbd0b723747
+    m_Address: assets/game/audio/amb/amb_wind_whisp_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bdbda6145d640f241bc427b12fa183a4
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_tubefly_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c0c76dac3c0d48e4da185152f81a1ec8
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c2d40e262be26ab4499ce6d2f9090d36
+    m_Address: assets/game/audio/amb/amb_mtblizzard_cave_creaturegrowl_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c50b129d28ff2e64cb55d0cb4b0227ef
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_rewardexplode_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c837885311f15914aa03eec3be2f0c20
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_intro_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c8822dfb569d9bb45a0d154e3913cab1
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_07.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c8a050b311be6f5409229d30890d220b
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_cannon_mtblizzardsweetener.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c9490939dbad82145bb0e503829118db
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_run_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd45c6ddd9c392543ab196aaadf79e92
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_rewardflyin.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ce0e8a835ebbffc41828d206b44499bc
+    m_Address: assets/game/audio/amb/amb_wind_whisp_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cfe39a14bb97d6f4bb24bd168ee2aabc
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_garyshop_telescope_idle_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0dcd5e0df30cf441b79771e62cb93ed
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_bell_win.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d1e6a112bb0df624abda8a4bd3234e7c
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d43a5974f09b2a14798af0090294d1ab
+    m_Address: assets/game/audio/amb/amb_crowd_racefinish.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d751de6cae5778a459371bf8fb33f10a
+    m_Address: assets/game/audio/amb/amb_mtblizzard_cave_creaturegrowl_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d788f795734f3b24d9064928ac43e08a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d83f746f8aad7a344971d98a282aae0d
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_firestove_hopperloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dad5e22267ad26a4a83c64f264fe1ecf
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_round3_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: db28bd4d97f6d744da7853eb146baadc
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dbc11475b66e53a47ab3c9f0b66757c3
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_engine_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dbdd8659ef2ff784897bfb9845c7cd63
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_overdrive_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: df130c3ad33b66b478c002d1e9ad086a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_cannon_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: df70a80abbfaa8244867dabab74d8508
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0c891c1d98ceab42887dee3e9b6e0ae
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_clock_rewardexplode_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e144fbb81ef96a544beed5a1540af0bc
+    m_Address: assets/game/audio/dia/evergreen/dia_rk_evergreen_quest_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1e42af355ab19c4d92b93231b1621bd
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1ec9d2a6eafafb439b31a17f9fc40a2
+    m_Address: assets/game/audio/amb/amb_mtblizzard_cave_creaturegrowl_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e4b409e78b5782f4cb2dedd2f1b48020
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_round5_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e72ff7180f04e464380a592dfc7ac6bc
+    m_Address: assets/game/audio/amb/amb_bird_woodpecker_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e8ac84c86c0515a4c9eb8f666b6fbd64
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyin_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eab2473b4a5ce1843846a75ca197cde9
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_crateco_target_flyaway_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eafe0a3d6331ef84d8bb107568777a71
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_tubelift_wheelsqueak_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eece0b33b13fd6d4aa34270a6e594a37
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_scooterboost_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ef71c47bef917a54ea4a3f666dc0ac00
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_level_06.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f1f1d0ec664ee9c40a366a649d434589
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_supertrampoline_overdrive_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f646ec9382ca71549acd8175b53e898c
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_volcano_racelavaburst_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f74c8f52414207842966a796be136fde
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_lose_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8e23ac60e177944a8382305771eefeb
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clocktower_gears_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f9075e5fdc48a4d4f9de51ebd7d9a00a
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_aspectrodeo_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fa4e3d07f3f5cec4e93e2bc12d518bff
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_targetgame_snowballslingtacular_lose_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fb24c7943e4e7f34e867f6a50d0307f8
+    m_Address: assets/game/audio/amb/amb_crowd_racefinishannouncer_07.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fb4d7093399f6e147bf3b0b0ee88b341
+    m_Address: assets/game/audio/amb/amb_bird_woodpecker_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd568155b53f85442aacd15873a2076e
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_engineloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fec79617d3819b9489f467618d60ff7e
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_chairlift_run_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: feccfce6f9243244c8528b6515ec5391
+    m_Address: assets/game/audio/mus/mountblizzard/mus_mtblizzard_race_slushrush_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-mtblizzard-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b9a9fc8911e69ab1b8186bb4aa797a15, type: 2}
+    - {fileID: 11400000, guid: bb287be7752bbc749b4c2afe5d708fbb, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-mtblizzard-shared_BundledAssetGroupSchema
+    - online-music-mtblizzard-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-worldpenguinday2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-worldpenguinday2018
+  m_GUID: 2b67e2c8cbed96258aa436fea16d8f1c
+  m_SerializeEntries:
+  - m_GUID: ec2197aca811f2d41bb8f8cb89cdaa2a
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/worldpenguinday2018/audio.event.worldpenguinday2018_temp.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-worldpenguinday2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 74c4d779c65c55e99b4f567322ff6860, type: 2}
+    - {fileID: 11400000, guid: bd0900575e8f657d4a510450e03f96b3, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-worldpenguinday2018_BundledAssetGroupSchema
+    - online-music-worldpenguinday2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

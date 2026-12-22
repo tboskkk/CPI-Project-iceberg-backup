@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-halloween-mtblizzard
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-halloween-mtblizzard
+  m_GUID: 94a260224fc9de90784271d1152b0538
+  m_SerializeEntries:
+  - m_GUID: 3ebf68238b6053242a8ec98c5adacad3
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_mtblizzard_liketheliving.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 719db52bfbad4c24285284f89bdc0624
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_mtblizzard_daretoenterthemansion.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7700efef795ac0c4f805da5269305944
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_mtblizzard_boogynight.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 955d99adfec0fde4785ea616f9345917
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_mtblizzard_itsbehindyou.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e6141fc3dfdaaab459e54806d0237fee
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mtblizzard/audio.mtblizzard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f37f965d7bb6c89408fab383232a1fb0
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_mtblizzard_outterspaceinvader.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-mtblizzard
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8e0f7fbc8c89fd568858621d0d434833, type: 2}
+    - {fileID: 11400000, guid: 6092ed8eb0147f59ebd30e9719a94afa, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-halloween-mtblizzard_BundledAssetGroupSchema
+    - online-music-halloween-mtblizzard_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

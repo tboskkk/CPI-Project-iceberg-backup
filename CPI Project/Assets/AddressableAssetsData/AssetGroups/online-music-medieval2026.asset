@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-medieval2026
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-medieval2026
+  m_GUID: 096f1583bd66279e0bba46f689d2fef1
+  m_SerializeEntries:
+  - m_GUID: 34538511d30961d46b179b0ad508c71a
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/medievalparty_2026/audio.town.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-medieval2026
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fbd8b264390fe324d873717a76ac692b, type: 2}
+    - {fileID: 11400000, guid: 94280d5eb03dd6c9e986772ed1b03bcd, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-medieval2026_BundledAssetGroupSchema
+    - online-music-medieval2026_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

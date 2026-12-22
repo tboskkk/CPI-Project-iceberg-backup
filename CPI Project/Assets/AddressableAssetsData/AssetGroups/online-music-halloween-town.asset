@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-halloween-town
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-halloween-town
+  m_GUID: 9d2f259aec3275a2f8b4a71fea2a72b4
+  m_SerializeEntries:
+  - m_GUID: 22a4b7f9fa716c945b7e50512fa3b37f
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_default_nothingasitseems.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2ec1b4e7362d6f6449a787c4d6fb3533
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/town/audio.town.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e813c68fa9687d4d81b868f446b3443
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_frankys_cruelintentions.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 452f162e0cb08964295e8c5fc8f7f479
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_default_secrets.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6bfb6b6e90200d048947950ed2c65302
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_studio_hauntedmansion.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c46e005b368d754b831675be049768d
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_studio_welcometothenight.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 89c473bc83df97e4fa932ca49ed63568
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_default_underthebed.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: adafa08050afd5e4e9c358601b1accba
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_default_goosebumps.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afe09e05d9d6dff4ba4ada2fae48bbfc
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_frankys_thewatchinghour.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c50817f90c1c79145bea60b88092fa27
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_studio_boogeyman.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c7e3cd38d3d443a43898eff51d2132ef
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_frankys_funofthescare.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fa6db8d253ba2af47b771bf963be2907
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_studio_battery.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 37ed85df30a1de77686eac23466e4f40, type: 2}
+    - {fileID: 11400000, guid: f44ff77c41c5b66da80ce1dbcf3c8fb9, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-halloween-town_BundledAssetGroupSchema
+    - online-music-halloween-town_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

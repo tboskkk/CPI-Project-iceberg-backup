@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-shared
+  m_GUID: 8e878db0978692feca0e33e842c9acb7
+  m_SerializeEntries:
+  - m_GUID: 7e4fd1bd3b5857e4d980a745fa62d01c
+    m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/cratecobuildingnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ad852560919fde349ad0529cb7b83c8d
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/amb_sewerrestaurant_water_stream.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c70b0a2e5609d05ff92f016d8cbd5fe2
+    m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/disablesewerboothandtableleftfsm.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 731567cdc878e9251915f64697b0d059, type: 2}
+    - {fileID: 11400000, guid: d15cc8e3c0a20906c9e375e9a5adc29d, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-shared_BundledAssetGroupSchema
+    - online-event-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

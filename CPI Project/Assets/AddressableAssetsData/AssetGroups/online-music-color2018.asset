@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-color2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-color2018
+  m_GUID: 10519112996a26c8a8a4856041a3f793
+  m_SerializeEntries:
+  - m_GUID: 3cbde117946135943ad10935a949ab63
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/audio.event.celebofcolour201801_scene1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-color2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e3f98be7bddc5837da301281c3d191b8, type: 2}
+    - {fileID: 11400000, guid: adb0c85ff3a755ff49f9c381410ecfde, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-color2018_BundledAssetGroupSchema
+    - online-music-color2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

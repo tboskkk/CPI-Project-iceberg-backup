@@ -1,0 +1,763 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-town-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-town-shared
+  m_GUID: 8ed31d57f3f0b16268c8cb850db81a94
+  m_SerializeEntries:
+  - m_GUID: 047246ec265389b45880908c0049c4a0
+    m_Address: assets/game/audio/mus/town/mus_town_stage_wildfolk_guitar_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 07a5d2bcf9d22eb45a33309c7197b617
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/mus_summersplash2018_extreme_lestempsdesceries.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 083c605cb9d13364eba83dcee70b1571
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_funny_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0ba13d46332677142a7fec84e46a9998
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetshimmer_3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0c58ff173e651b746b324f83cbf191b4
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_dancebattle_siren.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0e7357aa51c9bb64fa86cbe34dc08a45
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_quest_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 12ccde703ea35f541b03e2079f04cc54
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/mus_summersplash2018_extreme_leparcdeplaisir.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 145d5f513344f4d489384b36e7f38785
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_build_3_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a2b759ad38a4204080cf53b8c3c2bf4
+    m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_studiosession_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1b515c79bd336ce49aaadd33f942265d
+    m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_studiosession_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ebd3425e9a42ee43adc875a4337c8c4
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f56c96350a9e1d42b58a372036aef7b
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_4_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ff2667ebc77a2444baf9b13959bd127
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_8_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 21c65a622cc14bc48b3e1ecfd200b40b
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_oneshot_b.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2248fe1ae3619164aa3e79530b831695
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_loop_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2259c3779fbf3d142a874850cbb88a9a
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 269e7da3f78ea394694e30417ef66aff
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 27fd7fde1904be3449e16f65c0ec77c6
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_funny_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 29a39f0b2f2364f458dc99d52f2e1c25
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_geyserblast_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e69d03ef704d58458042e16f76b6740
+    m_Address: assets/game/audio/mus/town/mus_town_stage_whistlefolk_perc_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2f2ae5e45475cab4caedf7c0bed3dc45
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_oneshot_d.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2f5f9f4722c3d2746a91b1455cc3b305
+    m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_studiosession_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2f960ed6c93fd3e4b8e8e386a733146b
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_rk_chasingcrab.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 30e704fa99ca6d240937e6f2f26ef5a6
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_drums_3_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3510d4a3b3e1f4447b49525de251dd59
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_geyser_playerflywhiz_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39d9aa60a3179af4bb2aa000bbab705c
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3d16d0d4a626d2e48b9bee274a2f90ec
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_oneshot_g.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4075f596302fff64e96dce9de0cedaf7
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_sparkle_powerup.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a10859871a917c4c980ac31ea5ad908
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_loop_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4afe409dfec7f1343a6ca98bd3e6c2d0
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_door_glass_close.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4d45b4984e26ae2498976c234b933424
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_6_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4f5da191269b71142b9992dcba19ba0f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_cfcstation_coinsdrop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4fa8c33336459ae4082aef073235e842
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_drums_3_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 501ff16b60e639a4dbbde97bfa944fb2
+    m_Address: assets/game/audio/mus/town/mus_town_stage_transition_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 54037ba60923e9b46a1dc336fb5f70ef
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_drums_2_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5419390443d52234291a5e4cf422db17
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_geyserblast_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 545ebe5451ce54d408d42538497a6c65
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_event_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5a466788623f3194c922512af131c65b
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_2_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5a8f3ff144411a24e911a8d42236bcb7
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_sparkle_thunder.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5be0374aaa0d91847ac49605c7fcff2a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_funny_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5c1f9d739b6e6ea498302679079761b7
+    m_Address: assets/game/audio/mus/town/mus_town_stage_folkbox_perc_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5c9637872c110fa418c3c7d227d2d07e
+    m_Address: assets/game/audio/mus/town/mus_town_stage_whistlefolk_guitar_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d71d4b2632d2b14fa8826d0b1cbc54a
+    m_Address: assets/game/audio/mus/town/mus_town_stage_whistlefolk_guitar_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 62cee58c08da6bb468598ce808093d17
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_loop_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 62ee855ba27990f46bc03d24a62fad01
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_door_glass_open.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 665ba1c5408e048439e4c7f6a3b12165
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_allaboard.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67048496e5fc20449b33c0fa905dab08
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/mus_summersplash2018_extreme_laruedrude.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 68e30688cd5d42f4b9dd89f674d03ba6
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_rainbowcollectable.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c44abd82bc2adb42b4b79a6b3451619
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_deescalate_1_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 724f94a2e39eac345b3a36e8cbbc74c0
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_chords_3_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 75f5e65d04c0e774f850d76142d1dd3e
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_rk_fall.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 779e0d742aefb2a4380b68c9a4eb3034
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_sparkle_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7dcbde679fd5e8f4393163368ce5699f
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_drums_2_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e4b0485f7f5e7945b8cc3ac630e4e9a
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_deescalate_3_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f85a61eeffe3b14f84b9a62c8c22192
+    m_Address: assets/game/audio/mus/town/mus_town_stage_transition_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7fbab97232dbcc5439ff89be9a8ddc1c
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_oneshot_a.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 862d5db7d3d70504995ef3c52575dc34
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8756824b1485b6e49ba91b7acbcc85e8
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_sparkle_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 89b5023ce6bcb934bbe6e556a2bc17a1
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_deescalate_2_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8aadf044f9a0ac1498ca0fa182301d48
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle7.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 947caa6bc7809a14b8929884316e183c
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_build_2_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 99689f714a2d84246af832a2223dcd01
+    m_Address: assets/game/audio/sfx/event/sfx_event_coc2018_geyserblast_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9994064bb5f51c645a273f6315925c53
+    m_Address: assets/game/audio/mus/town/mus_town_stage_transition_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9b06f020124d61141b1e2d9a11c80c24
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_7_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9c3f0002987bd4b41a8b4c4dc88da5eb
+    m_Address: assets/game/audio/mus/town/mus_town_stage_wildfolk_guitar_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9cc130a8eab32514d845cd6714a85319
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_3_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9d62d40622d8cfd49863d4ba67e66baa
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_geyser_playerflywhiz_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a15a8c16bc1a9104ea9b658c844c17d0
+    m_Address: assets/game/audio/amb/amb_interior_airhum.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a847c098db07ccf44b6f56e870a5152d
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetchange_2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: abea12950e39a7147ad04ffed6263694
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_outro_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac9bc9cfb7461f744a7fb65107deadde
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetchange_1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b23678e27bb13ab42b70dc5371a356ba
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_crab.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5c8164a88ddb3447afa7fabc3b259f2
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_drums_4_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5d23014dc3c3e24ab2d27e86af542e1
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_normal_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b859eb0e6049a274b993fe21c4bb3120
+    m_Address: assets/game/audio/mus/town/mus_town_stage_folkbox_perc_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bbbcbea53dd8d794aabd36bba8963b54
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_rk_ohman.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc2ef4c278c45724f9ad3e541b5f54ea
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_1_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: be647a427ef4beb49b9c4f55a26829f2
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/mus_summersplash2018_frenchavenue.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c5a18b538c1a3f341aae427cb5b795b0
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_drums_1_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c92ffbbdee07b2b4dbea262b995bdef4
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetshimmer_2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cc653ff74c4852e47be2d91424230bd4
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetshimmer_1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf166262b0e0af5458b1b9babdad6602
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_idle6.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0e2fe3e540b5dc4fab996b6a9d7d8b5
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_outro_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d4b36ca173337054caef69d49343865e
+    m_Address: assets/game/audio/mus/town/mus_town_stage_whistlefolk_perc_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d98adde7d14ab504d96f14cfb61435f2
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_tunneldoor_close.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dcb79bf7fc2a1d74c80e3bcd67061c72
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_rk_humming.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd3e9fedc640665409bf5f72878bbb06
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_geyser_playerflywhiz_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd801962c23278a429508e8dda395684
+    m_Address: assets/game/audio/mus/town/mus_town_stage_wildfolk_perc_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ddaf86c34c5885846983d935563c3361
+    m_Address: assets/game/audio/dia/evergreen/dia_dj_evergreen_quest_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ddd0bd21a28bd5545a3b0b2ceb1750c0
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_chords_1_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: debe76c6b902d9648a3a59ba9152eeed
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_drums_1_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dfc67d5216c25df4aa5c882f1b06f14f
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_tunneldoor_open.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0f158b3ecc566446937a718b0870070
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_chords_5_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e34f71d86e1812947a02efe069d69cea
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetshimmer_4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e4ea6e19347a5c64498aeec1d0113513
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_holiday2017_targetchange_3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e8ebd677afa1dc14b81302fac219dfc7
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_outro_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ed709aba84b964542be36c3672f9a3d8
+    m_Address: assets/game/audio/mus/town/mus_town_stage_folkbox_guitar_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f0524fc5b290aa243bbca13ee38bd2e7
+    m_Address: assets/game/audio/temporarycontent/summersplashota_2018/amb_sewerrestaurant_toiletflush.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f1e3cd7ae2147374d9fee6d358b050ad
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/town_sewerrestaurant/mus_summersplash2018_extreme_doigtsagiles.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f39ce4a3ffe03954a88587af4d85ae62
+    m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_studiosession_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f3eefc9a60712294391ef93938e94a07
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_cadenceintro_loop_02b.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f9060df1fa2eabe47a424cf3d20341bf
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_low_chords_2_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f982fc222e5310140908881ab14ecea4
+    m_Address: assets/game/audio/mus/town/mus_game_dancebattle_wearethepenguinsremix_high_build_1_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fdd7603cd86c2e948ae3e5215177e494
+    m_Address: assets/game/audio/mus/town/mus_town_stage_wildfolk_perc_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ff86a5793f795e2488eb0d4d4d1cb382
+    m_Address: assets/game/audio/mus/town/mus_town_stage_folkbox_guitar_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e57e2781e719a12aabba112f3f771b32, type: 2}
+    - {fileID: 11400000, guid: c3ee138775893d46ca0c14a36a4ff746, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-town-shared_BundledAssetGroupSchema
+    - online-music-town-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

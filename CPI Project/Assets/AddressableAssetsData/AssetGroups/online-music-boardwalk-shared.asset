@@ -1,0 +1,574 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-boardwalk-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-boardwalk-shared
+  m_GUID: 10dc1f4c972dbf679880feef72b27636
+  m_SerializeEntries:
+  - m_GUID: 0277d75a3e4124f43923efb9f5b69df9
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle6.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 03ee42389736e094693b5732d4b568f0
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_fishpull_start.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 06c55cdd5bee71e43aece5279c3d45c9
+    m_Address: assets/game/audio/amb/amb_birds_morning_thrushhermit_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0996415e75ed02248ac63d86091d54d3
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_open_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0e78de647f8e8244e8aaea2df92cb71d
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_event_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 11ff66dcaa17654458121f424fcff350
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_speakers_lower.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 12a907dc517d9cd479130bf02eb02896
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_idle3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1336b2e5ced8cc4488aaa561e3880ea6
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_9.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 13e78ba4f83296c4188390717703cdb6
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_rodpickup.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a243489684d6314395cda36e7efc7f5
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_quest_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1c7f540ad3629494a9fc2eab124bf7fc
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_fishpull_end_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1fbca474094d97542bd18cc3a90036a6
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_nibblebubble_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 215b137af18913743a7f70647b0aaabe
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_successcatchappear.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 24be6b9b8e5e40b47be9678bb7a6ef87
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_beachball_impact_high_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 25f3e62ed8ca0ea4abc4456a4db84330
+    m_Address: assets/game/audio/amb/amb_wood_creak_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2d633122273eced4cbd0e830300c783d
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_bobbounce_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3895f7ed435f3684a8d5d2b8637b0f20
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_fishpull_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3d55e8ab8b36ef541b58539062ec9cec
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_beachball_impact_high_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e42b721587d1104080d45c3b380db0d
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_catchpopup_close.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 432643537d0386b488ccbe9e6f21bf9e
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_pullin_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 456282d896473c74fabfbabb4139e660
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4c6e8a7fee038c64f8c8f7483d6f0163
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_traincar_funny_boardwalk.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 510162fa8b3381b4f88b0710079e7f1a
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_nibblebubble_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 550bc7c1ec952964c81c500dffeb6886
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_idle5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5568c5cb817536d4a8c54b6c9f9675e3
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_tradeinloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 56d62350cd14310429ab4c9b3db037d0
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5e2490073a0dc5d4dacad5f15df4f9d0
+    m_Address: assets/game/audio/amb/amb_wood_creak_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5f4d474b60fc126489cc836907921f10
+    m_Address: assets/game/audio/amb/amb_birds_morning_thrushhermit_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 60927edece55f8e4bb2639c23e00d453
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6ae5f094da7e4474c889036659fd0c47
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_disappointment.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 70c5231a5f53e6c4886cd654dbea4296
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_hooksplash.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 712bb2e875f2c7f44a1657499881e2e5
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_6.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 72d504ae0ab77e942a8565170b6e943e
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_counterbreaks.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 73020c9ee3b02e5448a8940f4adfb9a4
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_collect.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 73f492834bf016c4fa8ac1b9266fd201
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_idle2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 768e60a80b9036d439f047a98b52afea
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_trampoline_suckin.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76f86b7cdfda4f6479148dd933f54de6
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c948e3706713954db887131bdca9d87
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_pullin_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f74db5853929584b9feac5d4e39159a
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_fishpull_endsuccess.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 851206a4a87317d4483dee991e5112c6
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 859fe79a6bdf7ba43a3165721ff4067e
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a186cbbbaa05874c8e7667a5ae10714
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_pullin_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8b1010c08f168d0459cd46c4a44a39cc
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_open_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8ef7bb811a02b57448515dcdd34d1f49
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_gotawayout.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f629e6e6742bd947a15adb062f38afd
+    m_Address: assets/game/audio/amb/amb_wood_creak_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f81d4cb387b6d54ea0ba80c231621d1
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 904c37001c65f554db87968c970d8abb
+    m_Address: assets/game/audio/amb/amb_birds_morning_thrushhermit_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96d0718c149db254ebfa58baed82fb87
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 97f21dce1d0eb79439046d2c5e573def
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_bobbounce_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9986403be5e04044e85e609c67568d63
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_beachball_impact_high_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9a003faa6bd5ecb4383d9c0a5b1f5175
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a87706f52f7193a448e0483409812c06
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_gotawayin.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aaa62a23bf091424eb73fb7ba1f9b1fd
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_quest_item_collect_tonal.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aaffa4734ff72ca4b945ce75cef8c6fc
+    m_Address: assets/game/audio/amb/amb_birds_morning_thrushhermit_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b18f646480765384f845c73cdac4a873
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_open_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5abf42581076044cbc8b609f4570737
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_idle5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b657a9d29d408cc4ba45e5d6fc004ffc
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_fishpull_end_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c17ff459bd423914197fe02f9fc2262e
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_idle3.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c2c23eb8444f98a4689368e1776dbe88
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle7.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cb1cdf09babc65741a25a3a667504587
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_quest_idle5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd387e800bcff2b43a08b2d1410eee81
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_rodcast.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d17a433a3e51a4f439fc613fb529a45c
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_8.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d70834e8eea921c43840919c16ec7aa2
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_buttonclose.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d95083d832b7abc40a309794f4c3ef28
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_fishing_catchpopup_open.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d9c986c7e3036364181b76369e0ab4d2
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_tradeinend.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: da771a6e310577447922a3a38b00835a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_dancefloor_end.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0bf03e0957ac2a4fa08281ea01c2d2a
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_idle1.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0cc6553cbd07bd4188b9957de29f2ff
+    m_Address: assets/game/audio/dia/evergreen/dia_rh_evergreen_idle4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1e123a18bdef084c885b8d72f760913
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_speakers_raise.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e3134bcecbbbf534ab8676f5602c59e2
+    m_Address: assets/game/audio/amb/amb_air_wind_mountaincold.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7fffd158c9e003409b8664764518ee8
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_trampoline_letsbounce.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ea3828ca3355ab9499a2f5e7e4b9f961
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_7.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec202586e6da57a4ead654e6896c4b11
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_exchange_tradeinstart.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec4f90fcf0044cb46a7e1f1d3d7ef4e0
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: edf356ab4b6bcae4cbd0a9aeb9138d61
+    m_Address: assets/game/audio/mus/boardwalk/mus_boardwalk_beachballs_gowest_5.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f7ccc85cfeb4d574798fa5531448fb61
+    m_Address: assets/game/audio/amb/amb_wood_creak_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8c67949c9c51b143b8bb9af44c95aad
+    m_Address: assets/game/audio/dia/evergreen/dia_aa_evergreen_idle4.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fdae4f7a379c7d242a8916d7dd035752
+    m_Address: assets/game/audio/sfx/player/sfx_player_fishing_nibblebubble_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-boardwalk-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 507c802954c78eab095e1b6260fdc32c, type: 2}
+    - {fileID: 11400000, guid: ff28714d394a8d34181f8ab9dfcb68c3, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-boardwalk-shared_BundledAssetGroupSchema
+    - online-music-boardwalk-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

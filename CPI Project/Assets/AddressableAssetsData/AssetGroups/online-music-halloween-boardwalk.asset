@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-halloween-boardwalk
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-halloween-boardwalk
+  m_GUID: 3f2e4687d4c9a0869a6813700b20d564
+  m_SerializeEntries:
+  - m_GUID: 3ad0e5cc3231e0d459286aa5ec9f0b33
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_evergreen_scarymary.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c0c399acedda4a459f225b3b8c4f8d0
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_evergreen_phantasmagoria.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f0240dea6d1a2a4794bef2d9b8373b8
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_evergreen_potionblur.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b5950981b7ec6644d908eb83d6b1766a
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_evergreen_gameplan.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec2f473bd9fd857499ec88f032168fa7
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/boardwalk/audio.boardwalk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: aec1b17e55541b2d0adb7b6df115ab30, type: 2}
+    - {fileID: 11400000, guid: 1585f9f378680992ca0b0a33569fa081, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-halloween-boardwalk_BundledAssetGroupSchema
+    - online-music-halloween-boardwalk_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
