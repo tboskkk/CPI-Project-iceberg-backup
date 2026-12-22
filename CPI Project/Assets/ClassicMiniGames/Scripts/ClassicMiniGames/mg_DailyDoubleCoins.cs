@@ -1,9 +1,11 @@
+using ClubPenguin.Classic;
 using System;
 using System.Globalization;
 using MinigameFramework;
 using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
 
+// The daily double game when playing offline. Online, the server picks it.
 [AutoStaticsCleanup]
 public static partial class ClassicMinigameDoubleCoins
 {
@@ -96,9 +98,26 @@ public class mg_DailyDoubleCoins : MonoBehaviour
 
 	private void RefreshGameObjects()
 	{
-		DateTime utcDate = DateTime.UtcNow.Date;
-		string activeGameId = ClassicMinigameDoubleCoins.GetActiveGameId();
-		bool forceAllGames = ClassicMinigameDoubleCoins.ForceAllGames;
+		m_nextUtcDay = DateTime.UtcNow.Date.AddDays(1);
+		if (ClassicMiniGames.IsOnline)
+		{
+			// The server's midnight can come a little after this clock's.
+			m_nextUtcDay = m_nextUtcDay.AddMinutes(1);
+			ShowDoubleGame(null, false);
+			ClassicMiniGames.GetOnlineDoubleGame(delegate(string gameId)
+			{
+				if (this != null)
+				{
+					ShowDoubleGame(gameId, false);
+				}
+			});
+			return;
+		}
+		ShowDoubleGame(ClassicMinigameDoubleCoins.GetActiveGameId(), ClassicMinigameDoubleCoins.ForceAllGames);
+	}
+
+	private void ShowDoubleGame(string activeGameId, bool forceAllGames)
+	{
 		SetGameObjectActive(beanCounterObject, forceAllGames || activeGameId == "mg_BeanCounter");
 		SetGameObjectActive(iceFishingObject, forceAllGames || activeGameId == "mg_IceFishing");
 		SetGameObjectActive(jetpackRebootObject, forceAllGames || activeGameId == "mg_JetpackReboot");
@@ -109,7 +128,6 @@ public class mg_DailyDoubleCoins : MonoBehaviour
 		SetGameObjectActive(puffleRescueObject, forceAllGames || activeGameId == "mg_PuffleRescue");
 		SetGameObjectActive(hydroHopperObject, forceAllGames || activeGameId == "mg_HydroHopper");
 		SetGameObjectActive(systemDefenderObject, forceAllGames || activeGameId == "mg_SystemDefender");
-		m_nextUtcDay = utcDate.AddDays(1);
 	}
 
 	private static void SetGameObjectActive(GameObject target, bool isActive)

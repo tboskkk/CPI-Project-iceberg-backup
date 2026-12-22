@@ -18,6 +18,20 @@ namespace MinigameFramework
 
         private Minigame m_activeMinigame;
 
+        // Null when playing offline.
+        private OnlineMinigame m_onlineMinigame;
+
+        /// <summary>Called when the server has answered what the last game paid.</summary>
+        public event System.Action CoinsUpdated;
+
+        public bool IsWaitingForCoins
+        {
+            get
+            {
+                return m_onlineMinigame != null && !m_onlineMinigame.IsSettled;
+            }
+        }
+
         public static bool IsPaused
         {
             get
@@ -97,6 +111,39 @@ namespace MinigameFramework
             m_activeMinigame.SFxVolume = ClassicMiniGames.MainGameSFXVolume;
             NGUITools.soundVolume = Mathf.Clamp01(ClassicMiniGames.MainGameSFXVolume);
             m_activeMinigame.ResumeGame();
+            StartOnlineMinigame();
+        }
+
+        private void StartOnlineMinigame()
+        {
+            if (m_onlineMinigame != null)
+            {
+                // The last game was left without ending.
+                m_onlineMinigame.End(0);
+                m_onlineMinigame = null;
+            }
+            if (ClassicMiniGames.IsOnline)
+            {
+                m_onlineMinigame = new OnlineMinigame(m_activeMinigame.GetType().Name);
+                m_onlineMinigame.Settled += OnOnlineCoinsSettled;
+            }
+        }
+
+        private void OnOnlineCoinsSettled(OnlineMinigame _online)
+        {
+            // The player may have left, or be in another game by now.
+            if (_online != m_onlineMinigame)
+            {
+                return;
+            }
+            LastCoinsEarned = _online.CoinsBeforeDoubling;
+            LastCoinsWereDoubled = _online.WereDoubled;
+            LastCoinsAwarded = _online.CoinsPaid;
+            PlayerCoins = _online.CoinsPaid;
+            if (CoinsUpdated != null)
+            {
+                CoinsUpdated();
+            }
         }
 
         public static Minigame GetActive()
@@ -127,7 +174,11 @@ namespace MinigameFramework
         public void ExitMinigame()
         {
             BaseGameController.DestroyInstance();
-            ClassicMiniGames.AddCoinsToAccount(Instance.PlayerCoins);
+            if (m_onlineMinigame == null)
+            {
+                ClassicMiniGames.AddCoinsToAccount(Instance.PlayerCoins);
+            }
+            m_onlineMinigame = null;
             Instance.PlayerCoins = 0;
             m_activeMinigame = null;
             MinigameAssets.ReleaseAfterSceneChange();
@@ -420,12 +471,23 @@ namespace MinigameFramework
 
         public void OnMinigameEnded()
         {
-            LastCoinsEarned = m_activeMinigame.CoinsEarned;
-            LastCoinsWereDoubled = ClassicMinigameDoubleCoins.IsActive(m_activeMinigame);
-            LastCoinsAwarded = LastCoinsEarned * (LastCoinsWereDoubled ? 2 : 1);
+            if (m_onlineMinigame != null)
+            {
+                // The server decides what this pays, see OnOnlineCoinsSettled.
+                m_onlineMinigame.End(m_activeMinigame.CoinsEarned);
+            }
+            else
+            {
+                LastCoinsEarned = m_activeMinigame.CoinsEarned;
+                LastCoinsWereDoubled = ClassicMinigameDoubleCoins.IsActive(m_activeMinigame);
+                LastCoinsAwarded = LastCoinsEarned * (LastCoinsWereDoubled ? 2 : 1);
+            }
             if (m_activeMinigame.CoinsEarned > 0)
             {
-                PlayerCoins += LastCoinsAwarded;
+                if (m_onlineMinigame == null)
+                {
+                    PlayerCoins += LastCoinsAwarded;
+                }
                 UIManager.Instance.OpenScreen("mg_ResultScreen", false, OnResultsClosed, null);
                 m_activeMinigame.PauseGame();
             }
