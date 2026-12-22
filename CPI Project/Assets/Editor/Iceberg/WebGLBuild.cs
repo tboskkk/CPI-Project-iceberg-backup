@@ -61,6 +61,7 @@ public static class WebGLBuild
 			}
 		}
 		MoveToDesktopFolder(site);
+		WebGLBuildCheck.Check(site, Path.Combine(site, "BuildDesktop"));
 		Debug.Log("WEBGL BUILD DONE " + site);
 	}
 

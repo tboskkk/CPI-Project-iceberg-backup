@@ -343,7 +343,8 @@ public static class GenerateAddressables
             lines[i] = ReplaceGeneratedPlatformSegments(lines[i], platform, "assetbundles/generated/");
             lines[i] = ReplaceGeneratedPlatformSegments(lines[i], platform, "assetbundles\\generated\\");
         }
-        File.WriteAllLines(txtFilePath, lines);
+        File.WriteAllLines(txtFilePath, ManifestOrientation.ForPlatform(lines, AddressableAssetSettingsDefaultObject.GetSettings(true), platform));
+        AssetDatabase.ImportAsset(txtFilePath);
     }
 
     private static bool ShouldSkipLine(string line)

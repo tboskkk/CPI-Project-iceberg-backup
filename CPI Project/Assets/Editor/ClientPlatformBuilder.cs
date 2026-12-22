@@ -653,6 +653,10 @@ public static class ClientPlatformBuilder
         {
             throw new InvalidOperationException(platform + " build " + report.summary.result + " with " + report.summary.totalErrors + " error(s).");
         }
+        if (target == BuildTarget.WebGL)
+        {
+            WebGLBuildCheck.Check(outputPath, Path.Combine(outputPath, "Build"));
+        }
     }
 
     private static void DeletePreviousBuild(ClientBuildPlatform platform, string outputPath)
