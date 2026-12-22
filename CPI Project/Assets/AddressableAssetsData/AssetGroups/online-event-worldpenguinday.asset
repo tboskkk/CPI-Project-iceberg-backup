@@ -15,8 +15,26 @@ MonoBehaviour:
   m_GroupName: online-event-worldpenguinday
   m_GUID: e02693509c519d49f8028ab028d67bc5
   m_SerializeEntries:
+  - m_GUID: 9604b68b2c201174a9fec870b47470b4
+    m_Address: assets/game/world/scenes/events/worldpenguinday/additivescenes/rdma_beach_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-worldpenguinday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9958ddcc94cf5ac40be63ca350297b3c
+    m_Address: assets/game/world/scenes/events/worldpenguinday/additivescenes/worldpenguinday2017_boardwalk_week2_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-worldpenguinday
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c65eab28c148d8e4eaae3075faa5cffc
     m_Address: assets/game/world/scenes/events/worldpenguinday/assetbundles/additivescenes/worldpenguinday2018_town_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-worldpenguinday
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8a0b64288f82e14992909d9850aa9f6
+    m_Address: assets/game/world/scenes/events/worldpenguinday/additivescenes/worldpenguinday2017_boardwalk_week1_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-worldpenguinday

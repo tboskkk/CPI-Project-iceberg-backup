@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-minifireworks
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-minifireworks
+  m_GUID: 15d4f89684de5a22980e6cedd4e1f7b0
+  m_SerializeEntries:
+  - m_GUID: 2a15d4dad0d4c264fbf4b5bc7915529f
+    m_Address: assets/game/world/scenes/events/minifireworks/additivescenes/minifireworks_beach_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-minifireworks
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a5f077f3011880337b0a000829f32810, type: 2}
+    - {fileID: 11400000, guid: 8e2315a209d0084feabe7c2ff3d3ff0f, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-minifireworks_BundledAssetGroupSchema
+    - online-event-minifireworks_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
