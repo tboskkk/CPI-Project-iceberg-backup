@@ -41,7 +41,9 @@ MonoBehaviour:
       defaultDay: 20
     packs:
     - pack:event-holiday
-    - pack:music-events
+    - pack:music-holiday2017
+    - pack:music-party-shared
+    - pack:event-shared
     defaultStart: 11-30
     defaultEnd: 01-03
   - id: 1
@@ -52,6 +54,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-color
+    - pack:music-color2018
     defaultStart: 01-10
     defaultEnd: 02-01
   - id: 12
@@ -73,6 +76,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-anniversary
+    - pack:music-party-shared
     defaultStart: 03-08
     defaultEnd: 04-01
   - id: 17
@@ -83,6 +87,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-worldpenguinday
+    - pack:music-worldpenguinday2018
     defaultStart: 04-08
     defaultEnd: 05-01
   - id: 18
@@ -93,6 +98,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-pirateparty2018
+    - pack:music-pirate2018
     defaultStart: 06-06
     defaultEnd: 06-27
   - id: 20
@@ -103,6 +109,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-summerbeach2018
+    - pack:music-summersplash2018
     defaultStart: 07-04
     defaultEnd: 08-09
   - id: 21
@@ -113,8 +120,9 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-medievalparty2018
-    - pack:music-events
+    - pack:music-medieval2018
     - pack:event-medievalparty2026
+    - pack:music-medieval2026
     defaultStart: 08-15
     defaultEnd: 09-06
   - id: 22
@@ -125,7 +133,12 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-halloween
-    - pack:music-events
+    - pack:music-halloween-events
+    - pack:music-halloween-songs
+    - pack:music-halloween-town
+    - pack:music-halloween-boardwalk
+    - pack:music-halloween-mtblizzard
+    - pack:music-halloween-diving
     defaultStart: 10-01
     defaultEnd: 10-24
   - id: 23
@@ -146,6 +159,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-worldpenguinday
+    - pack:music-worldpenguinday2018
     defaultStart: 04-08
     defaultEnd: 05-01
   - id: 29
@@ -156,6 +170,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-worldpenguinday
+    - pack:music-worldpenguinday2018
     defaultStart: 04-08
     defaultEnd: 04-19
   - id: 30
@@ -188,7 +203,7 @@ MonoBehaviour:
       defaultDay: 15
     packs:
     - pack:event-halloween
-    - pack:music-events
+    - pack:music-halloween-events
     defaultStart: 10-18
     defaultEnd: 11-01
   - id: 40
@@ -199,6 +214,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-anniversary
+    - pack:music-party-shared
     - pack:event-theundertheseadiner
     defaultStart: 05-01
     defaultEnd: 05-09
@@ -209,8 +225,13 @@ MonoBehaviour:
     inRotation: 1
     phases: []
     packs:
-    - pack:music-events
     - pack:event-halloween
+    - pack:music-halloween-events
+    - pack:music-halloween-songs
+    - pack:music-halloween-town
+    - pack:music-halloween-boardwalk
+    - pack:music-halloween-mtblizzard
+    - pack:music-halloween-diving
     defaultStart: 11-02
     defaultEnd: 11-07
   - id: 43
@@ -231,6 +252,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-halloween
+    - pack:music-halloween-events
     defaultStart: 09-24
     defaultEnd: 10-01
   - id: 45
@@ -241,8 +263,11 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-holiday
-    - pack:music-events
+    - pack:music-holiday-town
+    - pack:music-holiday-boardwalk
+    - pack:music-party-shared
     - pack:event-frozenpartytakeover
+    - pack:event-shared
     defaultStart: 12-01
     defaultEnd: 01-04
   - id: 46
@@ -253,6 +278,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-summerbeach2018
+    - pack:music-summersplash2018
     defaultStart: 06-27
     defaultEnd: 07-04
   - id: 47
@@ -263,7 +289,12 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-halloween
-    - pack:music-events
+    - pack:music-halloween-events
+    - pack:music-halloween-songs
+    - pack:music-halloween-town
+    - pack:music-halloween-boardwalk
+    - pack:music-halloween-mtblizzard
+    - pack:music-halloween-diving
     defaultStart: 10-24
     defaultEnd: 11-02
   - id: 48
@@ -274,6 +305,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-worldpenguinday
+    - pack:music-worldpenguinday2018
     defaultStart: 04-19
     defaultEnd: 05-01
   - id: 50

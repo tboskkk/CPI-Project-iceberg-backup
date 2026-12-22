@@ -731,7 +731,7 @@ public static class IcebergContentChecks
 		string[][] packs =
 		{
 			new[] { "music-igloo", "Igloo/Music", "Igloo" },
-			new[] { "music-events", "TemporaryContent", "Events" },
+			new[] { null, "TemporaryContent", "Events" }, // spread over the party packs; MusicPackRules says what may need what
 			new[] { "music-mtblizzard", "MtBlizzard", "MtBlizzard" },
 			new[] { "music-diving", "Diving", "Diving" },
 			new[] { "music-sunset", "SunSet", "SunSet" },
@@ -748,28 +748,99 @@ public static class IcebergContentChecks
 			string newRoot = "Assets/Game/Audio/Online/" + pack[2] + "/AssetBundles/Audio/" + pack[1];
 			Check(!AssetDatabase.IsValidFolder(oldFolder), "pack folder left Resources: " + pack[1]);
 			Check(AssetDatabase.IsValidFolder(newRoot), "pack folder exists under Online: " + pack[1]);
-			AddressableAssetGroup group = s.FindGroup("online-" + pack[0]);
-			Check(group != null && group.entries.Count > 0, "pack group exists and is not empty: online-" + pack[0]);
-			if (group == null) continue;
 			int wrong = 0;
 			List<string> notInManifest = new List<string>();
-			foreach (AddressableAssetEntry entry in group.entries)
+			List<AddressableAssetEntry> entries = AssetDatabase.FindAssets("", new[] { newRoot }).Distinct().Where(guid => !AssetDatabase.IsValidFolder(AssetDatabase.GUIDToAssetPath(guid))).Select(guid => s.FindAssetEntry(guid)).ToList();
+			Check(entries.Count > 0 && entries.All(e => e != null && (pack[0] == null ? ContentProfiles.IsOnlineGroup(e.parentGroup) : e.parentGroup.Name == "online-" + pack[0])), "everything in the folder is in its pack: " + pack[1]);
+			foreach (AddressableAssetEntry entry in entries.Where(e => e != null))
 			{
 				string rel = entry.AssetPath.Substring(("Assets/Game/Audio/Online/" + pack[2] + "/AssetBundles/").Length);
 				int dot = rel.LastIndexOf('.');
 				string expected = "asset:" + (dot > 0 ? rel.Substring(0, dot) : rel).ToLowerInvariant() + "?";
 				string line = ((List<string>)entryLines.Invoke(null, new object[] { entry, "standalonelinux64" }))[0];
-				if (!line.StartsWith(expected, StringComparison.Ordinal) || !entry.labels.Contains("pack:" + pack[0])) wrong++;
+				if (!line.StartsWith(expected, StringComparison.Ordinal) || !entry.labels.Contains("pack:" + entry.parentGroup.Name.Substring("online-".Length))) wrong++;
 				if (!manifest.Any(m => m.StartsWith(expected + "dl=bundle:", StringComparison.Ordinal))) notInManifest.Add(expected);
 			}
-			Check(notInManifest.Count == 0, "the committed manifest loads online-" + pack[0] + " from its pack (missing: " + string.Join(", ", notInManifest) + ")");
-			Check(wrong == 0, "every entry of online-" + pack[0] + " keeps its Resources key and label (wrong: " + wrong + ")");
+			Check(notInManifest.Count == 0, "the committed manifest loads " + pack[1] + " from its pack (missing: " + string.Join(", ", notInManifest) + ")");
+			Check(wrong == 0, "every entry of " + pack[1] + " keeps its Resources key and label (wrong: " + wrong + ")");
 		}
 		foreach (string kept in new[] { "Default", "Settings", "DotsShop", "Games", "HerbertBase", "BoxDimension", "ClothingDesigner", "Starter", "Igloo/Ambience" })
 		{
 			Check(AssetDatabase.IsValidFolder("Assets/Game/Audio/Resources/Audio/" + kept), "core audio stays in Resources: " + kept);
 		}
 		Check(File.Exists(Path.Combine(Application.dataPath, "Game/Audio/Resources/Audio/Igloo/Audio.Igloo.prefab")), "the igloo base prefab stays embedded");
+		MusicPackRules(s);
+	}
+
+	// The largest music pack, in MB of compressed audio: browsers don't keep very big files, so those would download on every visit.
+	private const float MaxMusicPackMb = 35f;
+
+	private static readonly string[] partyFamilies = { "halloween", "holiday", "medieval", "pirate", "summersplash", "color", "worldpenguinday" };
+
+	// The party a pack belongs to, or null for a pack that isn't one party's own.
+	private static string PartyFamily(string area)
+	{
+		if (area == "music-halloween-songs") return null; // also igloo songs
+		return partyFamilies.FirstOrDefault(family => area.Replace("summerbeach", "summersplash").Contains(family));
+	}
+
+	// Loading anything from a pack downloads every pack it references, whole. So: a pack may only need music that is shared or its
+	// own party's, no music pack is too big to be cached, and the party catalog lists the party music its event packs need.
+	private static void MusicPackRules(AddressableAssetSettings s)
+	{
+		Check(PartyFamily("music-holiday-town") == "holiday" && PartyFamily("event-summerbeach2018") == "summersplash" && PartyFamily("music-town-shared") == null && PartyFamily("music-halloween-songs") == null, "packs are matched to their party");
+		Dictionary<string, string> areaOf = new Dictionary<string, string>();
+		foreach (AddressableAssetGroup group in s.groups.Where(ContentProfiles.IsOnlineGroup))
+		{
+			foreach (AddressableAssetEntry entry in group.entries.Where(e => !string.IsNullOrEmpty(e.AssetPath))) areaOf[entry.AssetPath] = group.Name.Substring("online-".Length);
+		}
+		Dictionary<string, string[]> direct = new Dictionary<string, string[]>();
+		Dictionary<string, HashSet<string>> needs = new Dictionary<string, HashSet<string>>();
+		Dictionary<string, HashSet<string>> holds = new Dictionary<string, HashSet<string>>();
+		foreach (KeyValuePair<string, string> root in areaOf)
+		{
+			if (!needs.ContainsKey(root.Value))
+			{
+				needs[root.Value] = new HashSet<string>();
+				holds[root.Value] = new HashSet<string>();
+			}
+			Queue<string> queue = new Queue<string>(new[] { root.Key });
+			while (queue.Count > 0)
+			{
+				string path = queue.Dequeue();
+				if (!holds[root.Value].Add(path)) continue;
+				string[] references;
+				if (!direct.TryGetValue(path, out references)) direct[path] = references = AssetDatabase.GetDependencies(path, false);
+				foreach (string reference in references)
+				{
+					string area;
+					if (!areaOf.TryGetValue(reference, out area)) queue.Enqueue(reference);
+					else if (area != root.Value) needs[root.Value].Add(area);
+				}
+			}
+		}
+
+		System.Reflection.PropertyInfo size = typeof(AudioImporter).GetProperty("compSize", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+		Check(size != null, "the compressed size of a sound can be read");
+		foreach (string area in needs.Keys.OrderBy(a => a, StringComparer.Ordinal))
+		{
+			string[] foreign = needs[area].Where(other => other.StartsWith("music-", StringComparison.Ordinal) && PartyFamily(other) != null && PartyFamily(other) != PartyFamily(area)).ToArray();
+			Check(foreign.Length == 0, "pack:" + area + " needs no other party's music (" + string.Join(", ", foreign) + ")");
+			if (!area.StartsWith("music-", StringComparison.Ordinal) || size == null) continue;
+			float mb = holds[area].Select(path => AssetImporter.GetAtPath(path)).OfType<AudioImporter>().Sum(importer => Convert.ToSingle(size.GetValue(importer, null))) / 1000000f;
+			Debug.Log("MUSIC PACK " + area + " " + mb.ToString("0.0") + " MB, needs: " + string.Join(", ", needs[area].OrderBy(a => a, StringComparer.Ordinal)));
+			if (area != "music-igloo") Check(mb <= MaxMusicPackMb, "pack:" + area + " is small enough for a browser to keep: " + mb.ToString("0.0") + " MB");
+		}
+		foreach (string area in new[] { "event-holiday", "event-frozenpartytakeover" })
+		{
+			Check(needs.ContainsKey(area) && !needs[area].Contains("event-halloween"), "pack:" + area + " doesn't download the Halloween pack");
+		}
+		foreach (PartyEntry party in PartyCatalog.Load().parties)
+		{
+			IEnumerable<string> music = party.packs.Select(label => label.Substring("pack:".Length)).Where(needs.ContainsKey).SelectMany(area => needs[area]).Where(area => area.StartsWith("music-", StringComparison.Ordinal) && PartyFamily(area) != null || area == "music-party-shared");
+			string[] unlisted = music.Distinct().Where(area => !party.packs.Contains("pack:" + area)).ToArray();
+			Check(unlisted.Length == 0, "party " + party.id + " " + party.name + " lists the music its packs need (" + string.Join(", ", unlisted) + ")");
+		}
 	}
 
 	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two

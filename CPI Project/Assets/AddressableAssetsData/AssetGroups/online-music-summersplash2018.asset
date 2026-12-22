@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-summersplash2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-summersplash2018
+  m_GUID: ff86cfa3edf3800b7953e7becb5ded1a
+  m_SerializeEntries:
+  - m_GUID: 463a27316ac8d2449baacf85bd70264b
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/summersplashota_2018/audio.event.summersplashota_2018_mtblizzard.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-summersplash2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d13add27ee4aeb44a48dd15e85abc52
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/summersplashota_2018/audio.triggers_summersplashota_2018_town.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-summersplash2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 64c01b50db82f2242aa192cfa3ab693f
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/summersplashota_2018/audio.event.summersplashota_2018_town.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-summersplash2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 900014a9026434943b25b85f2d60e623
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/summersplashota_2018/audio.event.summersplashota_2018_boardwalk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-summersplash2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cceb75b4674fcf04b85694d98baf3c56
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/summersplashota_2018/audio.event.summersplashota_cutscene01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-summersplash2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: f1a1de026f998c97fa68bc5ec691f28c, type: 2}
+    - {fileID: 11400000, guid: 01a10f224d1e7a16ab039f90ee176114, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-summersplash2018_BundledAssetGroupSchema
+    - online-music-summersplash2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

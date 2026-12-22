@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-holiday-boardwalk
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-holiday-boardwalk
+  m_GUID: 02f798606171ff067af4cc79dc863221
+  m_SerializeEntries:
+  - m_GUID: 2ac564ffb963f41eb8431d2f079d8326
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_dance_holiday2025_christmasjammin.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 480184a723165912180ca24997c2b38c
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_event_holiday2025_maybelazy.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5f2b5001a5b1c602aa36e35acc23fd01
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_event_holiday2025_candycanemarch.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 838b07d2700c68d6eafd1fb3e83c152d
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_event_holiday2025_jinglebells.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9da365fa64a353737852b3c49e68c68e
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_dance_holiday2025_puffleshuffle.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac9cdc2f05abbd87281553ab99afc7ba
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_event_holiday2025_someonetolikeme.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afd7d791f0b879263b5fb5c228996b78
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/boardwalk/audio.boardwalk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fc9e2f6fd5a1b88669b1f0df09198d17
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/holidayparty_2025/mus_dance_holiday2025_ringinthecheer.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-holiday-boardwalk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8d9f9ea464627f3a592ead02b4105771, type: 2}
+    - {fileID: 11400000, guid: 3d32a11f799356010964f33bfbe5037b, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-holiday-boardwalk_BundledAssetGroupSchema
+    - online-music-holiday-boardwalk_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

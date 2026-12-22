@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-party-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-party-shared
+  m_GUID: 4f421e3c283765c93a6e4e4016a65970
+  m_SerializeEntries:
+  - m_GUID: 86b6958daea0c994880443021ed4ada0
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/anniversary2018/audio.event.anniversary2018_temp.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-party-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1280b07e031b1b3878f032c2642a7de4, type: 2}
+    - {fileID: 11400000, guid: 51be9184f4d73ed11b7176f7bf4ccf29, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-party-shared_BundledAssetGroupSchema
+    - online-music-party-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

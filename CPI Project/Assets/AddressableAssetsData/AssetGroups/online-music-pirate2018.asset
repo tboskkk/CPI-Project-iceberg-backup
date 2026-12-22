@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-pirate2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-pirate2018
+  m_GUID: fd58db1cc5072576299096358b2bb86c
+  m_SerializeEntries:
+  - m_GUID: 803b7e9396469744f9bcb8baa77d0cf8
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/penglantianpirateota2018/audio.event.penglantianpirateota2018_maze.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-pirate2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 81d17cdbcb5e4144dba4b68687eaeda9
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/penglantianpirateota2018/audio.event.penglantianpirateota2018_cutscene01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-pirate2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a4594b0156dc37646b3f2f914e3cd4f1
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/penglantianpirateota2018/audio.event.penglantianpirateota2018_cutscene02.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-pirate2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c266423a767e6144ab632c13bc02442b
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/penglantianpirateota2018/audio.event.penglantianpirateota2018_cutscene03.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-pirate2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b8b9ef7a5ba8fe6f287649d867384ee1, type: 2}
+    - {fileID: 11400000, guid: 5999603910d7abefb9ca2fc22127a0fd, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-pirate2018_BundledAssetGroupSchema
+    - online-music-pirate2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

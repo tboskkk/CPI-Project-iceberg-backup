@@ -1,0 +1,343 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-diving-shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-diving-shared
+  m_GUID: 97f3c8f8deef228fc983cf0e6f815000
+  m_SerializeEntries:
+  - m_GUID: 04d1316fe8847ac4aa41c30824ef1dcf
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_divingrace_finishfalse.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0a6a0fe3aeff64744b7596bcd2f7763f
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_divingrace_finish.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0dd97d3a8bded1a48b53779a18374a64
+    m_Address: assets/game/audio/amb/amb_seacave_underwaterdeep.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 123a1393ce1a37b4682b9b8200677cc4
+    m_Address: assets/game/audio/amb/amb_seacave_throneroom.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1860f485e00923d40a91eb13ad5099dd
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireburst_start_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ceffce16184c3c4faf28f9cb31b347e
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_short_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1f56f36272a3e634b8574bd17b3bcf3a
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_outofair_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 20ad6f3148f3bb54dabc19863e382871
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_crablavalair_percloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 264767550a4f697448393583c1557736
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_race_loop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2eb711f070cb1cc489014fd86dff2ebc
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_short_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3189a894f9068494d9a0a057da905c2f
+    m_Address: assets/game/audio/amb/amb_seacave_submarinesonar.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 386d77d7c5cdca848a5edd6d112423ab
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clam_mouthsnap.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3904ba7137c5818448537d8363b4e6ff
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_impact_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39e215887e53fbb4b8d0ed1709351e85
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_venusflytrap_bite.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48111001971c5cf4e8e36c0e8a0545b0
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_submarine_confetti_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48e5faa4ad14f1a4f9fa75d7d52bae8c
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireburst_end_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 58584f8669147344ab305f8537b6711a
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_clam_pearlbounce.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 69fee1e88d6b6424c80c88dd96f47464
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_short_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6b11636e0a5f9b34da77843a90745dca
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_race_intro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7269f98580af609498cbe1dabd061f22
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_impact_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 756057cfbae672e4faaca0b773dd1740
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_underwater_bubbles_small_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7ec99ea47f3ad3543a1943f95d820104
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_short_05.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 83447b3a38ad2d44eaeb986a027487c1
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_transition_wavewhoosh.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8376fb794b01b694f919949eae0bd32d
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_submarine_confetti_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8b5efdb83e1cb6b4e8b1f9a68afa65ff
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireburst_end_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 91b49d4abd9f60941830818f68241f39
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_venusflytrap_spitout.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 985e7834f26a12b4ab3d33aae8a73442
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireburst_start_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9eba82f7f5fb0de41be1e0212aa89b22
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_submarine_confetti_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a44de1c63051301439a6eb765146e4f3
+    m_Address: assets/game/audio/amb/amb_seacave_underwatermain.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a7268d0d8a334674c894c615e09794c7
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_venusflytrap_gulp.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aa781957630fcb84690ab9312b87b7fa
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_submarine_confetti_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ae53a89326b406f48a6e1097a1ec70bd
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_race_outro.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af45a15d6de3eb74d9c92d45367ff969
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_outofair_03.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b05046bcf36d3df42b0ff82172324d6e
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_diving_airsupplyfilled.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: be28a10c2a6cf1e4ebda858711108bc1
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_crablavalair_defaultloop.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c0e63629786599942a57cf403be06aee
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_pearl_collect.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c125a5e87603353468fc361e20b7dd73
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_diving_airsupplywarning.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c3019558f1cc07049b8c8e4fcb0f5e74
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_short_04.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dc64d940b97763f40b6e037b0328c494
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireworkcannon_lever.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e07d1dc664c0ad54588dfa7913cd4128
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_fireburst_end_01.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ee6f322afa20d324b8bc1760ceb9baa6
+    m_Address: assets/game/audio/amb/amb_seacave_waterairdrips.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ef8515c2b7c8917489f980a9f8f845d0
+    m_Address: assets/game/audio/sfx/player/sfx_player_swim_outofair_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f3a5ebd2de17d444184ef805f9df1447
+    m_Address: assets/game/audio/sfx/ui/sfx_ui_divingrace_start.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f7991c83eafaf884d8cae2bbabdc3c5e
+    m_Address: assets/game/audio/mus/seacaves/mus_seacaves_underwaterdeep_tonal.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fce6e2196c3d9294bb1cadc0a703b965
+    m_Address: assets/game/audio/sfx/animatedobjects/sfx_ao_underwater_bubbles_small_02.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-diving-shared
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 427a937be9b5121d3abcc20dd7c9b4e1, type: 2}
+    - {fileID: 11400000, guid: c2d8be537366560e3898346bcc7efe71, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-diving-shared_BundledAssetGroupSchema
+    - online-music-diving-shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

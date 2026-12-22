@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-medieval2018
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-medieval2018
+  m_GUID: 7080d163d2c3ef71eada831634f2ab7c
+  m_SerializeEntries:
+  - m_GUID: 2b47b583766968f48ad91d68e0e335b9
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/medievalpartyota_2018/audio.triggersmedievalpartyota_2018_dungeon.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-medieval2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 738fc5cfa388a1547b7fe7017750aa57
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/medievalpartyota_2018/audio.event.medievalpartyota_2018_dungeon.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-medieval2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c09b4895ecc013745ab5b79a8533c667
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/medievalpartyota_2018/audio.event.medievalpartyota_2018_cutscene01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-medieval2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fc5e1e2c456771941888b7a881f2892e
+    m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/medievalpartyota_2018/audio.event.medievalpartyota_2018_boardwalk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-medieval2018
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a8b617e2ab1868e3c92f4902cf1f039d, type: 2}
+    - {fileID: 11400000, guid: f8a5c3da160aaf462aef7fec060a14a5, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-medieval2018_BundledAssetGroupSchema
+    - online-music-medieval2018_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

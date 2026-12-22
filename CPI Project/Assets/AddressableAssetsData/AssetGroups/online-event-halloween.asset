@@ -21,1398 +21,1617 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 00aa4832732dfb84c82a95307bac289d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/musictriggerfsm.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 01e36c5c054fabb4e8314d3ce0e38aac
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/partysuppliessignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0231edf0b29d8c9ed8001d09e369452c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/cavegem_rednofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 02589232f9389d84da5c815c33e7983b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_diving_decorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0330a1de6a1b871a3ab7846b284ad17b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/cavegem_pinknofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 03ccd441a42280861a4ef0b0d08a6d3d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/trampoline1nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 03f0e87ddf59764bbadc89320efd17ad
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/wolfhead_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0525e98efbd895e4dbeddcfa962ca087
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/crateghostcracks.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0607562c58af09040bb5ed8d30674bcf
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/fsms/halloween2017_scene2.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0a8c7bd75f0f756ecbcc3d58c9804f0b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweenpumpkindecoration_fbx.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0b9e3f9e3ba1ebd1b82c291837c5ca16
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/heatgoggles_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0baa829a2e56c574bbcef25b47af3040
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0f1ba9a460e5ca18ab8e715edb5c85af
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/flatpurplenofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0f763e7d47737a2489d8d30c092963c9
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/ghostlyessence_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0f7bf12441c40924082a81f4e853ea07
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/auntarctic/auntarctic_halloween_witch.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0fffa7eacf6e31c40987573e8db8dc85
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/deconatorshellonly.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 10580dedf7a6d2a4bb11a6385a13132f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/ghostslimegradient.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1298984a25f5af748a05bf0cc939dedf
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/sourceassets/halloweenvertexredlightnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 12a0e02802a94cd49886970c0099c5c3
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/rookie_halloween_werewolf_tail_backbone_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 12e1305187aac3547b31feecec0b6516
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2017_beach_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1541b905f828de84b93651162a6568fc
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene02.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 165b9418eb6a9d341aa145dc42d85253
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/halloweenleadupslime.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 167ad01cb6c499548b7f14982a5dadf3
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1680931a3dd60344c857eaaed9626493
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/exchangesignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1690c3918385c6746bc3ca12181f770a
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 17ffcbcd90dde62d3a5cd66335ac3332
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/disablestylesignfsm.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1a014a37627de3f4eb212bcd567498dc
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/sourceassets/halloweenvertexgreenlightnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1ad306eab47d22744915d97fe09872b6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_tail.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1add7642a2b3c8440960734b1d3ed4f2
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorshellonly_switchtovacuum.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1d277e10d45e4964794dbd82cb21a17a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/halloween2017_global_fsm.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1ec883f565aefa3e49739dfdacf3cdea
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/bristlewhisks_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1ed6c1a3946051a4fa25a17b279e2485
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 213741cf86712374d9acafa7764cedee
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/oozecanister.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 21ab6a2935e35dd4f99c45339ad19017
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/sourceassets/jetpackguy_halloween_headdecor.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 21fa5dd46653d048bbc4dfcaea7d0c80
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rory/sourceassets/rory_halloween_fangs.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2337f42eb8b3ab1459ce6f63d2012de6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/jetpackguy_halloween_headdecor_neck_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 23eb5c39cd9a70541904044ed5a27e41
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/frankygettingdecorated_appearing.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 24ec0582d5bd15c42ad1ec39fa0e54c0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot_arms_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2751e898ca46b55429e100eae49ef82e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/djcadence/sourceassets/djcadence_halloween_faerywings.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 27a2b1ebe21b79b479e096604db2c96f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_ears_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 29aa1e055852bf44194642f67cb9a0d4
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/halloween2017_scene1.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 29bcf2500fdf16042a18a1a1399a1f62
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/frankygettingdecorated.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2ab290714c97bfeefac00522ffb00912
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/clothingsignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2b43796f6c56b554392e00579960cfce
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/auntarctic/sourceassets/auntarctic_halloween_witch_hat_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2b6c8a3a5cb9ade4fb3b4959c444e7e2
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/sourceassets/ghostforcefield_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2c212bf6c8830fa459eab17d5b482fb6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/ghostlyessence.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2c7d1762956ec0846bd7276558dc5d30
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 30851e2d016dbb24bac763e172c23e3d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/swordnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 312ab544e31476cf28034f8a3afb3893
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/cavegem_tealnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 33f6aed1957eaa749b76022728522896
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot_goggles.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 35023414e0da0a8ac964c0549ab265f6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/beachball2nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3698ba27ea081cf45a414b5e8f537a97
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3751513f2fa63d243864f8e8a6877e1b
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene03.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 37e9877e304d16345b0be4650cf9998c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/deconatorendingoldbad.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 397807db27cdd8448b08694a37fd4fa2
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/gary_halloween_robot_armleft_l_forearm_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3bc2c083e42d208498e7c31402006a85
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/civicgettingdecorated.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3be79c0807f1f1c4bb0c871d62ff6073
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/towndoorhalloweeneffects.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3ca0ed0edcc221e4591a498be5ad82bd
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/rookie_halloween_werewolf.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3dd7f873c0c50f044aa85206ca71c936
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/ghostlyessence.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3e6f035a2cee3d04999906fe83d00190
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3e90f5b2c59bebf4d89742a22260e8d0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/frankygettingdecorated.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3f12b09825b159e4eaeb44d511929beb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/sourceassets/jetpackguy_halloween_headdecor_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3f1b99a78e413839da21890471295173
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/crabbyeyes_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 404612284edb3d64a9bf27c06c2333e2
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/sourceassets/jetpackguy_halloween_outfit.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 41b2ecf192b457d428166808d40f260d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot_arms.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 42352d8829600524fb1450c2dc4cf0f5
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 425832a2701d3c64681fbe29f2ad1140
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/frankygettingdecorated_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 42deda7ce6aed1f508d5778072834140
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/waterfallslime_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 430ef10850d8b6844b1c92bc39f3cb78
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending_absorbghostlypower.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4344cf5ba9aaced48ae9b3561aa53a4e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_default.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4434d5c627e654b459413f8d3aca8573
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2018_boardwalk_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 470edd6dfd1f5304ca9417326ac85b36
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_mtblizzard_decorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 47238c4622e0b4e48b3f2af6b19437c0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorshellonly_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 480aef1d50dd597468652d1d0f68bd7e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/djcadence/sourceassets/djcadence_halloween_faery_wings.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 490fc40ffd8a034489427915e9cff980
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/fsms/halloween2017_scene1.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4bdba8654e75f7e40bee4c4495691732
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4c478b8303671c9449e54f2b53573749
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4e8c3fbb75ff4c04aa56dc22aa2da5f5
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorshellonly.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4f72ba99308557c43acfef41d8931c20
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/ghostdoorcracksmaterial.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 501883ab9f03caa42b8a2c66f06456c0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/djcadence/djcadence_halloween.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 503ce560fcd30f44e8cf24a19516f7bb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/gary_halloween_robot_armright_r_forearm_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 527f3117575d5224d8b8049e296be952
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/waterfallslime.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 53aa5fd03af6d5b4b916f7044d2a75e3
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweennonmembershirtdecoration.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5543bf99c2054c68ebe809d2d1dfe615
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rory/fangs_beak_end_jnt.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 59171e4a98ba41d4790ea52f16f7060c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_tails.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 598296dda3b968844bcd5061d6a879fe
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/ghostscarecrow_possessionsequence.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5b192583d912d844e8335da209e3c0ed
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/halloween2018_setdecorations.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5bd8a414cc5da4499ae505f66ce5c994
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/ducktalessignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5dbe4a7a8e5b15940ba02f3851270e55
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot_goggles_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5deb8ae44a743f24f87642a3fe25fcec
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/dot_halloween_cat_ears_neck_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5df893a35dd204cc3bea377392d16ea0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2018_mtblizzard_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5fa857fbaced11343a6c58cbacef68bb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_startuprattle.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5fd1bbbe39c9cc24a8ec26752a20ed40
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/gary_halloween_robot.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 61ae826982dedfd4aaee20695ae3ebc3
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene01.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 62e0d018ae0b3404a87daa37682dd554
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloweencutscenecontroller.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6398a6aa648f0f748be01dd1e24d6768
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/halloweencubemap.tga
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6469b8640fa9b5f4ab58029feecd7008
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_candleflickercontroller.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 65d63aba58e15994297d8fb8277fc81e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/jetpack_nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 66d2c964a15db9a4d86b7647660ca732
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 688addab78157374893b87a3c1e7e3d3
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/civicgettingdecorated_appearing.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 69b0a90e28557ff46abb05b3432c5442
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_town_decorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6c1e1e030dcf91f4a8008999bcb38dbf
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/ghostforcefieldwallforcostumes.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6c22b919895d9118b9c170da08ef897b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/ghosthatc.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6da5fb620170d6d4da8f490397a23d63
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_offstate.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6dd02169fa790da4490ff61de61991d8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/auntarctic/sourceassets/auntarctic_halloween_witch.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7036cfba9ad9b1341b3b63d56f6decef
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/animation/towndoorhalloweeneffects_anim.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 70982e4cdf1fcaf4a833df25dcda8310
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 74961f70c9350c34e81849c29d60ca0d
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7520d6de80a906443b2beda8bea35186
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_kaboom.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 75312b21c63336e4097c0cf18c1b7623
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_ghostbattle.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 76946348155c7254bbc2d4583a013541
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/civicgettingdecorated.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 770c4684d57a66b4da224bfb3bf0d252
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/halloween2017_scene3.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7727f624f3bf6504eba037860383ccb5
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf_mask_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 77d4515f44fe089489b377fb1dfd48d0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_kaboomslower.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 793c5ec9f1e91a647b4e3a696fd5c87a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_possessionsequence_controller.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7990b827230c8754b9b38a167a637656
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/beachball1nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7adbfbff0afb8e679a89967b906772ac
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/whiptail_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7bb6797193c80a445af632db43c15124
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7d11533dd7f58744fb1d79ee9a226a9c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_whiskers_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7e487731e4c6a594dbfbc3f4d5f0e167
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_beach_decorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7e4fd1bd3b5857e4d980a745fa62d01c
-    m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/cratecobuildingnofog.mat
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - pack:event-halloween
-    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7e8569832e926aad78ea2113ae922ba4
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rory/sourceassets/fangs.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7f4209a96eb98264da08ac25fad2447d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/animateuvsdancefloorhalloween.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 7f81d77f8c50f0b4bafa347f59346291
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf_tail_texture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8131c552dc059fc44a7f9e01757190e7
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2026_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 81e0b72dd584a574998c46d9fc2a5870
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/entrycaveexitcardhalloween.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 82656f672405e6e4bb82b5d6cceed5d0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweenpumpkindecoration.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 86ad374028c56cd47925678bd774b8b7
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_endinginitialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 88c7b76a3fcf8ec4d83b63e04286893f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/dot_halloween_cat_whiskers_neck_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 88e6979c4282ee546beb3cbd376aa8c7
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/sourceassets/ghostforcefield.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8ab22a63fcec33e1f82a176f9de5e85b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/themagical_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8aeb490122068254fba9600cf9a86ad0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_whiskers.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8fd90760a7435f84597b1eaf3f8d89d8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/parachutetangledslimey.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9148b4f92d9cc42468ad0e1267acaede
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/halloweenorangematerial.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 929e70210a744ad44a11949a1f9bc4dc
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 92bda3bddb8e2024c8a9ee8d01032b24
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/halloweendecorationfountain.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9328609ad5f22024294f2d8ec69a77c7
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/slidewaterslime.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 982b0d6843063254fb6eb539b99727c8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/sourceassets/dot_halloween_cat_ears.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9939b419e6148da4cb020a6454688b8f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/halloween2018_mtblizzard_setmaterials.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 999477e000b53cb18b2f05110cbfdf52
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rory/rory_halloween.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 99a063b122ec85a42a02f1af165223be
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2025_leadup_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 99cce7054eeab4d48a555cd38cbb0774
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rockhopper/rockhopper_halloween_vampire.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9b81ebb72f433ed4e8f7b3fdcf68fd5f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/jpg_nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9b88c7fa7198173428681afc5d1e8623
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9cb25db8112589f98bbf910f81bbd48a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/dance2nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9cce00f215b21bf4d9dc36b8b6d995ba
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/dot_halloween_cat.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a297a90b95e9a744680291f7202d4b36
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a301218877b29ac4590182c88b5e954e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2026_boardwalk_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a402a7001f5127688a9ed3da6c23826e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/rescuestationsignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a5154da03a5b10947bd5b334db5543bf
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a6c79d0e213c93540b3599e19bc4407c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2017_boardwalk_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a6fee924c7c32714bb3d77d36ea98359
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a78baaad236566346880c8fa8a05ee83
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/ghostlyessence_lowerintodeconator.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a902eb80929f352ecafdb7c0d8d38c04
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/trophiesnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ab1cf781c0ca98546bfda8b34a622c61
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/djcadence/djcadence_halloween_faerywings_m_chest_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ab552c7991533b610beec98783b88c93
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/dance1nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: abef8f8f303be3946a8d281c9ac522f8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/fsms/halloween2017_scene3.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: acd8e0e4198dde446aa3a9810fc163e7
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: adcca5cc7b039b044b9a894b17f322b6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/halloween2018_boardwalk_setmaterials.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ae42d17004728ef4fb272b08d0b25de6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending_turnonredlight.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ae449155249ba7b4793fc24b272fa55b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/animation/towndoorhalloweeneffects_controller.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: af82f8bc20e46b241b0c33bfd7066f0a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/halloween2025setdecorationsnoskyfogfsm.asset
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b1a2fc982c4a5ec1ab5e1cd989b79312
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/loyola3dghostgreen.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b3ba9979237326e1488c8909b971a015
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/faerywings_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b43d02cdb3d6e944ebe1aadf7f2993c9
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/slidewaterslimetexture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b54831fd8b0d28f619f6f7da6a6350d0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/ghosthatb.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b56ffd9713cc4f747a9b6502f93674a6
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/halloweencostumeshines.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b5a52b31a2b356e939076b643b4eb76f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/trampoline2nofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b8a89d9ad956abf469ebb43b442a0223
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/rookie_halloween_werewolf_mask_neck_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b9f61b0a93e30574ab34e8b1c127fcef
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/dot_halloween_cat_tail_backbone_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bada681b0d1e33246993131090ecd0ed
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rockhopper/rockhopper_halloween_vampire_fangs_m_beak_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bb50fa88b90463748b5d655891e68788
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/textures/halloween_pumpkin_torso.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bd4b353ba25c0184e8cf559c2d6eb4ab
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/auntarctic/auntarctic_halloween_witch_hat_neck_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bf27ff26168ef900d9697ed7c581bd75
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_boardwalk_decorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: bf5870f7796d7fd4b814d5a8482fa52e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/halloweenvertexnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c13cdc7c199401e4aa445b93983b0c8d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweennonmembershirtdecorationmaterial.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c1c2bb7c1d1bde0489976bad53df550f
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c1ff25385dc99a04997aadb567fad7a9
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/dancefloorhalloween.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c2785911c8c38450e99575b247351b71
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2025_mtblizzard_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c47b53c0fc967af45b0931d805e6236f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconator_turningon.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c6fa1a1ae96d16f458d3cd8453b12308
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/waterfallslimetexture.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c70b0a2e5609d05ff92f016d8cbd5fe2
-    m_Address: assets/game/world/scenes/events/halloween/assetbundles/fsms/disablesewerboothandtableleftfsm.asset
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - pack:event-halloween
-    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c78c2a703aa8f6951aa312afd45ab319
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rockhopper/sourceassets/halloweenfang.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c7f5d992ccda3513c959e8727794f5eb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/iglootrainstationwallsignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c9ed97a556bacb144a5ceba9c608dc85
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/halloweenskybox.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ca152bc2d17bc7d4fa2a1b3ab5c01d1a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalkhottubwaterhalloween.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cb00993cf6ba7c84fa292d2aa0e8e3c7
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/auntarctic/sourceassets/auntarctic_halloween_witch_hat.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cb6142bcb082fef4a8ebaa3353c0806b
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/unlitdynamicobjectnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cb88fd315b3d4eb47be493f3a0ec52f4
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_possessionsequence_anim.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cce6dff61aa169f49b22711e1236418d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/dynamicgreenslime.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cd3f0132a7bfa4d4fb85bd56ccddeae8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/textures/halloween_nonmembershirt.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cd4b4ede281604347afb45ff118eec76
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorshellonly_switchtovacuumplus.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ce0a2ac94b90040498df04304eb4dfdf
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/ghostforcefieldwall.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cec39a21fdf5253229d450acae6049ba
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2025_boardwalk_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cec4aceee3b73294c97e51a6dfa623dd
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweenpumpkindecorationhipmaterial.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cfdcbe00bc7be7f4d9fc01126a17ea9f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweenpumpkindecorationtorsomaterial.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d0f59cb8b21323730b6105f25958a950
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rory/sourceassets/rory_halloween.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d495a770332c3374591b06ae7e6799cb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2017_town_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d51e09f9220663545b6661471364cc1e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween2017_global_fsm.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d8cb929a8e7c83043b52f3393f3e359f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/sylesignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d8d7f920e75a64c4390a5ed39f515243
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/toigloosignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: de8402aff9fcac9a3a1b5cfe3bc88bb0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/catears_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: df203263f24e68244af59f682d61d800
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf_tail.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: dfcea87ef4dedf867bd373dff18a0d62
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloween_decorations_template_with_fsm.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e01faf1c80205bd4989ac081ba1498a9
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2025_leadup_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e1ecb15b41e114845be1259d9efde1a5
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/civicgettingdecorated_initialize.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e3ef329baa15d074586251196d44338f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_endingsequence_anim.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e49c96306ffb7cc43a9fdf4a51f8c729
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e4f2fd83fe9f9434f9a7f78fdcc36f84
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2017_mtblizzard_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e68c730be604d0740ba0a01b75f3348d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorshellonly_ghostlyessencegoesintodeconator.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e7087206254f824479f664fb52e5ca00
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending_startuprattle.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e72b84d36dfa5044f94820643eb61527
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/halloween2017_scene2.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e86af3fe16f30e2d18867dbfe34cc862
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/blizzardmountainnofogmaterials/waterfallslime.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e94058342a7b8944ba3f932b06bb4c61
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_endingsequence_controller.controller
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: eb510509c89087a43bc2b7b8bbc2f728
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/deconatorending_filledtothetop.anim
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ebc97ade55c8acb408ab0d0d733a61b8
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/sourceassets/oozecanister.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ec1e04adfa4cc30448c77c6700e00bad
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/deconatorending.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ec8279c7da5a3d3438ddfc46b6d7b09d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/ghostscarecrow_endingsequence.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ece70ba8d51c062a6bd0c78945672262
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/robotarms_costume.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ed247f6c660ed7d4ca67e7bea35b3ada
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/events/halloween2026_mtblizzard_event.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ee66dc20fa43eda6487e9dcacd624241
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweennonmembershirtdecoration_fbx.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f1614193da5619f42a35aa2f8528fa46
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/costumefbxs/ghosthata.fbx
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f23590269455a7f40ad16f2aca738804
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2026_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f51752e95694816469e423361028627a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/deconator.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f8584e6e56ff8904fba403ca32bca2eb
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/halloweenpredecorations/halloweenpredecorations.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f88fced26d78a904aa67875b382566af
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/ghostforcefieldexplode.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fcbd3f58a1afa4846b2a444c529691e1
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/gary_halloween_robot_goggles_m_glasses_int.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fd25b0b898d62ba48bc4dc123ad8277f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rockhopper/sourceassets/rockhopper_halloween_vampire.png
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fe3014ce585f246369dc8918ae7569d9
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/restaurantsignnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fef3816e559d4c745907d352e14827f4
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf_mask.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ffebebf845a9e9349b74a308d60f505e
     m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fff1ce087f1824a1f981121e4e02576c
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/clothingsignnewnofog.mat
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
   m_SchemaSet:

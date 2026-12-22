@@ -181,15 +181,20 @@ MonoBehaviour:
   m_GroupAssets:
   - {fileID: 11400000, guid: d6406aaae706c9b4482fe8dba70d69d6, type: 2}
   - {fileID: 11400000, guid: 8584ace03b1a0d34a9d18e188de0c7cc, type: 2}
+  - {fileID: 11400000, guid: 958b27c465be7671ea23e5a4d45a01cd, type: 2}
   - {fileID: 11400000, guid: b3c1b310ecdaac5bf83aae7cd22f9399, type: 2}
+  - {fileID: 11400000, guid: ba1fc804b3919701d847e4c000c6c0e6, type: 2}
   - {fileID: 11400000, guid: 99dae0d984aa0c34eae389c8e9f25c41, type: 2}
+  - {fileID: 11400000, guid: 403c3870ab9f41b06b7275fc76ffbd14, type: 2}
   - {fileID: 11400000, guid: 0e868b8d228f7c84cb91bcb126165cf8, type: 2}
   - {fileID: 11400000, guid: a46512bccaf583e4c94afbf774ab62eb, type: 2}
+  - {fileID: 11400000, guid: 204d109459b617a3e981db4ad67cb95c, type: 2}
+  - {fileID: 11400000, guid: 26c1ab846e9a96d31b49120eab5892bd, type: 2}
   - {fileID: 11400000, guid: 1bc5070dff70a73149647c35a410e296, type: 2}
+  - {fileID: 11400000, guid: 58847c0686a7bcfacb9963ec503aa524, type: 2}
   - {fileID: 11400000, guid: c63e6ec77d7c6c148bb74add6509c02a, type: 2}
   - {fileID: 11400000, guid: 510a696d10c37ff4086dc8cff3477570, type: 2}
   - {fileID: 11400000, guid: 3416f0dd8f9386c4682684cf50da24ec, type: 2}
-  - {fileID: 11400000, guid: 0e52b39f1aee094bc8168d50138c55ee, type: 2}
   - {fileID: 11400000, guid: dc7ea303a96ef7fd98d04fb46cebde3c, type: 2}
   - {fileID: 11400000, guid: 09a11495f4d1acc4e885d081e517a687, type: 2}
   - {fileID: 11400000, guid: 7fc94b1c0b9fd9548ad5ebd29897527c, type: 2}
@@ -199,6 +204,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e12d62deb689035448d61ad5b631e756, type: 2}
   - {fileID: 11400000, guid: 8f9cac6d7f7b1f64b925c749e0e03d00, type: 2}
   - {fileID: 11400000, guid: 15ed521b8b2bbe047a17f4c44eb597c8, type: 2}
+  - {fileID: 11400000, guid: e64846fd8b8e50a61a8be3cb3072dff7, type: 2}
   - {fileID: 11400000, guid: 524eda3287fe9954ea3924fc0f3472ea, type: 2}
   - {fileID: 11400000, guid: a17a43cdfe2b0b74aa4cbd38eda0ce5e, type: 2}
   - {fileID: 11400000, guid: 543ad87ecb73b554585f5f91d25c148b, type: 2}
@@ -207,6 +213,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8b99f872426e3f4438cf2f3e8055a35c, type: 2}
   - {fileID: 11400000, guid: 67383cfe8dd2551639dceb118bbf00d9, type: 2}
   - {fileID: 11400000, guid: 8306a94ee56f34940aec31da14674c80, type: 2}
+  - {fileID: 11400000, guid: 26c914961097665f0b587749ab8952f6, type: 2}
   - {fileID: 11400000, guid: be0900204ad8861d8bc810b79938b0c9, type: 2}
   - {fileID: 11400000, guid: 9a7146fe3e9c3904ab30a42786b3f723, type: 2}
   - {fileID: 11400000, guid: 80425c381d236df50ad392d65b0e2080, type: 2}
@@ -223,6 +230,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c88beda2968a324d964703729482910, type: 2}
   - {fileID: 11400000, guid: 656f71795251403489ceca46fb32d75a, type: 2}
   - {fileID: 11400000, guid: fa8c1aa4227bac84ca4014de25c3feaa, type: 2}
+  - {fileID: 11400000, guid: 4df38b3fe89da73cfaaa4a6361e17793, type: 2}
   - {fileID: 11400000, guid: 2c142e002dea658839cf7e769fc0be31, type: 2}
   - {fileID: 11400000, guid: bfe36e2845cc36047807c56dfd1b1389, type: 2}
   - {fileID: 11400000, guid: 786b5ec4c74e9d84fa8bfba89929073a, type: 2}
@@ -232,6 +240,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c4904c9ce660a1841b0bc2d391907c1b, type: 2}
   - {fileID: 11400000, guid: 7f33c827c1af30946ae58e8011faf981, type: 2}
   - {fileID: 11400000, guid: 6db4a996e99e07846af58fc1669294d3, type: 2}
+  - {fileID: 11400000, guid: 57c79ae3d550d8c3d9f48f756d0fd5c7, type: 2}
   - {fileID: 11400000, guid: fe3c4a042e8e74249ba7b75427fd159e, type: 2}
   - {fileID: 11400000, guid: 39df155b2f101925088c280d866ad9d5, type: 2}
   - {fileID: 11400000, guid: 53a05c0ca5ee3f24f965f827e7283123, type: 2}
@@ -256,12 +265,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2a9a5c37e5056b41b5fbbea61abc453, type: 2}
   - {fileID: 11400000, guid: f732820fa04fe794e8fff84f05fdf13d, type: 2}
   - {fileID: 11400000, guid: f4abd0805048cf54ca75f2e567acb8c8, type: 2}
+  - {fileID: 11400000, guid: 38fbb7486aacc113f84bd9c7eed2f4cf, type: 2}
   - {fileID: 11400000, guid: 19642553d5ede814097e79362fa23662, type: 2}
   - {fileID: 11400000, guid: 7aa1c2f2004e04e4ea80d9c50b6bb309, type: 2}
   - {fileID: 11400000, guid: 457df37c04dba5e989d4f7cf153a4491, type: 2}
   - {fileID: 11400000, guid: 7ef4cb2b675e8d6488420b33e819938a, type: 2}
   - {fileID: 11400000, guid: 7829c77fef757a2cab4abf12a7ca49a9, type: 2}
   - {fileID: 11400000, guid: 66267bc0e2f90534e9da09ec5e6cd267, type: 2}
+  - {fileID: 11400000, guid: e77224a3ee4ab0a1fb8b9c5581de535d, type: 2}
+  - {fileID: 11400000, guid: a6a829febdcdc7e79825d296eaebd5f4, type: 2}
   - {fileID: 11400000, guid: 7df3e535a4b007b43a24f25c27c8338c, type: 2}
   - {fileID: 11400000, guid: 9c804d529f2585fe79e459c12278bf8f, type: 2}
   - {fileID: 11400000, guid: 8be7cab94f8df4f42822e3bdd2b146ab, type: 2}
@@ -271,7 +283,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba55a500badec394eaae47959a44431e, type: 2}
   - {fileID: 11400000, guid: f6d15dc6a3cfb78438a24c75918ab1fc, type: 2}
   - {fileID: 11400000, guid: 5007be559034a95edbb26667db110f0d, type: 2}
+  - {fileID: 11400000, guid: a50462ac480a7b336ac413c64516b616, type: 2}
+  - {fileID: 11400000, guid: 2407dcecd972fd86fa14b05631dddc3f, type: 2}
+  - {fileID: 11400000, guid: 58ed56bbcad7ec49a999f44ae9de9e2f, type: 2}
+  - {fileID: 11400000, guid: 4087a0dc6f1bc9b29a565f0063240b24, type: 2}
   - {fileID: 11400000, guid: 957f174820b28ce4d8722c4d0ec97ac5, type: 2}
+  - {fileID: 11400000, guid: 5bef5438e5712dd79accc0b8b07c7917, type: 2}
   - {fileID: 11400000, guid: 064d310dbdf591791a35de47df813da8, type: 2}
   - {fileID: 11400000, guid: 3afd69d99fe0dd640a4e33c34c90aaf3, type: 2}
   - {fileID: 11400000, guid: e67fda2836564da428bf5347a4404dd4, type: 2}
@@ -296,6 +313,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e67280fc5c847104b9683390d3e79976, type: 2}
   - {fileID: 11400000, guid: a718ad2510773b8498d59dd80171e789, type: 2}
   - {fileID: 11400000, guid: 57d5d9b327c14a045aeb3e4f595a53e5, type: 2}
+  - {fileID: 11400000, guid: 9bcb0ddb89fcbd47f9a110b7ac25e745, type: 2}
   - {fileID: 11400000, guid: d1ae4d2b39c185d58a1667aabc329972, type: 2}
   - {fileID: 11400000, guid: b8dbad04f0599994d971221252f8ad07, type: 2}
   - {fileID: 11400000, guid: 057f3c8d83f86c046acf9bd6b48f9259, type: 2}
@@ -306,13 +324,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 09a24688cf790f341afef6db91613bd0, type: 2}
   - {fileID: 11400000, guid: 7b3813afc3e7bda45944600ae67f7355, type: 2}
   - {fileID: 11400000, guid: e677e7add7f07974691192582f9968fa, type: 2}
+  - {fileID: 11400000, guid: 957f926bbb1636b1cb140ea2fc928272, type: 2}
   - {fileID: 11400000, guid: c52543ee5da30654bb031e68a4386040, type: 2}
   - {fileID: 11400000, guid: 28f2a456b21a77444a452c6997eb66d0, type: 2}
   - {fileID: 11400000, guid: 8368a41a57eb862149bbace178169511, type: 2}
   - {fileID: 11400000, guid: 63f9f545e35551745948fee86b260619, type: 2}
   - {fileID: 11400000, guid: a44bb6c12136db5248952757885508ad, type: 2}
+  - {fileID: 11400000, guid: bbf34132dd6787fe58a856f0be42d2f9, type: 2}
   - {fileID: 11400000, guid: 77e3df33b10454e4abf704825bec9c15, type: 2}
   - {fileID: 11400000, guid: 3d843d8bf288a5243b9a637828e09949, type: 2}
+  - {fileID: 11400000, guid: 285c09c957ff927b1a29146360dbf6d4, type: 2}
+  - {fileID: 11400000, guid: 8bfb48c7c1bc79fc5acc68847945e36b, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 0
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -519,7 +541,6 @@ MonoBehaviour:
     - pack:music-diving
     - pack:music-sunset
     - pack:music-igloo
-    - pack:music-events
     - pack:event-theundertheseadiner
     - pack:event-blizzardbeach
     - pack:event-medievalparty2026
@@ -533,6 +554,29 @@ MonoBehaviour:
     - pack:mg-pufflerescue
     - pack:mg-hydrohopper
     - pack:mg-systemdefender
+    - pack:music-mtblizzard-shared
+    - pack:music-boardwalk-shared
+    - pack:music-town-shared
+    - pack:music-diving-shared
+    - pack:music-town-songs
+    - pack:music-town-classic
+    - pack:music-party-shared
+    - pack:music-color2018
+    - pack:music-halloween-events
+    - pack:music-holiday2017
+    - pack:music-halloween-boardwalk
+    - pack:music-halloween-diving
+    - pack:music-halloween-songs
+    - pack:music-halloween-mtblizzard
+    - pack:music-halloween-town
+    - pack:music-holiday-boardwalk
+    - pack:music-holiday-town
+    - pack:music-medieval2018
+    - pack:music-medieval2026
+    - pack:music-pirate2018
+    - pack:music-summersplash2018
+    - pack:event-shared
+    - pack:music-worldpenguinday2018
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b0b0996c8b6861b4d8c8de25455bf606, type: 2}

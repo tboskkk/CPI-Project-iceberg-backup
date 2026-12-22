@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-town-classic
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-town-classic
+  m_GUID: efa4ea3852538bd818f1e65204965ab5
+  m_SerializeEntries:
+  - m_GUID: 26db9ba1d066ccf45a7d1ef311082b18
+    m_Address: assets/game/audio/mus/town/mus_town_default_thehappysong.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 465b354392b8c993a8cc196a95af0741
+    m_Address: assets/game/audio/mus/town/mus_town_default_towntheme2.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 50bdf0c7428384741b53313fe762d308
+    m_Address: assets/game/audio/mus/town/mus_town_default_puffledance_rockmix.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c5730a43dac92c54a8cde5e4a79d0cad
+    m_Address: assets/game/audio/mus/town/mus_town_default_celebration.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cba15dec137bf8d469ccdc018ac89eb4
+    m_Address: assets/game/audio/mus/town/mus_town_default_rocktheboatquartet_remix.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd198f3ee73800544b0d0c6cf1505265
+    m_Address: assets/game/audio/mus/town/mus_town_default_gottahaveawingman_instrumental.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eeee36148a08b9741bb6c769a4f8b28b
+    m_Address: assets/game/audio/mus/town/mus_town_default_extreme_luckyone.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 501b671b0b87c939f9f4eeeb03943e4c, type: 2}
+    - {fileID: 11400000, guid: e60901a3fcfe56c14af1105576b9c56d, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-town-classic_BundledAssetGroupSchema
+    - online-music-town-classic_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
