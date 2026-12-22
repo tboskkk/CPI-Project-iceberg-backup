@@ -55,6 +55,7 @@ public static class IcebergContentChecks
 			LoadFeedback();
 			MinigameScenesOnline();
 			MinigameVideosOnWeb();
+			MinigameVideosLeftOut();
 			PartyScenesOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
@@ -613,6 +614,26 @@ public static class IcebergContentChecks
 		{
 			if (Directory.Exists(temp)) Directory.Delete(temp, true);
 		}
+	}
+
+	// The web packs leave those videos out, other platforms keep them, and the lists are put back afterwards.
+	private static void MinigameVideosLeftOut()
+	{
+		string[] lists = { MinigameAssetLists.ListPath("PuffleRescue"), MinigameAssetLists.ListPath("SystemDefender") };
+		Func<int> videos = () => AssetDatabase.GetDependencies(lists, true).Count(path => path.EndsWith(".webm", StringComparison.OrdinalIgnoreCase));
+		Func<int> all = () => AssetDatabase.GetDependencies(lists, true).Length;
+		byte[][] before = lists.Select(File.ReadAllBytes).ToArray();
+		int videosBefore = videos(), allBefore = all();
+		using (WebGLPackVideos.LeaveOut(BuildTarget.StandaloneWindows64))
+		{
+			Check(videosBefore == 4 && videos() == 4, "desktop packs keep the 4 minigame videos");
+		}
+		using (WebGLPackVideos.LeaveOut(BuildTarget.WebGL))
+		{
+			Check(videos() == 0 && all() == allBefore - 4, "web packs leave out the videos and nothing else");
+		}
+		Check(videos() == 4 && lists.Select(File.ReadAllBytes).Zip(before, (now, then) => now.SequenceEqual(then)).All(same => same), "the asset lists are put back after a web build");
+		Check(AssetDatabase.LoadAssetAtPath<MinigameAssetList>(lists[1]).Find<UnityEngine.Video.VideoClip>("SystemDefender/mg_sdef_Transition") != null, "and so are the loaded ones");
 	}
 
 	// Party scenes are on demand: none is left in Build Settings, each resolves to one key in an online-event pack, and the party

@@ -59,7 +59,10 @@ public static class GenerateAddressables
 
         AddressablesPlayerBuildResult result;
         SuppressBuildReportPrompt();
-        AddressableAssetSettings.BuildPlayerContent(out result);
+        using (WebGLPackVideos.LeaveOut(EditorUserBuildSettings.activeBuildTarget))
+        {
+            AddressableAssetSettings.BuildPlayerContent(out result);
+        }
         if (!string.IsNullOrEmpty(result.Error))
         {
             throw new InvalidOperationException(result.Error);

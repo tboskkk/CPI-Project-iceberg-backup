@@ -29,6 +29,14 @@ public static class GenerateCdnUpdate
 	// The same build, left as ServerData/<Platform> (the folder the server's release upload takes). null when nothing changed.
 	public static string BuildUpdateFolder(string clientVersion, BuildTarget target, string statePath)
 	{
+		using (WebGLPackVideos.LeaveOut(target))
+		{
+			return BuildUpdate(clientVersion, target, statePath);
+		}
+	}
+
+	private static string BuildUpdate(string clientVersion, BuildTarget target, string statePath)
+	{
 		if (PlayerSettings.bundleVersion != clientVersion)
 		{
 			throw new InvalidOperationException("this project is version " + PlayerSettings.bundleVersion + " but the update is for client " + clientVersion + "; check out the shipped client's version first");
