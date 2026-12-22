@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-01
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-01
+  m_GUID: a442c441dfdb9240a8886df75261513e
+  m_SerializeEntries:
+  - m_GUID: 0a59be36c82acd44bbcd0c444ccc3db0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.9933.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-01
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 33736109fa421b247b5c97abe6cef12d
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.alltogethernow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-01
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6483c027fd6eb17429714aca7a931ded
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.allaboardfortheholidays.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-01
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 769c2d879a62b8617bf4b0f0f76d9383
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.aprilfools.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-01
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e320919faca2ebd40b6c30d3e21bf335
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.alienlounge.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-01
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: ed140f4d44b7af7fcbdc8d8996983294, type: 2}
+    - {fileID: 11400000, guid: 55f5950f8ce51623cb282187b0abe633, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-01_BundledAssetGroupSchema
+    - online-music-igloo-01_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

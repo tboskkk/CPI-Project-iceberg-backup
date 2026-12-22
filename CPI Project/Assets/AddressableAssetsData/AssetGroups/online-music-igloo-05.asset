@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-05
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-05
+  m_GUID: 3db3b361a4dab81c7b6f1ff665e8e384
+  m_SerializeEntries:
+  - m_GUID: 179ef1723471dc54fabb3a0c95884d6a
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.firepath.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 445bd5265d84959488a8c9733624f3de
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.extremehangloose.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5755d6ad14a93e54187d9de316025633
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.extremethroughthesnow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d225dec2580ac2a45bc89da159a37341
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.foreversummer.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f44c1dde5a6360442801c5300c51e284
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.extremealohamalihini.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f5658daaf6b541a4a9ddae0fdabd694a
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.extremetooyuleforskool.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-05
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 78d4c511bbf2c62d591ebbcf81e4364c, type: 2}
+    - {fileID: 11400000, guid: 74bb727dc4d2aea0fa8eaf4e9aff7b58, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-05_BundledAssetGroupSchema
+    - online-music-igloo-05_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

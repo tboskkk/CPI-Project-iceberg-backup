@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-09
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-09
+  m_GUID: ec2765f8414030e309548850aae8172c
+  m_SerializeEntries:
+  - m_GUID: 1a638759f91fe0145948b6eb3c1d4770
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.partyinmyiggy.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-09
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2d9131f08d0d5ca41a5155b0be45311c
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.pattysdance.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-09
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6f0016965f194114187a8628d1853cf6
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.parkscanada.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-09
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aef4a0654e9d9234b873d98076385ac7
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.partyinmyiggyinstrumental.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-09
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d4772c795c5d6b8f98c8a03f828c78b7, type: 2}
+    - {fileID: 11400000, guid: f3c70fe2ba26db969a8816d4986f13f3, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-09_BundledAssetGroupSchema
+    - online-music-igloo-09_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

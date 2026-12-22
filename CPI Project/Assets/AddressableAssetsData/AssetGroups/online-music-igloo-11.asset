@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-11
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-11
+  m_GUID: 4f85648d5822a5b4e98b2dfb5171218f
+  m_SerializeEntries:
+  - m_GUID: 177afce184bf6a84ebf97bb167a0e4f0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.rainbows.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39af4cb8a7baea641b7b37dfbdb37954
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.pufflewildtheme.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7fc4ff473a0335c469dd8c7a544671f0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.puffleragtime.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a455146cdb9b7e5bf81cb8474cfa8419
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.puffleparty.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b8bb9a566819bd14b8c84e0d7360a84d
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.racetrackrock.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e316909436d4fe24d9e8b1af85a2cebb
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.ravecave.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7d77911fcae969428ba4a7c95058534
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.puffledancejazzmix.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-11
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fafc702527877cbfc95ec6db8d9c1992, type: 2}
+    - {fileID: 11400000, guid: ee50c49329f52514a8c57bf762f3137a, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-11_BundledAssetGroupSchema
+    - online-music-igloo-11_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

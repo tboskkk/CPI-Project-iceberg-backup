@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-15
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-15
+  m_GUID: d80edb3e2c85f08a6aee2f5270621bc1
+  m_SerializeEntries:
+  - m_GUID: 0c36ed44050d7b6428b3dd232fcdb2c0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.thetowntheme1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-15
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e1df187bbb702148bf897f8925c62da
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.thevolcano.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-15
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 722a842a694610d439040cc5974f82f4
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.thevikingopera.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-15
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 75b6c653d42160c4e91a0ad62ed10872
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.throughmountainpasses.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-15
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd1ec54fb6b17ed4ba44e421a4b5ed63
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.thewayofthesensei.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-15
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 05e8af1893ddc57159777dfb5d627a3d, type: 2}
+    - {fileID: 11400000, guid: 7e54019c100556813acd1d2e78d3c531, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-15_BundledAssetGroupSchema
+    - online-music-igloo-15_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

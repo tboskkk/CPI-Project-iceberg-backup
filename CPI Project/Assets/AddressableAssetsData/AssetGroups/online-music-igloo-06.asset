@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-06
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-06
+  m_GUID: fe32ac764f9f35bc6b19a0d26c23b03d
+  m_SerializeEntries:
+  - m_GUID: 0b285c6333fd6214b8c8ba931289ddc9
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.gotime.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4ec67ecb11d4983479f506750df2ef03
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.gingerbreadmanic.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c6a2ee5e63818504ab726ddef653d411
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.getpink.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d589d3f11cd0ad04689017b058b5b4ce
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.gotimeremix.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e8c1186c4915f096381be2eea516f4a9
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.glamjam.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fd5a0856b502198478ab9c416fd75d38
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.hairstylist.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-06
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 516360a44f071641f8ec763b403ec63f, type: 2}
+    - {fileID: 11400000, guid: ebfd073abee332032b205410c54233be, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-06_BundledAssetGroupSchema
+    - online-music-igloo-06_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

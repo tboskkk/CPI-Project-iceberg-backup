@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-07
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-07
+  m_GUID: 12134c133fca3f93f9b37f1a7b566352
+  m_SerializeEntries:
+  - m_GUID: 58675329490de7744890024929696aab
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.maybebaby.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 887fbfcf60ce3414b90e6850a85f7899
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.inthetower.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98f6be4c5fbc4314db81ae88a18356c6
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.holidaymedley.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a27ccbac861dea24e956bdc43653f873
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.meandmypuffle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b95e7b860c5879548a7e697ba01ff3bd
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.intothejungle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d0ecd8de399f135acbe2f128903ebf12
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.holidaylights.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e39d6b0028da4fc4aaf9a233e75e455c
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.herbertstyle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-07
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 3978104e895638b86bfbb0ead0dcc3fb, type: 2}
+    - {fileID: 11400000, guid: cd6c183588487e07e800f7555086ccde, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-07_BundledAssetGroupSchema
+    - online-music-igloo-07_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

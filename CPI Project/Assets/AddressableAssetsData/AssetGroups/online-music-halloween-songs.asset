@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: online-music-halloween-songs
   m_GUID: 0c19e1fdb4b72c1698f581a2d6d87df2
   m_SerializeEntries:
+  - m_GUID: 1ada6e5d96deabd4c8fd5e74545b4ef3
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.nightofthelivingsled.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 1b4d1c4cd2598ba43b235c664522c6af
     m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_town_frankys_nightofthelivingsled.ogg
     m_ReadOnly: 0
@@ -29,8 +36,29 @@ MonoBehaviour:
     - pack:music-halloween-songs
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 344a987aa1e88d80e978630c4b1693a6
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.haunteddisco.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 3a92b83aaacc9aa4a8e09b9e5c52379d
     m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_dance_discoween.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3be329e38de814cf4b7688936c25dac9
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.monstermasquerade.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c5d3ec7d6edd09fbaa2793d18d349b6
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.surfmonster.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:music-halloween-songs
@@ -66,6 +94,34 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 929edbe6cf089134db05682885303b81
     m_Address: assets/game/audio/online/events/assetbundles/audio/temporarycontent/halloweenparty_2018/mus_halloween2018_boardwalk_trampoline_surfmonster.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a41b476c07eb79f5b84fbcc6773d8c11
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.whatlurksinthenight.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a6cb1252cd74fa843a967a013e148ac4
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.spookyjazz.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: acf772bfdc06a5972b09bc160124d490
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.ghostjustwanttodance.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-halloween-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b8e2b2d60478f95fdae7815900cacbb9
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.discoween.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:music-halloween-songs
