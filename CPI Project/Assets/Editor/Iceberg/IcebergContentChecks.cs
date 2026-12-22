@@ -835,8 +835,25 @@ public static class IcebergContentChecks
 		{
 			Check(needs.ContainsKey(area) && !needs[area].Contains("event-halloween"), "pack:" + area + " doesn't download the Halloween pack");
 		}
+		// The room music each date switches to, as set on the annual events controller in the Boot scene.
+		Dictionary<int, HashSet<string>> roomMusic = new Dictionary<int, HashSet<string>>();
+		int eventId = -1;
+		foreach (string line in File.ReadLines(Path.Combine(Application.dataPath, "Game/Core/Scenes/Boot.unity")).Select(l => l.Trim()))
+		{
+			if (line.StartsWith("- eventID: ", StringComparison.Ordinal)) eventId = int.Parse(line.Substring("- eventID: ".Length));
+			if (!line.StartsWith("EventAudioKey: ", StringComparison.Ordinal)) continue;
+			string suffix = "/" + line.Substring("EventAudioKey: ".Length) + ".prefab";
+			string area = areaOf.Where(pair => pair.Key.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)).Select(pair => pair.Value).FirstOrDefault();
+			Check(area != null, "party room music is in a pack: " + suffix);
+			if (area == null) continue;
+			if (!roomMusic.ContainsKey(eventId)) roomMusic[eventId] = new HashSet<string>();
+			roomMusic[eventId].Add(area);
+		}
+		Check(roomMusic.Count > 0, "party room music was found in the Boot scene (" + roomMusic.Count + " dates)");
 		foreach (PartyEntry party in PartyCatalog.Load().parties)
 		{
+			string[] rooms = new[] { party.id }.Concat(party.phases.Select(phase => phase.id)).Where(roomMusic.ContainsKey).SelectMany(id => roomMusic[id]).Distinct().Where(area => !party.packs.Contains("pack:" + area)).ToArray();
+			Check(rooms.Length == 0, "party " + party.id + " " + party.name + " lists the room music it switches to (" + string.Join(", ", rooms) + ")");
 			IEnumerable<string> music = party.packs.Select(label => label.Substring("pack:".Length)).Where(needs.ContainsKey).SelectMany(area => needs[area]).Where(area => area.StartsWith("music-", StringComparison.Ordinal) && PartyFamily(area) != null || area == "music-party-shared");
 			string[] unlisted = music.Distinct().Where(area => !party.packs.Contains("pack:" + area)).ToArray();
 			Check(unlisted.Length == 0, "party " + party.id + " " + party.name + " lists the music its packs need (" + string.Join(", ", unlisted) + ")");

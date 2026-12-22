@@ -78,7 +78,7 @@ public static class PartyCatalogSeed
 			P(27, "rdma", "RDMA", "side", true, "04-08", "05-01", new[] { "pack:event-worldpenguinday", "pack:music-worldpenguinday2018" }),
 			P(29, "worldpenguinday2017", "World Penguin Day 2017", "side", true, "04-08", "04-19", new[] { "pack:event-worldpenguinday", "pack:music-worldpenguinday2018" }),
 			P(30, "blizzardbeach", "Blizzard Beach", "main", true, "02-01", "03-01", new[] { "pack:event-blizzardbeach" }),
-			P(34, "halloween2017", "Halloween 2017", "main", false, "10-18", "11-01", new[] { "pack:event-halloween", "pack:music-halloween-events" },
+			P(34, "halloween2017", "Halloween 2017", "main", false, "10-18", "11-01", halloween,
 				Ph(51, "halloween2017cutscene1", "Cutscene 1", 1), Ph(52, "halloween2017cutscene2", "Cutscene 2", 8), Ph(53, "halloween2017cutscene3", "Cutscene 3", 15)),
 			P(40, "opencpi1stanniversary", "OpenCPI 1st Anniversary", "main", true, "05-01", "05-09", new[] { "pack:event-anniversary", "pack:music-party-shared", "pack:event-theundertheseadiner" }),
 			P(41, "20thanniversary", "20th Anniversary", "main", true, "11-02", "11-07", halloween),

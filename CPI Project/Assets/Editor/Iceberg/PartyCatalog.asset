@@ -204,6 +204,11 @@ MonoBehaviour:
     packs:
     - pack:event-halloween
     - pack:music-halloween-events
+    - pack:music-halloween-songs
+    - pack:music-halloween-town
+    - pack:music-halloween-boardwalk
+    - pack:music-halloween-mtblizzard
+    - pack:music-halloween-diving
     defaultStart: 10-18
     defaultEnd: 11-01
   - id: 40
