@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-beach
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-beach
+  m_GUID: 7e6e953b5766d90a3833dcb729755f9e
+  m_SerializeEntries:
+  - m_GUID: 0b5a8e2aff2070c4c9aa7e5ebde2d8c3
+    m_Address: assets/game/audio/online/beach/assetbundles/audio/beach/audio.beach.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-beach
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c28b8f1c05f1bc4dab8f426c9f3c06ef, type: 2}
+    - {fileID: 11400000, guid: 0f21aa449d6b39f43ae8838949426bbf, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-beach_BundledAssetGroupSchema
+    - online-music-beach_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

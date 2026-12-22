@@ -637,14 +637,60 @@ public static class IcebergContentChecks
 		Check(!SceneAudioPolicy.ShouldStartFallback(0f, false, true, true), "failed with the fallback already playing: stays at one");
 		Check(SceneAudioPolicy.ShouldKeepResult(true), "a result for the room the player is in is kept");
 		Check(!SceneAudioPolicy.ShouldKeepResult(false), "a result for a room the player already left is dropped");
-		Check(SceneAudioPolicy.FallbackKey == "Audio/Boardwalk/Audio.Boardwalk" && SceneAudioPolicy.FallbackEvent == "MUS/Global/Evergreen", "the fallback is the embedded Boardwalk audio and its Evergreen track");
-		Check(!Application.isPlaying || Content.ContainsKey(SceneAudioPolicy.FallbackKey), "the fallback key is a real content key (checked in play mode only)");
+		Check(SceneAudioPolicy.StarterRoomFor("Town") == "Town" && SceneAudioPolicy.StarterRoomFor("MtBlizzard") == SceneAudioPolicy.DefaultStarterRoom && SceneAudioPolicy.StarterRoomFor(null) == SceneAudioPolicy.DefaultStarterRoom, "a hub has its own starter, other rooms share one");
+		foreach (string room in SceneAudioPolicy.StarterRooms)
+		{
+			GameObject starter = Resources.Load<GameObject>(SceneAudioPolicy.FallbackResourceFor(room));
+			Check(starter != null, "the starter is embedded: " + room);
+			if (starter == null) continue;
+			Fabric.AudioComponent[] songs = starter.GetComponentsInChildren<Fabric.AudioComponent>(true);
+			Check(songs.Length > 0 && songs.All(song => song.GetComponents<Fabric.EventListener>().Any(listener => listener._eventName == SceneAudioPolicy.FallbackEventFor(room))), "every song of the starter answers its event: " + room);
+			string[] clips = AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(starter), true).Where(path => AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(AudioClip)).ToArray();
+			Check(clips.Length == songs.Length, "the starter carries only its own songs: " + room + " (" + clips.Length + " clips, " + songs.Length + " songs)");
+		}
+		MissedAudioChecks();
 		string text = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
 		Check(text.Contains("SceneAudioPolicy.Decide(") && text.Contains("SceneAudioPolicy.ShouldStartFallback(") && text.Contains("SceneAudioPolicy.ShouldKeepResult("), "SceneTransitionService uses the policy");
 	}
 
+	// What a room asked to play while its audio was downloading is started once the audio is there: looping music, ambience and
+	// mixes, in order, once each, and not what has been stopped since or belongs to an object that is gone.
+	private static void MissedAudioChecks()
+	{
+		GameObject a = new GameObject("missed a"), b = new GameObject("missed b");
+		try
+		{
+			Func<string, Fabric.EventAction, GameObject, Fabric.Event> make = (name, action, parent) => new Fabric.Event { _eventName = name, EventAction = action, parentGameObject = parent };
+			MissedRoomAudio missed = new MissedRoomAudio();
+			List<string> posted = new List<string>();
+			missed.Record(make("MUS/Town/DJCadence", Fabric.EventAction.PlaySound, a));
+			missed.Record(make("SFX/Door", Fabric.EventAction.PlaySound, a));
+			missed.Record(make("MUS/Quest/Stinger/Win", Fabric.EventAction.PlaySound, a));
+			missed.Record(make("AMB/Water", Fabric.EventAction.PlaySound, a));
+			missed.Record(make("AMB/Water", Fabric.EventAction.PlaySound, b));
+			missed.Record(make("AMB/Water", Fabric.EventAction.PlaySound, b));
+			missed.Record(make("AMB/Crowd", Fabric.EventAction.PlaySound, a));
+			missed.Record(make("AMB/Crowd", Fabric.EventAction.StopSound, a));
+			Fabric.Event reused = make("MUS/Town/Frankys", Fabric.EventAction.PlaySound, null);
+			missed.Record(reused);
+			reused._eventName = "MUS/Changed";
+			UnityEngine.Object.DestroyImmediate(b);
+			missed.Replay(e => posted.Add(e._eventName));
+			Check(string.Join(",", posted) == "MUS/Town/DJCadence,AMB/Water,MUS/Town/Frankys", "missed room audio is replayed as it should be: " + string.Join(",", posted));
+			posted.Clear();
+			missed.Replay(e => posted.Add(e._eventName));
+			Check(posted.Count == 0 && missed.Count == 0, "missed room audio is replayed once");
+			Check(MissedRoomAudio.IsMissed("MUS/Town/DJCadence", Fabric.EventStatus.Failed_No_Listeners) && !MissedRoomAudio.IsMissed("MUS/Town/DJCadence", Fabric.EventStatus.Handled) && MissedRoomAudio.IsMissed("MIX/MusicWorldOff", Fabric.EventStatus.Handled), "only unheard events and the world music mix count as missed");
+		}
+		finally
+		{
+			UnityEngine.Object.DestroyImmediate(a);
+			if (b != null) UnityEngine.Object.DestroyImmediate(b);
+		}
+	}
+
 	// Music packs: the heavy areas live in online-music-<area> with their content keys unchanged (key = lowercased path under
-	// Audio/...), the hub rooms and small areas stay in Resources, and the embedded fallback prefab is not in a pack.
+	// Audio/...), small areas stay in Resources, the starters are embedded, and the manifest a build ships agrees.
 	private static void MusicPacksOnline()
 	{
 		// pack area -> folder (under Game/Audio/Resources/Audio) it came from, and where its files live now
@@ -654,10 +700,14 @@ public static class IcebergContentChecks
 			new[] { "music-events", "TemporaryContent", "Events" },
 			new[] { "music-mtblizzard", "MtBlizzard", "MtBlizzard" },
 			new[] { "music-diving", "Diving", "Diving" },
-			new[] { "music-sunset", "SunSet", "SunSet" }
+			new[] { "music-sunset", "SunSet", "SunSet" },
+			new[] { "music-town", "Town", "Town" },
+			new[] { "music-beach", "Beach", "Beach" },
+			new[] { "music-boardwalk", "Boardwalk", "Boardwalk" }
 		};
 		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
 		System.Reflection.MethodInfo entryLines = typeof(GenerateManifest).GetMethod("EntryLines", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new[] { typeof(AddressableAssetEntry), typeof(string) }, null);
+		string[] manifest = File.ReadAllLines(Path.Combine(Application.dataPath, "Generated/Resources/Configuration/embedded_content_manifest.txt")).Where(line => line.StartsWith("asset:audio/", StringComparison.Ordinal)).ToArray();
 		foreach (string[] pack in packs)
 		{
 			string oldFolder = "Assets/Game/Audio/Resources/Audio/" + pack[1];
@@ -668,6 +718,7 @@ public static class IcebergContentChecks
 			Check(group != null && group.entries.Count > 0, "pack group exists and is not empty: online-" + pack[0]);
 			if (group == null) continue;
 			int wrong = 0;
+			List<string> notInManifest = new List<string>();
 			foreach (AddressableAssetEntry entry in group.entries)
 			{
 				string rel = entry.AssetPath.Substring(("Assets/Game/Audio/Online/" + pack[2] + "/AssetBundles/").Length);
@@ -675,16 +726,16 @@ public static class IcebergContentChecks
 				string expected = "asset:" + (dot > 0 ? rel.Substring(0, dot) : rel).ToLowerInvariant() + "?";
 				string line = ((List<string>)entryLines.Invoke(null, new object[] { entry, "standalonelinux64" }))[0];
 				if (!line.StartsWith(expected, StringComparison.Ordinal) || !entry.labels.Contains("pack:" + pack[0])) wrong++;
+				if (!manifest.Any(m => m.StartsWith(expected + "dl=bundle:", StringComparison.Ordinal))) notInManifest.Add(expected);
 			}
+			Check(notInManifest.Count == 0, "the committed manifest loads online-" + pack[0] + " from its pack (missing: " + string.Join(", ", notInManifest) + ")");
 			Check(wrong == 0, "every entry of online-" + pack[0] + " keeps its Resources key and label (wrong: " + wrong + ")");
 		}
-		foreach (string kept in new[] { "Default", "Settings", "DotsShop", "Games", "HerbertBase", "BoxDimension", "ClothingDesigner", "Town", "Beach", "Boardwalk", "Igloo/Ambience" })
+		foreach (string kept in new[] { "Default", "Settings", "DotsShop", "Games", "HerbertBase", "BoxDimension", "ClothingDesigner", "Starter", "Igloo/Ambience" })
 		{
 			Check(AssetDatabase.IsValidFolder("Assets/Game/Audio/Resources/Audio/" + kept), "core audio stays in Resources: " + kept);
 		}
 		Check(File.Exists(Path.Combine(Application.dataPath, "Game/Audio/Resources/Audio/Igloo/Audio.Igloo.prefab")), "the igloo base prefab stays embedded");
-		AddressableAssetEntry fallback = s.FindAssetEntry(AssetDatabase.AssetPathToGUID("Assets/Game/Audio/Resources/Audio/Boardwalk/Audio.Boardwalk.prefab"));
-		Check(fallback == null || fallback.parentGroup.Name.StartsWith("online-") == false, "the fallback prefab is not in an online pack");
 	}
 
 	// Scenes in Build Settings load as before; others come from Addressables by address. A scene name that matches two

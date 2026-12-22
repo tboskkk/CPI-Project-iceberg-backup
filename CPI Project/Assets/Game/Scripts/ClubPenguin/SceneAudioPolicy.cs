@@ -12,10 +12,26 @@ namespace ClubPenguin
 		// How long a room transition waits for the room's audio prefab before it goes on with the fallback track.
 		public const float FallbackAfterSeconds = 0.5f;
 
-		// Embedded core audio: the Boardwalk prefab holds a listener for its "Evergreen" track.
-		public const string FallbackKey = "Audio/Boardwalk/Audio.Boardwalk";
+		// The starters: small prefabs in Resources with one of the room's own songs, so a room whose audio is still downloading
+		// (or can't be) isn't silent. They load with Resources.Load, which works whatever state the content system is in.
+		public static readonly string[] StarterRooms = { "Town", "Beach", "Boardwalk" };
 
-		public const string FallbackEvent = "MUS/Global/Evergreen";
+		public const string DefaultStarterRoom = "Boardwalk";
+
+		public static string StarterRoomFor(string scene)
+		{
+			return System.Array.IndexOf(StarterRooms, scene) >= 0 ? scene : DefaultStarterRoom;
+		}
+
+		public static string FallbackResourceFor(string scene)
+		{
+			return "Audio/Starter/Audio.Starter." + StarterRoomFor(scene);
+		}
+
+		public static string FallbackEventFor(string scene)
+		{
+			return "MUS/Starter/" + StarterRoomFor(scene);
+		}
 
 		public static SceneAudioStep Decide(bool hasDefinition, bool keyInManifest)
 		{
