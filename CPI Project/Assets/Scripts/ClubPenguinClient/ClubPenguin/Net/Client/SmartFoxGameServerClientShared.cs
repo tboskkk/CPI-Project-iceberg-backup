@@ -351,10 +351,17 @@ namespace ClubPenguin.Net.Client
 			return result;
 		}
 
+		// A server on the player's own computer has no certificate, and browsers allow plain WebSockets to it even from
+		// an https page. Any other server must use the encrypted port.
+		private static bool IsThisComputer(string host)
+		{
+			return string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase) || host == "127.0.0.1";
+		}
+
 		internal SmartFoxGameServerClientShared(ClubPenguinClient clubPenguinClient, string gameZone, bool gameEncryption, bool gameDebugging, bool lagMonitoring)
 		{
 			zone = gameZone;
-			UseEncryption = true;
+			UseEncryption = !IsThisComputer(Service.Get<ICommonGameSettings>().GameServerHost);
 			sfsDebugLogging = gameDebugging;
 			enableLagMonitor = lagMonitoring;
 			ClubPenguinClient = clubPenguinClient;

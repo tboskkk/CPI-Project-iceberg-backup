@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | {{{ PRODUCT_NAME }}}</title>
+    <title>{{{ PRODUCT_NAME }}}</title>
     <link rel="shortcut icon" href="TemplateData/favicon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
 #if SHOW_DIAGNOSTICS
@@ -133,8 +133,14 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "{{{ WIDTH }}}px";
-        canvas.style.height = "{{{ HEIGHT }}}px";
+        // Keep the largest 16:9 picture that fits the window, leaving room for the footer.
+        var fitCanvas = function() {
+          var width = Math.floor(Math.max(640, Math.min(window.innerWidth, (window.innerHeight - 44) * 16 / 9)));
+          canvas.style.width = width + "px";
+          canvas.style.height = Math.round(width * 9 / 16) + "px";
+        };
+        fitCanvas();
+        window.addEventListener("resize", fitCanvas);
       }
 
 #if BACKGROUND_FILENAME

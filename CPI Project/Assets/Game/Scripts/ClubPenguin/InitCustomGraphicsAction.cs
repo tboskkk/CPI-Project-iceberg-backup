@@ -31,8 +31,10 @@ namespace ClubPenguin
 			CustomGraphicsService customGraphicsService = new CustomGraphicsService();
 			customGraphicsService.Init();
 			Service.Set(customGraphicsService);
+#if !UNITY_WEBGL || UNITY_EDITOR
 			GameObject gameObject = Service.Get<GameObject>();
 			gameObject.AddComponent<WindowResizeService>();
+#endif
 			string tier = Screen.width + "x" + Screen.height;
 			Service.Get<ICPSwrveService>().Action("desktop_display_settings", "start_resolution", tier);
 			yield break;

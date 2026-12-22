@@ -1,0 +1,14 @@
+html, body { margin: 0; height: 100%; background: #0d1b3e; overflow: hidden; }
+#unity-container { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#unity-container.unity-mobile { position: fixed; left: 0; top: 0; transform: none; width: 100%; height: 100%; }
+#unity-canvas { display: block; outline: none; background: #0060cc; }
+#unity-canvas.unity-mobile { width: 100%; height: 100%; }
+#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; }
+#unity-progress-bar-empty { width: 260px; height: 14px; border: 2px solid #fff; border-radius: 9px; overflow: hidden; }
+#unity-progress-bar-full { width: 0; height: 100%; background: #fff; }
+#unity-footer { position: relative; height: 38px; color: #fff; font: 16px/38px sans-serif; }
+#unity-build-title, #unity-fullscreen-button { float: right; margin-left: 10px; }
+#unity-fullscreen-button { width: 38px; height: 38px; cursor: pointer; background: url('fullscreen-button.png') center / contain no-repeat; }
+#unity-webgl-logo, #unity-logo { display: none; }
+.unity-mobile #unity-footer { display: none; }
+#unity-warning { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); background: #fff; padding: 10px; display: none; }
