@@ -84,6 +84,7 @@ namespace MinigameFramework
             {
                 UnityEngine.Object.DontDestroyOnLoad(this);
                 m_instance = this;
+                ClassicMiniGames.Leaving += OnLeaving;
             }
             else
             {
@@ -94,6 +95,7 @@ namespace MinigameFramework
         public void Shutdown()
         {
             m_instance = null;
+            ClassicMiniGames.Leaving -= OnLeaving;
             UnityEngine.Object.Destroy(base.gameObject);
         }
 
@@ -171,19 +173,33 @@ namespace MinigameFramework
             return result;
         }
 
+        private void OnLeaving()
+        {
+            // Left without ending, such as after losing the connection.
+            if (m_activeMinigame != null)
+            {
+                CloseMinigame();
+            }
+        }
+
         public void ExitMinigame()
         {
-            BaseGameController.DestroyInstance();
             if (m_onlineMinigame == null)
             {
                 ClassicMiniGames.AddCoinsToAccount(Instance.PlayerCoins);
             }
-            m_onlineMinigame = null;
-            Instance.PlayerCoins = 0;
-            m_activeMinigame = null;
-            MinigameAssets.ReleaseAfterSceneChange();
+            CloseMinigame();
             ContentSceneLoader.LoadWithFeedback("ClassicMiniGames");
             Resources.UnloadUnusedAssets();
+        }
+
+        private void CloseMinigame()
+        {
+            BaseGameController.DestroyInstance();
+            m_onlineMinigame = null;
+            PlayerCoins = 0;
+            m_activeMinigame = null;
+            MinigameAssets.ReleaseAfterSceneChange();
         }
 
         public Color GetPenguinColor()

@@ -222,6 +222,8 @@ namespace ClubPenguin
 				{
 					transitionScene = "Loading";
 				}
+				// A paused minigame stops time; leaving it must not leave the next scene frozen.
+				Time.timeScale = 1f;
 				IsTransitioning = true;
 				dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(true));
 				CoroutineRunner.StartPersistent(loadScene(scene, transitionScene, sceneArgs, allowActivation), this, "loadScene-" + scene);

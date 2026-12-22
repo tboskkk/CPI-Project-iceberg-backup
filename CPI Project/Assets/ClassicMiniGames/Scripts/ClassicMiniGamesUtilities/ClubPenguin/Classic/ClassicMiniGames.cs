@@ -105,8 +105,19 @@ namespace ClubPenguin.Classic
 			}
 		}
 
+		/// <summary>The arcade, or a minigame that is still open, is being left for another part of the game.</summary>
+		public static event System.Action Leaving;
+
+		private static readonly List<System.Action> backButtonHandlers = new List<System.Action>();
+
 		private static bool OnLeavingScene(SceneTransitionEvents.TransitionStart evt)
 		{
+			Leaving.InvokeSafe();
+			// A minigame that didn't end by itself leaves its handlers behind, and Escape would then pause the whole game.
+			foreach (System.Action handler in backButtonHandlers.ToArray())
+			{
+				RemoveBackButtonHandler(handler);
+			}
 			Service.Get<EventDispatcher>().RemoveListener<SceneTransitionEvents.TransitionStart>(OnLeavingScene);
 			return false;
 		}
@@ -156,6 +167,7 @@ namespace ClubPenguin.Classic
 			if (Service.IsSet<BackButtonController>())
 			{
 				Service.Get<BackButtonController>().Add(handler);
+				backButtonHandlers.Add(handler);
 			}
 		}
 
@@ -164,6 +176,7 @@ namespace ClubPenguin.Classic
 			if (Service.IsSet<BackButtonController>())
 			{
 				Service.Get<BackButtonController>().Remove(handler);
+				backButtonHandlers.Remove(handler);
 			}
 		}
 

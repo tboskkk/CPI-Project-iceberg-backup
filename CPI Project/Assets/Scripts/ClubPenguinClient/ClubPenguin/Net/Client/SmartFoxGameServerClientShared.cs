@@ -28,6 +28,10 @@ namespace ClubPenguin.Net.Client
 
 		private readonly bool sfsDebugLogging;
 
+		// Seconds between pings. They are also all a player who does nothing sends: the server drops a client it hears
+		// nothing from for 2 minutes, and proxies often do so after 1.
+		private const int PING_INTERVAL = 30;
+
 		private readonly bool enableLagMonitor;
 
 		internal readonly bool UseEncryption;
@@ -425,7 +429,7 @@ namespace ClubPenguin.Net.Client
 			{
 				lock (smartFoxLock)
 				{
-					smartFox.EnableLagMonitor(true, 1000, 10);
+					smartFox.EnableLagMonitor(true, PING_INTERVAL, 10);
 				}
 			}
 		}
@@ -638,6 +642,10 @@ namespace ClubPenguin.Net.Client
 		private readonly string zone;
 
 		private readonly bool sfsDebugLogging;
+
+		// Seconds between pings. They are also all a player who does nothing sends: the server drops a client it hears
+		// nothing from for 2 minutes, and proxies often do so after 1.
+		private const int PING_INTERVAL = 30;
 
 		private readonly bool enableLagMonitor;
 
@@ -1138,7 +1146,7 @@ namespace ClubPenguin.Net.Client
 			{
 				lock (smartFoxLock)
 				{
-					smartFox.EnableLagMonitor(true, 1000, 10);
+					smartFox.EnableLagMonitor(true, PING_INTERVAL, 10);
 				}
 			}
 		}
