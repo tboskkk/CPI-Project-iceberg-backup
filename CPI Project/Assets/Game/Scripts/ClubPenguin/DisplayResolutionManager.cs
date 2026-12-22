@@ -12,6 +12,10 @@ namespace ClubPenguin
 		[Invokable("Debug.Resolution.SetRawResolution")]
 		public static void SetRawResolution(int width = 1920, int height = 1080, bool fullscreen = true)
 		{
+#if UNITY_WEBGL && !UNITY_EDITOR
+			// The web page sets the canvas size. Setting it here as well stretches the picture and misplaces the UI.
+			return;
+#else
 			bool flag = true;
 			if (!fullscreen)
 			{
@@ -25,6 +29,7 @@ namespace ClubPenguin
 			{
 				Screen.SetResolution(Screen.currentResolution.width, Screen.currentResolution.height, false);
 			}
+#endif
 		}
 
 		public static void SetResolution(Resolution resolution, bool fullscreen)
