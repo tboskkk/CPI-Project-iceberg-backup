@@ -741,6 +741,9 @@ public static class IcebergContentChecks
 		};
 		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
 		System.Reflection.MethodInfo entryLines = typeof(GenerateManifest).GetMethod("EntryLines", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new[] { typeof(AddressableAssetEntry), typeof(string) }, null);
+		// The game reads the manifest into dictionaries at startup, so a key listed twice stops it at the logo.
+		string[] twice = File.ReadLines(Path.Combine(Application.dataPath, "Generated/Resources/Configuration/embedded_content_manifest.txt")).Where(line => line.StartsWith("asset:", StringComparison.Ordinal) || line.StartsWith("bundle:", StringComparison.Ordinal)).GroupBy(line => line.Split('?')[0]).Where(group => group.Count() > 1).Select(group => group.Key).ToArray();
+		Check(twice.Length == 0, "the committed manifest lists every key once (twice: " + string.Join(", ", twice.Take(5)) + ")");
 		string[] manifest = File.ReadAllLines(Path.Combine(Application.dataPath, "Generated/Resources/Configuration/embedded_content_manifest.txt")).Where(line => line.StartsWith("asset:audio/", StringComparison.Ordinal)).ToArray();
 		foreach (string[] pack in packs)
 		{
