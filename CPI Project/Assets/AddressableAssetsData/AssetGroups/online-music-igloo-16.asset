@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-16
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-16
+  m_GUID: d1261863f02dfe2578e1728a933e5d46
+  m_SerializeEntries:
+  - m_GUID: 0d313b0006571e34eaf75797dafffbc2
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.tundrafluff.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-16
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5c716701360e1324a96670c96e1aa48c
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.universityrally.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-16
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d10e3d955c3930c429a9404b7445f38f
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.wearethepenguins.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-16
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f2bd1dee21c2474b8b2f6a0eb2793037
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.tistheseason.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-16
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f85f420626d59e045a34460155e0f1e3
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.waterninjabattle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-16
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1bc9cd408bad0dfb5a58ff0215993e2f, type: 2}
+    - {fileID: 11400000, guid: cbaaa9b52ddd2196ebb530b70159355b, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-16_BundledAssetGroupSchema
+    - online-music-igloo-16_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

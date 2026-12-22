@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-03
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-03
+  m_GUID: 4b696375b6173fed6a9f8983854928a5
+  m_SerializeEntries:
+  - m_GUID: 0da84df7b96ec5549a3cb50793b25bd1
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.crossingover.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 438a4cd80b76e7646b7d129bee68bd4e
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.coffeeshop.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d5d88c8289a7bfcaaeaf50901763716
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.comeouttoplay.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 699eb0571cfdb5bfe8d17ac7170f2b04
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.commandroom.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 85c5a75db70044e0d965ac8f98862be0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.coconut.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8ee33f64945438f43a1b13c8e70cc56f
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.checkerchuck.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9c6bcd2e6f745d84da9c68b9195f468b
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.bretzelbash.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b4b21d2db5a70b9008a2195dd4992966
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.catchingsnowflakes.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-03
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: cac2a11ab16ba5095a10c673fc721cc1, type: 2}
+    - {fileID: 11400000, guid: 5271c2d9d5b8fb19fac361c3cc30527b, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-03_BundledAssetGroupSchema
+    - online-music-igloo-03_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

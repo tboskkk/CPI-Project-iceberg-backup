@@ -730,8 +730,8 @@ public static class IcebergContentChecks
 		// pack area -> folder (under Game/Audio/Resources/Audio) it came from, and where its files live now
 		string[][] packs =
 		{
-			new[] { "music-igloo", "Igloo/Music", "Igloo" },
-			new[] { null, "TemporaryContent", "Events" }, // spread over the party packs; MusicPackRules says what may need what
+			new[] { null, "Igloo/Music", "Igloo" }, // spread over several packs, like the next; MusicPackRules says what may need what
+			new[] { null, "TemporaryContent", "Events" },
 			new[] { "music-mtblizzard", "MtBlizzard", "MtBlizzard" },
 			new[] { "music-diving", "Diving", "Diving" },
 			new[] { "music-sunset", "SunSet", "SunSet" },
@@ -826,10 +826,11 @@ public static class IcebergContentChecks
 		{
 			string[] foreign = needs[area].Where(other => other.StartsWith("music-", StringComparison.Ordinal) && PartyFamily(other) != null && PartyFamily(other) != PartyFamily(area)).ToArray();
 			Check(foreign.Length == 0, "pack:" + area + " needs no other party's music (" + string.Join(", ", foreign) + ")");
+			if (area.StartsWith("music-igloo-", StringComparison.Ordinal)) Check(needs[area].Count == 0, "pack:" + area + " needs no other pack: one igloo song is one download (" + string.Join(", ", needs[area]) + ")");
 			if (!area.StartsWith("music-", StringComparison.Ordinal) || size == null) continue;
 			float mb = holds[area].Select(path => AssetImporter.GetAtPath(path)).OfType<AudioImporter>().Sum(importer => Convert.ToSingle(size.GetValue(importer, null))) / 1000000f;
 			Debug.Log("MUSIC PACK " + area + " " + mb.ToString("0.0") + " MB, needs: " + string.Join(", ", needs[area].OrderBy(a => a, StringComparer.Ordinal)));
-			if (area != "music-igloo") Check(mb <= MaxMusicPackMb, "pack:" + area + " is small enough for a browser to keep: " + mb.ToString("0.0") + " MB");
+			Check(mb <= MaxMusicPackMb, "pack:" + area + " is small enough for a browser to keep: " + mb.ToString("0.0") + " MB");
 		}
 		foreach (string area in new[] { "event-holiday", "event-frozenpartytakeover" })
 		{

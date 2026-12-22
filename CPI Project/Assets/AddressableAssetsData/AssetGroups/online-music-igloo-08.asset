@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-08
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-08
+  m_GUID: 6b9fab3ff1cd39f158ea4a471ad54fd3
+  m_SerializeEntries:
+  - m_GUID: 53ffaddd01e60c147af5909369b5dfa4
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.ninjatraining.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8424b6bd7970cd140bfc46fa8430b0ea
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.owntherunway.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: accc9d01c12a9424ea46ff7fddb355c3
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.mountaindojo.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b851bfac9b777a923a0358b8c35676c8
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.medievaltheme.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: be8930bf04409a44d89a3cce6384b053
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.onhighseas.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d84c5e6aa73b7f9cb8009dd201ec5656
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.nightmarebeforechristmas.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-08
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e7a1c8a3b8f73d178be3bae25d554c8d, type: 2}
+    - {fileID: 11400000, guid: 62fedafa4f2c043718ae5df985a15070, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-08_BundledAssetGroupSchema
+    - online-music-igloo-08_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

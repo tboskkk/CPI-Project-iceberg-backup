@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: online-music-town-classic
   m_GUID: efa4ea3852538bd818f1e65204965ab5
   m_SerializeEntries:
+  - m_GUID: 08cfe0b0a6bbbdc4ab72d2a49370677c
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.rocktheboatquartetremix.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 26db9ba1d066ccf45a7d1ef311082b18
     m_Address: assets/game/audio/mus/town/mus_town_default_thehappysong.ogg
     m_ReadOnly: 0
@@ -31,6 +38,20 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 50bdf0c7428384741b53313fe762d308
     m_Address: assets/game/audio/mus/town/mus_town_default_puffledance_rockmix.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6a96abb51b42f2e4488bd12c0a9af338
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.gottahaveawingman.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a3e7017a2626ed4a96a92af2af391d0
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.luckyone.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:music-town-classic
@@ -59,6 +80,13 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: eeee36148a08b9741bb6c769a4f8b28b
     m_Address: assets/game/audio/mus/town/mus_town_default_extreme_luckyone.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-classic
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f485ba8dceb87bd43bf75ae9418ad7b4
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.puffledancerockmix.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:music-town-classic

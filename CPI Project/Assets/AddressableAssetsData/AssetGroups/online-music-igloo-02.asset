@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-02
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-02
+  m_GUID: f2e323b51b3f4c745b73d16a6f0a1b1b
+  m_SerializeEntries:
+  - m_GUID: 345e5f357f8ebe849b8b3ebcb01250dd
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.beendelayed.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67e976290ad2cd0478ece65fd786d606
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.boxdimension.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8e767321a26cc294487d4f6039566cfd
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.bplab.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3fca3cf487af8b43825db68e29a944e
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.bewarethedragon.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd9ec179b79e3be46a7ec6c5a9ab37b3
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.backbeatjammin.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e18ff005a915cc446a9c0f3884780767
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.beforeyouleave.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: edc683fb0b1fcac44af4cf4b404c6e8b
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.birthday.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-02
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 99c9394c4610efbd6a2083874fd7eede, type: 2}
+    - {fileID: 11400000, guid: 82c8367be6ca9ca6bb8833f57a4e8870, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-02_BundledAssetGroupSchema
+    - online-music-igloo-02_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-04
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-04
+  m_GUID: 1b39660b7cac551c1b481f7ede8d1898
+  m_SerializeEntries:
+  - m_GUID: 234fa7af31f994a46b74dde48b9ebfb1
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.dubstylestep.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2fa176c7f2f14444194775dee8dd9d48
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.cumulonimbus.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 587878e61e9200544b397b31df955f55
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.danceyemerry.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 88105479fb30218488fc126568593bdd
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.downhillhoedown.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d10e2df9e0d9188479d092633971db2b
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.epicisland.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ef062bd6674c2e14e95dd4ab6e63a3e3
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.dancinginthesun.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f814c00a9acda2b449bfbeacb56fc087
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.elemental.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-04
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5e2c2e383b91a1bafa68c354750c521f, type: 2}
+    - {fileID: 11400000, guid: 869ea77891f567d12901ceb6465c0048, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-04_BundledAssetGroupSchema
+    - online-music-igloo-04_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

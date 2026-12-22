@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: online-music-town-songs
   m_GUID: f78f7d568af7ad6138579020912bd662
   m_SerializeEntries:
+  - m_GUID: 093f8fca2a65ff844a69500391848737
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.beatthemkeys.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0df5031309801fa469e0276673fb3927
     m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_licensed_moremoremore.ogg
     m_ReadOnly: 0
@@ -43,6 +50,13 @@ MonoBehaviour:
     - pack:music-town-songs
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 44820f99a6f6bff4eb42736a85dea387
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.cashorcheck.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 512b085af42f1b143a5791d22e9fb59c
     m_Address: assets/game/audio/mus/town/mus_town_frankys_licensed_charlieshere.ogg
     m_ReadOnly: 0
@@ -64,6 +78,13 @@ MonoBehaviour:
     - pack:music-town-songs
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: a5b1a178256587b4f8cb01af12a9941c
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.jazzypizza.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: aa264c90661e96e498a4bac5a4458f73
     m_Address: assets/game/audio/mus/town/mus_town_cadencestudio_pufflepartyremixcoleplante.ogg
     m_ReadOnly: 0
@@ -71,8 +92,22 @@ MonoBehaviour:
     - pack:music-town-songs
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b36c9035a76af9948a3e5836c37721dc
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.pizzaparlor.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c0a48daf0b41aa2449551f2803eabe80
     m_Address: assets/game/audio/mus/town/mus_town_frankys_extreme_cashorcheck.ogg
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town-songs
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d11994e9f26fc8d408fecbce8700c065
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.anchovyjazz.prefab
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:music-town-songs

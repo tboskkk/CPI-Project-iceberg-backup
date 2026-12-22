@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-igloo-13
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-igloo-13
+  m_GUID: 9014beb06a64ec3f5890b37d39f70ea4
+  m_SerializeEntries:
+  - m_GUID: 6440eb54a8197224fb75b27081d2e700
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.steerthefunk.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 732cd5c773e800c48920cb3ab3507f9e
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.sugarshake.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7ffaa899da64432409b29bbf02839a95
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.summersong.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9cd41a2e35e355140a5a1fae24a7c4a2
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.startingfresh.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b4aeeec2a5117774a9ab911206c6a330
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.spanishrumba.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f005cf0e378b1b8448b51ba6cd79b218
+    m_Address: assets/game/audio/online/igloo/assetbundles/audio/igloo/music/audio.igloo.mus.spacebattle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-igloo-13
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 85469bac35829ac0e80f639193312f92, type: 2}
+    - {fileID: 11400000, guid: e949c8694d54ee6febe00bcbc942ef7b, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-igloo-13_BundledAssetGroupSchema
+    - online-music-igloo-13_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
