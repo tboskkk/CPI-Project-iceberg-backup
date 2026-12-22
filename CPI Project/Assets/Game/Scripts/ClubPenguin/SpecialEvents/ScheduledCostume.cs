@@ -4,7 +4,6 @@ using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
 using Foundation.Unity;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 
 namespace ClubPenguin.SpecialEvents
@@ -23,16 +22,15 @@ namespace ClubPenguin.SpecialEvents
 
 		private ScheduledEventDateDefinition dateDefinition;
 
-		private Stopwatch swapMaterialsLoadTimer;
-
 		private List<ScheduledSwapMaterialData> materialsToSwap;
-
-		private Stopwatch spawnPrefabsLoadTimer;
 
 		private List<ScheduledSpawnData> prefabsToSpawn;
 
+		private ScheduledContentLoader contentLoader;
+
 		private void Awake()
 		{
+			contentLoader = new ScheduledContentLoader(this);
 			dateDefinition = Service.Get<IGameData>().Get<Dictionary<int, ScheduledEventDateDefinition>>()[DateDefinitionKey.Id];
 		}
 
@@ -65,25 +63,13 @@ namespace ClubPenguin.SpecialEvents
 					Log.LogError(this, string.Format("Error: {0} has a Costume data field with a null prefab entry", base.gameObject.GetPath()));
 				}
 			}
-			if (prefabsToSpawn.Count > 0)
+			foreach (ScheduledSpawnData item in prefabsToSpawn)
 			{
-				Service.Get<LoadingController>().AddLoadingSystem(this);
-				spawnPrefabsLoadTimer = new Stopwatch();
-				spawnPrefabsLoadTimer.Start();
-				try
+				ScheduledSpawnData data = item;
+				contentLoader.Load(data.SpawnPrefabKey, delegate(GameObject prefab)
 				{
-					foreach (ScheduledSpawnData item in prefabsToSpawn)
-					{
-						onSpawnPrefabLoaded(Content.LoadImmediate(item.SpawnPrefabKey), item);
-					}
-				}
-				finally
-				{
-					// A throwing load used to leave the loading system registered, and the
-					// loading screen then hung until the transition timed out.
-					Service.Get<LoadingController>().RemoveLoadingSystem(this);
-					spawnPrefabsLoadTimer.Stop();
-				}
+					onSpawnPrefabLoaded(prefab, data);
+				});
 			}
 		}
 
@@ -132,36 +118,33 @@ namespace ClubPenguin.SpecialEvents
 					Log.LogError(this, string.Format("Error: {0} has a no renderer component attached", base.gameObject.GetPath()));
 				}
 			}
-			if (materialsToSwap.Count > 0)
+			foreach (ScheduledSwapMaterialData item in materialsToSwap)
 			{
-				Service.Get<LoadingController>().AddLoadingSystem(this);
-				swapMaterialsLoadTimer = new Stopwatch();
-				swapMaterialsLoadTimer.Start();
-				try
+				ScheduledSwapMaterialData data = item;
+				contentLoader.Load(data.SwapMaterialKey, delegate(Material material)
 				{
-					foreach (ScheduledSwapMaterialData item in materialsToSwap)
-					{
-						Renderer component = item.SwapTarget.GetComponent<Renderer>();
-						Material material = component.material;
-						Texture mainTexture = component.material.mainTexture;
-						component.material.mainTexture = null;
-						component.material = null;
-						if (item.DestroyTexture)
-						{
-							ComponentExtensions.DestroyResource(mainTexture);
-						}
-						ComponentExtensions.DestroyResource(material);
-						component.material = Content.LoadImmediate(item.SwapMaterialKey);
-					}
-				}
-				finally
-				{
-					// Same as above: the loading screen must come down even if a material
-					// fails to load, or the zone never finishes loading.
-					Service.Get<LoadingController>().RemoveLoadingSystem(this);
-					swapMaterialsLoadTimer.Stop();
-				}
+					onSwapMaterialLoaded(material, data);
+				});
 			}
+		}
+
+		// The old material stays until the new one is here, so a slow or failed load never leaves the object without one.
+		private void onSwapMaterialLoaded(Material newMaterial, ScheduledSwapMaterialData data)
+		{
+			if (data.SwapTarget == null)
+			{
+				return;
+			}
+			Renderer component = data.SwapTarget.GetComponent<Renderer>();
+			Material material = component.material;
+			Texture mainTexture = material.mainTexture;
+			material.mainTexture = null;
+			component.material = newMaterial;
+			if (data.DestroyTexture)
+			{
+				ComponentExtensions.DestroyResource(mainTexture);
+			}
+			ComponentExtensions.DestroyResource(material);
 		}
 	}
 }
