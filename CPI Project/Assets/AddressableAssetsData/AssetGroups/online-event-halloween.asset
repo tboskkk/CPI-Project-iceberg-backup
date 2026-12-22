@@ -87,6 +87,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0baa829a2e56c574bbcef25b47af3040
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2017_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0f1ba9a460e5ca18ab8e715edb5c85af
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/flatpurplenofog.mat
     m_ReadOnly: 0
@@ -135,6 +141,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1541b905f828de84b93651162a6568fc
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene02.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 165b9418eb6a9d341aa145dc42d85253
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/halloweenleadupslime.prefab
     m_ReadOnly: 0
@@ -149,6 +161,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1680931a3dd60344c857eaaed9626493
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/exchangesignnofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1690c3918385c6746bc3ca12181f770a
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -279,6 +297,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c7d1762956ec0846bd7276558dc5d30
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2025_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 30851e2d016dbb24bac763e172c23e3d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/swordnofog.mat
     m_ReadOnly: 0
@@ -305,6 +329,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3698ba27ea081cf45a414b5e8f537a97
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf.png
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3751513f2fa63d243864f8e8a6877e1b
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene03.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -345,6 +375,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e6f035a2cee3d04999906fe83d00190
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2025_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3e90f5b2c59bebf4d89742a22260e8d0
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/frankygettingdecorated.prefab
     m_ReadOnly: 0
@@ -371,6 +407,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 41b2ecf192b457d428166808d40f260d
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/gary/sourceassets/gary_halloween_robot_arms.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42352d8829600524fb1450c2dc4cf0f5
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -425,6 +467,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 490fc40ffd8a034489427915e9cff980
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/cinematics/fsms/halloween2017_scene1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bdba8654e75f7e40bee4c4495691732
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -531,6 +579,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61ae826982dedfd4aaee20695ae3ebc3
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_cutscene01.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 62e0d018ae0b3404a87daa37682dd554
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/halloweencutscenecontroller.prefab
     m_ReadOnly: 0
@@ -551,6 +605,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 65d63aba58e15994297d8fb8277fc81e
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/jetpackguy/jetpack_nofog.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66d2c964a15db9a4d86b7647660ca732
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -593,6 +653,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7036cfba9ad9b1341b3b63d56f6decef
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/ghosteffects/animation/towndoorhalloweeneffects_anim.anim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70982e4cdf1fcaf4a833df25dcda8310
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2017_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74961f70c9350c34e81849c29d60ca0d
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -693,6 +765,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8131c552dc059fc44a7f9e01757190e7
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2026_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 81e0b72dd584a574998c46d9fc2a5870
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/entrycaveexitcardhalloween.mat
     m_ReadOnly: 0
@@ -747,6 +825,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 929e70210a744ad44a11949a1f9bc4dc
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2017_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 92bda3bddb8e2024c8a9ee8d01032b24
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/halloweendecorationfountain.prefab
     m_ReadOnly: 0
@@ -777,6 +861,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99a063b122ec85a42a02f1af165223be
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/boardwalk_halloween2025_leadup_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99cce7054eeab4d48a555cd38cbb0774
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rockhopper/rockhopper_halloween_vampire.mat
     m_ReadOnly: 0
@@ -789,6 +879,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b88c7fa7198173428681afc5d1e8623
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2018_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cb25db8112589f98bbf910f81bbd48a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/dance2nofog.mat
     m_ReadOnly: 0
@@ -797,6 +893,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cce00f215b21bf4d9dc36b8b6d995ba
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/dot/dot_halloween_cat.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a297a90b95e9a744680291f7202d4b36
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2017_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -975,6 +1077,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c1c2bb7c1d1bde0489976bad53df550f
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/diving_halloween2018_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c1ff25385dc99a04997aadb567fad7a9
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/misc/boardwalknofogmaterials/dancefloorhalloween.png
     m_ReadOnly: 0
@@ -1137,6 +1245,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e01faf1c80205bd4989ac081ba1498a9
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2025_leadup_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e1ecb15b41e114845be1259d9efde1a5
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/animations/civicgettingdecorated_initialize.anim
     m_ReadOnly: 0
@@ -1145,6 +1259,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3ef329baa15d074586251196d44338f
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/mistyghost/animations/ghostscarecrow_endingsequence_anim.anim
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e49c96306ffb7cc43a9fdf4a51f8c729
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/beach_halloween2018_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween
@@ -1233,6 +1353,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:event-halloween
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f23590269455a7f40ad16f2aca738804
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/town_halloween2026_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f51752e95694816469e423361028627a
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/globalassets/objects/oozecanister/deconator.prefab
     m_ReadOnly: 0
@@ -1271,6 +1397,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fef3816e559d4c745907d352e14827f4
     m_Address: assets/game/world/scenes/events/halloween/assetbundles/costumes/rookie/sourceassets/rookie_halloween_werewolf_mask.mat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ffebebf845a9e9349b74a308d60f505e
+    m_Address: assets/game/world/scenes/events/halloween/additivescenes/mtblizzard_halloween2025_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-halloween

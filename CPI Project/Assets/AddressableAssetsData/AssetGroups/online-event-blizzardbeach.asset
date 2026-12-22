@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-blizzardbeach
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-blizzardbeach
+  m_GUID: c2abc67dbccc442beaac91a50ca82735
+  m_SerializeEntries:
+  - m_GUID: b9059494e00412c4086ba857f0892985
+    m_Address: assets/game/world/scenes/events/blizzardbeach/additivescenes/blizzardbeach_mtblizzard_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-blizzardbeach
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: eb80eb0aaf2120aa0a7649fe257d4731, type: 2}
+    - {fileID: 11400000, guid: 72e6de9f38fbb85a29c01f6a59dbcbc8, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-blizzardbeach_BundledAssetGroupSchema
+    - online-event-blizzardbeach_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

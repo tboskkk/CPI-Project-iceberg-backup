@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: online-event-frozenpartytakeover
   m_GUID: 402651bcdc09cbed5b8b046d0a2a703c
   m_SerializeEntries:
+  - m_GUID: 03adebfa3bb815179896cb59d373fa7e
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/additivescenes/beach_frozentakeover_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 33aaa4801407077bb9db10b885f6a198
     m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozentakeover_town_event.prefab
     m_ReadOnly: 0
@@ -29,6 +35,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b13060d8c029d6249b2973af5e1f333
     m_Address: assets/game/world/scenes/events/frozenpartytakeover/assetbundles/events/frozentakeover_mtblizzard_event.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bb5c9066866ea19ab29424bf33485dc
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/additivescenes/mtblizzard_frozentakeover_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-frozenpartytakeover
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d06acd624668e82abcaeba8d592165d
+    m_Address: assets/game/world/scenes/events/frozenpartytakeover/additivescenes/diving_frozentakeover_decorations.unity
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack:event-frozenpartytakeover

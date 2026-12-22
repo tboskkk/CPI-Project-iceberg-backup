@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-carworld
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-carworld
+  m_GUID: c3baf24797ff5bfa2aa2ebd39b04f86d
+  m_SerializeEntries:
+  - m_GUID: dd89f665c6134434b891af516c6fc668
+    m_Address: assets/game/world/scenes/events/carworlddecorations/additivescenes/carworld_decorations_mtblizzard.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-carworld
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 6e60cbed7b7bef50094483a4c99cc159, type: 2}
+    - {fileID: 11400000, guid: 131f6b226ab3ff992b8adf0e8c69cf64, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-carworld_BundledAssetGroupSchema
+    - online-event-carworld_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

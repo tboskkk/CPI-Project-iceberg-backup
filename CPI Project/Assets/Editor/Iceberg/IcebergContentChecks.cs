@@ -54,6 +54,7 @@ public static class IcebergContentChecks
 			ScenesOnlyMove();
 			LoadFeedback();
 			MinigameScenesOnline();
+			PartyScenesOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
 			SceneRouting();
@@ -561,6 +562,51 @@ public static class IcebergContentChecks
 		Check(AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/Resources") && !AssetDatabase.IsValidFolder("Assets/ClassicMiniGames/AssetBundles"), "the minigame Resources folder stays where plain Resources.Load finds it");
 	}
 
+	// Party scenes are on demand: none is left in Build Settings, each resolves to one key in an online-event pack, and the party
+	// catalog lists the pack for every party (or phase of it) whose date switches the scene on, so the server knows it is needed.
+	private static void PartyScenesOnline()
+	{
+		const string events = "Assets/Game/World/Scenes/Events/";
+		List<string> embedded = EditorBuildSettings.scenes.Where(sc => sc.enabled && sc.path.StartsWith(events, StringComparison.Ordinal)).Select(sc => sc.path).ToList();
+		Check(embedded.Count == 0, "no party scene is in Build Settings (" + string.Join(", ", embedded) + ")");
+
+		Dictionary<string, AddressableAssetEntry> scenes = new Dictionary<string, AddressableAssetEntry>();
+		foreach (AddressableAssetGroup group in AddressableAssetSettingsDefaultObject.GetSettings(true).groups.Where(g => g != null))
+		{
+			foreach (AddressableAssetEntry entry in group.entries.Where(e => e.address.EndsWith(".unity", StringComparison.OrdinalIgnoreCase)))
+			{
+				scenes[entry.address] = entry;
+			}
+		}
+		PartyCatalog catalog = PartyCatalog.Load();
+		HashSet<string> inBuild = new HashSet<string>(EditorBuildSettings.scenes.Where(sc => sc.enabled).Select(sc => Path.GetFileNameWithoutExtension(sc.path)), StringComparer.OrdinalIgnoreCase);
+		int found = 0;
+		foreach (string guid in AssetDatabase.FindAssets("t:SceneDefinition"))
+		{
+			SceneDefinition definition = AssetDatabase.LoadAssetAtPath<SceneDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+			if (definition == null || definition.AdditiveSceneOverrides == null) continue;
+			foreach (AdditiveSceneOverride over in definition.AdditiveSceneOverrides)
+			{
+				foreach (string sceneName in over.AdditiveScenes)
+				{
+					if (inBuild.Contains(sceneName)) continue;
+					string address = ContentSceneLoader.PickAddress(sceneName, scenes.Keys);
+					if (address == null)
+					{
+						Debug.Log("PARTY SCENE MISSING: " + sceneName + " (date " + over.DateDefinitionKey.Id + ") is not in the build or any pack");
+						continue;
+					}
+					found++;
+					string label = "pack:" + scenes[address].parentGroup.Name.Substring("online-".Length);
+					Check(scenes[address].labels.Contains(label), "party scene has its pack's label: " + sceneName);
+					PartyEntry party = catalog.parties.FirstOrDefault(p => p.id == over.DateDefinitionKey.Id || p.phases.Any(ph => ph.id == over.DateDefinitionKey.Id));
+					if (party != null) Check(party.packs.Contains(label), "party " + party.id + " " + party.name + " lists " + label + " for " + sceneName);
+				}
+			}
+		}
+		Check(found > 0, "party scenes were found in the scene definitions (" + found + ")");
+	}
+
 	private static string FindScenePath(string sceneName)
 	{
 		string[] guids = AssetDatabase.FindAssets(sceneName + " t:Scene");
@@ -654,6 +700,8 @@ public static class IcebergContentChecks
 		Check(ContentSceneLoader.PickAddress("PirateParty2018", keys) == "assets/a/pirateparty2018.unity", "the scene key is found by file name");
 		Check(ContentSceneLoader.PickAddress("pirateparty2018", keys) == "assets/a/pirateparty2018.unity", "the name match ignores case");
 		Check(ContentSceneLoader.PickAddress("Nope", keys) == null, "no matching scene: null");
+		Check(ContentSceneLoader.PickAddress("Assets/A/PirateParty2018.unity", keys) == "assets/a/pirateparty2018.unity", "a scene named by project path is found");
+		Check(ContentSceneLoader.PickAddress("Assets/A/Resources/PirateParty2018.unity", keys) == "assets/a/pirateparty2018.unity", "a scene named by the path it had before its folder was renamed is found");
 		Check(ContentSceneLoader.PickAddress("Dup", new[] { "assets/a/dup.unity", "assets/b/dup.unity" }) == null, "two scenes with one file name: null, not a guess");
 		Check(ContentSceneLoader.PickAddress("Dup", new[] { "assets/a/dup.unity", "Assets/A/Dup.unity" }) == "assets/a/dup.unity", "the same key listed by two catalogs is one scene");
 		Check(ContentSceneLoader.PickAddress("x", new string[0]) == null && ContentSceneLoader.PickAddress("", keys) == null && ContentSceneLoader.PickAddress(null, keys) == null, "empty inputs: null");

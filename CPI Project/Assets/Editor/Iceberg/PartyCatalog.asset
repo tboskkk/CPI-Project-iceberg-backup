@@ -62,6 +62,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-aprilfools
+    - pack:event-easter2018
     defaultStart: 04-01
     defaultEnd: 04-08
   - id: 13
@@ -113,6 +114,7 @@ MonoBehaviour:
     packs:
     - pack:event-medievalparty2018
     - pack:music-events
+    - pack:event-medievalparty2026
     defaultStart: 08-15
     defaultEnd: 09-06
   - id: 22
@@ -132,7 +134,8 @@ MonoBehaviour:
     kind: side
     inRotation: 0
     phases: []
-    packs: []
+    packs:
+    - pack:event-sunset
     defaultStart: 08-15
     defaultEnd: 09-06
   - id: 27
@@ -141,7 +144,8 @@ MonoBehaviour:
     kind: side
     inRotation: 1
     phases: []
-    packs: []
+    packs:
+    - pack:event-worldpenguinday
     defaultStart: 04-08
     defaultEnd: 05-01
   - id: 29
@@ -160,7 +164,8 @@ MonoBehaviour:
     kind: main
     inRotation: 1
     phases: []
-    packs: []
+    packs:
+    - pack:event-blizzardbeach
     defaultStart: 02-01
     defaultEnd: 03-01
   - id: 34
@@ -194,6 +199,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:event-anniversary
+    - pack:event-theundertheseadiner
     defaultStart: 05-01
     defaultEnd: 05-09
   - id: 41
@@ -204,6 +210,7 @@ MonoBehaviour:
     phases: []
     packs:
     - pack:music-events
+    - pack:event-halloween
     defaultStart: 11-02
     defaultEnd: 11-07
   - id: 43
@@ -212,7 +219,8 @@ MonoBehaviour:
     kind: main
     inRotation: 0
     phases: []
-    packs: []
+    packs:
+    - pack:event-sunset
     defaultStart: 08-15
     defaultEnd: 09-06
   - id: 44
@@ -234,6 +242,7 @@ MonoBehaviour:
     packs:
     - pack:event-holiday
     - pack:music-events
+    - pack:event-frozenpartytakeover
     defaultStart: 12-01
     defaultEnd: 01-04
   - id: 46
@@ -273,7 +282,8 @@ MonoBehaviour:
     kind: side
     inRotation: 0
     phases: []
-    packs: []
+    packs:
+    - pack:event-mtblizzardgrandopening
     defaultStart: 08-15
     defaultEnd: 09-06
   - id: 54
@@ -282,7 +292,8 @@ MonoBehaviour:
     kind: side
     inRotation: 1
     phases: []
-    packs: []
+    packs:
+    - pack:event-minifireworks
     defaultStart: 07-03
     defaultEnd: 07-06
   - id: 55
@@ -291,6 +302,7 @@ MonoBehaviour:
     kind: side
     inRotation: 0
     phases: []
-    packs: []
+    packs:
+    - pack:event-carworld
     defaultStart: 07-03
     defaultEnd: 07-06

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-event-mtblizzardgrandopening
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-event-mtblizzardgrandopening
+  m_GUID: 73b29d4868284c31f820140d3c40d553
+  m_SerializeEntries:
+  - m_GUID: 61918afc13393cf489a00bb8ea7ac4fb
+    m_Address: assets/game/world/scenes/events/mtblizzardgrandopening/additivescenes/mtblizzard_grandopening_decorations.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:event-mtblizzardgrandopening
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 3cc4a7d25f025ce87a6ef0a22c274ca1, type: 2}
+    - {fileID: 11400000, guid: 725339d01011875e486d217c39ce9106, type: 2}
+    m_SchemaDisplayOrder:
+    - online-event-mtblizzardgrandopening_BundledAssetGroupSchema
+    - online-event-mtblizzardgrandopening_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
