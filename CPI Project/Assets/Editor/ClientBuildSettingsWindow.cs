@@ -143,6 +143,10 @@ public sealed class ClientBuildSettingsWindow : EditorWindow
             {
                 DrawAndroid();
             }
+            else if (platform == ClientBuildPlatform.WebGL)
+            {
+                DrawWebGL();
+            }
 
             string outputPath = ClientPlatformBuilder.GetOutputPath(platform);
             EditorGUILayout.LabelField("Output", string.IsNullOrEmpty(outputPath) ? "-" : outputPath, EditorStyles.miniLabel);
@@ -159,6 +163,20 @@ public sealed class ClientBuildSettingsWindow : EditorWindow
                 return "Build Folder Name";
             default:
                 return "File Name";
+        }
+    }
+
+    private void DrawWebGL()
+    {
+        EditorGUI.BeginChangeCheck();
+        bool brotli = EditorGUILayout.Toggle(new GUIContent("Brotli Compression", "A smaller first download than gzip, but the build takes longer and the site needs HTTPS and a server setting. See DevAssets/Web-Hosting.md."), WebGLCompression.UseBrotli);
+        if (EditorGUI.EndChangeCheck())
+        {
+            WebGLCompression.UseBrotli = brotli;
+        }
+        if (brotli)
+        {
+            EditorGUILayout.HelpBox("The website needs HTTPS and must send \"Content-Encoding: br\" for the .unityweb files. See DevAssets/Web-Hosting.md.", MessageType.Info);
         }
     }
 
