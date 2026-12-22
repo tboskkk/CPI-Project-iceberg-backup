@@ -1454,8 +1454,6 @@ asset:screenquestsadventuresprefabs/questlogitem_aa_comingsoon?dl=res&x=prefab
 asset:screenquestsadventuresprefabs/questlogitem_dj?dl=res&x=prefab
 asset:screenquestsadventuresprefabs/questlogitem_rh?dl=res&x=prefab
 asset:screenquestsadventuresprefabs/questlogitem_rk?dl=res&x=prefab
-asset:audio/beach/audio.beach?dl=res&x=prefab
-asset:audio/boardwalk/audio.boardwalk?dl=res&x=prefab
 asset:audio/boxdimension/audio.boxdimension?dl=res&x=prefab
 asset:audio/clothingdesigner/audio.clothingdesigner?dl=res&x=prefab
 asset:audio/default/audio.default?dl=res&x=prefab
@@ -1481,8 +1479,9 @@ asset:audio/igloo/music/audio.igloo.mus.spanishrumba?dl=res&x=prefab
 asset:audio/igloo/music/audio.igloo.mus.sugarshake?dl=res&x=prefab
 asset:audio/igloo/music/audio.igloo.mus.technocowboy?dl=res&x=prefab
 asset:audio/settings/audio.settings?dl=res&x=prefab
-asset:audio/town/audio.town?dl=res&x=prefab
-asset:audio/town/audio.townarcade?dl=res&x=prefab
+asset:audio/starter/audio.starter.beach?dl=res&x=prefab
+asset:audio/starter/audio.starter.boardwalk?dl=res&x=prefab
+asset:audio/starter/audio.starter.town?dl=res&x=prefab
 asset:definitions/avatarcolor_0?dl=res&x=asset
 asset:definitions/avatarcolor_1?dl=res&x=asset
 asset:definitions/avatarcolor_2?dl=res&x=asset
@@ -9633,6 +9632,13 @@ bundle:assetbundles/generated/android/quest/djcadence/c01q01.sa.unity3d?d=assetb
 asset:toyboxdefinitions/screentoyboxpartysupplies?dl=bundle:sa-bundle&x=asset&b=assetbundles/generated/android/screentoyboxpartysupplies.sa.unity3d&p=game/ui/screentoybox/assetbundles
 asset:toyboxprefabs/partysuppliesshareablepopupprefab?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/screentoyboxpartysupplies.sa.unity3d&p=game/ui/screentoybox/assetbundles
 bundle:assetbundles/generated/android/screentoyboxpartysupplies.sa.unity3d?d=&p=0
+asset:audio/town/audio.town?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-town&p=game/audio/online/town/assetbundles
+asset:audio/town/audio.townarcade?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-town&p=game/audio/online/town/assetbundles
+bundle:assetbundles/generated/android/online-music-town?d=&p=0
+asset:audio/beach/audio.beach?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-beach&p=game/audio/online/beach/assetbundles
+bundle:assetbundles/generated/android/online-music-beach?d=&p=0
+asset:audio/boardwalk/audio.boardwalk?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-boardwalk&p=game/audio/online/boardwalk/assetbundles
+bundle:assetbundles/generated/android/online-music-boardwalk?d=&p=0
 asset:audio/mtblizzard/audio.mtblizzard?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-mtblizzard&p=game/audio/online/mtblizzard/assetbundles
 asset:audio/mtblizzard/audio.mtblizzardsummit?dl=bundle:sa-bundle&x=prefab&b=assetbundles/generated/android/online-music-mtblizzard&p=game/audio/online/mtblizzard/assetbundles
 bundle:assetbundles/generated/android/online-music-mtblizzard?d=&p=0

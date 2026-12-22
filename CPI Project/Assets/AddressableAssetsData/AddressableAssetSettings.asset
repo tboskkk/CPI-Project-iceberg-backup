@@ -212,6 +212,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80425c381d236df50ad392d65b0e2080, type: 2}
   - {fileID: 11400000, guid: d7ea9b76827773040931c5ceb2438ec2, type: 2}
   - {fileID: 11400000, guid: da07a2524da574847a01df2218f4ae2d, type: 2}
+  - {fileID: 11400000, guid: 3b670732be3301f8785c587af4b06d32, type: 2}
   - {fileID: 11400000, guid: 1c201739544ef794cba884dae189f72d, type: 2}
   - {fileID: 11400000, guid: 27e4b08c71aa3a24aaf2ed4d7c817da9, type: 2}
   - {fileID: 11400000, guid: 5ebc03e358f686346ad2d9c45d01002d, type: 2}
@@ -261,6 +262,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7829c77fef757a2cab4abf12a7ca49a9, type: 2}
   - {fileID: 11400000, guid: 66267bc0e2f90534e9da09ec5e6cd267, type: 2}
   - {fileID: 11400000, guid: 7df3e535a4b007b43a24f25c27c8338c, type: 2}
+  - {fileID: 11400000, guid: 9c804d529f2585fe79e459c12278bf8f, type: 2}
   - {fileID: 11400000, guid: 8be7cab94f8df4f42822e3bdd2b146ab, type: 2}
   - {fileID: 11400000, guid: 1747bb6b7ac791948bf2e8a2c143e637, type: 2}
   - {fileID: 11400000, guid: dedada4d1ccb44a6eaaa8f3f230897c2, type: 2}
@@ -296,6 +298,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 057f3c8d83f86c046acf9bd6b48f9259, type: 2}
   - {fileID: 11400000, guid: 3b9d067c3ef01d3768cb3be8fdac8902, type: 2}
   - {fileID: 11400000, guid: 3019f03716f1f4668960cfe3dcd42c46, type: 2}
+  - {fileID: 11400000, guid: 7a7ab3e103ce7c9358bb517bd80fe393, type: 2}
   - {fileID: 11400000, guid: ce9050d2766392943a8a5f732f59108b, type: 2}
   - {fileID: 11400000, guid: 09a24688cf790f341afef6db91613bd0, type: 2}
   - {fileID: 11400000, guid: 7b3813afc3e7bda45944600ae67f7355, type: 2}
@@ -519,6 +522,9 @@ MonoBehaviour:
     - pack:event-mtblizzardgrandopening
     - pack:event-minifireworks
     - pack:event-carworld
+    - pack:music-town
+    - pack:music-beach
+    - pack:music-boardwalk
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b0b0996c8b6861b4d8c8de25455bf606, type: 2}

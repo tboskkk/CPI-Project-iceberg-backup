@@ -80,6 +80,10 @@ namespace ClubPenguin
 
 		private GameObject fallbackAudio;
 
+		private string fallbackEvent;
+
+		private readonly MissedRoomAudio missedAudio = new MissedRoomAudio();
+
 		private List<string> sceneAssetKeys;
 
 		public LoadSceneMode LoadingMode = LoadSceneMode.Single;
@@ -400,6 +404,7 @@ namespace ClubPenguin
 		private IEnumerator cleanupPreviousScene()
 		{
 			audioTargetScene = null;
+			missedAudio.Cancel();
 			stopFallbackAudio();
 			unpinCurrentAudioPrefab();
 			SceneRefs.ClearAll();
@@ -443,6 +448,7 @@ namespace ClubPenguin
 				yield break;
 			}
 			Debug.Log("[MUSICDIAG] scene '" + scene + "': loading audio key '" + audioContentKey.Key + "'");
+			missedAudio.Begin();
 			AssetRequest<GameObject> audioRequest = Content.LoadAsync(audioContentKey);
 			float waited = 0f;
 			while (!audioRequest.Finished)
@@ -450,7 +456,7 @@ namespace ClubPenguin
 				if (SceneAudioPolicy.ShouldStartFallback(waited, false, false, fallbackWanted))
 				{
 					// The room's music is still downloading: go on with the embedded track and let the real one replace it.
-					startFallbackAudio();
+					startFallbackAudio(scene);
 					CoroutineRunner.StartPersistent(finishSceneAudio(scene, audioContentKey, audioRequest), this, "sceneAudio-" + scene);
 					yield break;
 				}
@@ -478,7 +484,6 @@ namespace ClubPenguin
 			}
 			if (audioRequest.Asset != null)
 			{
-				stopFallbackAudio();
 				if (sceneAudio.AudioPrefab != null)
 				{
 					Log.LogErrorFormatted(this, "SceneAudio {0} for scene {1} was not properly cleaned up before loading a new one.", sceneAudio.AudioPrefab.name, sceneAudio.SceneName);
@@ -490,37 +495,56 @@ namespace ClubPenguin
 				sceneAudio.AudioPrefabContentKey = audioContentKey.Key;
 				sceneAudio.AudioPrefab = Object.Instantiate(audioRequest.Asset);
 				Object.DontDestroyOnLoad(sceneAudio.AudioPrefab);
+				// The room may have loaded, and asked for its music and ambience, while they were still downloading.
+				if (missedAudio.Count > 0)
+				{
+					Debug.Log("[MUSICDIAG] scene '" + scene + "': starting " + missedAudio.Count + " sounds that were waiting for the audio");
+				}
+				missedAudio.Replay(delegate(global::Fabric.Event missed)
+				{
+					global::Fabric.EventManager.Instance.PostEvent(missed);
+				});
+				stopFallbackAudio();
 			}
 			else
 			{
+				missedAudio.Cancel();
 				Log.LogError(this, "Failed to load audio prefab for scene: " + scene);
 				if (SceneAudioPolicy.ShouldStartFallback(0f, false, true, fallbackWanted))
 				{
-					startFallbackAudio();
+					startFallbackAudio(scene);
 				}
 			}
 		}
 
-		private void startFallbackAudio()
+		private void startFallbackAudio(string scene)
 		{
 			if (fallbackWanted)
 			{
 				return;
 			}
 			fallbackWanted = true;
-			Content.LoadAsync<GameObject>(SceneAudioPolicy.FallbackKey, onFallbackAudioLoaded);
+			CoroutineRunner.StartPersistent(loadFallbackAudio(scene), this, "fallbackAudio-" + scene);
 		}
 
-		private void onFallbackAudioLoaded(string key, GameObject asset)
+		private IEnumerator loadFallbackAudio(string scene)
 		{
-			if (!fallbackWanted || asset == null || fallbackAudio != null)
+			ResourceRequest request = Resources.LoadAsync<GameObject>(SceneAudioPolicy.FallbackResourceFor(scene));
+			yield return request;
+			// The real audio may have arrived, or the player left, in the meantime.
+			if (!fallbackWanted || audioTargetScene != scene || fallbackAudio != null)
 			{
-				return;
+				yield break;
 			}
-			Content.TryPinBundle(SceneAudioPolicy.FallbackKey);
-			fallbackAudio = Object.Instantiate(asset);
+			if (request.asset == null)
+			{
+				Log.LogError(this, "No starter audio for scene: " + scene);
+				yield break;
+			}
+			fallbackAudio = Object.Instantiate((GameObject)request.asset);
 			Object.DontDestroyOnLoad(fallbackAudio);
-			global::Fabric.EventManager.Instance.PostEvent(SceneAudioPolicy.FallbackEvent, global::Fabric.EventAction.PlaySound, null);
+			fallbackEvent = SceneAudioPolicy.FallbackEventFor(scene);
+			global::Fabric.EventManager.Instance.PostEvent(fallbackEvent, global::Fabric.EventAction.PlaySound, null);
 		}
 
 		private void stopFallbackAudio()
@@ -528,10 +552,9 @@ namespace ClubPenguin
 			fallbackWanted = false;
 			if (fallbackAudio != null)
 			{
-				global::Fabric.EventManager.Instance.PostEvent(SceneAudioPolicy.FallbackEvent, global::Fabric.EventAction.StopSound, null);
+				global::Fabric.EventManager.Instance.PostEvent(fallbackEvent, global::Fabric.EventAction.StopSound, null);
 				Object.Destroy(fallbackAudio);
 				fallbackAudio = null;
-				Content.TryUnpinBundle(SceneAudioPolicy.FallbackKey);
 			}
 		}
 

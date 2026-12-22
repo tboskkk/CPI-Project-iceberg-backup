@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-music-town
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-music-town
+  m_GUID: 34d494dbcd5a4ef53887d1a3ec2b50b2
+  m_SerializeEntries:
+  - m_GUID: 288e3852c7a03764fb8bea78e65498e5
+    m_Address: assets/game/audio/online/town/assetbundles/audio/town/audio.townarcade.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ebbca6473cf7a6d449618e6ce4901b2a
+    m_Address: assets/game/audio/online/town/assetbundles/audio/town/audio.town.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:music-town
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 544f6feedc48d677bb1e2528ab16bc1f, type: 2}
+    - {fileID: 11400000, guid: 6110798854964e78f8439d6f226365f3, type: 2}
+    m_SchemaDisplayOrder:
+    - online-music-town_BundledAssetGroupSchema
+    - online-music-town_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
