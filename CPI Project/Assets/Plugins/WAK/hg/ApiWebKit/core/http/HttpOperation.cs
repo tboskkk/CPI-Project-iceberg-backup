@@ -18,6 +18,8 @@ namespace hg.ApiWebKit.core.http
 		[SerializeField]
 		public List<string> FaultReasons = new List<string>();
 
+		private bool _bodyWriteFailed;
+
 		private Dictionary<string, Delegate> _userActions = new Dictionary<string, Delegate>();
 
 		public HttpRequest Request
@@ -74,6 +76,15 @@ namespace hg.ApiWebKit.core.http
 		{
 			IsFaulted = true;
 			FaultReasons.Add(reason);
+		}
+
+		/// <summary>
+		/// Called while the request is being built when its body couldn't be turned into text.
+		/// The request then fails instead of being sent without its data.
+		/// </summary>
+		public void BodyWriteFailed()
+		{
+			_bodyWriteFailed = true;
 		}
 
 		public virtual void CancelRequest()
@@ -136,6 +147,7 @@ namespace hg.ApiWebKit.core.http
 		protected virtual HttpRequest ToRequest(params string[] parameters)
 		{
 			InParameters = parameters;
+			_bodyWriteFailed = false;
 			TransactionId = string.Format("{0:X}", Guid.NewGuid().GetHashCode());
 			Log("<color=white><b>'" + GetType().FullName + "'</b> HTTP Operation Initializing</color>");
 			HttpPathAttribute httpPath = GetHttpPath();
@@ -209,7 +221,22 @@ namespace hg.ApiWebKit.core.http
 		public virtual void Send(params string[] parameters)
 		{
 			HttpRequest request = ToRequest(parameters);
+			if (_bodyWriteFailed)
+			{
+				failUnsent(request);
+				return;
+			}
 			SendRequest(request);
+		}
+
+		// Ends the operation the way a lost connection does, so callers get their error and queued requests carry on.
+		private void failUnsent(HttpRequest request)
+		{
+			_httpRequest = request;
+			request.CompletionState = HttpRequestState.ERROR;
+			HttpResponse response = new HttpResponse(request, 0f, new Dictionary<string, string>(), "The request body could not be written, so it was not sent.", null, null, HttpStatusCode.Unknown);
+			OnRequestComplete(response);
+			tryUserAction("on-complete", this, response);
 		}
 
 		protected void SendRequest(HttpRequest request)

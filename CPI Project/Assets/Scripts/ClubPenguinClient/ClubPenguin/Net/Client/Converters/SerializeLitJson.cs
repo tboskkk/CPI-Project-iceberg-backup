@@ -2,6 +2,7 @@ using hg.ApiWebKit;
 using LitJson;
 using System;
 using System.Reflection;
+using UnityEngine;
 
 namespace ClubPenguin.Net.Client.Converters
 {
@@ -22,10 +23,12 @@ namespace ClubPenguin.Net.Client.Converters
 			}
 			catch (Exception ex)
 			{
-				Configuration.Log("(SerializeLitJson)(Convert) Failure on field '" + targetField.Name + "' : " + ex.Message, LogSeverity.ERROR);
+				// Debug.LogError because Configuration.Log ends in a Log call that is compiled out of normal builds.
+				// Types and stack only: the message could quote the player's data.
+				Debug.LogError("(SerializeLitJson)(Convert) Failure on field '" + targetField.Name + "' of type " + input.GetType() + " : " + ex.GetType() + "\n" + ex.StackTrace);
 				if (ex.InnerException != null)
 				{
-					Configuration.Log("(SerializeLitJson)(Convert) Failure-Inner : " + ex.InnerException.Message, LogSeverity.ERROR);
+					Debug.LogError("(SerializeLitJson)(Convert) Failure-Inner : " + ex.InnerException.GetType() + "\n" + ex.InnerException.StackTrace);
 				}
 				return null;
 			}
