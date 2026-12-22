@@ -16,7 +16,7 @@ namespace MinigameFramework
 		{
 			if (!m_resources.ContainsKey(_assetTag))
 			{
-				m_resources.Add(_assetTag, Resources.Load(_resourcePath) as GameObject);
+				m_resources.Add(_assetTag, Disney.Kelowna.Common.MinigameAssets.Load(_resourcePath) as GameObject);
 			}
 			else
 			{

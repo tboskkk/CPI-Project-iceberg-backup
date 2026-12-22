@@ -212,6 +212,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80425c381d236df50ad392d65b0e2080, type: 2}
   - {fileID: 11400000, guid: d7ea9b76827773040931c5ceb2438ec2, type: 2}
   - {fileID: 11400000, guid: da07a2524da574847a01df2218f4ae2d, type: 2}
+  - {fileID: 11400000, guid: 8eb7d1bdd0d41555487a3ce0373a15a6, type: 2}
   - {fileID: 11400000, guid: 3b670732be3301f8785c587af4b06d32, type: 2}
   - {fileID: 11400000, guid: 1c201739544ef794cba884dae189f72d, type: 2}
   - {fileID: 11400000, guid: 27e4b08c71aa3a24aaf2ed4d7c817da9, type: 2}
@@ -266,6 +267,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8be7cab94f8df4f42822e3bdd2b146ab, type: 2}
   - {fileID: 11400000, guid: 1747bb6b7ac791948bf2e8a2c143e637, type: 2}
   - {fileID: 11400000, guid: dedada4d1ccb44a6eaaa8f3f230897c2, type: 2}
+  - {fileID: 11400000, guid: 8d0c83771b8ca2d95b43bdcd08c631d0, type: 2}
   - {fileID: 11400000, guid: ba55a500badec394eaae47959a44431e, type: 2}
   - {fileID: 11400000, guid: f6d15dc6a3cfb78438a24c75918ab1fc, type: 2}
   - {fileID: 11400000, guid: 5007be559034a95edbb26667db110f0d, type: 2}
@@ -276,6 +278,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 364abedd86ab2c94c8c9da3a39e01b65, type: 2}
   - {fileID: 11400000, guid: 29a59bad0be43cc4ea7fb1f0f4f9f357, type: 2}
   - {fileID: 11400000, guid: 93ac8188ba02ebe43be110340b1bf456, type: 2}
+  - {fileID: 11400000, guid: ef0320abb3f8d3506ae4106d69adb693, type: 2}
   - {fileID: 11400000, guid: 685d78b9e85892346b37fb2638e18817, type: 2}
   - {fileID: 11400000, guid: c23776ed5e172f50d9f0be58d9ad9871, type: 2}
   - {fileID: 11400000, guid: a472deb265fb9a849928ef806de99832, type: 2}
@@ -307,6 +310,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 28f2a456b21a77444a452c6997eb66d0, type: 2}
   - {fileID: 11400000, guid: 8368a41a57eb862149bbace178169511, type: 2}
   - {fileID: 11400000, guid: 63f9f545e35551745948fee86b260619, type: 2}
+  - {fileID: 11400000, guid: a44bb6c12136db5248952757885508ad, type: 2}
   - {fileID: 11400000, guid: 77e3df33b10454e4abf704825bec9c15, type: 2}
   - {fileID: 11400000, guid: 3d843d8bf288a5243b9a637828e09949, type: 2}
   m_BuildSettings:
@@ -525,6 +529,10 @@ MonoBehaviour:
     - pack:music-town
     - pack:music-beach
     - pack:music-boardwalk
+    - pack:mg-sushidrop
+    - pack:mg-pufflerescue
+    - pack:mg-hydrohopper
+    - pack:mg-systemdefender
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b0b0996c8b6861b4d8c8de25455bf606, type: 2}

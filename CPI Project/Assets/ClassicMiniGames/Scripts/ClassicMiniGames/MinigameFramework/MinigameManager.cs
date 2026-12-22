@@ -87,7 +87,7 @@ namespace MinigameFramework
         {
             string initialScene = MinigameFactory.GetInitialScene(_type);
             Debug.Log("Loading scene: " + initialScene);
-            ContentSceneLoader.LoadWithFeedback(initialScene);
+            MinigameAssets.Open(MinigameFactory.GetPack(_type), initialScene);
         }
 
         public void OnMiniGameLoaded(Minigame _minigame)
@@ -130,6 +130,7 @@ namespace MinigameFramework
             ClassicMiniGames.AddCoinsToAccount(Instance.PlayerCoins);
             Instance.PlayerCoins = 0;
             m_activeMinigame = null;
+            MinigameAssets.ReleaseAfterSceneChange();
             ContentSceneLoader.LoadWithFeedback("ClassicMiniGames");
             Resources.UnloadUnusedAssets();
         }

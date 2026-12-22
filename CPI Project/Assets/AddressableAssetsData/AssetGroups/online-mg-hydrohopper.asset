@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-mg-hydrohopper
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-mg-hydrohopper
+  m_GUID: 8c4a6ad8d620b52479009757c5f21e39
+  m_SerializeEntries:
+  - m_GUID: 06a4992671dd852541d32949d2a282b3
+    m_Address: assets/classicminigames/minigames/hydrohopper/scenes/mg_hh_gamescene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-hydrohopper
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 440396525ff63b886bf0d8f4b425ebc4
+    m_Address: minigame-assets/mg-hydrohopper
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-hydrohopper
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b2b32502b98b43b6decf6dfbb36ae5a6
+    m_Address: assets/classicminigames/minigames/hydrohopper/scenes/mg_hh_loadscene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-hydrohopper
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 05260db5e8a53a096a390858f69bb5f8, type: 2}
+    - {fileID: 11400000, guid: 28f44bafcfb76beadaf3473d1fbe5ee6, type: 2}
+    m_SchemaDisplayOrder:
+    - online-mg-hydrohopper_BundledAssetGroupSchema
+    - online-mg-hydrohopper_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -25,7 +25,7 @@ namespace PuffleRescue
 		{
 			if (SceneManager.GetActiveScene().name == "mg_pres_LoadScene")
 			{
-				SceneManager.LoadScene("mg_pres_GameScene");
+				Disney.Kelowna.Common.ContentSceneLoader.LoadWithFeedback("mg_pres_GameScene");
 			}
 			return false;
 		}

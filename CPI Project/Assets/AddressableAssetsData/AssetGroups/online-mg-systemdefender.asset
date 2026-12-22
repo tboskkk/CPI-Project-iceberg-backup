@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-mg-systemdefender
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-mg-systemdefender
+  m_GUID: f68d7e3246402f000b82017f6c938c63
+  m_SerializeEntries:
+  - m_GUID: 42b23b9cfc59bd7e8107b2513fed24b6
+    m_Address: assets/classicminigames/minigames/systemdefender/scenes/mg_sdef_loadscene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-systemdefender
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b26a653561434e58e8decc3c5065e8a5
+    m_Address: minigame-assets/mg-systemdefender
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-systemdefender
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec7254071be409bb34eafccb1739fd65
+    m_Address: assets/classicminigames/minigames/systemdefender/scenes/mg_sdef_gamescene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-systemdefender
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: f74e6466a9dccd9e09bcd6cdd762d1d1, type: 2}
+    - {fileID: 11400000, guid: fca15726c280c94cfbd35806023702df, type: 2}
+    m_SchemaDisplayOrder:
+    - online-mg-systemdefender_BundledAssetGroupSchema
+    - online-mg-systemdefender_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

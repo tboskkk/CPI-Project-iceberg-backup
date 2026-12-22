@@ -26,7 +26,7 @@ namespace SmoothieSmash
 
 		public void LoadXML(string p_xmlPath)
 		{
-			TextAsset textAsset = Resources.Load(p_xmlPath) as TextAsset;
+			TextAsset textAsset = Disney.Kelowna.Common.MinigameAssets.Load(p_xmlPath) as TextAsset;
 			XmlDocument xmlDocument = new XmlDocument();
 			xmlDocument.LoadXml(textAsset.text);
 			XmlNode xmlNode = xmlDocument.SelectSingleNode("/data");

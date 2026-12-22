@@ -4,6 +4,12 @@ namespace MinigameFramework
 {
 	internal class MinigameFactory
 	{
+		// The content pack of a game, named after its folder: PUFFLE_RESCUE is mg-pufflerescue.
+		internal static string GetPack(EMinigameTypes _type)
+		{
+			return "mg-" + _type.ToString().Replace("_", "").ToLowerInvariant();
+		}
+
 		internal static string GetInitialScene(EMinigameTypes _type)
 		{
 			string result = "";

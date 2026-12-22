@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack:mg-beancounter
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 27298f0b5f31c9d36a8688b881347a62
+    m_Address: minigame-assets/mg-beancounter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-beancounter
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 91bd71881d84d6e42a2fcd897333aef6
     m_Address: assets/classicminigames/minigames/beancounter/mg_bc_loadscene.unity
     m_ReadOnly: 0

@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b3b5b6a9b22cc90521febee05e3726, type: 3}
+  m_Name: SystemDefender
+  m_EditorClassIdentifier: UnityShared::Disney.Kelowna.Common.MinigameAssetList
+  Items:
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_0
+    Assets:
+    - {fileID: 2800000, guid: 08218cd257050c6d7b373fc4622a6657, type: 3}
+    - {fileID: 21300000, guid: 08218cd257050c6d7b373fc4622a6657, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_1
+    Assets:
+    - {fileID: 2800000, guid: 8deb78c676ab84a316ae18d8f8582a47, type: 3}
+    - {fileID: 21300000, guid: 8deb78c676ab84a316ae18d8f8582a47, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_10
+    Assets:
+    - {fileID: 2800000, guid: 98dc50b847a1937d92759fbb0f540ada, type: 3}
+    - {fileID: 21300000, guid: 98dc50b847a1937d92759fbb0f540ada, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_11
+    Assets:
+    - {fileID: 2800000, guid: f23897ad1517185a90292c580655fa73, type: 3}
+    - {fileID: 21300000, guid: f23897ad1517185a90292c580655fa73, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_12
+    Assets:
+    - {fileID: 2800000, guid: deac03050853ad269093522bad0272b5, type: 3}
+    - {fileID: 21300000, guid: deac03050853ad269093522bad0272b5, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_13
+    Assets:
+    - {fileID: 2800000, guid: 450c36e819df7c10bf041e186745e551, type: 3}
+    - {fileID: 21300000, guid: 450c36e819df7c10bf041e186745e551, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_14
+    Assets:
+    - {fileID: 2800000, guid: cf4ea9eed05cf99420633ba33cc85961, type: 3}
+    - {fileID: 21300000, guid: cf4ea9eed05cf99420633ba33cc85961, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_15
+    Assets:
+    - {fileID: 2800000, guid: e27bf0d0085fc24c5dd493b0e5f509fc, type: 3}
+    - {fileID: 21300000, guid: e27bf0d0085fc24c5dd493b0e5f509fc, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_16
+    Assets:
+    - {fileID: 2800000, guid: 64ec86d101acac39507b3c56607e9e71, type: 3}
+    - {fileID: 21300000, guid: 64ec86d101acac39507b3c56607e9e71, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_17
+    Assets:
+    - {fileID: 2800000, guid: e62ff68547970ca7b751cfa44d239604, type: 3}
+    - {fileID: 21300000, guid: e62ff68547970ca7b751cfa44d239604, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_18
+    Assets:
+    - {fileID: 2800000, guid: 57b65e5760ba227402c46fe5923e628b, type: 3}
+    - {fileID: 21300000, guid: 57b65e5760ba227402c46fe5923e628b, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_19
+    Assets:
+    - {fileID: 2800000, guid: 8d467e9d90b9faf1a9fc935df118f18f, type: 3}
+    - {fileID: 21300000, guid: 8d467e9d90b9faf1a9fc935df118f18f, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_2
+    Assets:
+    - {fileID: 2800000, guid: 730e5db3d36397d49e57459cafb4ae7d, type: 3}
+    - {fileID: 21300000, guid: 730e5db3d36397d49e57459cafb4ae7d, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_20
+    Assets:
+    - {fileID: 2800000, guid: 46798af920cd635fd6aab003a8671b69, type: 3}
+    - {fileID: 21300000, guid: 46798af920cd635fd6aab003a8671b69, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_21
+    Assets:
+    - {fileID: 2800000, guid: 2ba59e264d98010aa6861f131a67ec1c, type: 3}
+    - {fileID: 21300000, guid: 2ba59e264d98010aa6861f131a67ec1c, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_22
+    Assets:
+    - {fileID: 2800000, guid: a2e8cf7c28da4a90b1cf9217f302c0d6, type: 3}
+    - {fileID: 21300000, guid: a2e8cf7c28da4a90b1cf9217f302c0d6, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_23
+    Assets:
+    - {fileID: 2800000, guid: bf7efd4957e0367ad1843ddd004713d2, type: 3}
+    - {fileID: 21300000, guid: bf7efd4957e0367ad1843ddd004713d2, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_3
+    Assets:
+    - {fileID: 2800000, guid: 52c13eff9cc7aaba2d4b1570da468e0b, type: 3}
+    - {fileID: 21300000, guid: 52c13eff9cc7aaba2d4b1570da468e0b, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_4
+    Assets:
+    - {fileID: 2800000, guid: 318a9752d0cf42b726455a4701aadd2f, type: 3}
+    - {fileID: 21300000, guid: 318a9752d0cf42b726455a4701aadd2f, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_5
+    Assets:
+    - {fileID: 2800000, guid: 7fd8809ec6bd5e3169ca7915d8c52423, type: 3}
+    - {fileID: 21300000, guid: 7fd8809ec6bd5e3169ca7915d8c52423, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_6
+    Assets:
+    - {fileID: 2800000, guid: 7132ea2892eae818eb37b227da34de25, type: 3}
+    - {fileID: 21300000, guid: 7132ea2892eae818eb37b227da34de25, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_7
+    Assets:
+    - {fileID: 2800000, guid: 1645b7226c1bccc0ae27460ed7be2799, type: 3}
+    - {fileID: 21300000, guid: 1645b7226c1bccc0ae27460ed7be2799, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_8
+    Assets:
+    - {fileID: 2800000, guid: 4c8a65ddc97660270aac5648b2633b5c, type: 3}
+    - {fileID: 21300000, guid: 4c8a65ddc97660270aac5648b2633b5c, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_atlas_9
+    Assets:
+    - {fileID: 2800000, guid: e13473a35f1b1f09c6bac445d7b09597, type: 3}
+    - {fileID: 21300000, guid: e13473a35f1b1f09c6bac445d7b09597, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_layouts
+    Assets:
+    - {fileID: 4900000, guid: 68530359b1be6f4d6b45ab331cce5f24, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_levels
+    Assets:
+    - {fileID: 4900000, guid: ce8c008e3ecbbcf895b64e71b9a53de5, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_manifest
+    Assets:
+    - {fileID: 4900000, guid: df9a0623373b2b6c7125f82d0767742f, type: 3}
+  - Path: SystemDefender/Atlas/mg_sdef_shots
+    Assets:
+    - {fileID: 4900000, guid: c4f27e2b956bd45eb74b1b1074ab054d, type: 3}
+  - Path: SystemDefender/Fonts/mg_sdef_font_21
+    Assets:
+    - {fileID: 12800000, guid: bb6f7fb97cbdb70e7344143581da6919, type: 3}
+  - Path: SystemDefender/Fonts/mg_sdef_font_35
+    Assets:
+    - {fileID: 12800000, guid: f9c22adecf6f0635765df40fe47abc5a, type: 3}
+  - Path: SystemDefender/Fonts/mg_sdef_font_40
+    Assets:
+    - {fileID: 12800000, guid: b8e7670c14b8a777cbf50385e6e514ee, type: 3}
+  - Path: SystemDefender/Fonts/mg_sdef_font_925
+    Assets:
+    - {fileID: 12800000, guid: 81fec7657420a46dd44f6f33eb57d03f, type: 3}
+  - Path: SystemDefender/mg_sdef_Transition
+    Assets:
+    - {fileID: 32900000, guid: 0673df95b8e5caecb35f720bafeb9277, type: 3}
+  - Path: SystemDefender/mg_sdef_pf_GameSounds
+    Assets:
+    - {fileID: 1107782748665588288, guid: 7da1955fe37b3286edde30f7aa9707d1, type: 3}

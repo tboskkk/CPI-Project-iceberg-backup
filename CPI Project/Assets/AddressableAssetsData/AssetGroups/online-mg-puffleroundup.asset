@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: online-mg-puffleroundup
   m_GUID: 73db7154b05e32cb7a8efcb672f7d277
   m_SerializeEntries:
+  - m_GUID: 0b1a8414186b5f6489880311d0a146b1
+    m_Address: minigame-assets/mg-puffleroundup
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:mg-puffleroundup
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f9dfd2e9179abb4588e482cb338f5d1
     m_Address: assets/classicminigames/minigames/puffleroundup/scenes/mg_pr_loadscene.unity
     m_ReadOnly: 0
