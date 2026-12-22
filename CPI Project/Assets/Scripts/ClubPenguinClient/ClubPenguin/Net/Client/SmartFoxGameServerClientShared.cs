@@ -394,7 +394,7 @@ namespace ClubPenguin.Net.Client
 		internal void login()
 		{
 			string joinRoomDataUserName = JoinRoomDataUserName;
-			string password = "";
+			string password = (LanGameServerHost.Address != null) ? (LanGameServerHost.Password ?? "") : "";
 			SFSObject sFSObject = new SFSObject();
 			string val;
 			lock (joinRoomDataLock)
@@ -621,10 +621,12 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Net.Client
 {
-	public class SmartFoxGameServerClientShared
+	[AutoStaticsCleanup]
+	public partial class SmartFoxGameServerClientShared
 	{
 		private readonly string zone;
 
@@ -1019,8 +1021,8 @@ namespace ClubPenguin.Net.Client
 		internal SmartFoxGameServerClientShared(ClubPenguinClient clubPenguinClient, string gameZone, bool gameEncryption, bool gameDebugging, bool lagMonitoring)
 		{
 			zone = gameZone;
-			string gameServerHost = Service.Get<ICommonGameSettings>().GameServerHost;
-			UseEncryption = !IsLocalGameServerHost(gameServerHost);
+			string gameServerHost = LanGameServerHost.Address ?? Service.Get<ICommonGameSettings>().GameServerHost;
+			UseEncryption = LanGameServerHost.Address == null && !IsLocalGameServerHost(gameServerHost);
 			sfsDebugLogging = gameDebugging;
 			enableLagMonitor = lagMonitoring;
 			ClubPenguinClient = clubPenguinClient;
@@ -1039,10 +1041,55 @@ namespace ClubPenguin.Net.Client
                     smartFox = new SmartFox();
                     UnityEngine.Debug.Log("After creating SmartFox: Created SFS instance: " + smartFox.GetHashCode());
 					SmartFoxFramePump.Register(() => smartFox?.ProcessEvents());
+					trackSmartFox(smartFox);
                     sfsThread.AddListeners(smartFox);
                 }
             }
         }
+
+        private static readonly List<SmartFox> liveSmartFoxes = new List<SmartFox>();
+
+		private static bool quitHooked;
+
+		private static void trackSmartFox(SmartFox sfs)
+		{
+			lock (liveSmartFoxes)
+			{
+				liveSmartFoxes.Add(sfs);
+				if (!quitHooked)
+				{
+					quitHooked = true;
+					UnityEngine.Application.quitting += killAllSmartFoxes;
+				}
+			}
+		}
+
+		private static void killAllSmartFoxes()
+		{
+			SmartFox[] all;
+			lock (liveSmartFoxes)
+			{
+				all = liveSmartFoxes.ToArray();
+				liveSmartFoxes.Clear();
+			}
+			foreach (SmartFox sfs in all)
+			{
+				try
+				{
+					sfs.RemoveAllEventListeners();
+				}
+				catch (Exception)
+				{
+				}
+				try
+				{
+					sfs.KillConnection();
+				}
+				catch (Exception)
+				{
+				}
+			}
+		}
 
         internal void teardown()
 		{
@@ -1060,7 +1107,7 @@ namespace ClubPenguin.Net.Client
 		internal void login()
 		{
 			string joinRoomDataUserName = JoinRoomDataUserName;
-			string password = "";
+			string password = (LanGameServerHost.Address != null) ? (LanGameServerHost.Password ?? "") : "";
 			SFSObject sFSObject = new SFSObject();
 			string val;
 			lock (joinRoomDataLock)

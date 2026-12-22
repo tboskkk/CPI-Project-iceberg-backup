@@ -13,10 +13,12 @@ using System.IO;
 using System.Linq;
 using Tweaker.Core;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin
 {
-	public class AvatarOutfitCombineManager : AvatarController
+	[AutoStaticsCleanup]
+	public partial class AvatarOutfitCombineManager : AvatarController
 	{
 		private enum LocalOutfitActionType
 		{
@@ -97,6 +99,23 @@ namespace ClubPenguin
 
 		[Tweakable("Avatar.CombineRemote")]
 		public static bool CombineRemote;
+
+		[Tweakable("Avatar.JumpHeight", Description = "How high your penguin jumps. Only works in Offline Mode and LAN. It does nothing while Network.GameServer or a Network.WebServices address is filled in.")]
+		[TweakerRange(1f, 23f)]
+		[StepSize(1f)]
+		[Tweaker.UI.TweakableUIFlags(Tweaker.UI.TweakableUIFlags.HideStepper)]
+		[PublicTweak]
+		public static float JumpHeight
+		{
+			get
+			{
+				return ClubPenguin.GameSettings.JumpHeight;
+			}
+			set
+			{
+				ClubPenguin.GameSettings.JumpHeight = value;
+			}
+		}
 
 		private bool isLocal;
 

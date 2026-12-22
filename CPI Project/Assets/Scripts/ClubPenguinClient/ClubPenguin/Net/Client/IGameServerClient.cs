@@ -75,6 +75,10 @@ namespace ClubPenguin.Net.Client
 
 		void SendRewardNotification(SignedResponse<RewardedUserCollectionJsonHelper> response);
 
+		void SendLevelUp(int level);
+
+		void SendHolidayTargetHit();
+
 		void SendWebServiceEvent(SignedResponse<WebServiceEvent> wsEvent);
 
 		void GetPlayerLocation(string swid);

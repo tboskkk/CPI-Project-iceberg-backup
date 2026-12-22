@@ -33,9 +33,21 @@ namespace ClubPenguin.Net.Client
 			
 			PlayerAssets playerAssets = offlineDatabase.Read<PlayerAssets>();
 			
-			long globalCfcTotal = GetDeviceWideCFCTotal();
-			globalCfcTotal += Coins;
-			SetDeviceWideCFCTotal(globalCfcTotal);
+			long globalCfcTotal;
+			if (LanGameServerHost.Address != null)
+			{
+				if (!LanCfc.Active)
+				{
+					throw new InvalidOperationException("LAN CFC service is not ready to accept donations.");
+				}
+				globalCfcTotal = LanCfc.Donate(Coins);
+			}
+			else
+			{
+				globalCfcTotal = GetOfflineCFCTotal();
+				globalCfcTotal = Math.Min(Math.Min(globalCfcTotal, 999999999L) + Math.Max(0, Coins), 999999999L);
+				SetOfflineCFCTotal(globalCfcTotal);
+			}
 			
 			cfcData.personalContribution += Coins;
 			cfcData.donationCount++;
@@ -55,23 +67,15 @@ namespace ClubPenguin.Net.Client
 			};
 		}
 
-		private static long GetDeviceWideCFCTotal()
+		private static long GetOfflineCFCTotal()
 		{
-			string storedValue = PlayerPrefs.GetString(GetPlatformKey("ol.CFCDonationTotal.device"), "0");
-			if (long.TryParse(storedValue, out long total))
-			{
-				return total;
-			}
-			return 0;
+			string value = PlayerPrefs.GetString(GetPlatformKey("ol.CFCDonationTotal.offline.device"), "0");
+			return long.TryParse(value, out long total) ? Math.Max(0L, total) : 0L;
 		}
 
-		private static void SetDeviceWideCFCTotal(long total)
+		private static void SetOfflineCFCTotal(long total)
 		{
-			if (total > 999999999)
-			{
-				total = 999999999;
-			}
-			PlayerPrefs.SetString(GetPlatformKey("ol.CFCDonationTotal.device"), total.ToString());
+			PlayerPrefs.SetString(GetPlatformKey("ol.CFCDonationTotal.offline.device"), Math.Max(0L, total).ToString());
 			PlayerPrefs.Save();
 		}
 

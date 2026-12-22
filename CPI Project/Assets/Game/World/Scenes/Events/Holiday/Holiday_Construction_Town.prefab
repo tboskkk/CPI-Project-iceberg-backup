@@ -214,7 +214,7 @@ GameObject:
   - component: {fileID: 5094491211525988707}
   m_Layer: 30
   m_Name: ConstructionCollision4
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -422,7 +422,8 @@ GameObject:
   - component: {fileID: 8866926140371929766}
   - component: {fileID: 5357394669370744514}
   - component: {fileID: 4270329790321579045}
-  m_Layer: 0
+  - component: {fileID: 6692221690324352193}
+  m_Layer: 30
   m_Name: HolidayProgressMeterTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -501,6 +502,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6692221690324352193
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285693410429927825}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3473755317095335468, guid: e8a17f983cd736c4ab21311555a5a42c, type: 3}
 --- !u!1 &533114624386755996
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,7 +772,8 @@ GameObject:
   - component: {fileID: 7021632738444101377}
   - component: {fileID: 2573712884684279401}
   - component: {fileID: 7684144765308587113}
-  m_Layer: 0
+  - component: {fileID: 8574776867241161388}
+  m_Layer: 30
   m_Name: HolidayStarProgressbarSnowflake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -828,6 +852,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8574776867241161388
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624521308569547302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3316653198525116150, guid: 78b637e52fb167e4f8cbd4a2513296c1, type: 3}
 --- !u!1 &813341756511319647
 GameObject:
   m_ObjectHideFlags: 0
@@ -992,7 +1038,7 @@ GameObject:
   - component: {fileID: 3309748327382573730}
   m_Layer: 30
   m_Name: CollisionCube1
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1696,7 +1742,7 @@ GameObject:
   - component: {fileID: 6188964727519229814}
   m_Layer: 30
   m_Name: ConstructionCollision3
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1709,8 +1755,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2050731012177757893}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0000000032844487, y: -0.81464785, z: -0.0000000025144167,
-    w: 0.579956}
+  m_LocalRotation: {x: -0.0000000032844487, y: -0.81464785, z: -0.0000000025144167, w: 0.579956}
   m_LocalPosition: {x: 20.061, y: 2.919, z: -21.287}
   m_LocalScale: {x: 0.9062954, y: 0.906295, z: 0.9062954}
   m_ConstrainProportionsScale: 0
@@ -2083,7 +2128,8 @@ GameObject:
   - component: {fileID: 9108432656036433436}
   - component: {fileID: 3351507348113232305}
   - component: {fileID: 5907458890644723906}
-  m_Layer: 0
+  - component: {fileID: 84290863932429443}
+  m_Layer: 30
   m_Name: HolidayStarMeterCrateCo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2162,6 +2208,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &84290863932429443
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2494689526932254450}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -794658207703978236, guid: 4f31bfc594137fb479b589c1f1ec05ed, type: 3}
 --- !u!1 &2732017498906990190
 GameObject:
   m_ObjectHideFlags: 0
@@ -2605,7 +2673,8 @@ GameObject:
   - component: {fileID: 7924663132111158599}
   - component: {fileID: 2545334885609466387}
   - component: {fileID: 439093611655366736}
-  m_Layer: 0
+  - component: {fileID: 8877515508548350584}
+  m_Layer: 30
   m_Name: HolidayStarProgressMeterLightning
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2684,6 +2753,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8877515508548350584
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3560950694838705451}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3995994274083309647, guid: bb95a3e01aad2cc4b86de0590b1e89b7, type: 3}
 --- !u!1 &3595841935080399943
 GameObject:
   m_ObjectHideFlags: 0
@@ -2840,7 +2931,8 @@ GameObject:
   - component: {fileID: 9196762490363790202}
   - component: {fileID: 237166840992296075}
   - component: {fileID: 5276981352244629082}
-  m_Layer: 0
+  - component: {fileID: 1498421091434598040}
+  m_Layer: 30
   m_Name: HolidayStarProgressMeterOrnament
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2919,6 +3011,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1498421091434598040
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3680345553830579659}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4243202226727337314, guid: f8a85438934083249b379cdd993c64ee, type: 3}
 --- !u!1 &3803031516977324984
 GameObject:
   m_ObjectHideFlags: 0
@@ -3101,7 +3215,8 @@ GameObject:
   - component: {fileID: 3980379631438051483}
   - component: {fileID: 1006883621797414276}
   - component: {fileID: 7040955914306992340}
-  m_Layer: 0
+  - component: {fileID: 5158244894710676513}
+  m_Layer: 30
   m_Name: HolidayProgressMeterTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3180,6 +3295,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5158244894710676513
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910538856107774122}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3473755317095335468, guid: e8a17f983cd736c4ab21311555a5a42c, type: 3}
 --- !u!1 &3918791510692299561
 GameObject:
   m_ObjectHideFlags: 0
@@ -4060,7 +4197,7 @@ GameObject:
   - component: {fileID: 131570343190992101}
   m_Layer: 30
   m_Name: ConstructionCollision1
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4330,7 +4467,7 @@ GameObject:
   - component: {fileID: 7625581863664567151}
   m_Layer: 30
   m_Name: ConstructionCollision2
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4805,7 +4942,8 @@ GameObject:
   - component: {fileID: 8807154408021208443}
   - component: {fileID: 3871280279019774866}
   - component: {fileID: 1196225415489641136}
-  m_Layer: 0
+  - component: {fileID: 3652566009770996562}
+  m_Layer: 30
   m_Name: HolidayProgressMeterTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4884,6 +5022,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3652566009770996562
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6498524018811969525}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3473755317095335468, guid: e8a17f983cd736c4ab21311555a5a42c, type: 3}
 --- !u!1 &6647454669246277422
 GameObject:
   m_ObjectHideFlags: 0
@@ -5157,7 +5317,7 @@ GameObject:
   - component: {fileID: 4849737530361849244}
   m_Layer: 30
   m_Name: CollisionCube2
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6197,7 +6357,7 @@ GameObject:
   - component: {fileID: 2642966878515159589}
   m_Layer: 30
   m_Name: ConstructionCollision5
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7135,7 +7295,8 @@ GameObject:
   - component: {fileID: 291824844156444229}
   - component: {fileID: 2218812456487120607}
   - component: {fileID: 497562582818615847}
-  m_Layer: 0
+  - component: {fileID: 434617404527406026}
+  m_Layer: 30
   m_Name: HolidayProgressMeterTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7214,6 +7375,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &434617404527406026
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9161910634970413849}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3473755317095335468, guid: e8a17f983cd736c4ab21311555a5a42c, type: 3}
 --- !u!1001 &8383933725686779456
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7222,93 +7405,75 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 325556131319261932}
     m_Modifications:
-    - target: {fileID: 3859547781527623877, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 3859547781527623877, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Name
       value: InteractionZone_Jackhammer
       objectReference: {fileID: 0}
-    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Size.x
       value: 12.66629
       objectReference: {fileID: 0}
-    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Size.z
       value: 7.922983
       objectReference: {fileID: 0}
-    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Center.x
       value: 1.8852472
       objectReference: {fileID: 0}
-    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5069105044861377991, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Center.z
       value: 1.4907255
       objectReference: {fileID: 0}
-    - target: {fileID: 5678485990396450168, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5678485990396450168, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 538520d3a8ef925438b2a46be9533eba, type: 2}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6274076973132580711, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 6274076973132580711, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: m_CastShadows
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6274076973132580711, guid: 597d2598589fdf24dbce6684aaa586e5,
-        type: 3}
+    - target: {fileID: 6274076973132580711, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d70416f143678df4891c0541896e632a, type: 2}
@@ -7319,7 +7484,6 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
 --- !u!4 &4293617454494227201 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 5750051218440443201, guid: 597d2598589fdf24dbce6684aaa586e5, type: 3}
   m_PrefabInstance: {fileID: 8383933725686779456}
   m_PrefabAsset: {fileID: 0}

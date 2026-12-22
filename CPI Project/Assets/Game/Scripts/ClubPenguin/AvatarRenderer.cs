@@ -21,6 +21,11 @@ namespace ClubPenguin
 			avatarModel.ApplyOutfit(outfit);
 			AvatarView avatarView = avatarGO.GetComponent<AvatarView>();
 			yield return new WaitUntil(() => avatarView.IsReady);
+			foreach (SkinnedMeshRenderer skinnedMeshRenderer in avatarGO.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+			{
+				skinnedMeshRenderer.updateWhenOffscreen = true;
+			}
+			yield return null;
 			ModelRendererConfig renderConfig = new ModelRendererConfig(avatarGO.transform, cameraData.ModelOffset, new Vector2(cameraData.IconSize, cameraData.IconSize));
 			avatarGO.transform.Rotate(cameraData.ModelRotation);
 			renderConfig.FieldOfView = cameraData.FieldOfView;
@@ -30,7 +35,9 @@ namespace ClubPenguin
 			{
 				Animator component = avatarGO.GetComponent<Animator>();
                 Debug.Log("StateName: "+ Convert.ToString(animationFrame.StateName) + " Layer: " + Convert.ToString(animationFrame.Layer) + " Time: " + Convert.ToString(animationFrame.Time));
+				component.Rebind();
 				component.Play(animationFrame.StateName, animationFrame.Layer, animationFrame.Time);
+				component.Update(0f);
 			}
 			do
 			{

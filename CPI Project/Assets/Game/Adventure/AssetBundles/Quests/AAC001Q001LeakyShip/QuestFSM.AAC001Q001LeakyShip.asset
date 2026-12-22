@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1219815696, guid: e743331561ef77147ae48cda9bcb8209, type: 3}
+  m_Script: {fileID: 11500000, guid: f440cc0ce2f6c92a4b181a9079c6442a, type: 3}
   m_Name: QuestFSM.AAC001Q001LeakyShip
   m_EditorClassIdentifier: 
   category: Quest
@@ -113,10 +113,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101
-        actionIsOpen: 01010101
-        actionStartIndex: 00000000030000000700000009000000
-        actionHashCodes: d33f7a056768240349851102786b3902
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 00000000030000000700000009000000i
+        actionHashCodes: d33f7a056768240349851102786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: ce9af23bee508894db1f6df3e0a894d0, type: 2}
         fsmGameObjectParams:
@@ -131,7 +131,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 906c82f65fd78f84dae23738079bb526, type: 2}
+          target: {fileID: 11400000, guid: 5909cbc65a33f8b428b48339e80361a6, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -2884,12 +2884,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0047657420696e207468652063616e6e6f6e51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f70706572
+        byteData: 0047657420696e207468652063616e6e6f6e51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f70706572y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000120000001200000013000000
+        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -2903,8 +2903,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000001200000048000000490000004d00000000000000000000000100000000000000
-        paramByteDataSize: 000000000000000001000000110000003600000001000000040000000a00000000000000000000000000000000000000
+        paramDataPos: 000000000000000000000000010000001200000048000000490000004d00000000000000000000000100000000000000i
+        paramByteDataSize: 000000000000000001000000110000003600000001000000040000000a00000000000000000000000000000000000000i
     - name: 'Obj2FSM '
       description: Talk to Aunt Arctic
       colorIndex: 1
@@ -2938,10 +2938,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101
-        actionIsOpen: 01010101
-        actionStartIndex: 00000000030000000700000013000000
-        actionHashCodes: d33f7a056768240329b3ec00786b3902
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 00000000030000000700000013000000i
+        actionHashCodes: d33f7a056768240329b3ec00786b3902i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -2955,7 +2955,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 2522c7f3ff8c22248be0df73618204fb, type: 2}
+          target: {fileID: 11400000, guid: a7dcd236d9ebb194a84ba1f0f3e3aadb, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -3852,12 +3852,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0054616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff465455453138476f74506173744163636f756e744372656174696f6e
+        byteData: 0054616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff465455453138476f74506173744163636f756e744372656174696f6ey
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 26000000170000000100000003000000030000000100000000000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 26000000170000000100000003000000030000000100000000000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -3881,8 +3881,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000001400000046000000470000004b0000004f0000004f0000004f0000004f0000004f0000004f0000005100000067000000670000006700000067000000000000000100000000000000
-        paramByteDataSize: 00000000000000000100000013000000320000000100000004000000040000000000000000000000000000000000000000000000020000001600000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000000000000000000000010000001400000046000000470000004b0000004f0000004f0000004f0000004f0000004f0000004f0000005100000067000000670000006700000067000000000000000100000000000000i
+        paramByteDataSize: 00000000000000000100000013000000320000000100000004000000040000000000000000000000000000000000000000000000020000001600000000000000000000000000000000000000000000000000000000000000i
     - name: 'Obj3FSM '
       description: Gather wood
       colorIndex: 1
@@ -3907,8 +3907,8 @@ MonoBehaviour:
         colorIndex: 0
       actionData:
         actionNames:
-        - HutongGames.PlayMaker.Actions.RunFSM
         - ClubPenguin.Adventure.ObjectiveAction
+        - HutongGames.PlayMaker.Actions.RunFSM
         - ClubPenguin.Adventure.MascotDialogOverride
         - ClubPenguin.Adventure.MascotDialogOverride
         - ClubPenguin.Analytics.AnalyticsGameActionAction
@@ -3920,10 +3920,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101010101
-        actionIsOpen: 010101010101
-        actionStartIndex: 000000000300000007000000090000000b00000017000000
-        actionHashCodes: d33f7a0567682403498511024985110229b3ec00786b3902
+        actionEnabled: 010101010101y
+        actionIsOpen: 010101010101y
+        actionStartIndex: 000000000400000007000000090000000b00000017000000i
+        actionHashCodes: 67682403d33f7a05498511024985110229b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: b4f55bb55e8b7f2418d6ca2cea96f238, type: 2}
         - {fileID: 11400000, guid: c63f5835e334570429f26ce972d24b3d, type: 2}
@@ -3939,7 +3939,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: ec225ee5452848343b8b8ffa0cd727dc, type: 2}
+          target: {fileID: 11400000, guid: f07dd2cd67c1e9b4eb5ecdffb7000f27, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -3975,12 +3975,108 @@ MonoBehaviour:
             isEdited: 0
           - variable:
               useVariable: 1
+              name: RefRootWoodPreviousPickup
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefRootWoodPreviousPickup
+              objectType: 
+              useVariable: 0
+              type: 1
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
               name: RefRootCollectedWood1
               tooltip: 
               showInInspector: 0
               networkSync: 0
             fsmVar:
               variableName: RefRootCollectedWood1
+              objectType: 
+              useVariable: 0
+              type: 2
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: RefRootCollectedWood2
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefRootCollectedWood2
+              objectType: 
+              useVariable: 0
+              type: 2
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: RefRootCollectedWood3
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefRootCollectedWood3
               objectType: 
               useVariable: 0
               type: 2
@@ -4135,6 +4231,38 @@ MonoBehaviour:
             isEdited: 0
           - variable:
               useVariable: 1
+              name: Geyser4
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Geyser4
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
               name: Player
               tooltip: 
               showInInspector: 0
@@ -4199,12 +4327,172 @@ MonoBehaviour:
             isEdited: 0
           - variable:
               useVariable: 1
+              name: Sparkels2
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Sparkels2
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Sparkels3
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Sparkels3
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Sparkels4
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Sparkels4
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
               name: TriggerActWalkWood1
               tooltip: 
               showInInspector: 0
               networkSync: 0
             fsmVar:
               variableName: TriggerActWalkWood1
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: TriggerActWalkWood2
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: TriggerActWalkWood2
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: TriggerActWalkWood3
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: TriggerActWalkWood3
               objectType: 
               useVariable: 0
               type: 3
@@ -4293,6 +4581,102 @@ MonoBehaviour:
                 vector4Values: []
                 objectReferences: []
             isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Wood2
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Wood2
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Wood3
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Wood3
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Wood4
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Wood4
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
           outputVariables: []
           outputEvents: []
         fsmEventTargetParams: []
@@ -4324,20 +4708,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0047617468657220776f6f6451756573742e546578742e4141433030325130303553746f726d2e4f626a3446534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f7070657241756e7441726374696346545545333054616c6b6564546f41756e74417263746963
+        byteData: 0047617468657220776f6f64656e20706c616e6b7351756573742e546578742e414143303031513030314c65616b79536869702e4f626a3346534d202e6931386e4465736372697074696f6e01ffffffff526f636b686f7070657241756e7441726374696346545545333054616c6b6564546f41756e74417263746963y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 2600000017000000010000000300000003000000010000000000000003000000050000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 0300000003000000010000000000000026000000170000000100000003000000050000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
-        - fsmTemplateControl
-        - finishEvent
-        - everyFrame
         - Description
         - i18nDescription
         - NotifyPlayer
         - DefinitionRewardIndex
+        - fsmTemplateControl
+        - finishEvent
+        - everyFrame
         - MascotName
         - Dialog
         - MascotName
@@ -4357,8 +4741,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000000c0000003e0000003f00000043000000000000004d00000001000000570000005b0000005b0000005b0000005b0000005b0000005b0000005d0000006f0000006f0000006f0000006f000000000000000100000000000000
-        paramByteDataSize: 0000000000000000010000000b0000003200000001000000040000000a000000000000000a00000000000000040000000000000000000000000000000000000000000000020000001200000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 01000000150000004c0000004d00000000000000000000000000000051000000000000005b00000001000000650000006900000069000000690000006900000069000000690000006b0000007d0000007d0000007d0000007d000000000000000100000000000000i
+        paramByteDataSize: 140000003700000001000000040000000000000000000000010000000a000000000000000a00000000000000040000000000000000000000000000000000000000000000020000001200000000000000000000000000000000000000000000000000000000000000i
     - name: Obj9FSM
       description: Talk to Aunt Arctic
       colorIndex: 1
@@ -4394,10 +4778,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 0101010101
-        actionIsOpen: 0101010101
-        actionStartIndex: 0000000003000000070000000900000015000000
-        actionHashCodes: d33f7a05676824034985110229b3ec00786b3902
+        actionEnabled: 0101010101y
+        actionIsOpen: 0101010101y
+        actionStartIndex: 0000000003000000070000000900000015000000i
+        actionHashCodes: d33f7a05676824034985110229b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: 68f9b09118045a041a5b2c6b4f244eef, type: 2}
         fsmGameObjectParams:
@@ -4412,7 +4796,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: c2a4f1674c2703c418362704df79f967, type: 2}
+          target: {fileID: 11400000, guid: 4d90f5ec1fc7c83499aa5aa2a70fde21, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -4637,12 +5021,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0054616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e0101000000526f636b686f70706572465455453639466f756e64537461727465724b6974
+        byteData: 0054616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e0101000000526f636b686f70706572465455453639466f756e64537461727465724b6974y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -4668,8 +5052,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000001400000046000000470000004b00000000000000550000005900000059000000590000005900000059000000590000005b0000006a0000006a0000006a0000006a000000000000000100000000000000
-        paramByteDataSize: 000000000000000001000000130000003200000001000000040000000a00000000000000040000000000000000000000000000000000000000000000020000000f00000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000000000000000000000010000001400000046000000470000004b00000000000000550000005900000059000000590000005900000059000000590000005b0000006a0000006a0000006a0000006a000000000000000100000000000000i
+        paramByteDataSize: 000000000000000001000000130000003200000001000000040000000a00000000000000040000000000000000000000000000000000000000000000020000000f00000000000000000000000000000000000000000000000000000000000000i
     - name: Obj4FSM
       description: Talk to Rockhopper
       colorIndex: 1
@@ -4705,10 +5089,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 0101010101
-        actionIsOpen: 0101010101
-        actionStartIndex: 0000000003000000070000000900000015000000
-        actionHashCodes: d33f7a05676824034985110229b3ec00786b3902
+        actionEnabled: 0101010101y
+        actionIsOpen: 0101010101y
+        actionStartIndex: 0000000003000000070000000900000015000000i
+        actionHashCodes: d33f7a05676824034985110229b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: d70f9afcbf0fd444a9c9cf4f1e060421, type: 2}
         fsmGameObjectParams:
@@ -4723,7 +5107,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 7d82aaf7e837afc4ba9d2fbf77ce631d, type: 2}
+          target: {fileID: 11400000, guid: 0164125d1cf90ee4a9f28f08118a4997, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -5108,12 +5492,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0054616c6b20746f20526f636b686f7070657251756573742e546578742e4141433030315130303443726162732e4f626a3146534d2e6931386e4465736372697074696f6e01ffffffff41756e744172637469634654554533364761746865726564416c6c576f6f64656e506c616e6b73
+        byteData: 0054616c6b20746f20526f636b686f7070657251756573742e546578742e4141433030315130303443726162732e4f626a3146534d2e6931386e4465736372697074696f6e01ffffffff41756e744172637469634654554533364761746865726564416c6c576f6f64656e506c616e6b73y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 260000001700000001000000030000000300000001000000000000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -5139,8 +5523,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000001300000045000000460000004a00000000000000540000005800000058000000580000005800000058000000580000005a00000071000000710000007100000071000000000000000100000000000000
-        paramByteDataSize: 000000000000000001000000120000003200000001000000040000000a00000000000000040000000000000000000000000000000000000000000000020000001700000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000000000000000000000010000001300000045000000460000004a00000000000000540000005800000058000000580000005800000058000000580000005a00000071000000710000007100000071000000000000000100000000000000i
+        paramByteDataSize: 000000000000000001000000120000003200000001000000040000000a00000000000000040000000000000000000000000000000000000000000000020000001700000000000000000000000000000000000000000000000000000000000000i
     - name: Obj5FSM
       description: Jackhammer the leaks
       colorIndex: 1
@@ -5178,10 +5562,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101010101
-        actionIsOpen: 010101010101
-        actionStartIndex: 000000000300000007000000090000000b00000017000000
-        actionHashCodes: d33f7a0567682403498511024985110229b3ec00786b3902
+        actionEnabled: 010101010101y
+        actionIsOpen: 010101010101y
+        actionStartIndex: 000000000300000007000000090000000b00000017000000i
+        actionHashCodes: d33f7a0567682403498511024985110229b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: 72bb4d6081cc29d4b9dd9d9aee2557fe, type: 2}
         - {fileID: 11400000, guid: 2412834f52f8f3e4bbeebab8b1ef8e36, type: 2}
@@ -5197,7 +5581,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: cbc4a600e7d8be04f81ba03177cdd59e, type: 2}
+          target: {fileID: 11400000, guid: 6f784b1f392dd0b4fb302aafd1e7e455, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -6286,12 +6670,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 004a61636b68616d6d657220746865206c65616b7351756573742e546578742e414143303031513030314c65616b79536869702e4f626a3546534d2e4368616e67654f626a332e6931386e546578740100000000526f636b686f7070657241756e74417263746963465455453431526f636b686f707065724c656e744a61636b68616d6d6572
+        byteData: 004a61636b68616d6d657220746865206c65616b7351756573742e546578742e414143303031513030314c65616b79536869702e4f626a3546534d2e4368616e67654f626a332e6931386e546578740100000000526f636b686f7070657241756e74417263746963465455453431526f636b686f707065724c656e744a61636b68616d6d6572y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 2600000017000000010000000300000003000000010000000000000003000000050000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 2600000017000000010000000300000003000000010000000000000003000000050000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -6319,8 +6703,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 00000000000000000000000001000000150000004f0000005000000054000000000000005e00000001000000680000006c0000006c0000006c0000006c0000006c0000006c0000006e00000086000000860000008600000086000000000000000100000000000000
-        paramByteDataSize: 000000000000000001000000140000003a00000001000000040000000a000000000000000a00000000000000040000000000000000000000000000000000000000000000020000001800000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 00000000000000000000000001000000150000004f0000005000000054000000000000005e00000001000000680000006c0000006c0000006c0000006c0000006c0000006c0000006e00000086000000860000008600000086000000000000000100000000000000i
+        paramByteDataSize: 000000000000000001000000140000003a00000001000000040000000a000000000000000a00000000000000040000000000000000000000000000000000000000000000020000001800000000000000000000000000000000000000000000000000000000000000i
     - name: InitializeQuest
       description: 
       colorIndex: 3
@@ -6400,10 +6784,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.QuestInitializationCompleteAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -6465,10 +6849,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000003000000
-        actionHashCodes: f840d200e11b9604
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000003000000i
+        actionHashCodes: f840d200e11b9604i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -6516,12 +6900,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000000000
+        byteData: 0000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 120000001300000001000000120000001300000007000000
+        paramDataType: 120000001300000001000000120000001300000007000000i
         paramName:
         - EventName
         - OverrideSoundSource
@@ -6529,8 +6913,8 @@ MonoBehaviour:
         - EventName
         - OverrideSoundSource
         - EventAction
-        paramDataPos: 000000000000000000000000010000000100000001000000
-        paramByteDataSize: 000000000000000001000000000000000000000004000000
+        paramDataPos: 000000000000000000000000010000000100000001000000i
+        paramByteDataSize: 000000000000000001000000000000000000000004000000i
     - name: CleanupQuest
       description: 
       colorIndex: 6
@@ -6610,10 +6994,10 @@ MonoBehaviour:
         - ClubPenguin.Audio.SendFabricEventAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: e11b9604
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: e11b9604i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -6649,18 +7033,18 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 01000000
+        byteData: 01000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 120000001300000007000000
+        paramDataType: 120000001300000007000000i
         paramName:
         - EventName
         - OverrideSoundSource
         - EventAction
-        paramDataPos: 000000000000000000000000
-        paramByteDataSize: 000000000000000004000000
+        paramDataPos: 000000000000000000000000i
+        paramByteDataSize: 000000000000000004000000i
     - name: Disable Daily Challenges List
       description: 
       colorIndex: 0
@@ -6690,10 +7074,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000003000000
-        actionHashCodes: 786b3902b2cf1000
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000003000000i
+        actionHashCodes: 786b3902b2cf1000i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -6743,12 +7127,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000
+        byteData: 000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 1200000012000000130000001400000011000000110000000100000001000000
+        paramDataType: 1200000012000000130000001400000011000000110000000100000001000000i
         paramName:
         - objectName
         - withTag
@@ -6758,8 +7142,8 @@ MonoBehaviour:
         - recursive
         - resetOnExit
         - everyFrame
-        paramDataPos: 0000000001000000000000000000000000000000020000000400000005000000
-        paramByteDataSize: 0000000000000000000000000000000002000000020000000100000001000000
+        paramDataPos: 0000000001000000000000000000000000000000020000000400000005000000i
+        paramByteDataSize: 0000000000000000000000000000000002000000020000000100000001000000i
     - name: Obj10FSM
       description: Talk to Aunt Arctic
       colorIndex: 1
@@ -6795,10 +7179,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 0101010101
-        actionIsOpen: 0101010101
-        actionStartIndex: 0000000004000000060000000900000015000000
-        actionHashCodes: 6768240349851102d33f7a0529b3ec00786b3902
+        actionEnabled: 0101010101y
+        actionIsOpen: 0101010101y
+        actionStartIndex: 0000000004000000060000000900000015000000i
+        actionHashCodes: 6768240349851102d33f7a0529b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: 68f9b09118045a041a5b2c6b4f244eef, type: 2}
         fsmGameObjectParams:
@@ -6813,7 +7197,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 7cf96be195533e84aa4bb56ef66eafca, type: 2}
+          target: {fileID: 11400000, guid: 22a2db1bbc045f243ac312a769c7022e, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -7230,12 +7614,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 54616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f707065720046545545373752657475726e6564537461727465724b6974546f41756e74417263746963
+        byteData: 54616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f707065720046545545373752657475726e6564537461727465724b6974546f41756e74417263746963y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000300000001000000000000000300000005000000260000001700000001000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 030000000300000001000000000000000300000005000000260000001700000001000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - Description
         - i18nDescription
@@ -7261,8 +7645,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000001300000045000000460000004a00000000000000000000005400000054000000550000005900000059000000590000005900000059000000590000005b00000079000000790000007900000079000000000000000100000000000000
-        paramByteDataSize: 130000003200000001000000040000000a00000000000000000000000000000001000000040000000000000000000000000000000000000000000000020000001e00000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000001300000045000000460000004a00000000000000000000005400000054000000550000005900000059000000590000005900000059000000590000005b00000079000000790000007900000079000000000000000100000000000000i
+        paramByteDataSize: 130000003200000001000000040000000a00000000000000000000000000000001000000040000000000000000000000000000000000000000000000020000001e00000000000000000000000000000000000000000000000000000000000000i
     - name: Obj11FSM
       description: Talk to Aunt Arctic
       colorIndex: 1
@@ -7298,10 +7682,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 0101010101
-        actionIsOpen: 0101010101
-        actionStartIndex: 0000000004000000070000000900000015000000
-        actionHashCodes: 67682403d33f7a054985110229b3ec00786b3902
+        actionEnabled: 0101010101y
+        actionIsOpen: 0101010101y
+        actionStartIndex: 0000000004000000070000000900000015000000i
+        actionHashCodes: 67682403d33f7a054985110229b3ec00786b3902i
         unityObjectParams:
         - {fileID: 11400000, guid: 68f9b09118045a041a5b2c6b4f244eef, type: 2}
         fsmGameObjectParams:
@@ -7316,7 +7700,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 4de0eff9378658b46aafb5cfef3a5edb, type: 2}
+          target: {fileID: 11400000, guid: 85aca1abc244e764ba9848f4fd552533, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -7413,12 +7797,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 54616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff00526f636b686f7070657246545545393546696e6973686564436c6f7468696e6744657369676e65725475746f7269616c
+        byteData: 54616c6b20746f2041756e742041726374696351756573742e546578742e4141433030315130303348617463682e4f626a3046534d2e6931386e4465736372697074696f6e01ffffffff00526f636b686f7070657246545545393546696e6973686564436c6f7468696e6744657369676e65725475746f7269616cy
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000300000001000000000000002600000017000000010000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 030000000300000001000000000000002600000017000000010000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - Description
         - i18nDescription
@@ -7444,8 +7828,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 00000000130000004500000046000000000000004a0000004a0000004b00000000000000550000005900000059000000590000005900000059000000590000005b0000007b0000007b0000007b0000007b000000000000000100000000000000
-        paramByteDataSize: 130000003200000001000000040000000000000000000000010000000a00000000000000040000000000000000000000000000000000000000000000020000002000000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 00000000130000004500000046000000000000004a0000004a0000004b00000000000000550000005900000059000000590000005900000059000000590000005b0000007b0000007b0000007b0000007b000000000000000100000000000000i
+        paramByteDataSize: 130000003200000001000000040000000000000000000000010000000a00000000000000040000000000000000000000000000000000000000000000020000002000000000000000000000000000000000000000000000000000000000000000i
     - name: End
       description: 
       colorIndex: 0
@@ -7464,10 +7848,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.EndQuestAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -7527,10 +7911,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.ObjectiveAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 67682403
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 67682403i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -7554,19 +7938,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 456e64206f6620517565737401ffffffff
+        byteData: 456e64206f6620517565737401ffffffffy
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000100000000000000
+        paramDataType: 03000000030000000100000000000000i
         paramName:
         - Description
         - i18nDescription
         - NotifyPlayer
         - DefinitionRewardIndex
-        paramDataPos: 000000000c0000000c0000000d000000
-        paramByteDataSize: 0c000000000000000100000004000000
+        paramDataPos: 000000000c0000000c0000000d000000i
+        paramByteDataSize: 0c000000000000000100000004000000i
     - name: Obj6FSM
       description: Talk to Rockhopper
       colorIndex: 1
@@ -7600,10 +7984,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101
-        actionIsOpen: 01010101
-        actionStartIndex: 00000000030000000700000013000000
-        actionHashCodes: d33f7a056768240329b3ec00786b3902
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 00000000030000000700000013000000i
+        actionHashCodes: d33f7a056768240329b3ec00786b3902i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -7617,7 +8001,7 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: 2fbccea5743bc27429330eedb64210b1, type: 2}
+          target: {fileID: 11400000, guid: 6395ca014cda102489d1540c0635dd6d, type: 2}
           inputVariables:
           - variable:
               useVariable: 1
@@ -7668,7 +8052,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: AuntArcticFinale
+          value: RockhopperMediumMotif
         fsmObjectParams: []
         fsmVarParams: []
         fsmArrayParams: []
@@ -7682,12 +8066,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0054616c6b20746f20526f636b686f7070657251756573742e546578742e4141433030315130303443726162732e4f626a3146534d2e6931386e4465736372697074696f6e01ffffffff4654554535314669786564416c6c4c65616b73
+        byteData: 0054616c6b20746f20526f636b686f7070657251756573742e546578742e4141433030315130303443726162732e4f626a3146534d2e6931386e4465736372697074696f6e01ffffffff4654554535314669786564416c6c4c65616b73y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 26000000170000000100000003000000030000000100000000000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 26000000170000000100000003000000030000000100000000000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - fsmTemplateControl
         - finishEvent
@@ -7711,8 +8095,8 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000000000000000000010000001300000045000000460000004a0000004e0000004e0000004e0000004e0000004e0000004e000000500000005d0000005d0000005d0000005d000000000000000100000000000000
-        paramByteDataSize: 00000000000000000100000012000000320000000100000004000000040000000000000000000000000000000000000000000000020000000d00000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000000000000000000000010000001300000045000000460000004a0000004e0000004e0000004e0000004e0000004e0000004e000000500000005d0000005d0000005d0000005d000000000000000100000000000000i
+        paramByteDataSize: 00000000000000000100000012000000320000000100000004000000040000000000000000000000000000000000000000000000020000000d00000000000000000000000000000000000000000000000000000000000000i
     - name: --- BI TIME --- end
       description: ftue_time
       colorIndex: 0
@@ -7740,10 +8124,10 @@ MonoBehaviour:
         - ClubPenguin.Analytics.EndAnalyticsTimerAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 13227100
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 13227100i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -7778,11 +8162,11 @@ MonoBehaviour:
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 12000000
+        paramDataType: 12000000i
         paramName:
         - TimerID
-        paramDataPos: 00000000
-        paramByteDataSize: 00000000
+        paramDataPos: 00000000i
+        paramByteDataSize: 00000000i
     - name: --- BI TIME --- start
       description: ftue_time
       colorIndex: 0
@@ -7810,10 +8194,10 @@ MonoBehaviour:
         - ClubPenguin.Analytics.StartAnalyticsTimerAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 3e3b3e04
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 3e3b3e04i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -7843,12 +8227,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 46545545
+        byteData: 46545545y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 12000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 12000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - TimerID
         - Context
@@ -7863,8 +8247,8 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 00000000000000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000
-        paramByteDataSize: 00000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 00000000000000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000i
+        paramByteDataSize: 00000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
     - name: Obj8FSM
       description: EMPTY (but needs same obj count)
       colorIndex: 1
@@ -7889,18 +8273,26 @@ MonoBehaviour:
         colorIndex: 0
       actionData:
         actionNames:
-        - ClubPenguin.Adventure.ObjectiveAction
         - HutongGames.PlayMaker.Actions.RunFSM
+        - ClubPenguin.Adventure.ObjectiveAction
+        - ClubPenguin.Adventure.MascotDialogOverride
+        - ClubPenguin.Adventure.MascotDialogOverride
+        - ClubPenguin.Analytics.AnalyticsGameActionAction
         - ClubPenguin.Audio.FabricSetSwitchAction
         customNames:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000400000007000000
-        actionHashCodes: 67682403d33f7a05786b3902
-        unityObjectParams: []
+        - 
+        - 
+        - 
+        actionEnabled: 010101010101y
+        actionIsOpen: 010101010101y
+        actionStartIndex: 000000000300000007000000090000000b00000017000000i
+        actionHashCodes: d33f7a0567682403498511024985110229b3ec00786b3902i
+        unityObjectParams:
+        - {fileID: 11400000, guid: 26abc296a76ebfa4e8cb5df63730435d, type: 2}
+        - {fileID: 11400000, guid: 97da15aa6963d06498e940b280a35d6d, type: 2}
         fsmGameObjectParams:
         - useVariable: 0
           name: 
@@ -7913,8 +8305,552 @@ MonoBehaviour:
         functionCallParams: []
         fsmTemplateControlParams:
         - targetType: 0
-          target: {fileID: 11400000, guid: d9692a2b673d7f243b56cab4dc80bb7f, type: 2}
-          inputVariables: []
+          target: {fileID: 11400000, guid: f4a41bb343a7e524d9a075fb0862ec87, type: 2}
+          inputVariables:
+          - variable:
+              useVariable: 1
+              name: RefRootTutorialResurfaceFinished
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefRootTutorialResurfaceFinished
+              objectType: 
+              useVariable: 0
+              type: 2
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: RefRootTutorialSwimmingFinished
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefRootTutorialSwimmingFinished
+              objectType: 
+              useVariable: 0
+              type: 2
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: RefTransitionFromObj6
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: RefTransitionFromObj5
+              objectType: 
+              useVariable: 0
+              type: 2
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PUCgiftCenterPointV3
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PUCgiftCenterPointV3
+              objectType: 
+              useVariable: 0
+              type: 6
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PlayerPosition
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PlayerPosition
+              objectType: 
+              useVariable: 0
+              type: 6
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PlayerScreenPosition
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PlayerScreenPosition
+              objectType: 
+              useVariable: 0
+              type: 6
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Gift
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Gift
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: GiftSparkles
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: GiftSparkles
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PUCgiftCenter
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PUCgiftCenter
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PUCgiftSparkles
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PUCgiftSparkles
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: PUCgiftWorld
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: PUCgiftWorld
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Player
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Player
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: TriggerPickedUpGift
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: TriggerPickedUpGift
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: TriggerTutorialSwimming
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: TriggerTutorialSwimming
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: TriggerZipline
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: TriggerZipline
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: Zipline
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: Zipline
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
+          - variable:
+              useVariable: 1
+              name: ZiplineCompleteTrigger
+              tooltip: 
+              showInInspector: 0
+              networkSync: 0
+            fsmVar:
+              variableName: ZiplineCompleteTrigger
+              objectType: 
+              useVariable: 0
+              type: 3
+              floatValue: 0
+              intValue: 0
+              boolValue: 0
+              stringValue: 
+              vector4Value: {x: 0, y: 0, z: 0, w: 0}
+              objectReference: {fileID: 0}
+              arrayValue:
+                useVariable: 0
+                name: 
+                tooltip: 
+                showInInspector: 0
+                networkSync: 0
+                type: -1
+                objectTypeName: 
+                floatValues: []
+                intValues: 
+                boolValues: 
+                stringValues: []
+                vector4Values: []
+                objectReferences: []
+            isEdited: 0
           outputVariables: []
           outputEvents: []
         fsmEventTargetParams: []
@@ -7932,7 +8868,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: AuntArcticFinale
+          value: RockhopperLow
         fsmObjectParams: []
         fsmVarParams: []
         fsmArrayParams: []
@@ -7946,25 +8882,41 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 456d707479456d70747900ffffffff00
+        byteData: 0046696e6420746865206b697420696e2074686520436f766551756573742e546578742e414143303031513030314c65616b79536869702e4f626a3846534d2e6931386e4465736372697074696f6e01ffffffff526f636b686f7070657241756e74417263746963465455453537526f636b686f7070657252657761726465644a61636b68616d6d6572y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000100000000000000260000001700000001000000120000001200000013000000
+        paramDataType: 2600000017000000010000000300000003000000010000000000000003000000050000000300000005000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
+        - fsmTemplateControl
+        - finishEvent
+        - everyFrame
         - Description
         - i18nDescription
         - NotifyPlayer
         - DefinitionRewardIndex
-        - fsmTemplateControl
-        - finishEvent
-        - everyFrame
+        - MascotName
+        - Dialog
+        - MascotName
+        - Dialog
+        - Context
+        - QuestId
+        - SeasonAndEpisode
+        - ObjectiveName
+        - ObjectiveNumber
+        - StepName
+        - StepNumber
+        - Action
+        - Type
+        - Location
+        - Level
+        - Message
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 00000000050000000a0000000b000000000000000f0000000f000000000000000100000000000000
-        paramByteDataSize: 05000000050000000100000004000000000000000000000001000000000000000000000000000000
+        paramDataPos: 00000000000000000000000001000000190000004f0000005000000054000000000000005e00000001000000680000006c0000006c0000006c0000006c0000006c0000006c0000006e0000008a0000008a0000008a0000008a000000000000000100000000000000i
+        paramByteDataSize: 000000000000000001000000180000003600000001000000040000000a000000000000000a00000000000000040000000000000000000000000000000000000000000000020000001c00000000000000000000000000000000000000000000000000000000000000i
     events:
     - name: FINISHED
       isSystemEvent: 1
@@ -8294,7 +9246,7 @@ MonoBehaviour:
       enumVariables: []
       categories:
       - 
-      variableCategoryIDs: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      variableCategoryIDs: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
     description: 
     docUrl: 
     showStateLabel: 0

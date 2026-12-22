@@ -47,6 +47,8 @@ namespace ClubPenguin.Props
 
 		private bool waitForModeAnimCompletion;
 
+		private PropMode currentPropMode;
+
 		private List<PropInteractionRequest> propInteractionQueue;
 
 		private PropInteractionRequest currentRequest;
@@ -326,6 +328,7 @@ namespace ClubPenguin.Props
 		private void StartUserPropMode(PropMode propMode, bool waitForModeAnimCompletion)
 		{
 			this.waitForModeAnimCompletion = waitForModeAnimCompletion;
+			currentPropMode = propMode;
 			stateTransitionComplete = false;
 			isUserModeCompleted = false;
 			isPropAnimCompleted = false;
@@ -352,17 +355,14 @@ namespace ClubPenguin.Props
 			}
 			Prop prop = Prop;
 			Prop = null;
-			if (this.EPropRemoved != null)
-			{
-				this.EPropRemoved(prop);
-			}
+			raise(this.EPropRemoved, prop);
 			StartUserPropMode(PropMode.Idle, false);
 		}
 
 		private void stopInteractingWithProp()
 		{
 			GameObjectReferenceData component;
-			if (!PlayerHandle.IsNull && dataEntityCollection.TryGetComponent(PlayerHandle, out component))
+			if (!PlayerHandle.IsNull && Prop != null && dataEntityCollection.TryGetComponent(PlayerHandle, out component) && component != null && component.GameObject != null)
 			{
 				ParticipationController component2 = component.GameObject.GetComponent<ParticipationController>();
 				if (component2 != null)
@@ -449,6 +449,10 @@ namespace ClubPenguin.Props
 					}
 				}
 			}
+			if (anim == null || base.gameObject.IsDestroyed() || Prop == null || Prop != propToRetrieve)
+			{
+				yield break;
+			}
 			if (Prop.AnimReplacementController != null)
 			{
 				anim.runtimeAnimatorController = Prop.AnimReplacementController;
@@ -465,10 +469,7 @@ namespace ClubPenguin.Props
 			{
 				setInteractionButtonActive();
 			}
-			if (this.EPropSpawned != null)
-			{
-				this.EPropSpawned(Prop);
-			}
+			raise(this.EPropSpawned, Prop);
 			if (Prop.UseOnceImmediately)
 			{
 				UsePropAtDestination(immediateUseDestination);
@@ -499,7 +500,10 @@ namespace ClubPenguin.Props
 			}
 			if (component.GameObject == null)
 			{
-				Log.LogError(this, "THIS WOULD HAVE CRASHED! setInteractionButtonActive(): gameObjectRef.GameObject in NULL!");
+				if (Prop.IsOwnerLocalPlayer)
+				{
+					Log.LogError(this, "THIS WOULD HAVE CRASHED! setInteractionButtonActive(): gameObjectRef.GameObject in NULL!");
+				}
 				return;
 			}
 			ParticipationController component2 = component.GameObject.GetComponent<ParticipationController>();
@@ -544,10 +548,7 @@ namespace ClubPenguin.Props
 		{
 			if (Prop != null && isUserModeCompleted && isPropAnimCompleted)
 			{
-				if (this.EPropRetrieved != null)
-				{
-					this.EPropRetrieved(Prop);
-				}
+				raise(this.EPropRetrieved, Prop);
 				if (Prop.UseOnceImmediately)
 				{
 					performNextInteractionRequest();
@@ -619,10 +620,7 @@ namespace ClubPenguin.Props
 			Prop.OnUseDestination = currentRequest.OnUseDestination;
 			IsPropUseCompleted = false;
 			Prop.UseStarted(OnPropUseCompleted);
-			if (this.EPropUseStarted != null)
-			{
-				this.EPropUseStarted(Prop);
-			}
+			raise(this.EPropUseStarted, Prop);
 			if (Prop.IsOwnerLocalPlayer)
 			{
 				Service.Get<ICPSwrveService>().Action("game.consumable", "deploy", Prop.PropDef.name, SceneManager.GetActiveScene().name);
@@ -637,7 +635,7 @@ namespace ClubPenguin.Props
 		private void startPropInteraction()
 		{
 			GameObjectReferenceData component;
-			if (PlayerHandle.IsNull || !dataEntityCollection.TryGetComponent(PlayerHandle, out component))
+			if (PlayerHandle.IsNull || !dataEntityCollection.TryGetComponent(PlayerHandle, out component) || component == null || component.GameObject == null)
 			{
 				return;
 			}
@@ -744,10 +742,7 @@ namespace ClubPenguin.Props
 		{
 			isPropAnimCompleted = true;
 			checkInteractionRequestComplete();
-			if (this.EPropStored != null)
-			{
-				this.EPropStored(Prop);
-			}
+			raise(this.EPropStored, Prop);
 			IsPropUseCompleted = true;
 			anim.ResetTrigger(AnimationHashes.Params.ExitPropAction);
 		}
@@ -769,10 +764,7 @@ namespace ClubPenguin.Props
 				{
 					anim.runtimeAnimatorController = defaultAnimatorController;
 				}
-				if (this.EPropUseCompleted != null)
-				{
-					this.EPropUseCompleted(Prop);
-				}
+				raise(this.EPropUseCompleted, Prop);
 				StartUserPropMode(PropMode.Hold, false);
 				Prop.SetAnimatorMode(PropMode.Hold, OnPropHoldCompleted, !Prop.IgnoreHoldAnimationComplete);
 			}
@@ -798,7 +790,7 @@ namespace ClubPenguin.Props
 					CompleteUserPropMode(fullPathHash);
 				}
 			}
-			else if (fullPathHash != oldAnimState && !anim.IsInTransition(1))
+			else if (!anim.IsInTransition(1) && (fullPathHash != oldAnimState || fullPathHash == expectedTorsoState(currentPropMode)))
 			{
 				stateTransitionComplete = true;
 				oldAnimState = fullPathHash;
@@ -806,6 +798,45 @@ namespace ClubPenguin.Props
 				{
 					CompleteUserPropMode(fullPathHash);
 				}
+			}
+		}
+
+		private void raise(Action<Prop> handler, Prop prop)
+		{
+			if (handler == null)
+			{
+				return;
+			}
+			Delegate[] listeners = handler.GetInvocationList();
+			for (int i = 0; i < listeners.Length; i++)
+			{
+				try
+				{
+					((Action<Prop>)listeners[i])(prop);
+				}
+				catch (Exception ex)
+				{
+					UnityEngine.Debug.LogException(ex, this);
+				}
+			}
+		}
+
+		private static int expectedTorsoState(PropMode propMode)
+		{
+			switch (propMode)
+			{
+			case PropMode.Idle:
+				return AnimationHashes.States.TorsoIdle;
+			case PropMode.Retrieve:
+				return AnimationHashes.States.TorsoRetrieve;
+			case PropMode.Hold:
+				return AnimationHashes.States.TorsoHold;
+			case PropMode.Use:
+				return AnimationHashes.States.TorsoUse;
+			case PropMode.Store:
+				return AnimationHashes.States.TorsoStore;
+			default:
+				return 0;
 			}
 		}
 

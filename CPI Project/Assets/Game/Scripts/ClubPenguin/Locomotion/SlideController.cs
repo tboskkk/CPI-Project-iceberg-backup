@@ -5,11 +5,13 @@ using ClubPenguin.Locomotion.Primitives;
 using ClubPenguin.Tubes;
 using Fabric;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Locomotion
 {
+	[AutoStaticsCleanup]
 	[RequireComponent(typeof(MotionTracker))]
-	public class SlideController : LocomotionController, ISlideControllerAdapter
+	public partial class SlideController : LocomotionController, ISlideControllerAdapter
 	{
 		public enum Mode
 		{
@@ -390,7 +392,7 @@ namespace ClubPenguin.Locomotion
 			{
 				accumulatedVarTime = 0f;
 				Vector3 velocity = pilotBody.linearVelocity;
-				velocity.y += mutableData.JumpSpeed;
+				velocity.y += mutableData.JumpSpeed * GameSettings.JumpSpeedScale(base.gameObject);
 				pilotBody.linearVelocity = velocity;
 				isSupportedByWater = false;
 				jumpRequest.Reset();

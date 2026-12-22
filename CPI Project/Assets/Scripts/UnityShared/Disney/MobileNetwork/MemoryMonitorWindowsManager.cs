@@ -2,16 +2,27 @@ using Disney.LaunchPadFramework;
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine.Profiling;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Disney.MobileNetwork
 {
-    public class MemoryMonitorWindowsManager : MemoryMonitorManager
+    [AutoStaticsCleanup]
+    public partial class MemoryMonitorWindowsManager : MemoryMonitorManager
     {
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         public static bool Enabled = true;
 
         [DllImport("MemoryMonitorWindows")]
         private static extern ulong _getProcessUsedBytes();
+
+        [DllImport("MemoryMonitorWindows")]
+        private static extern ulong _getTotalBytes();
+
+        [DllImport("MemoryMonitorWindows")]
+        private static extern ulong _getFreeBytes();
+
+        [DllImport("MemoryMonitorWindows")]
+        private static extern float _getBatteryPercent();
 
         protected override void Init()
         {
@@ -29,6 +40,21 @@ namespace Disney.MobileNetwork
         public override ulong GetProcessUsedBytes()
         {
             return Enabled ? _getProcessUsedBytes() : base.GetProcessUsedBytes();
+        }
+
+        public override ulong GetTotalBytes()
+        {
+            return _getTotalBytes();
+        }
+
+        public override ulong GetFreeBytes()
+        {
+            return _getFreeBytes();
+        }
+
+        public override float GetBatteryPercent()
+        {
+            return _getBatteryPercent();
         }
 
 #elif UNITY_STANDALONE_LINUX || UNITY_EDITOR_LINUX
@@ -37,6 +63,15 @@ namespace Disney.MobileNetwork
         [DllImport("libMemoryMonitorLinux", EntryPoint = "get_process_used_bytes")]
         private static extern ulong _getProcessUsedBytes();
 
+        [DllImport("libMemoryMonitorLinux", EntryPoint = "get_total_bytes")]
+        private static extern ulong _getTotalBytes();
+
+        [DllImport("libMemoryMonitorLinux", EntryPoint = "get_free_bytes")]
+        private static extern ulong _getFreeBytes();
+
+        [DllImport("libMemoryMonitorLinux", EntryPoint = "get_battery_percent")]
+        private static extern float _getBatteryPercent();
+
         protected override void Init()
         {
             try
@@ -53,6 +88,21 @@ namespace Disney.MobileNetwork
         public override ulong GetProcessUsedBytes()
         {
             return Enabled ? _getProcessUsedBytes() : base.GetProcessUsedBytes();
+        }
+
+        public override ulong GetTotalBytes()
+        {
+            return _getTotalBytes();
+        }
+
+        public override ulong GetFreeBytes()
+        {
+            return _getFreeBytes();
+        }
+
+        public override float GetBatteryPercent()
+        {
+            return _getBatteryPercent();
         }
 
 #elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX_ARM || UNITY_EDITOR_OSX_ARM
@@ -61,6 +111,15 @@ namespace Disney.MobileNetwork
         [DllImport("libMemoryMonitorOSX", EntryPoint = "get_process_used_bytes")]
         private static extern ulong _getProcessUsedBytes();
 
+        [DllImport("libMemoryMonitorOSX", EntryPoint = "_GetTotalBytes")]
+        private static extern ulong _getTotalBytes();
+
+        [DllImport("libMemoryMonitorOSX", EntryPoint = "_GetFreeBytes")]
+        private static extern ulong _getFreeBytes();
+
+        [DllImport("libMemoryMonitorOSX", EntryPoint = "_GetBatteryPercent")]
+        private static extern float _getBatteryPercent();
+
         protected override void Init()
         {
             try
@@ -79,11 +138,29 @@ namespace Disney.MobileNetwork
             return Enabled ? _getProcessUsedBytes() : base.GetProcessUsedBytes();
         }
 
+        public override ulong GetTotalBytes()
+        {
+            return _getTotalBytes();
+        }
+
+        public override ulong GetFreeBytes()
+        {
+            return _getFreeBytes();
+        }
+
+        public override float GetBatteryPercent()
+        {
+            return _getBatteryPercent();
+        }
+
 #elif UNITY_WEBGL
         public static bool Enabled = true;
 
         [DllImport("__Internal")]
         private static extern double MemoryMonitorWebGL_GetWasmHeapSize();
+
+        [DllImport("__Internal")]
+        private static extern double MemoryMonitorWebGL_GetWasmHeapMax();
 
         [DllImport("__Internal")]
         private static extern double MemoryMonitorWebGL_GetJsHeapUsed();
@@ -160,7 +237,12 @@ namespace Disney.MobileNetwork
 
             try
             {
-                double limit = MemoryMonitorWebGL_GetJsHeapLimit();
+                double limit = MemoryMonitorWebGL_GetWasmHeapMax();
+
+                if (limit <= 0)
+                {
+                    limit = MemoryMonitorWebGL_GetJsHeapLimit();
+                }
 
                 if (limit <= 0)
                 {
@@ -194,7 +276,17 @@ namespace Disney.MobileNetwork
                 return 0uL;
             }
 
-            ulong used = GetProcessUsedBytes();
+            ulong used;
+
+            try
+            {
+                double wasmBytes = Enabled ? MemoryMonitorWebGL_GetWasmHeapSize() : 0;
+                used = (wasmBytes > 0) ? (ulong)wasmBytes : GetProcessUsedBytes();
+            }
+            catch
+            {
+                used = GetProcessUsedBytes();
+            }
 
             if (used >= total)
             {

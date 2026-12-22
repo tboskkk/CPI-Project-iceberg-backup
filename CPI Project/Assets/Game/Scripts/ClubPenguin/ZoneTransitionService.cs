@@ -38,6 +38,8 @@ namespace ClubPenguin
 
 		private string targetWorldToJoin;
 
+		private string lastRoomWorld;
+
 		private string onJoinNotificationTag;
 
 		private bool isCancelled;
@@ -163,13 +165,23 @@ namespace ClubPenguin
 			}
 		}
 
-		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null)
+		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null, Dictionary<string, object> sceneArgs = null)
 		{
 			ZoneDefinition zone = GetZone(zoneId.name);
 			if (isSceneTransitionValid(zone.SceneName))
 			{
 				Dictionary<string, object> dictionary = new Dictionary<string, object>();
 				dictionary.Add(SceneTransitionService.SceneArgs.LoadingScreenOverride.ToString(), IglooSplashScreen.Key);
+				if (sceneArgs != null)
+				{
+					foreach (KeyValuePair<string, object> sceneArg in sceneArgs)
+					{
+						if (!dictionary.ContainsKey(sceneArg.Key))
+						{
+							dictionary.Add(sceneArg.Key, sceneArg.Value);
+						}
+					}
+				}
 				sceneTransition(zone.SceneName, transitionScene, dictionary);
 				connectToIgloo(zoneId, zone, language, onJoinNotificationTag);
 			}
@@ -255,12 +267,12 @@ namespace ClubPenguin
 				zoneId.name = zoneBySceneName.ZoneName;
 				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(worldName, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
-			else if (component != null && !string.IsNullOrEmpty(component.World))
+			else if (!string.IsNullOrEmpty(getReturnWorld(component)))
 			{
-				targetWorldToJoin = component.World;
+				targetWorldToJoin = getReturnWorld(component);
 				ZoneId zoneId = new ZoneId();
 				zoneId.name = zoneBySceneName.ZoneName;
-				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(component.World, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
+				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(targetWorldToJoin, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
 			else
 			{
@@ -271,6 +283,15 @@ namespace ClubPenguin
 			CurrentZone = zoneBySceneName;
 			CurrentInstanceId = "";
 			return IsConnecting;
+		}
+
+		private string getReturnWorld(PresenceData presence)
+		{
+			if (CurrentZone != null && CurrentZone.Type == ZoneDefinition.ZoneType.Igloo && !string.IsNullOrEmpty(lastRoomWorld))
+			{
+				return lastRoomWorld;
+			}
+			return (presence != null) ? presence.World : null;
 		}
 
 		private bool connectToIgloo(ZoneId zoneId, ZoneDefinition zoneToJoin, Language language, string onJoinNotificationTag)
@@ -332,6 +353,7 @@ namespace ClubPenguin
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
 				Service.Get<GameSettings>().LastZone.SetValue(evt.Room.zoneId.name);
+				lastRoomWorld = evt.Room.world;
 				IsInIgloo = false;
 			}
 			else if (zone != null)
@@ -688,6 +710,8 @@ namespace ClubPenguin
 
 		private string targetWorldToJoin;
 
+		private string lastRoomWorld;
+
 		private string onJoinNotificationTag;
 
 		private bool isCancelled;
@@ -813,13 +837,23 @@ namespace ClubPenguin
 			}
 		}
 
-		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null)
+		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null, Dictionary<string, object> sceneArgs = null)
 		{
 			ZoneDefinition zone = GetZone(zoneId.name);
 			if (isSceneTransitionValid(zone.SceneName))
 			{
 				Dictionary<string, object> dictionary = new Dictionary<string, object>();
 				dictionary.Add(SceneTransitionService.SceneArgs.LoadingScreenOverride.ToString(), IglooSplashScreen.Key);
+				if (sceneArgs != null)
+				{
+					foreach (KeyValuePair<string, object> sceneArg in sceneArgs)
+					{
+						if (!dictionary.ContainsKey(sceneArg.Key))
+						{
+							dictionary.Add(sceneArg.Key, sceneArg.Value);
+						}
+					}
+				}
 				sceneTransition(zone.SceneName, transitionScene, dictionary);
 				connectToIgloo(zoneId, zone, language, onJoinNotificationTag);
 			}
@@ -905,12 +939,12 @@ namespace ClubPenguin
 				zoneId.name = zoneBySceneName.ZoneName;
 				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(worldName, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
-			else if (component != null && !string.IsNullOrEmpty(component.World))
+			else if (!string.IsNullOrEmpty(getReturnWorld(component)))
 			{
-				targetWorldToJoin = component.World;
+				targetWorldToJoin = getReturnWorld(component);
 				ZoneId zoneId = new ZoneId();
 				zoneId.name = zoneBySceneName.ZoneName;
-				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(component.World, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
+				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(targetWorldToJoin, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
 			else
 			{
@@ -921,6 +955,15 @@ namespace ClubPenguin
 			CurrentZone = zoneBySceneName;
 			CurrentInstanceId = "";
 			return IsConnecting;
+		}
+
+		private string getReturnWorld(PresenceData presence)
+		{
+			if (CurrentZone != null && CurrentZone.Type == ZoneDefinition.ZoneType.Igloo && !string.IsNullOrEmpty(lastRoomWorld))
+			{
+				return lastRoomWorld;
+			}
+			return (presence != null) ? presence.World : null;
 		}
 
 		private bool connectToIgloo(ZoneId zoneId, ZoneDefinition zoneToJoin, Language language, string onJoinNotificationTag)
@@ -982,6 +1025,7 @@ namespace ClubPenguin
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
 				Service.Get<GameSettings>().LastZone.SetValue(evt.Room.zoneId.name);
+				lastRoomWorld = evt.Room.world;
 				IsInIgloo = false;
 			}
 			else if (zone != null)
@@ -1338,6 +1382,8 @@ namespace ClubPenguin
 
 		private string targetWorldToJoin;
 
+		private string lastRoomWorld;
+
 		private string onJoinNotificationTag;
 
 		private bool isCancelled;
@@ -1463,13 +1509,23 @@ namespace ClubPenguin
 			}
 		}
 
-		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null)
+		public void LoadIgloo(ZoneId zoneId, Language language, SceneStateData.SceneState sceneState, string transitionScene = null, string onJoinNotificationTag = null, Dictionary<string, object> sceneArgs = null)
 		{
 			ZoneDefinition zone = GetZone(zoneId.name);
 			if (isSceneTransitionValid(zone.SceneName))
 			{
 				Dictionary<string, object> dictionary = new Dictionary<string, object>();
 				dictionary.Add(SceneTransitionService.SceneArgs.LoadingScreenOverride.ToString(), IglooSplashScreen.Key);
+				if (sceneArgs != null)
+				{
+					foreach (KeyValuePair<string, object> sceneArg in sceneArgs)
+					{
+						if (!dictionary.ContainsKey(sceneArg.Key))
+						{
+							dictionary.Add(sceneArg.Key, sceneArg.Value);
+						}
+					}
+				}
 				sceneTransition(zone.SceneName, transitionScene, dictionary);
 				connectToIgloo(zoneId, zone, language, onJoinNotificationTag);
 			}
@@ -1555,12 +1611,12 @@ namespace ClubPenguin
 				zoneId.name = zoneBySceneName.ZoneName;
 				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(worldName, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
-			else if (component != null && !string.IsNullOrEmpty(component.World))
+			else if (!string.IsNullOrEmpty(getReturnWorld(component)))
 			{
-				targetWorldToJoin = component.World;
+				targetWorldToJoin = getReturnWorld(component);
 				ZoneId zoneId = new ZoneId();
 				zoneId.name = zoneBySceneName.ZoneName;
-				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(component.World, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
+				Service.Get<INetworkServicesManager>().WorldService.JoinRoomInWorld(new RoomIdentifier(targetWorldToJoin, Service.Get<Localizer>().Language, zoneId, contentIdentifier.ToString()), this);
 			}
 			else
 			{
@@ -1571,6 +1627,15 @@ namespace ClubPenguin
 			CurrentZone = zoneBySceneName;
 			CurrentInstanceId = "";
 			return IsConnecting;
+		}
+
+		private string getReturnWorld(PresenceData presence)
+		{
+			if (CurrentZone != null && CurrentZone.Type == ZoneDefinition.ZoneType.Igloo && !string.IsNullOrEmpty(lastRoomWorld))
+			{
+				return lastRoomWorld;
+			}
+			return (presence != null) ? presence.World : null;
 		}
 
 		private bool connectToIgloo(ZoneId zoneId, ZoneDefinition zoneToJoin, Language language, string onJoinNotificationTag)
@@ -1633,6 +1698,7 @@ namespace ClubPenguin
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
 				Service.Get<GameSettings>().LastZone.SetValue(evt.Room.zoneId.name);
+				lastRoomWorld = evt.Room.world;
 				IsInIgloo = false;
 			}
 			else if (zone != null)

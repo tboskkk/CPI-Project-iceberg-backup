@@ -3,7 +3,7 @@
 ; Non-commercial use only
 
 #define MyAppName "Club Penguin Island"
-#define MyAppVersion "1.17.2"
+#define MyAppVersion "1.22.0"
 #define MyAppPublisher "OpenCPI Interactive"
 #define MyAppURL "https://opencpisland.com/"
 #define MyAppExeName "CP Island.exe"
@@ -40,15 +40,15 @@ InfoAfterFile=G:\Programs\Games\Club Penguin Island\Annual Events Calendar.txt
 ;PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=G:\Programs\Games\Club Penguin Island
-OutputBaseFilename=ClubPenguinIsland-1.17.2-Windows-x64
+OutputBaseFilename=ClubPenguinIsland-1.22.0-Windows-x64
 SetupIconFile=G:\Unity Projects\Disney\Kelowna\SharedAssets\icon.ico
 SolidCompression=yes
 WizardStyle=modern dynamic
-VersionInfoVersion=1.17.2
-VersionInfoProductVersion=1.17.2
+VersionInfoVersion=1.22.0
+VersionInfoProductVersion=1.22.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
-VersionInfoTextVersion=1.17.2
+VersionInfoTextVersion=1.22.0
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -65,6 +65,17 @@ Source: "G:\Programs\Games\Club Penguin Island\Annual Events\baselib.dll"; DestD
 Source: "G:\Programs\Games\Club Penguin Island\Annual Events\GameAssembly.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "G:\Programs\Games\Club Penguin Island\Annual Events\UnityPlayer.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "G:\Programs\Games\Club Penguin Island\Annual Events\UnityCrashHandler64.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\concrt140.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\dstorage.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\dstoragecore.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\msvcp140.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\msvcp140_1.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\msvcp140_2.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\msvcp140_atomic_wait.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\msvcp140_codecvt_ids.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\vcruntime140.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\vcruntime140_1.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "G:\Programs\Games\Club Penguin Island\Annual Events\vcruntime140_threads.dll"; DestDir: "{app}"; Flags: ignoreversion
 
 Source: "G:\Programs\Games\Club Penguin Island\Annual Events\D3D12\*"; DestDir: "{app}\D3D12"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "G:\Programs\Games\Club Penguin Island\Annual Events\CP Island_Data\*"; DestDir: "{app}\CP Island_Data"; Flags: ignoreversion recursesubdirs createallsubdirs

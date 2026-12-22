@@ -365,7 +365,7 @@ namespace ClubPenguin.Net.Client
 			});
 			Configuration.SetSetting("destroy-operation-on-completion", false);
 			Configuration.SetSetting("persistent-game-object-name", "com.clubpenguin/WebApiKit");
-            Configuration.SetSetting("default-http-client", typeof(hg.ApiWebKit.providers.HttpWWWClient));
+            Configuration.SetSetting("default-http-client", typeof(hg.ApiWebKit.providers.UnityWebRequestClient));
             Configuration.SetSetting("request-timeout", 35f);
 			Configuration.SetSetting("yield-time", 0f);
 			Configuration.SetSetting("default-json-serializer", typeof(SerializeLitJson));
@@ -456,9 +456,25 @@ namespace ClubPenguin.Net.Client
 #else
             Thread thread = new Thread((ThreadStart)delegate
             {
-                rsaParameters = RsaEncryptor.GenerateKeypair();
+                try
+                {
+                    rsaParameters = RsaEncryptor.GenerateKeypair();
+                }
+                catch (Exception ex)
+                {
+                    UnityEngine.Debug.LogError("RSA Key Gen Failed: " + ex.Message);
+                }
             });
             thread.Start();
+            while (thread.IsAlive)
+            {
+                yield return null;
+            }
+            if (!rsaParameters.HasValue)
+            {
+                if (failureCallback != null) failureCallback();
+                yield break;
+            }
 #endif
 
             while (!rsaParameters.HasValue)
@@ -757,7 +773,7 @@ namespace ClubPenguin.Net.Client
 			ICommonGameSettings commonGameSettings = Service.Get<ICommonGameSettings>();
 			if (offlineMode && string.IsNullOrEmpty(commonGameSettings.GameServerHost) && string.IsNullOrEmpty(commonGameSettings.CPAPIServicehost))
 			{
-				GameServer = new OfflineGameServerClient(this);
+				GameServer = new LanGameServerClient(this, gameZone, gameEncryption, gameDebugging, lagMonitoring);
 			}
 			else
 			{
@@ -853,7 +869,7 @@ namespace ClubPenguin.Net.Client
 			});
 			Configuration.SetSetting("destroy-operation-on-completion", false);
 			Configuration.SetSetting("persistent-game-object-name", "com.clubpenguin/WebApiKit");
-            Configuration.SetSetting("default-http-client", typeof(hg.ApiWebKit.providers.HttpWWWClient));
+            Configuration.SetSetting("default-http-client", typeof(hg.ApiWebKit.providers.UnityWebRequestClient));
             Configuration.SetSetting("request-timeout", 35f);
 			Configuration.SetSetting("yield-time", 0f);
 			Configuration.SetSetting("default-json-serializer", typeof(SerializeLitJson));
@@ -949,9 +965,25 @@ namespace ClubPenguin.Net.Client
         {
             Thread thread = new Thread((ThreadStart)delegate
             {
-                rsaParameters = RsaEncryptor.GenerateKeypair();
+                try
+                {
+                    rsaParameters = RsaEncryptor.GenerateKeypair();
+                }
+                catch (Exception ex)
+                {
+                    UnityEngine.Debug.LogError("RSA Key Gen Failed: " + ex.Message);
+                }
             });
             thread.Start();
+            while (thread.IsAlive)
+            {
+                yield return null;
+            }
+            if (!rsaParameters.HasValue)
+            {
+                if (failureCallback != null) failureCallback();
+                yield break;
+            }
 			
             while (!rsaParameters.HasValue)
             {

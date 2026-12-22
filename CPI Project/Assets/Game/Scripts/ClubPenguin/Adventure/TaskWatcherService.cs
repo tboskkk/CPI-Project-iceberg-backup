@@ -6,12 +6,14 @@ using Disney.MobileNetwork;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Adventure
 {
 	// Switches the task watchers on so daily challenges can be finished by playing
 	// Nothing ever did, the server used to watch the same events and send the counter
 	// Which watchers a task has lives in content, at Tasks/<TaskId>/Watchers.Manifest
+	[NoAutoStaticsCleanup]
 	public class TaskWatcherService
 	{
 		private static readonly ManifestContentKey WatchersKey = new ManifestContentKey("Tasks/*/Watchers.Manifest");
@@ -77,8 +79,14 @@ namespace ClubPenguin.Adventure
 		{
 			List<ClubPenguin.Task.Task> owners = new List<ClubPenguin.Task.Task>();
 			List<AssetRequest<Manifest>> requests = new List<AssetRequest<Manifest>>();
+			bool serverCounts = isServerCounting();
 			foreach (KeyValuePair<string, ClubPenguin.Task.Task> pair in loaded)
 			{
+				// Only the server sees everyone, counting these here finished them alone
+				if (serverCounts && pair.Value.Definition.Group != TaskDefinition.TaskGroup.Individual)
+				{
+					continue;
+				}
 				// One task has no watcher folder and a missing key throws
 				AssetRequest<Manifest> request;
 				if (!Content.TryLoadAsync(out request, WatchersKey, pair.Key))
@@ -115,6 +123,15 @@ namespace ClubPenguin.Adventure
 				}
 				activate(owners[i], requests[i].Asset);
 			}
+		}
+
+		// OfflineMode stays on with a custom server, the web service host is what
+		// tells them apart. A LAN host doesn't count tasks, so it stays local there
+		private static bool isServerCounting()
+		{
+			ICommonGameSettings settings = Service.Get<ICommonGameSettings>();
+			bool hasServer = !settings.OfflineMode || !string.IsNullOrEmpty(settings.CPAPIServicehost.Value);
+			return hasServer && ClubPenguin.Net.Client.LanGameServerHost.Address == null;
 		}
 
 		private void activate(ClubPenguin.Task.Task task, Manifest manifest)

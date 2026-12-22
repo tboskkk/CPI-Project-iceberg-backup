@@ -82,6 +82,29 @@ namespace ClubPenguin.Net
 			aPICall.Execute();
 		}
 
+		public void UploadAvatarImage(byte[] png, byte[] thumbnail, System.Action<bool> onComplete)
+		{
+			AvatarImageUpload image = new AvatarImageUpload();
+			image.image = System.Convert.ToBase64String(png);
+			image.thumbnail = (thumbnail != null && thumbnail.Length > 0) ? System.Convert.ToBase64String(thumbnail) : null;
+			APICall<UploadAvatarImageOperation> aPICall = clubPenguinClient.PlayerApi.UploadAvatarImage(image);
+			aPICall.OnResponse += delegate
+			{
+				if (onComplete != null)
+				{
+					onComplete(true);
+				}
+			};
+			aPICall.OnError += delegate
+			{
+				if (onComplete != null)
+				{
+					onComplete(false);
+				}
+			};
+			aPICall.Execute();
+		}
+
 		public void GetLocalPlayerData(IBaseNetworkErrorHandler errorHandler)
 		{
 			APICall<GetLocalPlayerDataOperation> localPlayerData = clubPenguinClient.PlayerApi.GetLocalPlayerData();
@@ -136,8 +159,12 @@ namespace ClubPenguin.Net
 
 		public void GetOnlinePlayersBySwids(IList<string> swids)
 		{
+			List<string> requestedSwids = new List<string>(swids);
 			APICall<GetOnlinePlayersBySwidsOperation> onlinePlayersBySwids = clubPenguinClient.PlayerApi.GetOnlinePlayersBySwids(swids);
-			onlinePlayersBySwids.OnResponse += onlinePlayerSwidsReturned;
+			onlinePlayersBySwids.OnResponse += delegate(GetOnlinePlayersBySwidsOperation operation, HttpResponse response)
+			{
+				Service.Get<EventDispatcher>().DispatchEvent(new PlayerStateServiceEvents.OnlinePlayerSwidListReceived(operation.ResponseBody, requestedSwids));
+			};
 			onlinePlayersBySwids.OnError += handleCPResponseError;
 			onlinePlayersBySwids.Execute();
 		}
@@ -165,6 +192,19 @@ namespace ClubPenguin.Net
 			aPICall.OnResponse += setReferalComplete;
 			aPICall.OnError += handleCPResponseError;
 			aPICall.OnError += setReferalError;
+			aPICall.Execute();
+		}
+
+		public void SetPlaytime(long totalSeconds, System.Action<long> onComplete)
+		{
+			APICall<SetPlaytimeOperation> aPICall = clubPenguinClient.PlayerApi.SetPlaytime(totalSeconds);
+			aPICall.OnResponse += delegate(SetPlaytimeOperation operation, HttpResponse response)
+			{
+				if (onComplete != null)
+				{
+					onComplete(operation.ResponseBody.TotalSeconds);
+				}
+			};
 			aPICall.Execute();
 		}
 
@@ -290,12 +330,6 @@ namespace ClubPenguin.Net
 		{
 			List<OtherPlayerData> responseBody = operation.ResponseBody;
 			Service.Get<EventDispatcher>().DispatchEvent(new PlayerStateServiceEvents.OtherPlayerDataListReceived(responseBody));
-		}
-
-		private void onlinePlayerSwidsReturned(GetOnlinePlayersBySwidsOperation operation, HttpResponse response)
-		{
-			List<string> responseBody = operation.ResponseBody;
-			Service.Get<EventDispatcher>().DispatchEvent(new PlayerStateServiceEvents.OnlinePlayerSwidListReceived(responseBody));
 		}
 
 		private void onHeldObjectDequipped(GameServerEvent gameServerEvent, object data)

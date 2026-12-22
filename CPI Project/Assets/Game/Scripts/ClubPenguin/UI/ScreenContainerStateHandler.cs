@@ -6,9 +6,11 @@ using System;
 using System.Collections;
 using Tweaker.Core;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.UI
 {
+	[NoAutoStaticsCleanup]
 	[RequireComponent(typeof(LayoutElementHeightTweener))]
 	public class ScreenContainerStateHandler : MonoBehaviour, IScreenContainerStateHandler
 	{
@@ -25,8 +27,6 @@ namespace ClubPenguin.UI
 		private LayoutElementHeightTweener layoutElementTweener;
 
 		private RectTransform canvasRectTransform;
-
-		private float screenHeight = -1f;
 
 		private GameObject containerBG;
 
@@ -199,12 +199,7 @@ namespace ClubPenguin.UI
 
 		private float getScreenHeight()
 		{
-			if (screenHeight < 0f)
-			{
-				AccessibilityManager accessibilityManager = Service.Get<AccessibilityManager>();
-				screenHeight = accessibilityManager.GetScreenSizeWithSoftKeys().y;
-			}
-			return screenHeight;
+			return KeyboardController.GetSystemScreenHeight();
 		}
 
 		private bool onKeyboardHidden(KeyboardEvents.KeyboardHidden evt)

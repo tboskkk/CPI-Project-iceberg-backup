@@ -19,12 +19,24 @@ namespace ClubPenguin.UI
 		{
 			keyboardController = base.gameObject.AddComponent<KeyboardController>();
 			Input.caretWidth = 3;
+			if (isMobileBuild())
+			{
+				Input.shouldHideMobileInput = true;
+			}
 			base.Awake();
 		}
 
 		private void Start()
 		{
 			Service.Get<EventDispatcher>().DispatchEvent(default(ChatEvents.InputBarLoaded));
+		}
+
+		private void Update()
+		{
+			if (Input.isFocused && isMobileBuild())
+			{
+				keyboardController.TrackKeyboard();
+			}
 		}
 
 		protected override void OnEnable()
@@ -78,6 +90,10 @@ namespace ClubPenguin.UI
 
 		public override void HideKeyboard()
 		{
+			if (isMobileBuild())
+			{
+				Input.DeactivateInputField();
+			}
 			keyboardController.HideKeyboard();
 		}
 
@@ -114,6 +130,15 @@ namespace ClubPenguin.UI
 			yield return new WaitForEndOfFrame();
 			Input.textComponent.enabled = true;
 			Input.MoveTextEnd(false);
+		}
+
+		private static bool isMobileBuild()
+		{
+#if UNITY_ANDROID || UNITY_IOS
+			return true;
+#else
+			return Application.isMobilePlatform;
+#endif
 		}
 	}
 }

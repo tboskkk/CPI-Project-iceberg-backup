@@ -78,10 +78,26 @@ public class GenerateManifest
         { "assetbundles/generated/PLATFORM/quest/rookie/c02q05.sa.unity3d", "assetbundles/generated/PLATFORM/quest/rockhopper/c01q01.sa.unity3d,assetbundles/generated/PLATFORM/quest/rookie/c02q03.sa.unity3d" }
     };
 
-    [MenuItem("Project/Generate Client Content Manifest")]
+    [MenuItem("Project/Generate Client Content Manifest/Generate With New SHA-1 Hash")]
+    public static void GenerateManifestFileWithNewHash()
+    {
+        GenerateManifestFile(true);
+    }
+
+    [MenuItem("Project/Generate Client Content Manifest/Generate Without New SHA-1 Hash")]
+    public static void GenerateManifestFileWithoutNewHash()
+    {
+        GenerateManifestFile(false);
+    }
+
+    private static void GenerateManifestFile(bool newHash)
+    {
+        GenerateManifestFile(null, newHash);
+    }
+
     public static void GenerateManifestFile()
     {
-        GenerateManifestFile(null);
+        GenerateManifestFile(null, true);
     }
 
     // The given content version (one per ship, shared by all its platforms), or, when none is given, the SHA-1 of the
@@ -108,6 +124,12 @@ public class GenerateManifest
     }
 
     public static void GenerateManifestFile(string contentVersion)
+    {
+        GenerateManifestFile(contentVersion, true);
+    }
+
+    // newHash false keeps the content version already in ContentVersion.txt.
+    private static void GenerateManifestFile(string contentVersion, bool newHash)
     {
         string EmbeddedManifest = Application.dataPath + "/Generated/Resources/Configuration/";
         string manifestFilePath = Path.Combine(EmbeddedManifest, "embedded_content_manifest.txt");
@@ -140,7 +162,20 @@ public class GenerateManifest
                 bundleDependencies[k] = v;
         }
 
-        string hash = ContentVersionFor(contentVersion, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
+        string hash;
+        if (newHash)
+        {
+            hash = ContentVersionFor(contentVersion, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
+        }
+        else
+        {
+            hash = File.Exists(ContentVersionPath) ? File.ReadAllText(ContentVersionPath).Trim() : "";
+            if (string.IsNullOrEmpty(hash))
+            {
+                Debug.LogError("No existing SHA-1 hash in " + ContentVersionPath + ", aborting manifest generation.");
+                return;
+            }
+        }
 
         try
         {
@@ -303,9 +338,16 @@ public class GenerateManifest
 
             Debug.Log("Manifest Json generated: " + manifestFileJsonPath);
 
-            File.WriteAllText(ContentVersionPath, hash);
+            if (newHash)
+            {
+                File.WriteAllText(ContentVersionPath, hash);
 
-            Debug.Log($"ContentVersion got updated with new sha-1: {hash} and at path: {ContentVersionPath}");
+                Debug.Log($"ContentVersion got updated with new sha-1: {hash} and at path: {ContentVersionPath}");
+            }
+            else
+            {
+                Debug.Log($"ContentVersion kept existing sha-1: {hash} at path: {ContentVersionPath}");
+            }
 
             AssetDatabase.Refresh();
         }

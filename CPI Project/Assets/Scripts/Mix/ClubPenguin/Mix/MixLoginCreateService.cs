@@ -13,10 +13,12 @@ using System.Linq;
 using System.Reflection;
 using Tweaker.Core;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Mix
 {
-	public class MixLoginCreateService
+	[AutoStaticsCleanup]
+	public partial class MixLoginCreateService
 	{
 		public class RetryOperation
 		{
@@ -95,6 +97,12 @@ namespace ClubPenguin.Mix
 		{
 			get;
 			protected set;
+		}
+
+		public bool IsSoftLoginInProgress
+		{
+			get;
+			private set;
 		}
 
 		public bool IsFetchingRegConfig
@@ -550,8 +558,10 @@ namespace ClubPenguin.Mix
 			{
 				this.OnSoftLoginStart();
 			}
+			IsSoftLoginInProgress = true;
 			sessionStarter.RestoreLastSession(config.GuestControllerHostUrl, SpoofedGeoIP, config.MixAPIHostUrl, config.DisneyIdClientId, config.MixClientToken, config.ClientVersion, coroutineManager, keychainData, logger, storageDir, languageString, delegate(IRestoreLastSessionResult result)
 			{
+				IsSoftLoginInProgress = false;
 				if (result.Success)
 				{
 					if (this.OnSoftLoginCompleteSuccess != null)

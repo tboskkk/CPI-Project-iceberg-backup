@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Net.Client.Smartfox
 {
@@ -93,9 +94,12 @@ namespace ClubPenguin.Net.Client.Smartfox
 		PARTY_GAME_END,
 		[SmartfoxCommands("pgame.message")]
 		PARTY_GAME_MESSAGE,
+		[SmartfoxCommands("holiday.hit")]
+		HOLIDAY_TARGET_HIT,
 		[SmartfoxCommands("party.refetch")]
 		PARTY_REFETCH
 	}
+	[NoAutoStaticsCleanup]
 	public static class SmartFoxCommand
 	{
 		private static Dictionary<string, SmartfoxCommand> enumMap;

@@ -13,7 +13,7 @@ public static class BootSceneSetup
 	public static void AddLaunchStep()
 	{
 		EditorSceneManager.OpenScene(BootScene, OpenSceneMode.Single);
-		InitContentSystemAction contentSystem = Object.FindFirstObjectByType<InitContentSystemAction>(FindObjectsInactive.Include);
+		InitContentSystemAction contentSystem = Object.FindAnyObjectByType<InitContentSystemAction>(FindObjectsInactive.Include);
 		if (contentSystem == null)
 		{
 			throw new System.InvalidOperationException("The boot scene has no InitContentSystemAction.");

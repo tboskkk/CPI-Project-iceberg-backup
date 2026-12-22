@@ -8,15 +8,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin
 {
-	public class GameData : IGameData
+	[AutoStaticsCleanup]
+	public partial class GameData : IGameData
 	{
 		private bool loadedDefinitions = false;
 
 		private readonly Dictionary<Type, object> dataMap;
 
+		[NoAutoStaticsCleanup]
 		private static readonly Dictionary<Type, Func<GameData, ManifestContentKey, CoroutineReturn>> manifestLoaders =
 			new Dictionary<Type, Func<GameData, ManifestContentKey, CoroutineReturn>>();
 
@@ -134,12 +137,26 @@ namespace ClubPenguin
 
 		private CoroutineReturn loadAsyncManifest<T>(ManifestContentKey manifestContentKey) where T : ScriptableObject
 		{
+			string contentKey = manifestContentKey.Expand();
+			Manifest localManifest = Resources.Load<Manifest>(contentKey);
+			if (localManifest != null)
+			{
+				applyManifest<T>(contentKey, localManifest);
+				CoroutineReturn finished = new CoroutineReturn();
+				finished.Finished = true;
+				return finished;
+			}
 			return Content.LoadAsync(onManifestLoaded<T>, manifestContentKey);
 		}
 
 		private void onManifestLoaded<T>(string contentKey, Manifest manifest) where T : ScriptableObject
 		{
 			Content.TryPinBundle(contentKey);
+			applyManifest<T>(contentKey, manifest);
+		}
+
+		private void applyManifest<T>(string contentKey, Manifest manifest) where T : ScriptableObject
+		{
 			if (manifest == null || manifest.Assets == null)
 			{
 				Log.LogErrorFormatted(this, "Null Manifest {0} for type {1}", contentKey, typeof(T));

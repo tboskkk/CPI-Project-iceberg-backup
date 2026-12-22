@@ -314,8 +314,8 @@ namespace ClubPenguin.Igloo
 			if (EditCameraTarget != null)
 			{
 				Vector3 position = EditCameraTarget.transform.position;
-				float t = Time.deltaTime * (SwipeSpeedModifier * zoomFactor);
-				Vector3 b = EditCameraTarget.transform.position + new Vector3(deltaPosition.x, 0f, deltaPosition.y);
+				float t = Time.deltaTime * SwipeSpeedModifier;
+				Vector3 b = EditCameraTarget.transform.position + new Vector3(deltaPosition.x * 2f, 0f, deltaPosition.y * 2f);
 				Vector3 adjustedPosition = Vector3.Lerp(position, b, t);
 				updateEditCameraTargetPosition(adjustedPosition);
 			}
@@ -646,7 +646,7 @@ namespace ClubPenguin.Igloo
 		{
 			get
 			{
-				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindFirstObjectByType<IglooEditCameraTargetController>();
+				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindAnyObjectByType<IglooEditCameraTargetController>();
 				if (iglooEditCameraTargetController != null)
 				{
 					return iglooEditCameraTargetController.EditCameraTarget.activeInHierarchy;
@@ -655,7 +655,7 @@ namespace ClubPenguin.Igloo
 			}
 			set
 			{
-				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindFirstObjectByType<IglooEditCameraTargetController>();
+				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindAnyObjectByType<IglooEditCameraTargetController>();
 				if (iglooEditCameraTargetController != null)
 				{
 					iglooEditCameraTargetController.EditCameraTarget.SetActive(value);
@@ -668,7 +668,7 @@ namespace ClubPenguin.Igloo
 		{
 			get
 			{
-				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindFirstObjectByType<IglooEditCameraTargetController>();
+				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindAnyObjectByType<IglooEditCameraTargetController>();
 				if (iglooEditCameraTargetController != null)
 				{
 					return iglooEditCameraTargetController.CenterCameraOnSelect;
@@ -677,7 +677,7 @@ namespace ClubPenguin.Igloo
 			}
 			set
 			{
-				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindFirstObjectByType<IglooEditCameraTargetController>();
+				IglooEditCameraTargetController iglooEditCameraTargetController = Object.FindAnyObjectByType<IglooEditCameraTargetController>();
 				if (iglooEditCameraTargetController != null)
 				{
 					iglooEditCameraTargetController.CenterCameraOnSelect = value;
@@ -715,7 +715,7 @@ namespace ClubPenguin.Igloo
 			{
 				if (_screenEdgeBandCalculator == null)
 				{
-					_screenEdgeBandCalculator = Object.FindFirstObjectByType<ScreenEdgeBandCalculator>();
+					_screenEdgeBandCalculator = Object.FindAnyObjectByType<ScreenEdgeBandCalculator>();
 				}
 				return _screenEdgeBandCalculator;
 			}
@@ -1043,7 +1043,7 @@ namespace ClubPenguin.Igloo
 
 		private void centerCamera()
 		{
-			MultiPointLineAttractorLocator multiPointLineAttractorLocator = Object.FindFirstObjectByType<MultiPointLineAttractorLocator>();
+			MultiPointLineAttractorLocator multiPointLineAttractorLocator = Object.FindAnyObjectByType<MultiPointLineAttractorLocator>();
 			if (!(multiPointLineAttractorLocator != null))
 			{
 				return;

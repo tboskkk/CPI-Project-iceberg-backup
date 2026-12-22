@@ -52,7 +52,7 @@ namespace ClubPenguin
 		// with the Input System module exists. Returns the one it made (to destroy on Close) or null if one was already live.
 		public static GameObject EnsureEventSystem()
 		{
-			EventSystem existing = FindFirstObjectByType<EventSystem>();
+			EventSystem existing = FindAnyObjectByType<EventSystem>();
 			if (existing != null && existing.isActiveAndEnabled)
 			{
 				Debug.Log("[ContentUpdateOverlay] live EventSystem found: " + existing.name + ", module " + (existing.currentInputModule != null ? existing.currentInputModule.GetType().Name : "none yet"));

@@ -29,6 +29,8 @@ namespace ClubPenguin.UI
 
 		public bool ShowPlayerOfflineState = true;
 
+		public float OnlineStatusRefreshSeconds = 5f;
+
 		protected List<DataEntityHandle> allPlayersList = new List<DataEntityHandle>();
 
 		protected List<DataEntityHandle> visiblePlayersList = new List<DataEntityHandle>();
@@ -53,6 +55,16 @@ namespace ClubPenguin.UI
 
 		private bool initializePoolWhenPlayerItemPrefabIsLoaded;
 
+		private readonly Dictionary<string, Texture> shownIcons = new Dictionary<string, Texture>();
+
+		private readonly Dictionary<string, bool> requestedOnlineState = new Dictionary<string, bool>();
+
+		private readonly HashSet<string> onlineStatusRequestedSwids = new HashSet<string>();
+
+		private float nextOnlineStatusRefreshTime;
+
+		private bool onlineOrderChanged;
+
 		private void Awake()
 		{
 			dataEntityCollection = Service.Get<CPDataEntityCollection>();
@@ -73,6 +85,7 @@ namespace ClubPenguin.UI
 			playerAvatarRenderer = GetComponent<AvatarImageComponent>();
 			AvatarImageComponent avatarImageComponent = playerAvatarRenderer;
 			avatarImageComponent.OnImageReady = (Action<DataEntityHandle, Texture2D>)Delegate.Combine(avatarImageComponent.OnImageReady, new Action<DataEntityHandle, Texture2D>(onImageReady));
+			avatarImageComponent.OnLiveImageReady = (Action<DataEntityHandle, Texture>)Delegate.Combine(avatarImageComponent.OnLiveImageReady, new Action<DataEntityHandle, Texture>(onLiveImageReady));
 			initPlayersList();
 			dataEntityCollection.EventDispatcher.AddListener<DataEntityEvents.ComponentAddedEvent<ProfileData>>(onProfileDataAdded);
 			dataEntityCollection.EventDispatcher.AddListener<DataEntityEvents.ComponentAddedEvent<MembershipData>>(onMembershipDataAdded);
@@ -81,6 +94,7 @@ namespace ClubPenguin.UI
 			List<string> playerSwids = getPlayerSwids();
 			if (playerSwids.Count > 0)
 			{
+				onlineStatusRequestedSwids.UnionWith(playerSwids);
 				Service.Get<INetworkServicesManager>().PlayerStateService.GetOnlinePlayersBySwids(playerSwids);
 			}
 			else
@@ -110,6 +124,7 @@ namespace ClubPenguin.UI
 			{
 				AvatarImageComponent avatarImageComponent = playerAvatarRenderer;
 				avatarImageComponent.OnImageReady = (Action<DataEntityHandle, Texture2D>)Delegate.Remove(avatarImageComponent.OnImageReady, new Action<DataEntityHandle, Texture2D>(onImageReady));
+				avatarImageComponent.OnLiveImageReady = (Action<DataEntityHandle, Texture>)Delegate.Remove(avatarImageComponent.OnLiveImageReady, new Action<DataEntityHandle, Texture>(onLiveImageReady));
 			}
 			if (dataEntityCollection != null)
 			{
@@ -130,6 +145,8 @@ namespace ClubPenguin.UI
 				}
 			}
 			removePooledScrollRectObservers();
+			shownIcons.Clear();
+			requestedOnlineState.Clear();
 			PromptManager promptManager = Service.Get<PromptManager>();
 			promptManager.PromptCreated = (Action<GameObject>)Delegate.Remove(promptManager.PromptCreated, new Action<GameObject>(onPromptCreated));
 			onDestroy();
@@ -200,21 +217,89 @@ namespace ClubPenguin.UI
 			return list;
 		}
 
+		private void Update()
+		{
+			if (onlineOrderChanged && isInitialized && onlineStatusReceived && playerItemPrefab != null)
+			{
+				onlineOrderChanged = false;
+				sortPlayers(visiblePlayersList);
+				initializePool();
+			}
+			if (!isInitialized || !onlineStatusReceived || OnlineStatusRefreshSeconds <= 0f)
+			{
+				return;
+			}
+			if (Time.unscaledTime < nextOnlineStatusRefreshTime)
+			{
+				return;
+			}
+			nextOnlineStatusRefreshTime = Time.unscaledTime + OnlineStatusRefreshSeconds;
+			List<string> playerSwids = getPlayerSwids();
+			if (playerSwids.Count > 0)
+			{
+				onlineStatusRequestedSwids.UnionWith(playerSwids);
+				Service.Get<INetworkServicesManager>().PlayerStateService.GetOnlinePlayersBySwids(playerSwids);
+			}
+		}
+
+		protected void requestOnlineStatusForNewPlayers()
+		{
+			List<string> playerSwids = getPlayerSwids();
+			bool hasNewPlayer = false;
+			for (int i = 0; i < playerSwids.Count; i++)
+			{
+				if (onlineStatusRequestedSwids.Add(playerSwids[i]))
+				{
+					hasNewPlayer = true;
+				}
+			}
+			if (hasNewPlayer)
+			{
+				Service.Get<INetworkServicesManager>().PlayerStateService.GetOnlinePlayersBySwids(playerSwids);
+			}
+		}
+
 		private bool onOnlinePlayerSwidListReceived(PlayerStateServiceEvents.OnlinePlayerSwidListReceived evt)
 		{
+			bool changed = !onlineStatusReceived;
 			onlineStatusReceived = true;
+			HashSet<string> onlineSwids = new HashSet<string>();
+			if (evt.Swids != null)
+			{
+				for (int i = 0; i < evt.Swids.Count; i++)
+				{
+					onlineSwids.Add(evt.Swids[i]);
+				}
+			}
+			HashSet<string> requestedSwids = null;
+			if (evt.RequestedSwids != null)
+			{
+				requestedSwids = new HashSet<string>(evt.RequestedSwids);
+			}
 			ProfileData component;
 			for (int i = 0; i < allPlayersList.Count; i++)
 			{
+				SwidData swidData;
+				bool hasSwid = dataEntityCollection.TryGetComponent(allPlayersList[i], out swidData) && swidData != null && !string.IsNullOrEmpty(swidData.Swid);
+				if (requestedSwids != null && (!hasSwid || !requestedSwids.Contains(swidData.Swid)))
+				{
+					continue;
+				}
+				bool isOnline = hasSwid && onlineSwids.Contains(swidData.Swid);
 				if (!dataEntityCollection.TryGetComponent(allPlayersList[i], out component))
 				{
 					component = dataEntityCollection.AddComponent<ProfileData>(allPlayersList[i]);
+					changed = true;
 				}
-				component.IsOnline = false;
+				if (component.IsOnline != isOnline)
+				{
+					component.IsOnline = isOnline;
+					changed = true;
+				}
 			}
-			for (int i = 0; i < evt.Swids.Count; i++)
+			foreach (string onlineSwid in onlineSwids)
 			{
-				DataEntityHandle dataEntityHandle = dataEntityCollection.FindEntity<SwidData, string>(evt.Swids[i]);
+				DataEntityHandle dataEntityHandle = dataEntityCollection.FindEntity<SwidData, string>(onlineSwid);
 				if (!dataEntityHandle.IsNull)
 				{
 					if (!dataEntityCollection.TryGetComponent(dataEntityHandle, out component))
@@ -224,10 +309,41 @@ namespace ClubPenguin.UI
 					component.IsOnline = true;
 				}
 			}
+			if (!changed && !displayedOnlineStateDiffers())
+			{
+				return false;
+			}
 			sortPlayers(visiblePlayersList);
 			if (playerItemPrefab != null)
 			{
 				initializePool();
+			}
+			return false;
+		}
+
+		private bool displayedOnlineStateDiffers()
+		{
+			if (pooledScrollRect == null || !pooledScrollRect.IsInitialized)
+			{
+				return false;
+			}
+			for (int i = 0; i < visiblePlayersList.Count; i++)
+			{
+				DataEntityHandle handle = visiblePlayersList[i];
+				if (handle.IsNull)
+				{
+					continue;
+				}
+				int poolIndex = getPoolIndexFromHandle(handle);
+				if (poolIndex < 0 || !pooledScrollRect.IsIndexCellVisible(poolIndex))
+				{
+					continue;
+				}
+				AbstractPlayerListItem item = pooledScrollRect.GetCellAtIndex(poolIndex).GetComponent<AbstractPlayerListItem>();
+				if (item != null && item.IsOnlineSet && item.IsOnline != (getIsOnline(handle) || !ShowPlayerOfflineState))
+				{
+					return true;
+				}
 			}
 			return false;
 		}
@@ -248,6 +364,11 @@ namespace ClubPenguin.UI
 				string displayName = dataEntityCollection.GetComponent<DisplayNameData>(entityByComponent).DisplayName;
 				AbstractPlayerListItem component = pooledScrollRect.GetCellAtIndex(poolIndexFromHandle).GetComponent<AbstractPlayerListItem>();
 				bool flag = getIsOnline(entityByComponent) || !ShowPlayerOfflineState;
+				if (component.IsOnlineSet && component.IsOnline != flag)
+				{
+					component.IsRendered = false;
+					onlineOrderChanged = true;
+				}
 				component.SetOnlineStatus(flag);
 				component.UpdateProfileData(profileData);
 				renderPlayer(component, entityByComponent, displayName, flag);
@@ -331,21 +452,37 @@ namespace ClubPenguin.UI
 			if (!playerListItem.IsRendered)
 			{
 				playerListItem.IsRendered = true;
+				Texture cachedIcon;
+				if (shownIcons.TryGetValue(iconKey(displayName, isOnline), out cachedIcon) && cachedIcon != null)
+				{
+					playerListItem.SetPreloaderActive(false);
+					playerListItem.SetAvatarIcon(cachedIcon);
+					playerListItem.SetAvatarIconActive(true);
+					return;
+				}
 				playerListItem.SetPreloaderActive(true);
 				playerListItem.SetAvatarIconActive(false);
 				if (playerAvatarRenderer.IsRenderInProgress(displayName))
 				{
+					bool requestedOnline;
+					if (requestedOnlineState.TryGetValue(displayName, out requestedOnline) && requestedOnline == isOnline)
+					{
+						return;
+					}
 					playerAvatarRenderer.CancelRender(displayName);
 				}
+				playerAvatarRenderer.ReleaseLiveImage(displayName);
+				shownIcons.Remove(iconKey(displayName, !isOnline));
+				requestedOnlineState[displayName] = isOnline;
 				if (isOnline)
 				{
 					AvatarAnimationFrame avatarAnimationFrame = new AvatarAnimationFrame(IdlePenguinState, 0.5f);
-					playerAvatarRenderer.RequestImage(handle, avatarAnimationFrame, "FriendsListIdle");
+					playerAvatarRenderer.RequestImage(handle, avatarAnimationFrame, "FriendsListIdle_" + IdlePenguinState);
 				}
 				else
 				{
 					AvatarAnimationFrame avatarAnimationFrame = new AvatarAnimationFrame(SleepingPenguinState, 0.75f);
-					playerAvatarRenderer.RequestImage(handle, avatarAnimationFrame, "FriendsListSleeping");
+					playerAvatarRenderer.RequestImage(handle, avatarAnimationFrame, "FriendsListSleeping_" + SleepingPenguinState, true);
 				}
 			}
 		}
@@ -354,15 +491,11 @@ namespace ClubPenguin.UI
 		{
 			AbstractPlayerListItem component = item.GetComponent<AbstractPlayerListItem>();
 			component.Reset();
-			DataEntityHandle handleFromPoolIndex = getHandleFromPoolIndex(poolIndex);
-			if (!handleFromPoolIndex.IsNull)
-			{
-				string displayName = dataEntityCollection.GetComponent<DisplayNameData>(handleFromPoolIndex).DisplayName;
-				if (playerAvatarRenderer.IsRenderInProgress(displayName))
-				{
-					playerAvatarRenderer.CancelRender(displayName);
-				}
-			}
+		}
+
+		private static string iconKey(string displayName, bool isOnline)
+		{
+			return (isOnline ? "online:" : "offline:") + displayName;
 		}
 
 		private void onIsMovingChanged(bool isMoving)
@@ -376,6 +509,25 @@ namespace ClubPenguin.UI
 
 		private void onImageReady(DataEntityHandle handle, Texture2D icon)
 		{
+			showAvatarIcon(handle, icon);
+		}
+
+		private void onLiveImageReady(DataEntityHandle handle, Texture icon)
+		{
+			showAvatarIcon(handle, icon);
+		}
+
+		private void showAvatarIcon(DataEntityHandle handle, Texture icon)
+		{
+			DisplayNameData displayNameData;
+			if (!handle.IsNull && icon != null && dataEntityCollection.TryGetComponent(handle, out displayNameData))
+			{
+				bool isOnline;
+				if (requestedOnlineState.TryGetValue(displayNameData.DisplayName, out isOnline))
+				{
+					shownIcons[iconKey(displayNameData.DisplayName, isOnline)] = icon;
+				}
+			}
 			int poolIndexFromHandle = getPoolIndexFromHandle(handle);
 			if (poolIndexFromHandle >= 0 && pooledScrollRect.IsIndexCellVisible(poolIndexFromHandle))
 			{

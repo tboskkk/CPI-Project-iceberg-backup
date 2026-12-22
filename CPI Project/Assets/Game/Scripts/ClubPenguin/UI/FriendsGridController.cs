@@ -124,19 +124,6 @@ namespace ClubPenguin.UI
 		{
 			AbstractPlayerListItem component = item.GetComponent<AbstractPlayerListItem>();
 			component.Reset();
-			if (isAddFriendButtonVisible && poolIndex <= 0)
-			{
-				return;
-			}
-			DataEntityHandle handleFromPoolIndex = getHandleFromPoolIndex(poolIndex);
-			if (!handleFromPoolIndex.IsNull)
-			{
-				string displayName = dataEntityCollection.GetComponent<DisplayNameData>(handleFromPoolIndex).DisplayName;
-				if (playerAvatarRenderer.IsRenderInProgress(displayName))
-				{
-					playerAvatarRenderer.CancelRender(displayName);
-				}
-			}
 		}
 
 		private void setFriendCount(int friendCount)
@@ -160,6 +147,21 @@ namespace ClubPenguin.UI
 			tempVisibleFriendsList = getVisiblePlayersList(allPlayersList);
 			pooledScrollRect.RefreshList(getPoolCount(tempVisibleFriendsList, visibleOutgoingInvitationsList));
 			setFriendCount(allPlayersList.Count);
+			requestOnlineStatusForNewPlayers();
+		}
+
+		protected override void initializePool()
+		{
+			if (pooledScrollRect.IsInitialized)
+			{
+				sortPlayers(allPlayersList);
+				tempVisibleFriendsList = getVisiblePlayersList(allPlayersList);
+				pooledScrollRect.RefreshList(getPoolCount(tempVisibleFriendsList, visibleOutgoingInvitationsList));
+			}
+			else
+			{
+				base.initializePool();
+			}
 		}
 
 		private bool onOutgoingInvitationsListUpdated(FriendsServiceEvents.OutgoingInvitationsListUpdated evt)

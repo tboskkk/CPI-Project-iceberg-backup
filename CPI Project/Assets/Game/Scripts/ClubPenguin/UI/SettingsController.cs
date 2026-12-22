@@ -27,7 +27,8 @@ namespace ClubPenguin.UI
 			AllAccessEventMembershipInfo,
 			CustomGraphics,
 			AllControls,
-			Changelog
+			Changelog,
+			PartySwitcher
 		}
 
 		private SettingsTweener settingsTweener;
@@ -114,6 +115,9 @@ namespace ClubPenguin.UI
 				break;
 			case SettingsStates.Changelog:
 				Service.Get<ICPSwrveService>().Action("view.settings", "settings_changelog");
+				settingsTweener.Open();
+				break;
+			case SettingsStates.PartySwitcher:
 				settingsTweener.Open();
 				break;
 			case SettingsStates.Transition:

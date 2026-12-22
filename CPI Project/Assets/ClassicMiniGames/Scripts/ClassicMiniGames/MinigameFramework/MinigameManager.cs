@@ -5,10 +5,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
 using System.Reflection;
+using Unity.Scripting.LifecycleManagement;
+using System.Collections.Generic;
+using UnityEngine.Assemblies;
 
 namespace MinigameFramework
 {
-    public class MinigameManager : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class MinigameManager : MonoBehaviour
     {
         private static MinigameManager m_instance = null;
 
@@ -91,6 +95,7 @@ namespace MinigameFramework
             m_activeMinigame = _minigame;
             m_activeMinigame.MusicVolume = ClassicMiniGames.MainGameMusicVolume;
             m_activeMinigame.SFxVolume = ClassicMiniGames.MainGameSFXVolume;
+            NGUITools.soundVolume = Mathf.Clamp01(ClassicMiniGames.MainGameSFXVolume);
             m_activeMinigame.ResumeGame();
         }
 
@@ -176,8 +181,8 @@ namespace MinigameFramework
                 return type;
             }
 
-            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < assemblies.Length; i++)
+            IReadOnlyList<Assembly> assemblies = CurrentAssemblies.GetLoadedAssemblies();
+            for (int i = 0; i < assemblies.Count; i++)
             {
                 try
                 {
@@ -189,6 +194,35 @@ namespace MinigameFramework
                 }
                 catch
                 {
+                }
+            }
+            return null;
+        }
+
+        private static Type FindTypeByShortName(string shortName)
+        {
+            IReadOnlyList<Assembly> assemblies = CurrentAssemblies.GetLoadedAssemblies();
+            for (int i = 0; i < assemblies.Count; i++)
+            {
+                Type[] types;
+                try
+                {
+                    types = assemblies[i].GetTypes();
+                }
+                catch (ReflectionTypeLoadException ex)
+                {
+                    types = ex.Types;
+                }
+                catch
+                {
+                    continue;
+                }
+                for (int j = 0; j < types.Length; j++)
+                {
+                    if (types[j] != null && types[j].Name == shortName)
+                    {
+                        return types[j];
+                    }
                 }
             }
             return null;
@@ -344,6 +378,37 @@ namespace MinigameFramework
 
         public string GetPenguinName()
         {
+            try
+            {
+                object dataEntityCollection = GetServiceInstance("ClubPenguin.Core.CPDataEntityCollection");
+                if (dataEntityCollection != null)
+                {
+                    object localPlayerHandle = GetInstancePropertyValue(dataEntityCollection, "LocalPlayerHandle");
+                    if (IsNullHandle(localPlayerHandle))
+                    {
+                        localPlayerHandle = InvokeInstanceMethod(dataEntityCollection, "FindEntityByName", new object[1] { "LocalPlayer" });
+                    }
+
+                    if (!IsNullHandle(localPlayerHandle))
+                    {
+                        Type displayNameType = FindTypeInDomain("ClubPenguin.DisplayNameData") ?? FindTypeByShortName("DisplayNameData");
+                        if (displayNameType != null)
+                        {
+                            object displayNameData = TryGetComponentGeneric(dataEntityCollection, localPlayerHandle, displayNameType);
+                            string displayName = GetInstancePropertyValue(displayNameData, "DisplayName") as string;
+                            if (!string.IsNullOrEmpty(displayName))
+                            {
+                                return displayName;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception message)
+            {
+                DisneyMobile.CoreUnitySystems.Logger.LogWarning(this, "GetPenguinName() reflection failed. Falling back to default. " + message);
+            }
+
             return "Penguin";
         }
 

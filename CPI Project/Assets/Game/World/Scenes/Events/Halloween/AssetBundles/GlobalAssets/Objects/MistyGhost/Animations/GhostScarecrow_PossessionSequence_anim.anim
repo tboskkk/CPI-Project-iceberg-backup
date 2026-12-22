@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: GhostScarecrow_PossessionSequence_anim
-  serializedVersion: 7
+  serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -9968,7 +9968,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -10052,7 +10052,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -10136,7 +10136,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -10220,7 +10220,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -10304,7 +10304,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -10388,7 +10388,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -10472,7 +10472,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -10556,7 +10556,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -10640,7 +10640,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -10670,7 +10670,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -10700,7 +10700,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -10730,7 +10730,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -10760,7 +10760,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -10790,7 +10790,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -10820,7 +10820,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -10850,7 +10850,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -10880,7 +10880,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -10910,7 +10910,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -10940,7 +10940,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -10970,7 +10970,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11000,7 +11000,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11030,7 +11030,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11060,7 +11060,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11090,7 +11090,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11120,7 +11120,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11150,7 +11150,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11180,7 +11180,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11210,7 +11210,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11240,7 +11240,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11270,7 +11270,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11300,7 +11300,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11330,7 +11330,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11360,7 +11360,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11390,7 +11390,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11420,7 +11420,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11450,7 +11450,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11480,7 +11480,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11510,7 +11510,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11540,7 +11540,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11570,7 +11570,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11600,7 +11600,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -11630,7 +11630,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11660,7 +11660,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11690,7 +11690,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11720,7 +11720,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -11750,7 +11750,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11780,7 +11780,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11810,7 +11810,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11840,7 +11840,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11870,7 +11870,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11900,7 +11900,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11930,7 +11930,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11960,7 +11960,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -11990,7 +11990,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -12020,7 +12020,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -12050,7 +12050,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -12080,7 +12080,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -12110,7 +12110,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -12140,7 +12140,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -12170,7 +12170,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -12192,6 +12192,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 208010827
       attribute: 1
@@ -12201,6 +12202,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3636764818
       attribute: 1
@@ -12210,6 +12212,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1205411970
       attribute: 1
@@ -12219,6 +12222,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 921060762
       attribute: 1
@@ -12228,6 +12232,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2328510043
       attribute: 1
@@ -12237,6 +12242,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3829478889
       attribute: 1
@@ -12246,6 +12252,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1859838966
       attribute: 1
@@ -12255,6 +12262,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 482365448
       attribute: 1
@@ -12264,6 +12272,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2747923759
       attribute: 1
@@ -12273,6 +12282,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3462865019
       attribute: 1
@@ -12282,6 +12292,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3120556930
       attribute: 1
@@ -12291,6 +12302,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3437612572
       attribute: 1
@@ -12300,6 +12312,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1961686363
       attribute: 1
@@ -12309,6 +12322,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 507690607
       attribute: 1
@@ -12318,6 +12332,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 244203163
       attribute: 1
@@ -12327,6 +12342,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2466830698
       attribute: 1
@@ -12336,6 +12352,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 57887007
       attribute: 1
@@ -12345,6 +12362,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2312246680
       attribute: 1
@@ -12354,6 +12372,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2343053929
       attribute: 4
@@ -12363,6 +12382,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3071368232
       attribute: 4
@@ -12372,6 +12392,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2763637641
       attribute: 4
@@ -12381,6 +12402,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2608895801
       attribute: 4
@@ -12390,6 +12412,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1446505450
       attribute: 4
@@ -12399,6 +12422,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2868257268
       attribute: 4
@@ -12408,6 +12432,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1124323851
       attribute: 4
@@ -12417,6 +12442,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1109463223
       attribute: 4
@@ -12426,6 +12452,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 113541663
       attribute: 4
@@ -12435,6 +12462,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1935124090
       attribute: 4
@@ -12444,6 +12472,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 334543870
       attribute: 4
@@ -12453,6 +12482,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1293397588
       attribute: 4
@@ -12462,6 +12492,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3892296966
       attribute: 4
@@ -12471,6 +12502,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2086738073
       attribute: 4
@@ -12480,6 +12512,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4073424103
       attribute: 4
@@ -12489,6 +12522,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1148723643
       attribute: 4
@@ -12498,6 +12532,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1111495379
       attribute: 3
@@ -12507,6 +12542,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1817297955
       attribute: 3
@@ -12516,6 +12552,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1981236309
       attribute: 3
@@ -12525,6 +12562,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1327395050
       attribute: 3
@@ -12534,6 +12572,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1089512887
       attribute: 3
@@ -12543,6 +12582,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3696240030
       attribute: 3
@@ -12552,6 +12592,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1957163825
       attribute: 3
@@ -12561,6 +12602,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4280258903
       attribute: 3
@@ -12570,6 +12612,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 103170829
       attribute: 3
@@ -12579,6 +12622,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1438096501
       attribute: 3
@@ -12588,6 +12632,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 846271883
       attribute: 3
@@ -12597,6 +12642,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1995974844
       attribute: 3
@@ -12606,6 +12652,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3180627404
       attribute: 3
@@ -12615,6 +12662,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1201387695
       attribute: 3
@@ -12624,6 +12672,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 34925627
       attribute: 3
@@ -12633,6 +12682,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4162572632
       attribute: 3
@@ -12642,6 +12692,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3444573266
       attribute: 3
@@ -12651,6 +12702,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 928987441
       attribute: 3
@@ -12660,6 +12712,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4112933269
       attribute: 3
@@ -12669,6 +12722,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1527544890
       attribute: 3
@@ -12678,6 +12732,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1148723643
       attribute: 3
@@ -12687,6 +12742,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 900573952
       attribute: 2086281974
@@ -12696,6 +12752,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 208010827
       attribute: 2086281974
@@ -12705,6 +12762,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3636764818
       attribute: 2086281974
@@ -12714,6 +12772,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1266830574
       attribute: 2086281974
@@ -12723,6 +12782,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1011883320
       attribute: 1087013301
@@ -12732,6 +12792,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3394691514
       attribute: 1087013301
@@ -12741,6 +12802,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2211476687
       attribute: 1087013301
@@ -12750,6 +12812,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2918284994
       attribute: 1087013301
@@ -12759,6 +12822,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 523868293
       attribute: 2086281974
@@ -12768,6 +12832,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1284807846
       attribute: 1087013301
@@ -12777,6 +12842,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2912295506
       attribute: 1087013301
@@ -12786,6 +12852,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1662062319
       attribute: 2086281974
@@ -12795,6 +12862,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 223150108
       attribute: 2086281974
@@ -12804,6 +12872,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3702683852
       attribute: 2086281974
@@ -12813,87 +12882,97 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2091956446
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2091956446
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2091956446
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3473332688
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3473332688
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3473332688
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 478631412
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 478631412
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 478631412
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2367223705
       attribute: 1
@@ -12903,6 +12982,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4095261280
       attribute: 1
@@ -12912,6 +12992,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3880541938
       attribute: 1
@@ -12921,6 +13002,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2655785739
       attribute: 1
@@ -12930,6 +13012,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1064182218
       attribute: 1
@@ -12939,6 +13022,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1181641779
       attribute: 1
@@ -12948,6 +13032,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 244203163
       attribute: 4
@@ -12957,6 +13042,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2466830698
       attribute: 4
@@ -12966,6 +13052,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 57887007
       attribute: 4
@@ -12975,6 +13062,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2367223705
       attribute: 3
@@ -12984,6 +13072,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4095261280
       attribute: 3
@@ -12993,6 +13082,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3880541938
       attribute: 3
@@ -13002,6 +13092,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2655785739
       attribute: 3
@@ -13011,6 +13102,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1064182218
       attribute: 3
@@ -13020,6 +13112,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1181641779
       attribute: 3
@@ -13029,465 +13122,517 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 701546199
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 701546199
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 701546199
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 701546199
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4192876673
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4192876673
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4192876673
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4192876673
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4227997901
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4227997901
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4227997901
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 4227997901
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3849848030
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3849848030
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3849848030
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3849848030
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 111459691
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 111459691
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 111459691
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 111459691
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3003523701
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3003523701
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3003523701
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3003523701
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2945719850
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2945719850
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2945719850
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2945719850
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3547734897
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3547734897
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3547734897
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3547734897
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1833543728
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1833543728
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1833543728
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1833543728
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1029975366
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1029975366
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1029975366
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 1029975366
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 569774361
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 569774361
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 569774361
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 569774361
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3097179690
-      attribute: 2164324038
+      attribute: 1090582214
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3097179690
-      attribute: 2164324038
+      attribute: 1359017670
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3097179690
-      attribute: 2164324038
+      attribute: 1627453126
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3097179690
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 2091956446
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3473332688
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 478631412
-      attribute: 2164324038
+      attribute: 1895888582
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2
@@ -43376,7 +43521,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -43460,7 +43605,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -43544,7 +43689,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -43628,7 +43773,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -43712,7 +43857,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -43796,7 +43941,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -43880,7 +44025,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -43964,7 +44109,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -44048,7 +44193,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}
@@ -44078,7 +44223,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44108,7 +44253,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44138,7 +44283,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44168,7 +44313,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44198,7 +44343,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44228,7 +44373,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44258,7 +44403,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44288,7 +44433,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44318,7 +44463,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44348,7 +44493,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44378,7 +44523,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44408,7 +44553,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44438,7 +44583,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44468,7 +44613,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44498,7 +44643,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44528,7 +44673,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Orange/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44558,7 +44703,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44588,7 +44733,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44618,7 +44763,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44648,7 +44793,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -44678,7 +44823,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44708,7 +44853,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44738,7 +44883,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44768,7 +44913,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44798,7 +44943,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44828,7 +44973,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44858,7 +45003,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44888,7 +45033,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -44918,7 +45063,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44948,7 +45093,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -44978,7 +45123,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45008,7 +45153,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Green/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45038,7 +45183,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -45068,7 +45213,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -45098,7 +45243,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -45128,7 +45273,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Top_Pos/Eye_R_Top_Rot/Eye_R_Top_Sca/R_Top
     classID: 23
     script: {fileID: 0}
@@ -45158,7 +45303,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45188,7 +45333,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45218,7 +45363,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45248,7 +45393,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_R/Eye_R_Bottom_Pos/Eye_R_Bottom_Rot/Eye_R_Bottom_Sca/R_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45278,7 +45423,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45308,7 +45453,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45338,7 +45483,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45368,7 +45513,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Bottom_Pos/Eye_L_Bottom_Rot/Eye_L_Bottom_Sca/L_Bottom
     classID: 23
     script: {fileID: 0}
@@ -45398,7 +45543,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x4100F6C6_MKmSShH
+    attribute: material._TintColor.r
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45428,7 +45573,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x5100F6C6_QWUIpPN
+    attribute: material._TintColor.g
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45458,7 +45603,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x6100F6C6_wOUTqhL
+    attribute: material._TintColor.b
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45488,7 +45633,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: HalloweenMistyGhost_Purple/BodyPosition/BodyBase/BodyCenter/Head_Eyes/Eye_L/Eye_L_Top_Pos/Eye_L_Top_Rot/Eye_L_Top_Sca/L_Top
     classID: 23
     script: {fileID: 0}
@@ -45518,7 +45663,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Body
     classID: 23
     script: {fileID: 0}
@@ -45548,7 +45693,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Torso/Shirt
     classID: 23
     script: {fileID: 0}
@@ -45578,7 +45723,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.path_0x7100F6C6_kSmNRPJ
+    attribute: material._TintColor.a
     path: GhostScarecrow0_Default/Body_Position/Body_Base/Body_Center/Body/Head/Head_Pumpkin/Pumpkin
     classID: 23
     script: {fileID: 0}

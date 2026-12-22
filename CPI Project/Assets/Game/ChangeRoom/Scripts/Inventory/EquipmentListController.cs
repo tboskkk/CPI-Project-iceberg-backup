@@ -2,11 +2,13 @@ using ClubPenguin.Analytics;
 using ClubPenguin.Avatar;
 using ClubPenguin.Core;
 using ClubPenguin.Net;
+using ClubPenguin.Tags;
 using ClubPenguin.UI;
 using Disney.Kelowna.Common;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
 using Disney.Native;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +48,14 @@ namespace ClubPenguin.ClothingDesigner.Inventory
 
 		private Dictionary<int, TemplateDefinition> templateDefinitions;
 
+		[SerializeField]
+		private ClothingDesignerFilterBar filterBar;
+
+		[SerializeField]
+		private SavedOutfitsPanel savedOutfitsPanel;
+
+		private TagsManager tagsManager = new TagsManager();
+
 		public bool IsInitialized
 		{
 			get;
@@ -66,12 +76,56 @@ namespace ClubPenguin.ClothingDesigner.Inventory
 			itemImageBuilder = ItemImageBuilder.acquire();
 			categoryController = new InventoryCategoryController();
 			categoryController.Init(model, categoryManager);
+			setupFilterBar();
+			if (savedOutfitsPanel != null)
+			{
+				savedOutfitsPanel.Init(model);
+			}
 			InventoryContext.EventBus.DispatchEvent(default(ClothingDesignerUIEvents.ShowAllTemplates));
 			setupListeners();
 			editableItemController.gameObject.SetActive(true);
 			int size = model.DisplayedInventory.Count + 2;
 			editableItemController.CreateEditableItemList(inventoryPrefabContentKey, size);
 			IsInitialized = true;
+		}
+
+		private void setupFilterBar()
+		{
+			if (filterBar == null)
+			{
+				return;
+			}
+			HashSet<string> tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			foreach (KeyValuePair<long, InventoryIconModel<DCustomEquipment>> item in model.InventoryData.Inventory)
+			{
+				TagDefinition[] equipmentTags = tagsManager.GetEquipmentTags(item.Value.Data);
+				for (int i = 0; i < equipmentTags.Length; i++)
+				{
+					if (equipmentTags[i] != null && !string.IsNullOrEmpty(equipmentTags[i].Tag))
+					{
+						tags.Add(equipmentTags[i].Tag);
+					}
+				}
+			}
+			filterBar.SetAvailableTags(tags);
+			filterBar.FilterChanged += onFilterChanged;
+		}
+
+		private void onFilterChanged()
+		{
+			model.DisplayFilter = (filterBar != null && filterBar.IsActive) ? new Func<long, bool>(matchesFilter) : null;
+			categoryController.Refresh();
+		}
+
+		private bool matchesFilter(long equipmentId)
+		{
+			InventoryIconModel<DCustomEquipment> iconModel;
+			TemplateDefinition definition;
+			if (!model.InventoryData.Inventory.TryGetValue(equipmentId, out iconModel) || !templateDefinitions.TryGetValue(iconModel.Data.DefinitionId, out definition))
+			{
+				return false;
+			}
+			return filterBar.Matches(definition, tagsManager.GetEquipmentTags(iconModel.Data));
 		}
 
 		private void OnDisable()
@@ -288,6 +342,10 @@ namespace ClubPenguin.ClothingDesigner.Inventory
 			if (categoryController != null)
 			{
 				categoryController.Destroy();
+			}
+			if (filterBar != null)
+			{
+				filterBar.FilterChanged -= onFilterChanged;
 			}
 		}
 	}

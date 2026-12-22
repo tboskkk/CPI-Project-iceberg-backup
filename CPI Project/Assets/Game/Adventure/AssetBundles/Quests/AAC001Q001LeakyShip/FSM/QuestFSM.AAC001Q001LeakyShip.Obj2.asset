@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1219815696, guid: e743331561ef77147ae48cda9bcb8209, type: 3}
+  m_Script: {fileID: 11500000, guid: f440cc0ce2f6c92a4b181a9079c6442a, type: 3}
   m_Name: QuestFSM.AAC001Q001LeakyShip.Obj2
   m_EditorClassIdentifier: 
   category: Quest
@@ -46,10 +46,10 @@ MonoBehaviour:
         - ClubPenguin.Analytics.AnalyticsGameActionAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 29b3ec00
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 29b3ec00i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -73,12 +73,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4654554531396f626a322d63686f6f73652d636f6c6f72
+        byteData: 4654554531396f626a322d63686f6f73652d636f6c6f72y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - Context
         - QuestId
@@ -92,8 +92,8 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000017000000170000001700000017000000
-        paramByteDataSize: 040000000000000000000000000000000000000000000000020000001100000000000000000000000000000000000000
+        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000017000000170000001700000017000000i
+        paramByteDataSize: 040000000000000000000000000000000000000000000000020000001100000000000000000000000000000000000000i
     - name: Finish 2
       description: 
       colorIndex: 0
@@ -112,10 +112,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.FinishFSM
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -175,10 +175,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.FindGameObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 786b3902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 786b3902i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -225,13 +225,13 @@ MonoBehaviour:
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 120000001200000013000000
+        paramDataType: 120000001200000013000000i
         paramName:
         - objectName
         - withTag
         - store
-        paramDataPos: 000000000100000000000000
-        paramByteDataSize: 000000000000000000000000
+        paramDataPos: 000000000100000000000000i
+        paramByteDataSize: 000000000000000000000000i
     - name: PlayerAtBoardwalk
       description: 
       colorIndex: 3
@@ -268,10 +268,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.CheckSceneMatchesAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 2fd47001
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 2fd47001i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -295,18 +295,18 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 426f61726477616c6b5472756546616c7365
+        byteData: 426f61726477616c6b5472756546616c7365y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000001700000017000000
+        paramDataType: 030000001700000017000000i
         paramName:
         - SceneName
         - DoesMatchEvent
         - DoesNotMatchEvent
-        paramDataPos: 00000000090000000d000000
-        paramByteDataSize: 090000000400000005000000
+        paramDataPos: 00000000090000000d000000i
+        paramByteDataSize: 090000000400000005000000i
     - name: Teleport to the Boardwalk
       description: 
       colorIndex: 3
@@ -327,10 +327,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000005000000
-        actionHashCodes: 951d36010744b301
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000005000000i
+        actionHashCodes: 951d36010744b301i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -360,12 +360,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 426f61726477616c6b0100000000000000000000000001426f61726477616c6b4c6f6164696e67
+        byteData: 426f61726477616c6b0100000000000000000000000001426f61726477616c6b4c6f6164696e67y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000001300000003000000010000001c000000030000000300000003000000
+        paramDataType: 030000001300000003000000010000001c000000030000000300000003000000i
         paramName:
         - WaypointName
         - WaypointObject
@@ -375,8 +375,8 @@ MonoBehaviour:
         - TargetScene
         - LoadingSplashScreenOverride
         - LoadingScene
-        paramDataPos: 000000000000000000000000090000000a000000170000002000000020000000
-        paramByteDataSize: 000000000000000009000000010000000d000000090000000000000007000000
+        paramDataPos: 000000000000000000000000090000000a000000170000002000000020000000i
+        paramByteDataSize: 000000000000000009000000010000000d000000090000000000000007000000i
     - name: Get AA New Position
       description: 
       colorIndex: 1
@@ -406,10 +406,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000007000000
-        actionHashCodes: 5552ad056ab44904
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000007000000i
+        actionHashCodes: 5552ad056ab44904i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
@@ -420,8 +420,7 @@ MonoBehaviour:
             tooltip: 
             showInInspector: 0
             networkSync: 0
-            value: {fileID: 1535327045174464, guid: cd5a98afb538440418682a8a3d97f6e3,
-              type: 3}
+            value: {fileID: 1329075479033684, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - ownerOption: 1
           gameObject:
             useVariable: 0
@@ -429,8 +428,7 @@ MonoBehaviour:
             tooltip: 
             showInInspector: 0
             networkSync: 0
-            value: {fileID: 1535327045174464, guid: cd5a98afb538440418682a8a3d97f6e3,
-              type: 3}
+            value: {fileID: 1329075479033684, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         animationCurveParams: []
         functionCallParams: []
         fsmTemplateControlParams: []
@@ -451,12 +449,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000014141506f736974696f6e00000000010000000001000000000100000000000000000000000000000000000000000001000000000000000000000000014141526f746174696f6e0000000001000000000100000000010000000000
+        byteData: 000000000000000000000000014141506f736974696f6e00000000010000000001000000000100000000000000000000000000000000000000000001000000000000000000000000014141526f746174696f6e0000000001000000000100000000010000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 140000001c0000000f0000000f0000000f000000070000000100000014000000230000001c0000000f0000000f0000000f0000000700000001000000
+        paramDataType: 140000001c0000000f0000000f0000000f000000070000000100000014000000230000001c0000000f0000000f0000000f0000000700000001000000i
         paramName:
         - gameObject
         - vector
@@ -473,8 +471,8 @@ MonoBehaviour:
         - zAngle
         - space
         - everyFrame
-        paramDataPos: 0000000000000000170000001c00000021000000260000002a000000010000002b0000003c00000053000000580000005d0000006200000066000000
-        paramByteDataSize: 000000001700000005000000050000000500000004000000010000000000000011000000170000000500000005000000050000000400000001000000
+        paramDataPos: 0000000000000000170000001c00000021000000260000002a000000010000002b0000003c00000053000000580000005d0000006200000066000000i
+        paramByteDataSize: 000000001700000005000000050000000500000004000000010000000000000011000000170000000500000005000000050000000400000001000000i
     - name: Set AA New Position
       description: 
       colorIndex: 1
@@ -504,10 +502,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000008000000
-        actionHashCodes: f6e5be03979e4104
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000008000000i
+        actionHashCodes: f6e5be03979e4104i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
@@ -547,12 +545,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000014141506f736974696f6e0000000001000000000100000000010100000000000000000000000000000000000000000001000000000000000000000000014141526f746174696f6e000000000100000000010000000001000000000000
+        byteData: 000000000000000000000000014141506f736974696f6e0000000001000000000100000000010100000000000000000000000000000000000000000001000000000000000000000000014141526f746174696f6e000000000100000000010000000001000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 140000001c0000000f0000000f0000000f00000007000000010000000100000014000000230000001c0000000f0000000f0000000f000000070000000100000001000000
+        paramDataType: 140000001c0000000f0000000f0000000f00000007000000010000000100000014000000230000001c0000000f0000000f0000000f000000070000000100000001000000i
         paramName:
         - gameObject
         - vector
@@ -571,8 +569,8 @@ MonoBehaviour:
         - space
         - everyFrame
         - lateUpdate
-        paramDataPos: 0000000000000000170000001c00000021000000260000002a0000002b000000010000002c0000003d00000054000000590000005e000000630000006700000068000000
-        paramByteDataSize: 0000000017000000050000000500000005000000040000000100000001000000000000001100000017000000050000000500000005000000040000000100000001000000
+        paramDataPos: 0000000000000000170000001c00000021000000260000002a0000002b000000010000002c0000003d00000054000000590000005e000000630000006700000068000000i
+        paramByteDataSize: 0000000017000000050000000500000005000000040000000100000001000000000000001100000017000000050000000500000005000000040000000100000001000000i
     - name: Set Waypoint AA
       description: 
       colorIndex: 3
@@ -600,10 +598,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.SetWaypointAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 951d3601
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 951d3601i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -633,20 +631,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963426f61726477616c6b0100000000000000000000000001
+        byteData: 41756e74417263746963426f61726477616c6b0100000000000000000000000001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000001300000003000000010000001c000000
+        paramDataType: 030000001300000003000000010000001c000000i
         paramName:
         - WaypointName
         - WaypointObject
         - WaypointZone
         - ShowOnscreenIndicator
         - OnscreenIndicatorOffset
-        paramDataPos: 00000000000000000a0000001300000014000000
-        paramByteDataSize: 0a0000000000000009000000010000000d000000
+        paramDataPos: 00000000000000000a0000001300000014000000i
+        paramByteDataSize: 0a0000000000000009000000010000000d000000i
     - name: Gameplay
       description: 
       colorIndex: 0
@@ -683,10 +681,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.MascotWantsToTalk
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: cd3da903
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: cd3da903i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -716,12 +714,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963000000000000000100
+        byteData: 41756e74417263746963000000000000000100y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0300000001000000010000000100000001000000010000000100000001000000010000000100000013000000
+        paramDataType: 0300000001000000010000000100000001000000010000000100000001000000010000000100000013000000i
         paramName:
         - MascotName
         - ZoomIn
@@ -734,8 +732,8 @@ MonoBehaviour:
         - MoveToTalkSpot
         - OverrideInteracteeTxform
         - DesiredInteracteeTxform
-        paramDataPos: 000000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000000000000
-        paramByteDataSize: 0a00000001000000010000000100000001000000010000000100000001000000010000000100000000000000
+        paramDataPos: 000000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000000000000i
+        paramByteDataSize: 0a00000001000000010000000100000001000000010000000100000001000000010000000100000000000000i
     - name: Clear Waypoint AA
       description: 
       colorIndex: 3
@@ -763,10 +761,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.ClearWaypointAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -799,14 +797,14 @@ MonoBehaviour:
         paramName: []
         paramDataPos: 
         paramByteDataSize: 
-    - name: CameraLookAtAATalk
+    - name: CameraLookAtAATalk_W
       description: 
       colorIndex: 7
       position:
         serializedVersion: 2
         x: 425.77344
         y: 1569.3047
-        width: 163
+        width: 186
         height: 32
       isBreakpoint: 0
       isSequence: 0
@@ -828,13 +826,21 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000009000000
-        actionHashCodes: e4375e0584d7ee04
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000012000000i
+        actionHashCodes: e4375e0584d7ee04i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
+        - ownerOption: 0
+          gameObject:
+            useVariable: 0
+            name: 
+            tooltip: 
+            showInInspector: 0
+            networkSync: 0
+            value: {fileID: 0}
         - ownerOption: 0
           gameObject:
             useVariable: 0
@@ -863,14 +869,16 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4141433030315130303143616d414154616c6b506f736974696f6e0000000000000000000000000000000000000000000000000000000000004141433030315130303143616d414154616c6b546172676574
-        arrayParamSizes: 0000000000000000
+        byteData: 4141433030315130303143616d414154616c6b506f736974696f6e0000000000000000000000000000000000000000000000000000000000004141433030315130303143616d414154616c6b506f736974696f6e5f570000000000000000000000000000000000000000000000000000000000020000004141433030315130303143616d414154616c6b5461726765744141433030315130303143616d414154616c6b5461726765745f5702000000y
+        arrayParamSizes: 0100000001000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.ChangeCameraActionSettings
         - ClubPenguin.Cinematography.ChangeCameraTargetActionSettings
-        customTypeSizes: 
-        customTypeNames: []
-        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c00000003000000140000000c000000
+        customTypeSizes: 0800000003000000i
+        customTypeNames:
+        - ClubPenguin.Cinematography.ChangeCameraActionSettings
+        - ClubPenguin.Cinematography.ChangeCameraTargetActionSettings
+        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c0000002800000003000000030000001c0000001c0000000100000001000000010000000700000003000000140000000c00000028000000030000001400000007000000i
         paramName:
         - ControllerName
         - TargetName
@@ -881,11 +889,24 @@ MonoBehaviour:
         - ResetOnExit
         - ForceCutTransition
         - OverrideSettings
+        - 
+        - ControllerName
+        - TargetName
+        - StoreOriginalCameraPosition
+        - CameraPosition
+        - PreserveCameraPriority
+        - WaitForCameraToComplete
+        - ResetOnExit
+        - SettingsType
         - TargetName
         - TargetGameObject
         - OverrideSettings
-        paramDataPos: 000000001b0000001b000000280000003500000036000000370000003800000000000000390000000000000001000000
-        paramByteDataSize: 1b000000000000000d0000000d0000000100000001000000010000000100000000000000190000000000000000000000
+        - 
+        - TargetName
+        - TargetGameObject
+        - SettingsType
+        paramDataPos: 000000001b0000001b000000280000003500000036000000370000003800000000000000000000003900000056000000560000006300000070000000710000007200000073000000770000000000000001000000010000009000000001000000ab000000i
+        paramByteDataSize: 1b000000000000000d0000000d0000000100000001000000010000000100000000000000000000001d000000000000000d0000000d00000001000000010000000100000004000000190000000000000000000000000000001b0000000000000004000000i
     - name: RemoveControls
       description: 
       colorIndex: 4
@@ -913,10 +934,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.TrayControlAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 8a487902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 8a487902i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -940,19 +961,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 020000000300000000000000
+        byteData: 020000000500000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 07000000070000000700000003000000
+        paramDataType: 07000000070000000700000003000000i
         paramName:
         - MainNavActionType
         - TrayActionType
         - Screen
         - SubScreen
-        paramDataPos: 0000000004000000080000000c000000
-        paramByteDataSize: 04000000040000000400000000000000
+        paramDataPos: 0000000004000000080000000c000000i
+        paramByteDataSize: 04000000040000000400000000000000i
     - name: SuppressQuestNotifier
       description: 
       colorIndex: 5
@@ -980,10 +1001,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.SuppressQuestNotifierAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 24459200
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 24459200i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -1013,18 +1034,18 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0101
+        byteData: 0101y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 010000000100000012000000
+        paramDataType: 010000000100000012000000i
         paramName:
         - Suppress
         - AutoShow
         - SceneName
-        paramDataPos: 000000000100000000000000
-        paramByteDataSize: 010000000100000000000000
+        paramDataPos: 000000000100000000000000i
+        paramByteDataSize: 010000000100000000000000i
     - name: CameraLookAtPlayer
       description: 
       colorIndex: 7
@@ -1052,10 +1073,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.ChangeCameraTargetAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 84d7ee04
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 84d7ee04i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
@@ -1087,19 +1108,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 50656e6775696e
-        arrayParamSizes: 00000000
+        byteData: 50656e6775696ey
+        arrayParamSizes: 00000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.ChangeCameraTargetActionSettings
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000140000000c000000
+        paramDataType: 03000000140000000c000000i
         paramName:
         - TargetName
         - TargetGameObject
         - OverrideSettings
-        paramDataPos: 000000000000000000000000
-        paramByteDataSize: 070000000000000000000000
+        paramDataPos: 000000000000000000000000i
+        paramByteDataSize: 070000000000000000000000i
     - name: ReturnControls
       description: 
       colorIndex: 4
@@ -1126,15 +1147,13 @@ MonoBehaviour:
         actionNames:
         - ClubPenguin.Adventure.TrayControlAction
         - ClubPenguin.UI.EnableUIElementGroupAction
-        - ClubPenguin.UI.EnableUIElementAction
         customNames:
         - 
         - 
-        - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000400000005000000
-        actionHashCodes: 8a48790278c5300178c53001
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000004000000i
+        actionHashCodes: 8a48790278c53001i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -1158,21 +1177,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 01000000040000000000000043686174427574746f6e7343656c6c70686f6e65427574746f6e
+        byteData: 01000000040000000000000043686174427574746f6e73y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 070000000700000007000000030000000300000003000000
+        paramDataType: 0700000007000000070000000300000003000000i
         paramName:
         - MainNavActionType
         - TrayActionType
         - Screen
         - SubScreen
         - UIElementID
-        - UIElementID
-        paramDataPos: 0000000004000000080000000c0000000c00000017000000
-        paramByteDataSize: 040000000400000004000000000000000b0000000f000000
+        paramDataPos: 0000000004000000080000000c0000000c000000i
+        paramByteDataSize: 040000000400000004000000000000000b000000i
     - name: UnsuppressQuestNotifier
       description: 
       colorIndex: 5
@@ -1200,10 +1218,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.SuppressQuestNotifierAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 24459200
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 24459200i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -1233,18 +1251,18 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0001
+        byteData: 0001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 010000000100000012000000
+        paramDataType: 010000000100000012000000i
         paramName:
         - Suppress
         - AutoShow
         - SceneName
-        paramDataPos: 000000000100000000000000
-        paramByteDataSize: 010000000100000000000000
+        paramDataPos: 000000000100000000000000i
+        paramByteDataSize: 010000000100000000000000i
     - name: Spawn Welcome Platform
       description: 
       colorIndex: 1
@@ -1272,10 +1290,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.CreateQuestObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: eb67b000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: eb67b000i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -1283,15 +1301,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1792167853481531, guid: ec5ed140b80d60c4f962bc7231f11726,
-            type: 3}
+          value: {fileID: 1792167853481531, guid: ec5ed140b80d60c4f962bc7231f11726, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1439046402264915, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1568881135348713, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: WelcomePlatform
           tooltip: 
@@ -1319,12 +1335,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c00000013000000
+        paramDataType: 13000000130000001c0000001c0000001c00000013000000i
         paramName:
         - Prefab
         - SpawnPoint
@@ -1332,8 +1348,8 @@ MonoBehaviour:
         - Rotation
         - Scale
         - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a00000002000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000
+        paramDataPos: 0000000001000000000000000d0000001a00000002000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000i
     - name: AuntArcticDialog 5 ++Audio++
       description: Good to meet you. Please choose your color.
       colorIndex: 2
@@ -1367,10 +1383,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101
-        actionIsOpen: 01010101
-        actionStartIndex: 0000000001000000210000002d000000
-        actionHashCodes: 78c530017d32a30329b3ec00e11b9604
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 0000000001000000210000002d000000i
+        actionHashCodes: 78c530017d32a30329b3ec00e11b9604i
         unityObjectParams:
         - {fileID: 0}
         fsmGameObjectParams:
@@ -1425,13 +1441,13 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720352e6931386e436f6e74656e74730000000000000000000000000000000000000000000000000000000000000041756e74417263746963010000010146545545323041412d6469616c6f672d63686f6f73652d636f6c6f7200000000
+        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720352e6931386e436f6e74656e74730000000000000000000000000000000000000000000000000000000000000041756e74417263746963010000010146545545323041412d6469616c6f672d63686f6f73652d636f6c6f7200000000y
         arrayParamSizes: 
         arrayParamTypes: []
-        customTypeSizes: 03000000
+        customTypeSizes: 03000000i
         customTypeNames:
         - ClubPenguin.UI.DTextStyle
-        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001300000007000000
+        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001300000007000000i
         paramName:
         - MascotName
         - Contents
@@ -1481,15 +1497,15 @@ MonoBehaviour:
         - EventName
         - OverrideSoundSource
         - EventAction
-        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e9000000ff000000ff000000ff000000ff0000000300000000000000ff000000
-        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001600000000000000000000000000000000000000000000000000000004000000
+        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e9000000ff000000ff000000ff000000ff0000000300000000000000ff000000i
+        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001600000000000000000000000000000000000000000000000000000004000000i
     - name: AuntArcticDialog 7
       description: "Let\u2019s go save Rockhopper!"
       colorIndex: 2
       position:
         serializedVersion: 2
-        x: 829.41406
-        y: 1759
+        x: 831.84375
+        y: 2064.3438
         width: 168.5
         height: 32
       isBreakpoint: 0
@@ -1514,10 +1530,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000100000021000000
-        actionHashCodes: 78c530017d32a30329b3ec00
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000100000021000000i
+        actionHashCodes: 78c530017d32a30329b3ec00i
         unityObjectParams:
         - {fileID: 0}
         fsmGameObjectParams: []
@@ -1560,13 +1576,13 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720372e6931386e436f6e74656e74730000000000000100000000000000000000000000000000000000000000000041756e74417263746963010100010146545545323641412d6469616c6f672d736176652d726f636b686f70706572
+        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720372e6931386e436f6e74656e74730000000000000100000000000000000000000000000000000000000000000041756e74417263746963010100010146545545323641412d6469616c6f672d736176652d726f636b686f70706572y
         arrayParamSizes: 
         arrayParamTypes: []
-        customTypeSizes: 03000000
+        customTypeSizes: 03000000i
         customTypeNames:
         - ClubPenguin.UI.DTextStyle
-        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - MascotName
         - Contents
@@ -1613,16 +1629,16 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e900000002010000020100000201000002010000
-        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001900000000000000000000000000000000000000
-    - name: ClearCameraStack 3
+        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e900000002010000020100000201000002010000i
+        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001900000000000000000000000000000000000000i
+    - name: ClearCameraStack 3_W
       description: 
       colorIndex: 7
       position:
         serializedVersion: 2
         x: 1256.5859
         y: 789.96094
-        width: 156
+        width: 179
         height: 32
       isBreakpoint: 0
       isSequence: 0
@@ -1642,10 +1658,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.ChangeCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: e4375e05
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: e4375e05i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -1669,13 +1685,14 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4141433030315130303143616d43696e53686970446f636b52657475726e000000000000000000000000000000000000000000000000000000000100
-        arrayParamSizes: 00000000
+        byteData: 4141433030315130303143616d43696e53686970446f636b52657475726e0000000000000000000000000000000000000000000000000000000001004141433030315130303143616d43696e53686970446f636b52657475726e5f57000000000000000000000000000000000000000000000000000000000102000000y
+        arrayParamSizes: 01000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.ChangeCameraActionSettings
-        customTypeSizes: 
-        customTypeNames: []
-        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c000000
+        customTypeSizes: 08000000i
+        customTypeNames:
+        - ClubPenguin.Cinematography.ChangeCameraActionSettings
+        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c0000002800000003000000030000001c0000001c00000001000000010000000100000007000000i
         paramName:
         - ControllerName
         - TargetName
@@ -1686,8 +1703,17 @@ MonoBehaviour:
         - ResetOnExit
         - ForceCutTransition
         - OverrideSettings
-        paramDataPos: 000000001e0000001e0000002b00000038000000390000003a0000003b00000000000000
-        paramByteDataSize: 1e000000000000000d0000000d0000000100000001000000010000000100000000000000
+        - 
+        - ControllerName
+        - TargetName
+        - StoreOriginalCameraPosition
+        - CameraPosition
+        - PreserveCameraPriority
+        - WaitForCameraToComplete
+        - ResetOnExit
+        - SettingsType
+        paramDataPos: 000000001e0000001e0000002b00000038000000390000003a0000003b00000000000000000000003c0000005c0000005c0000006900000076000000770000007800000079000000i
+        paramByteDataSize: 1e000000000000000d0000000d00000001000000010000000100000001000000000000000000000020000000000000000d0000000d00000001000000010000000100000004000000i
     - name: CameraCinWoodenPlanks
       description: 
       colorIndex: 7
@@ -1705,7 +1731,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Spawn Sparkles1
+        toState: Spawn Sparkles123
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -1715,10 +1741,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.AnimateCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 3331d605
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 3331d605i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -1766,13 +1792,13 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4141433030315130303143616d43696e576f6f64656e506c616e6b732f506c616e6e65725261696c4141433030315130303143616d43696e576f6f64656e506c616e6b732f4672616d65725261696c0000000000000000000000000000803f00
-        arrayParamSizes: 00000000
+        byteData: 4141433030315130303143616d43696e576f6f64656e506c616e6b732f506c616e6e65725261696c4141433030315130303143616d43696e576f6f64656e506c616e6b732f4672616d65725261696c0000000000000000000000000000803f00y
+        arrayParamSizes: 00000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.AnimateCameraActionSettings
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000090000000200000016000000010000000c000000
+        paramDataType: 03000000030000000300000003000000090000000200000016000000010000000c000000i
         paramName:
         - Position
         - PositionAnimTrigger
@@ -1783,97 +1809,8 @@ MonoBehaviour:
         - Curve
         - WaitForCompletion
         - OverrideSettings
-        paramDataPos: 0000000028000000280000004f0000004f0000005b000000000000005f00000000000000
-        paramByteDataSize: 280000000000000027000000000000000c00000004000000000000000100000000000000
-    - name: Spawn Wood1
-      description: 
-      colorIndex: 0
-      position:
-        serializedVersion: 2
-        x: 807.9297
-        y: 487.3047
-        width: 107
-        height: 32
-      isBreakpoint: 0
-      isSequence: 0
-      hideUnused: 0
-      transitions:
-      - fsmEvent:
-          name: FINISHED
-          isSystemEvent: 1
-          isGlobal: 0
-        toState: AnimateWoodenPlanksIdle 2
-        linkStyle: 0
-        linkConstraint: 0
-        linkTarget: 0
-        colorIndex: 0
-      actionData:
-        actionNames:
-        - ClubPenguin.Adventure.CreateQuestObject
-        customNames:
-        - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: eb67b000
-        unityObjectParams: []
-        fsmGameObjectParams:
-        - useVariable: 0
-          name: 
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 1042471506026975, guid: 4938354382d2fa145957d75518f8e650,
-            type: 3}
-        - useVariable: 0
-          name: 
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 1034578405615102, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
-        - useVariable: 1
-          name: Wood1
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 0}
-        fsmOwnerDefaultParams: []
-        animationCurveParams: []
-        functionCallParams: []
-        fsmTemplateControlParams: []
-        fsmEventTargetParams: []
-        fsmPropertyParams: []
-        layoutOptionParams: []
-        fsmStringParams: []
-        fsmObjectParams: []
-        fsmVarParams: []
-        fsmArrayParams: []
-        fsmEnumParams: []
-        fsmFloatParams: []
-        fsmIntParams: []
-        fsmBoolParams: []
-        fsmVector2Params: []
-        fsmVector3Params: []
-        fsmColorParams: []
-        fsmRectParams: []
-        fsmQuaternionParams: []
-        stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001
-        arrayParamSizes: 
-        arrayParamTypes: []
-        customTypeSizes: 
-        customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c00000013000000
-        paramName:
-        - Prefab
-        - SpawnPoint
-        - Position
-        - Rotation
-        - Scale
-        - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a00000002000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000
+        paramDataPos: 0000000028000000280000004f0000004f0000005b000000000000005f00000000000000i
+        paramByteDataSize: 280000000000000027000000000000000c00000004000000000000000100000000000000i
     - name: AuntArcticPopUp 9
       description: Search nearby for a pile of wood.
       colorIndex: 2
@@ -1903,10 +1840,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000012000000
-        actionHashCodes: 4b0c910229b3ec00
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000012000000i
+        actionHashCodes: 4b0c910229b3ec00i
         unityObjectParams:
         - {fileID: 0}
         fsmGameObjectParams: []
@@ -1949,12 +1886,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 51756573742e414143303031513030314c65616b795368697053686f72742e4f626a322e41412e506f705570203900000000000041756e74417263746963000000000000000000010101010146545545323841412d706f7075702d7365617263682d776f6f64
+        byteData: 51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e74417263746963506f70557020392e6931386e436f6e74656e747300000000000041756e74417263746963000000000000000000010101010146545545323841412d706f7075702d7365617263682d776f6f64y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000100000005000000000000000100000003000000000000000200000003000000010000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 030000000100000005000000000000000100000003000000000000000200000003000000010000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - i18nContents
         - UseDialogList
@@ -1986,8 +1923,8 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 000000002e000000000000002f00000033000000340000003e000000420000004600000046000000470000004800000000000000490000004a000000010000004b000000020000004c0000005000000050000000500000005000000050000000500000005200000066000000660000006600000066000000
-        paramByteDataSize: 2e000000010000000000000004000000010000000a000000040000000400000000000000010000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001400000000000000000000000000000000000000
+        paramDataPos: 000000004600000000000000470000004b0000004c000000560000005a0000005e0000005e0000005f00000060000000000000006100000062000000010000006300000002000000640000006800000068000000680000006800000068000000680000006a0000007e0000007e0000007e0000007e000000i
+        paramByteDataSize: 46000000010000000000000004000000010000000a000000040000000400000000000000010000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001400000000000000000000000000000000000000i
     - name: AnimateWoodenPlanksIdle
       description: 
       colorIndex: 0
@@ -2013,16 +1950,32 @@ MonoBehaviour:
       actionData:
         actionNames:
         - ClubPenguin.Adventure.AnimatorTriggerAction
+        - ClubPenguin.Adventure.AnimatorTriggerAction
+        - ClubPenguin.Adventure.AnimatorTriggerAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 0e92ab01
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000300000006000000i
+        actionHashCodes: 0e92ab010e92ab010e92ab01i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
           name: Wood1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood3
           tooltip: 
           showInInspector: 0
           networkSync: 0
@@ -2035,6 +1988,18 @@ MonoBehaviour:
         fsmPropertyParams: []
         layoutOptionParams: []
         fsmStringParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: Idle
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: Idle
         - useVariable: 0
           name: 
           tooltip: 
@@ -2054,114 +2019,31 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 00
+        byteData: 000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 010000001300000012000000
+        paramDataType: 010000001300000012000000010000001300000012000000010000001300000012000000i
         paramName:
         - UseOwnerGameObject
         - Target
         - Parameter
-        paramDataPos: 000000000000000000000000
-        paramByteDataSize: 010000000000000000000000
-    - name: Spawn Sparkles1
-      description: 
-      colorIndex: 0
-      position:
-        serializedVersion: 2
-        x: 1262.2812
-        y: 620.15625
-        width: 125
-        height: 32
-      isBreakpoint: 0
-      isSequence: 0
-      hideUnused: 0
-      transitions:
-      - fsmEvent:
-          name: FINISHED
-          isSystemEvent: 1
-          isGlobal: 0
-        toState: WaitC 1.5Sec
-        linkStyle: 0
-        linkConstraint: 0
-        linkTarget: 0
-        colorIndex: 0
-      actionData:
-        actionNames:
-        - ClubPenguin.Adventure.CreateQuestObject
-        customNames:
-        - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: eb67b000
-        unityObjectParams: []
-        fsmGameObjectParams:
-        - useVariable: 0
-          name: 
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 1583869824811979, guid: 10cd3315baf88644eb0b477c1b87c493,
-            type: 3}
-        - useVariable: 0
-          name: 
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 1435993933916616, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
-        - useVariable: 1
-          name: Sparkels1
-          tooltip: 
-          showInInspector: 0
-          networkSync: 0
-          value: {fileID: 0}
-        fsmOwnerDefaultParams: []
-        animationCurveParams: []
-        functionCallParams: []
-        fsmTemplateControlParams: []
-        fsmEventTargetParams: []
-        fsmPropertyParams: []
-        layoutOptionParams: []
-        fsmStringParams: []
-        fsmObjectParams: []
-        fsmVarParams: []
-        fsmArrayParams: []
-        fsmEnumParams: []
-        fsmFloatParams: []
-        fsmIntParams: []
-        fsmBoolParams: []
-        fsmVector2Params: []
-        fsmVector3Params: []
-        fsmColorParams: []
-        fsmRectParams: []
-        fsmQuaternionParams: []
-        stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001
-        arrayParamSizes: 
-        arrayParamTypes: []
-        customTypeSizes: 
-        customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c00000013000000
-        paramName:
-        - Prefab
-        - SpawnPoint
-        - Position
-        - Rotation
-        - Scale
-        - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a00000002000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000
+        - UseOwnerGameObject
+        - Target
+        - Parameter
+        - UseOwnerGameObject
+        - Target
+        - Parameter
+        paramDataPos: 000000000000000000000000010000000100000001000000020000000200000002000000i
+        paramByteDataSize: 010000000000000000000000010000000000000000000000010000000000000000000000i
     - name: AuntArcticDialog 8 ++Audio++
       description: "You\u2019ll need to gather wood to patch the holes."
       colorIndex: 2
       position:
         serializedVersion: 2
-        x: 828.72656
-        y: 1839.5469
+        x: 831.15625
+        y: 2144.8906
         width: 263.5
         height: 32
       isBreakpoint: 0
@@ -2188,10 +2070,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101
-        actionIsOpen: 01010101
-        actionStartIndex: 0000000001000000210000002d000000
-        actionHashCodes: 78c530017d32a30329b3ec00786b3902
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 0000000001000000210000002d000000i
+        actionHashCodes: 78c530017d32a30329b3ec00786b3902i
         unityObjectParams:
         - {fileID: 0}
         fsmGameObjectParams:
@@ -2252,13 +2134,13 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720382e6931386e436f6e74656e74730000000000000100000000000000000000000000000000000000000000000041756e74417263746963010101010146545545323741412d6469616c6f672d6e6565642d776f6f64
+        byteData: 41756e74417263746963546865726527732061206e657720686f7420636f636f6120626c656e642061742074686520666f6f64207374616e6420616e642074686579277265206c6f6f6b696e6720666f7220736572766572732e20436f756c6420796f752068656c70206f75743f51756573742e546578742e414143303031513030314c65616b79536869702e4f626a3246534d202e41756e744172637469634469616c6f6720382e6931386e436f6e74656e74730000000000000100000000000000000000000000000000000000000000000041756e74417263746963010101010146545545323741412d6469616c6f672d6e6565642d776f6f64y
         arrayParamSizes: 
         arrayParamTypes: []
-        customTypeSizes: 03000000
+        customTypeSizes: 03000000i
         customTypeNames:
         - ClubPenguin.UI.DTextStyle
-        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000
+        paramDataType: 030000000300000003000000010000000500000000000000010000000300000001000000000000000200000001000000010000000200000002000000010000000300000028000000030000000300000000000000010000000300000003000000030000000100000001000000120000000100000001000000120000000100000012000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000120000001200000013000000i
         paramName:
         - MascotName
         - Contents
@@ -2308,15 +2190,15 @@ MonoBehaviour:
         - EventName
         - SwitchTo
         - TheObject
-        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e9000000fc000000fc000000fc000000fc000000030000000400000000000000
-        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001300000000000000000000000000000000000000000000000000000000000000
+        paramDataPos: 000000000a0000006e000000b500000000000000b6000000ba000000bb000000bb000000bc000000c0000000c4000000c5000000c6000000ca000000ce000000cf00000000000000cf000000cf000000cf000000d3000000d4000000d4000000de000000de000000df00000000000000e0000000e100000001000000e200000002000000e3000000e7000000e7000000e7000000e7000000e7000000e7000000e9000000fc000000fc000000fc000000fc000000030000000400000000000000i
+        paramByteDataSize: 0a000000640000004700000001000000000000000400000001000000000000000100000004000000040000000100000001000000040000000400000001000000000000000000000000000000000000000400000001000000000000000a000000000000000100000001000000000000000100000001000000000000000100000000000000040000000000000000000000000000000000000000000000020000001300000000000000000000000000000000000000000000000000000000000000i
     - name: Destroy Sparkles123
       description: 
       colorIndex: 0
       position:
         serializedVersion: 2
-        x: 1261.1875
-        y: 1323.6172
+        x: 1260.1172
+        y: 1234.9141
         width: 161
         height: 32
       isBreakpoint: 0
@@ -2335,16 +2217,32 @@ MonoBehaviour:
       actionData:
         actionNames:
         - HutongGames.PlayMaker.Actions.DestroyObject
+        - HutongGames.PlayMaker.Actions.DestroyObject
+        - HutongGames.PlayMaker.Actions.DestroyObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 9ff80c02
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000300000006000000i
+        actionHashCodes: 9ff80c029ff80c029ff80c02i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
           name: Sparkels1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Sparkels2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Sparkels3
           tooltip: 
           showInInspector: 0
           networkSync: 0
@@ -2370,18 +2268,24 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 00000000000000
+        byteData: 000000000000000000000000000000000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 130000000f00000011000000
+        paramDataType: 130000000f00000011000000130000000f00000011000000130000000f00000011000000i
         paramName:
         - gameObject
         - delay
         - detachChildren
-        paramDataPos: 000000000000000005000000
-        paramByteDataSize: 000000000500000002000000
+        - gameObject
+        - delay
+        - detachChildren
+        - gameObject
+        - delay
+        - detachChildren
+        paramDataPos: 00000000000000000500000001000000070000000c000000020000000e00000013000000i
+        paramByteDataSize: 000000000500000002000000000000000500000002000000000000000500000002000000i
     - name: EndCinematic
       description: 
       colorIndex: 7
@@ -2409,10 +2313,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.DisableAnimatedCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 7106f400
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 7106f400i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -2460,19 +2364,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000100000000
+        byteData: 000000000100000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 16000000020000000100000002000000
+        paramDataType: 16000000020000000100000002000000i
         paramName:
         - BlendCurve
         - BlendDuration
         - WaitForCompletion
         - WaitDuration
-        paramDataPos: 00000000000000000400000005000000
-        paramByteDataSize: 00000000040000000100000004000000
+        paramDataPos: 00000000000000000400000005000000i
+        paramByteDataSize: 00000000040000000100000004000000i
     - name: WaitC 1.5Sec
       description: 
       colorIndex: 3
@@ -2490,7 +2394,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: ClearCameraStack 6
+        toState: ClearCameraStack 6_W
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -2500,10 +2404,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.Wait
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 48c01101i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -2527,25 +2431,25 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000803f0046494e495348454400
+        byteData: 0000803f0046494e495348454400y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f0000001700000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 00000000050000000d000000
-        paramByteDataSize: 050000000800000001000000
+        paramDataPos: 00000000050000000d000000i
+        paramByteDataSize: 050000000800000001000000i
     - name: Destroy Wood123
       description: 
       colorIndex: 0
       position:
         serializedVersion: 2
-        x: 1260.4062
-        y: 1379.7109
+        x: 1259.3359
+        y: 1291.0078
         width: 141
         height: 32
       isBreakpoint: 0
@@ -2564,18 +2468,34 @@ MonoBehaviour:
       actionData:
         actionNames:
         - HutongGames.PlayMaker.Actions.DestroyObject
+        - HutongGames.PlayMaker.Actions.DestroyObject
+        - HutongGames.PlayMaker.Actions.DestroyObject
         - ClubPenguin.Analytics.AnalyticsGameActionAction
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000003000000
-        actionHashCodes: 9ff80c0229b3ec00
+        - 
+        - 
+        actionEnabled: 01010101y
+        actionIsOpen: 01010101y
+        actionStartIndex: 00000000030000000600000009000000i
+        actionHashCodes: 9ff80c029ff80c029ff80c0229b3ec00i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
           name: Wood1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood3
           tooltip: 
           showInInspector: 0
           networkSync: 0
@@ -2601,13 +2521,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000004654554532396f626a3220636f6d706c657465
+        byteData: 0000000000000000000000000000000000000000004654554532396f626a3220636f6d706c657465y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 130000000f00000011000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 130000000f00000011000000130000000f00000011000000130000000f00000011000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
+        - gameObject
+        - delay
+        - detachChildren
+        - gameObject
+        - delay
+        - detachChildren
         - gameObject
         - delay
         - detachChildren
@@ -2623,8 +2549,8 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 000000000000000005000000070000000b0000000b0000000b0000000b0000000b0000000b0000000d0000001a0000001a0000001a0000001a000000
-        paramByteDataSize: 000000000500000002000000040000000000000000000000000000000000000000000000020000000d00000000000000000000000000000000000000
+        paramDataPos: 00000000000000000500000001000000070000000c000000020000000e00000013000000150000001900000019000000190000001900000019000000190000001b00000028000000280000002800000028000000i
+        paramByteDataSize: 000000000500000002000000000000000500000002000000000000000500000002000000040000000000000000000000000000000000000000000000020000000d00000000000000000000000000000000000000i
     - name: Destroy WelcomePlatform
       description: 
       colorIndex: 0
@@ -2642,7 +2568,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Spawn Wood1
+        toState: Spawn Wood123
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -2656,10 +2582,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000300000006000000
-        actionHashCodes: 9ff80c029ff80c029ff80c02
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000300000006000000i
+        actionHashCodes: 9ff80c029ff80c029ff80c02i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -2701,12 +2627,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000000000000000000000
+        byteData: 000000000000000000000000000000000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 130000000f00000011000000130000000f00000011000000130000000f00000011000000
+        paramDataType: 130000000f00000011000000130000000f00000011000000130000000f00000011000000i
         paramName:
         - gameObject
         - delay
@@ -2717,8 +2643,8 @@ MonoBehaviour:
         - gameObject
         - delay
         - detachChildren
-        paramDataPos: 00000000000000000500000001000000070000000c000000020000000e00000013000000
-        paramByteDataSize: 000000000500000002000000000000000500000002000000000000000500000002000000
+        paramDataPos: 00000000000000000500000001000000070000000c000000020000000e00000013000000i
+        paramByteDataSize: 000000000500000002000000000000000500000002000000000000000500000002000000i
     - name: Spawn TriggerArrivedAtBerg
       description: 
       colorIndex: 0
@@ -2746,10 +2672,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.CreateQuestObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: eb67b000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: eb67b000i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -2757,15 +2683,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1266704630196500, guid: 4e6065fa8cd9cea40ac0d369df32a056,
-            type: 3}
+          value: {fileID: 1342125152515344, guid: 624487d5c83e24a47ab9c4c5f03b2d6e, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1195809393596412, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1229238126024701, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: 
           tooltip: 
@@ -2793,12 +2717,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c00000013000000
+        paramDataType: 13000000130000001c0000001c0000001c00000013000000i
         paramName:
         - Prefab
         - SpawnPoint
@@ -2806,8 +2730,8 @@ MonoBehaviour:
         - Rotation
         - Scale
         - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a00000002000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000
+        paramDataPos: 0000000001000000000000000d0000001a00000002000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000i
     - name: Spawn BergInvisWall
       description: 
       colorIndex: 0
@@ -2835,10 +2759,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.CreateQuestObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: eb67b000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: eb67b000i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -2846,15 +2770,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1083936177627635, guid: daa3ad38c1bb2de46979cc817a73f9b1,
-            type: 3}
+          value: {fileID: 1757572509395756, guid: 2b64b737051123944aedeef874f55ca2, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1026532526959307, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1284862790991181, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: BergInvisWall
           tooltip: 
@@ -2882,12 +2804,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c00000013000000
+        paramDataType: 13000000130000001c0000001c0000001c00000013000000i
         paramName:
         - Prefab
         - SpawnPoint
@@ -2895,8 +2817,8 @@ MonoBehaviour:
         - Rotation
         - Scale
         - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a00000002000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000
+        paramDataPos: 0000000001000000000000000d0000001a00000002000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d00000000000000i
     - name: --- BI --- Force Player to talk to AA
       description: Force player to talk to AA if they leave berg
       colorIndex: 0
@@ -2928,10 +2850,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000c0000000f000000
-        actionHashCodes: 29b3ec00786b39028a899705
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000c0000000f000000i
+        actionHashCodes: 29b3ec00786b39028a899705i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -2985,12 +2907,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41412d465455454f424a30322d303062726573756d652d626572672d617474656d707465642d746f2d6c65617665000000009a99193e000000804001
+        byteData: 41412d465455454f424a30322d303062726573756d652d626572672d617474656d707465642d746f2d6c65617665000000009a99193e000000804001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000001200000012000000130000001300000013000000070000000f0000000200000001000000
+        paramDataType: 0300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000001200000012000000130000001300000013000000070000000f0000000200000001000000i
         paramName:
         - Context
         - QuestId
@@ -3013,8 +2935,8 @@ MonoBehaviour:
         - DistanceThreshold
         - TimeoutTime
         - WaitForFinish
-        paramDataPos: 00000000070000000700000007000000070000000700000007000000100000002e0000002e0000002e0000002e00000000000000010000000000000001000000020000002e00000032000000370000003b000000
-        paramByteDataSize: 070000000000000000000000000000000000000000000000090000001e00000000000000000000000000000000000000000000000000000000000000000000000000000004000000050000000400000001000000
+        paramDataPos: 00000000070000000700000007000000070000000700000007000000100000002e0000002e0000002e0000002e00000000000000010000000000000001000000020000002e00000032000000370000003b000000i
+        paramByteDataSize: 070000000000000000000000000000000000000000000000090000001e00000000000000000000000000000000000000000000000000000000000000000000000000000004000000050000000400000001000000i
     - name: Find Local Player
       description: 
       colorIndex: 1
@@ -3042,10 +2964,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.FindGameObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 786b3902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 786b3902i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -3092,13 +3014,13 @@ MonoBehaviour:
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 120000001200000013000000
+        paramDataType: 120000001200000013000000i
         paramName:
         - objectName
         - withTag
         - store
-        paramDataPos: 000000000100000000000000
-        paramByteDataSize: 000000000000000000000000
+        paramDataPos: 000000000100000000000000i
+        paramByteDataSize: 000000000000000000000000i
     - name: Spawn Geysers123
       description: 
       colorIndex: 1
@@ -3130,10 +3052,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 00000000060000000c000000
-        actionHashCodes: eb67b000eb67b000eb67b000
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 00000000060000000c000000i
+        actionHashCodes: eb67b000eb67b000eb67b000i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -3141,15 +3063,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1217880462034694, guid: 5905b03d4bb0913499dc0737643c5403,
-            type: 3}
+          value: {fileID: 1217880462034694, guid: 5905b03d4bb0913499dc0737643c5403, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1351377722115528, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1331198120838434, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: Geyser1
           tooltip: 
@@ -3161,15 +3081,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1217880462034694, guid: 5905b03d4bb0913499dc0737643c5403,
-            type: 3}
+          value: {fileID: 1217880462034694, guid: 5905b03d4bb0913499dc0737643c5403, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1861706067224534, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1571675601032740, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: Geyser2
           tooltip: 
@@ -3181,15 +3099,13 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1186676907193550, guid: 5b1d136a1a76da941a56abaf0b4d24cb,
-            type: 3}
+          value: {fileID: 1186676907193550, guid: 5b1d136a1a76da941a56abaf0b4d24cb, type: 3}
         - useVariable: 0
           name: 
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: {fileID: 1313870486754908, guid: cd5a98afb538440418682a8a3d97f6e3,
-            type: 3}
+          value: {fileID: 1201587744359915, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
         - useVariable: 1
           name: Geyser3
           tooltip: 
@@ -3217,12 +3133,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 13000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c00000013000000
+        paramDataType: 13000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c00000013000000i
         paramName:
         - Prefab
         - SpawnPoint
@@ -3242,8 +3158,8 @@ MonoBehaviour:
         - Rotation
         - Scale
         - StoreObject
-        paramDataPos: 0000000001000000000000000d0000001a0000000200000003000000040000002700000034000000410000000500000006000000070000004e0000005b0000006800000008000000
-        paramByteDataSize: 00000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d00000000000000
+        paramDataPos: 0000000001000000000000000d0000001a0000000200000003000000040000002700000034000000410000000500000006000000070000004e0000005b0000006800000008000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d00000000000000i
     - name: Is migratorFTUE in the scene? 2
       description: 
       colorIndex: 3
@@ -3280,10 +3196,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.GameObjectIsNull
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 15656205
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 15656205i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -3313,20 +3229,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 46616c736554727565000100
+        byteData: 46616c736554727565000100y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 1300000017000000170000001100000001000000
+        paramDataType: 1300000017000000170000001100000001000000i
         paramName:
         - gameObject
         - isNull
         - isNotNull
         - storeResult
         - everyFrame
-        paramDataPos: 000000000000000005000000090000000b000000
-        paramByteDataSize: 0000000005000000040000000200000001000000
+        paramDataPos: 000000000000000005000000090000000b000000i
+        paramByteDataSize: 0000000005000000040000000200000001000000i
     - name: PositionPlayer
       description: 
       colorIndex: 1
@@ -3354,10 +3270,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.MovePlayerToMascotAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 78c53001
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 78c53001i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -3381,16 +3297,16 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41756e74417263746963
+        byteData: 41756e74417263746963y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000
+        paramDataType: 03000000i
         paramName:
         - MascotName
-        paramDataPos: 00000000
-        paramByteDataSize: 0a000000
+        paramDataPos: 00000000i
+        paramByteDataSize: 0a000000i
     - name: Find Rockhopper
       description: 
       colorIndex: 1
@@ -3418,10 +3334,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.FindGameObject
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 786b3902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 786b3902i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
@@ -3468,16 +3384,15 @@ MonoBehaviour:
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 120000001200000013000000
+        paramDataType: 120000001200000013000000i
         paramName:
         - objectName
         - withTag
         - store
-        paramDataPos: 000000000100000000000000
-        paramByteDataSize: 000000000000000000000000
+        paramDataPos: 000000000100000000000000i
+        paramByteDataSize: 000000000000000000000000i
     - name: Test FSM Bool RootXferedFromPrevObj
-      description: Did the Player transition from the previous objective in this
-        play session?
+      description: Did the Player transition from the previous objective in this play session?
       colorIndex: 3
       position:
         serializedVersion: 2
@@ -3514,10 +3429,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000005000000
-        actionHashCodes: 68fece05a4c8bf00
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000005000000i
+        actionHashCodes: 68fece05a4c8bf00i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
@@ -3561,12 +3476,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0001526566526f6f7458666572656446726f6d507265764f626a000001526566526f6f7458666572656446726f6d507265764f626a5472756546616c736500
+        byteData: 0001526566526f6f7458666572656446726f6d507265764f626a000001526566526f6f7458666572656446726f6d507265764f626a5472756546616c736500y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 140000001200000012000000110000000100000011000000170000001700000001000000
+        paramDataType: 140000001200000012000000110000000100000011000000170000001700000001000000i
         paramName:
         - gameObject
         - fsmName
@@ -3577,8 +3492,8 @@ MonoBehaviour:
         - isTrue
         - isFalse
         - everyFrame
-        paramDataPos: 000000000000000001000000000000001a0000001b00000035000000390000003e000000
-        paramByteDataSize: 0000000000000000000000001a000000010000001a000000040000000500000001000000
+        paramDataPos: 000000000000000001000000000000001a0000001b00000035000000390000003e000000i
+        paramByteDataSize: 0000000000000000000000001a000000010000001a000000040000000500000001000000i
     - name: RESET RootXferedFromPrevObj
       description: Set to FALSE
       colorIndex: 6
@@ -3606,10 +3521,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.SetFsmBool
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 68fece05
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 68fece05i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams:
@@ -3653,20 +3568,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000
+        byteData: 000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 1400000012000000120000001100000001000000
+        paramDataType: 1400000012000000120000001100000001000000i
         paramName:
         - gameObject
         - fsmName
         - variableName
         - setValue
         - everyFrame
-        paramDataPos: 0000000000000000010000000000000002000000
-        paramByteDataSize: 0000000000000000000000000200000001000000
+        paramDataPos: 0000000000000000010000000000000002000000i
+        paramByteDataSize: 0000000000000000000000000200000001000000i
     - name: AnimateWoodenPlanksIdle 2
       description: 
       colorIndex: 0
@@ -3692,16 +3607,32 @@ MonoBehaviour:
       actionData:
         actionNames:
         - ClubPenguin.Adventure.AnimatorTriggerAction
+        - ClubPenguin.Adventure.AnimatorTriggerAction
+        - ClubPenguin.Adventure.AnimatorTriggerAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 0e92ab01
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000300000006000000i
+        actionHashCodes: 0e92ab010e92ab010e92ab01i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 1
           name: Wood1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 1
+          name: Wood3
           tooltip: 
           showInInspector: 0
           networkSync: 0
@@ -3714,6 +3645,18 @@ MonoBehaviour:
         fsmPropertyParams: []
         layoutOptionParams: []
         fsmStringParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: Idle
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: Idle
         - useVariable: 0
           name: 
           tooltip: 
@@ -3733,25 +3676,31 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 00
+        byteData: 000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 010000001300000012000000
+        paramDataType: 010000001300000012000000010000001300000012000000010000001300000012000000i
         paramName:
         - UseOwnerGameObject
         - Target
         - Parameter
-        paramDataPos: 000000000000000000000000
-        paramByteDataSize: 010000000000000000000000
+        - UseOwnerGameObject
+        - Target
+        - Parameter
+        - UseOwnerGameObject
+        - Target
+        - Parameter
+        paramDataPos: 000000000000000000000000010000000100000001000000020000000200000002000000i
+        paramByteDataSize: 010000000000000000000000010000000000000000000000010000000000000000000000i
     - name: Point To Profile Button
       description: Tap My Penguin
       colorIndex: 5
       position:
         serializedVersion: 2
         x: 818.5625
-        y: 759.1875
+        y: 878.0078
         width: 169
         height: 32
       isBreakpoint: 0
@@ -3774,10 +3723,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000014000000
-        actionHashCodes: 08b9fa0448b35100
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000014000000i
+        actionHashCodes: 08b9fa0448b35100i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -3819,12 +3768,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4d61696e4e6176427574746f6e5f50726f66696c6500000000000000000000000096420000964200000000020000000000000000007042000034c20000a04100000000000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e31019a99193f010101004d61696e4e6176427574746f6e5f50726f66696c65
+        byteData: 4d61696e4e6176427574746f6e5f50726f66696c6500000000000000000001000020410000204100000000020000000000000000007042000034c20000a04100000000000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e31019a99193f010101004d61696e4e6176427574746f6e5f50726f66696c65y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0300000013000000250000000100000008000000070000000700000008000000080000000800000002000000010000000300000012000000010000000200000001000000010000000100000001000000030000001300000017000000
+        paramDataType: 0300000013000000250000000100000008000000070000000700000008000000080000000800000002000000010000000300000012000000010000000200000001000000010000000100000001000000030000001300000017000000i
         paramName:
         - TargetName
         - TargetObject
@@ -3849,15 +3798,15 @@ MonoBehaviour:
         - ButtonName
         - ButtonObject
         - SendEvent
-        paramDataPos: 0000000000000000150000001e0000001f000000270000002b0000002f000000370000003f000000470000004b0000004c000000000000006f000000700000007400000075000000760000007700000078000000010000008d000000
-        paramByteDataSize: 1500000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000002300000000000000010000000400000001000000010000000100000001000000150000000000000000000000
+        paramDataPos: 0000000000000000150000001e0000001f000000270000002b0000002f000000370000003f000000470000004b0000004c000000000000006f000000700000007400000075000000760000007700000078000000010000008d000000i
+        paramByteDataSize: 1500000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000002300000000000000010000000400000001000000010000000100000001000000150000000000000000000000i
     - name: Point To Profile Button 2
       description: Tap the Profile button
       colorIndex: 5
       position:
         serializedVersion: 2
         x: 822.03906
-        y: 974.41406
+        y: 1193.1797
         width: 182
         height: 32
       isBreakpoint: 0
@@ -3882,10 +3831,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000001400000015000000
-        actionHashCodes: 08b9fa0478c5300148b35100
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000001400000015000000i
+        actionHashCodes: 08b9fa0478c5300148b35100i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -3927,12 +3876,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 42544e31000000000000204100010000a0410000a0410000000002000000000000000000704200000c420000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e32019a99193f010101004d7950726f66696c65427574746f6e42544e31
+        byteData: 427574746f6e4d7950726f66696c650000000000002041000100002041000020410000000002000000000000000000704200000c420000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e32019a99193f010101004d7950726f66696c65427574746f6e427574746f6e4d7950726f66696c65y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000030000001300000017000000
+        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000030000001300000017000000i
         paramName:
         - TargetName
         - TargetObject
@@ -3958,15 +3907,15 @@ MonoBehaviour:
         - ButtonName
         - ButtonObject
         - SendEvent
-        paramDataPos: 0000000000000000040000000d0000000e000000160000001a0000001e000000260000002e000000360000003a0000003b000000000000005e0000005f000000630000006400000065000000660000006700000076000000010000007a000000
-        paramByteDataSize: 04000000000000000900000001000000080000000400000004000000080000000800000008000000040000000100000023000000000000000100000004000000010000000100000001000000010000000f000000040000000000000000000000
+        paramDataPos: 00000000000000000f0000001800000019000000210000002500000029000000310000003900000041000000450000004600000000000000690000006a0000006e0000006f000000700000007100000072000000810000000100000090000000i
+        paramByteDataSize: 0f000000000000000900000001000000080000000400000004000000080000000800000008000000040000000100000023000000000000000100000004000000010000000100000001000000010000000f0000000f0000000000000000000000i
     - name: Point To Color Tab
       description: Tap the color button
       colorIndex: 5
       position:
         serializedVersion: 2
-        x: 827.9219
-        y: 1243.7578
+        x: 830.35156
+        y: 1549.1016
         width: 146.5
         height: 32
       isBreakpoint: 0
@@ -3991,10 +3940,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000001400000017000000
-        actionHashCodes: 08b9fa0448b3510078c53001
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000001400000017000000i
+        actionHashCodes: 08b9fa0448b3510078c53001i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -4036,12 +3985,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4d79436f6c6f7273546f67676c65000000000000a04000010000704100005c42010000000200000000000000000070420000c8c10000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e33019a99193f010101004d79436f6c6f7273546f67676c654d79436f6c6f7273546f67676c65
+        byteData: 4d79436f6c6f7273546f67676c65000000000000a04000010000704100005c42010000000200000000000000000070420000c8c10000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e33019a99193f010101004d79436f6c6f7273546f67676c654d79436f6c6f7273546f67676c65y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000130000001700000003000000
+        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000130000001700000003000000i
         paramName:
         - TargetName
         - TargetObject
@@ -4067,15 +4016,15 @@ MonoBehaviour:
         - ButtonObject
         - SendEvent
         - UIElementID
-        paramDataPos: 00000000000000000e000000170000001800000020000000240000002800000030000000380000004000000044000000450000000000000068000000690000006d0000006e0000006f0000007000000071000000010000007f0000007f000000
-        paramByteDataSize: 0e000000000000000900000001000000080000000400000004000000080000000800000008000000040000000100000023000000000000000100000004000000010000000100000001000000010000000e00000000000000000000000e000000
+        paramDataPos: 00000000000000000e000000170000001800000020000000240000002800000030000000380000004000000044000000450000000000000068000000690000006d0000006e0000006f0000007000000071000000010000007f0000007f000000i
+        paramByteDataSize: 0e000000000000000900000001000000080000000400000004000000080000000800000008000000040000000100000023000000000000000100000004000000010000000100000001000000010000000e00000000000000000000000e000000i
     - name: --- BI --- Hide Overlay
       description: 
       colorIndex: 5
       position:
         serializedVersion: 2
         x: 817.0625
-        y: 823.625
+        y: 942.4453
         width: 170
         height: 32
       isBreakpoint: 0
@@ -4104,7 +4053,6 @@ MonoBehaviour:
         - ClubPenguin.UI.DisableUIElementGroupAction
         - ClubPenguin.UI.DisableUIElementGroupAction
         - ClubPenguin.UI.DisableUIElementGroupAction
-        - ClubPenguin.UI.DisableUIElementAction
         customNames:
         - 
         - 
@@ -4117,11 +4065,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        - 
-        actionEnabled: 010101010101010101010101
-        actionIsOpen: 010101010101010101010101
-        actionStartIndex: 000000000c0000000c0000000c0000000e00000010000000120000001400000016000000180000001a0000001c000000
-        actionHashCodes: 29b3ec000000000000000000635053016350530163505301635053016350530163505301635053016350530163505301
+        actionEnabled: 0101010101010101010101y
+        actionIsOpen: 0101010101010101010101y
+        actionStartIndex: 000000000c0000000c0000000c0000000e00000010000000120000001400000016000000180000001a000000i
+        actionHashCodes: 29b3ec0000000000000000006350530163505301635053016350530163505301635053016350530163505301i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4145,12 +4092,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 465455453232636f6c6f722d7475746f7269616c2d7461707065642d6d792d70656e6775696e4d79467269656e6473427574746f6e004d795374756666427574746f6e00436f6e74726f6c427574746f6e004d7950726f66696c65427574746f6e004d61696e4e6176427574746f6e730050656e6775696e4c6576656c546f6f6c7469700041414c6576656c546f6f6c5469700052484c6576656c546f6f6c546970004d7949676c6f6f73427574746f6e00
+        byteData: 465455453232636f6c6f722d7475746f7269616c2d7461707065642d6d792d70656e6775696e4d79467269656e6473427574746f6e004d795374756666427574746f6e00436f6e74726f6c427574746f6e004d7950726f66696c65427574746f6e004d61696e4e6176427574746f6e730050656e6775696e4c6576656c546f6f6c7469700041414c6576656c546f6f6c5469700052484c6576656c546f6f6c54697000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000100000003000000010000000300000001000000030000000100000003000000010000000300000001000000030000000100000003000000010000000300000001000000
+        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000010000000300000001000000030000000100000003000000010000000300000001000000030000000100000003000000010000000300000001000000i
         paramName:
         - Context
         - QuestId
@@ -4180,17 +4127,15 @@ MonoBehaviour:
         - HideElements
         - UIElementID
         - HideElements
-        - UIElementID
-        - HideElement
-        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000026000000260000002600000026000000260000003500000036000000430000004400000051000000520000006100000062000000700000007100000084000000850000009300000094000000a2000000a3000000b1000000
-        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000020000000000000000000000000000000000000000f000000010000000d000000010000000d000000010000000f000000010000000e0000000100000013000000010000000e000000010000000e000000010000000e00000001000000
+        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000026000000260000002600000026000000260000003500000036000000430000004400000051000000520000006100000062000000700000007100000084000000850000009300000094000000a2000000i
+        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000020000000000000000000000000000000000000000f000000010000000d000000010000000d000000010000000f000000010000000e0000000100000013000000010000000e000000010000000e00000001000000i
     - name: --- BI --- Hide Overlay 2
       description: 
       colorIndex: 5
       position:
         serializedVersion: 2
         x: 825.1953
-        y: 1094.8281
+        y: 1313.5938
         width: 183
         height: 32
       isBreakpoint: 0
@@ -4215,6 +4160,7 @@ MonoBehaviour:
         - ClubPenguin.UI.DisableUIElementAction
         - ClubPenguin.UI.DisableUIElementGroupAction
         - ClubPenguin.UI.DisableUIElementAction
+        - ClubPenguin.Input.NavBarLocomoteAwayToggle
         customNames:
         - 
         - 
@@ -4223,11 +4169,13 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 01010101010101
-        actionIsOpen: 01010101010101
-        actionStartIndex: 000000000c0000000c0000000e000000100000001200000014000000
-        actionHashCodes: 29b3ec00000000006350530163505301635053016350530163505301
-        unityObjectParams: []
+        - 
+        actionEnabled: 0101010101010101y
+        actionIsOpen: 0101010101010101y
+        actionStartIndex: 000000000c0000000c0000000e00000010000000120000001400000016000000i
+        actionHashCodes: 29b3ec00000000006350530163505301635053016350530163505301a3967801i
+        unityObjectParams:
+        - {fileID: 11400000, guid: 67e389c0e35d105488e525d94934c688, type: 2}
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
         animationCurveParams: []
@@ -4250,12 +4198,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 465455453233636f6c6f722d7475746f7269616c2d7461707065642d70726f66696c652d627574746f6e4d7950726f66696c65546f67676c65004d7950726f6772657373546f67676c65004d79436f6c6f7273546f67676c65004d61696e4e6176427574746f6e7300436f6e74726f6c427574746f6e00
+        byteData: 465455453233636f6c6f722d7475746f7269616c2d7461707065642d70726f66696c652d627574746f6e4d7950726f66696c65546f67676c65004d7950726f6772657373546f67676c65004d79436f6c6f7273546f67676c65004d61696e4e6176427574746f6e7300436f6e74726f6c427574746f6e0001y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000010000000300000001000000030000000100000003000000010000000300000001000000
+        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000100000003000000010000000300000001000000030000000100000003000000010000000500000001000000i
         paramName:
         - Context
         - QuestId
@@ -4279,15 +4227,17 @@ MonoBehaviour:
         - HideElements
         - UIElementID
         - HideElement
-        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000002a0000002a0000002a0000002a0000002a000000390000003a0000004a0000004b000000590000005a000000680000006900000076000000
-        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000024000000000000000000000000000000000000000f0000000100000010000000010000000e000000010000000e000000010000000d00000001000000
+        - InputMap
+        - DisableLocomotion
+        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000002a0000002a0000002a0000002a0000002a000000390000003a0000004a0000004b000000590000005a0000006800000069000000760000000000000077000000i
+        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000024000000000000000000000000000000000000000f0000000100000010000000010000000e000000010000000e000000010000000d000000010000000000000001000000i
     - name: --- BI --- Hide Overlay 3
       description: 
       colorIndex: 5
       position:
         serializedVersion: 2
-        x: 826.71875
-        y: 1320.2422
+        x: 829.14844
+        y: 1625.5859
         width: 183
         height: 32
       isBreakpoint: 0
@@ -4311,6 +4261,7 @@ MonoBehaviour:
         - ClubPenguin.UI.DisableUIElementAction
         - ClubPenguin.UI.DisableUIElementAction
         - ClubPenguin.UI.EnableUIElementAction
+        - ClubPenguin.UI.DisableUIElementAction
         customNames:
         - 
         - 
@@ -4318,10 +4269,11 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101010101
-        actionIsOpen: 010101010101
-        actionStartIndex: 000000000c0000000c0000000e0000001000000012000000
-        actionHashCodes: 29b3ec000000000063505301635053016350530178c53001
+        - 
+        actionEnabled: 01010101010101y
+        actionIsOpen: 01010101010101y
+        actionStartIndex: 000000000c0000000c0000000e000000100000001200000013000000i
+        actionHashCodes: 29b3ec000000000063505301635053016350530178c5300163505301i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4345,12 +4297,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 465455453234636f6c6f722d7475746f7269616c2d7461707065642d636f6c6f724261636b427574746f6e004d7950726f66696c65546f67676c65004d7950726f6772657373546f67676c6500436f6e74726f6c427574746f6e
+        byteData: 465455453234636f6c6f722d7475746f7269616c2d7461707065642d636f6c6f724261636b427574746f6e004d7950726f66696c65546f67676c65004d7950726f6772657373546f67676c6500436f6e74726f6c427574746f6e4d61696e4e61764261722e436c69636b4c697374656e657200y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000010000000300000001000000030000000100000003000000
+        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000100000003000000010000000300000001000000030000000300000001000000i
         paramName:
         - Context
         - QuestId
@@ -4371,8 +4323,10 @@ MonoBehaviour:
         - UIElementID
         - HideElement
         - UIElementID
-        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000021000000210000002100000021000000210000002b0000002c0000003b0000003c0000004c0000004d000000
-        paramByteDataSize: 040000000000000000000000000000000000000000000000020000001b000000000000000000000000000000000000000a000000010000000f0000000100000010000000010000000d000000
+        - UIElementID
+        - HideElement
+        paramDataPos: 000000000400000004000000040000000400000004000000040000000600000021000000210000002100000021000000210000002b0000002c0000003b0000003c0000004c0000004d0000005a00000072000000i
+        paramByteDataSize: 040000000000000000000000000000000000000000000000020000001b000000000000000000000000000000000000000a000000010000000f0000000100000010000000010000000d0000001800000001000000i
     - name: Disable Tray Buttons
       description: 
       colorIndex: 4
@@ -4399,15 +4353,13 @@ MonoBehaviour:
         actionNames:
         - ClubPenguin.UI.DisableUIElementGroupAction
         - ClubPenguin.UI.DisableUIElementGroupAction
-        - ClubPenguin.UI.DisableUIElementAction
         customNames:
         - 
         - 
-        - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000200000004000000
-        actionHashCodes: 635053016350530163505301
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000002000000i
+        actionHashCodes: 6350530163505301i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4431,28 +4383,26 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4d61696e4e6176427574746f6e730043686174427574746f6e730043656c6c70686f6e65427574746f6e01
+        byteData: 4d61696e4e6176427574746f6e730043686174427574746f6e7300y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000100000003000000010000000300000001000000
+        paramDataType: 03000000010000000300000001000000i
         paramName:
         - UIElementID
         - HideElements
         - UIElementID
         - HideElements
-        - UIElementID
-        - HideElement
-        paramDataPos: 000000000e0000000f0000001a0000001b0000002a000000
-        paramByteDataSize: 0e000000010000000b000000010000000f00000001000000
+        paramDataPos: 000000000e0000000f0000001a000000i
+        paramByteDataSize: 0e000000010000000b00000001000000i
     - name: RemoveControls 2
       description: 
       colorIndex: 4
       position:
         serializedVersion: 2
-        x: 825.125
-        y: 1652.875
+        x: 827.5547
+        y: 1958.2188
         width: 135
         height: 32
       isBreakpoint: 0
@@ -4473,10 +4423,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.TrayControlAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 8a487902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 8a487902i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4500,19 +4450,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 020000000300000000000000
+        byteData: 020000000300000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 07000000070000000700000003000000
+        paramDataType: 07000000070000000700000003000000i
         paramName:
         - MainNavActionType
         - TrayActionType
         - Screen
         - SubScreen
-        paramDataPos: 0000000004000000080000000c000000
-        paramByteDataSize: 04000000040000000400000000000000
+        paramDataPos: 0000000004000000080000000c000000i
+        paramByteDataSize: 04000000040000000400000000000000i
     - name: Disable Tray Buttons 2
       description: 
       colorIndex: 4
@@ -4530,7 +4480,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: CameraLookAtAATalk
+        toState: CameraLookAtAATalk_W
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -4544,10 +4494,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000300000005000000
-        actionHashCodes: 48c011016350530163505301
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000300000005000000i
+        actionHashCodes: 48c011016350530163505301i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4571,12 +4521,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 9a99993e00004d61696e4e6176427574746f6e730043686174427574746f6e7300
+        byteData: 9a99993e00004d61696e4e6176427574746f6e730043686174427574746f6e7300y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f000000170000000100000003000000010000000300000001000000
+        paramDataType: 0f000000170000000100000003000000010000000300000001000000i
         paramName:
         - time
         - finishEvent
@@ -4585,15 +4535,15 @@ MonoBehaviour:
         - HideElements
         - UIElementID
         - HideElements
-        paramDataPos: 00000000050000000500000006000000140000001500000020000000
-        paramByteDataSize: 0500000000000000010000000e000000010000000b00000001000000
+        paramDataPos: 00000000050000000500000006000000140000001500000020000000i
+        paramByteDataSize: 0500000000000000010000000e000000010000000b00000001000000i
     - name: Look At Aunt Arctic
       description: 
       colorIndex: 7
       position:
         serializedVersion: 2
-        x: 823.6328
-        y: 1707.625
+        x: 826.0625
+        y: 2012.9688
         width: 142
         height: 32
       isBreakpoint: 0
@@ -4614,10 +4564,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.DisableAnimatedCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 7106f400
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 7106f400i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4665,27 +4615,27 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000803f0100000000
+        byteData: 0000803f0100000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 16000000020000000100000002000000
+        paramDataType: 16000000020000000100000002000000i
         paramName:
         - BlendCurve
         - BlendDuration
         - WaitForCompletion
         - WaitDuration
-        paramDataPos: 00000000000000000400000005000000
-        paramByteDataSize: 00000000040000000100000004000000
-    - name: ClearCameraStack 6
+        paramDataPos: 00000000000000000400000005000000i
+        paramByteDataSize: 00000000040000000100000004000000i
+    - name: ClearCameraStack 6_W
       description: 
       colorIndex: 7
       position:
         serializedVersion: 2
         x: 1259.7734
         y: 733.8047
-        width: 144
+        width: 179
         height: 32
       isBreakpoint: 0
       isSequence: 0
@@ -4695,7 +4645,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: ClearCameraStack 3
+        toState: ClearCameraStack 3_W
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -4705,10 +4655,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.ChangeCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: e4375e05
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: e4375e05i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4732,13 +4682,14 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4141433030315130303143616d414154616c6b506f736974696f6e000000000000000000000000000000000000000000000000000000000100
-        arrayParamSizes: 00000000
+        byteData: 4141433030315130303143616d414154616c6b506f736974696f6e0000000000000000000000000000000000000000000000000000000001004141433030315130303143616d414154616c6b506f736974696f6e5f57000000000000000000000000000000000000000000000000000000000102000000y
+        arrayParamSizes: 01000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.ChangeCameraActionSettings
-        customTypeSizes: 
-        customTypeNames: []
-        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c000000
+        customTypeSizes: 08000000i
+        customTypeNames:
+        - ClubPenguin.Cinematography.ChangeCameraActionSettings
+        paramDataType: 03000000030000001c0000001c000000010000000100000001000000010000000c0000002800000003000000030000001c0000001c00000001000000010000000100000007000000i
         paramName:
         - ControllerName
         - TargetName
@@ -4749,8 +4700,17 @@ MonoBehaviour:
         - ResetOnExit
         - ForceCutTransition
         - OverrideSettings
-        paramDataPos: 000000001b0000001b000000280000003500000036000000370000003800000000000000
-        paramByteDataSize: 1b000000000000000d0000000d0000000100000001000000010000000100000000000000
+        - 
+        - ControllerName
+        - TargetName
+        - StoreOriginalCameraPosition
+        - CameraPosition
+        - PreserveCameraPriority
+        - WaitForCameraToComplete
+        - ResetOnExit
+        - SettingsType
+        paramDataPos: 000000001b0000001b000000280000003500000036000000370000003800000000000000000000003900000056000000560000006300000070000000710000007200000073000000i
+        paramByteDataSize: 1b000000000000000d0000000d0000000100000001000000010000000100000000000000000000001d000000000000000d0000000d00000001000000010000000100000004000000i
     - name: Wait
       description: 
       colorIndex: 6
@@ -4778,10 +4738,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.Wait
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 48c01101i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4805,25 +4765,25 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 000000400000
+        byteData: 000000400000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f0000001700000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 000000000500000005000000
-        paramByteDataSize: 050000000000000001000000
+        paramDataPos: 000000000500000005000000i
+        paramByteDataSize: 050000000000000001000000i
     - name: Wait 2
       description: 
       colorIndex: 6
       position:
         serializedVersion: 2
-        x: 835.60156
-        y: 1540.1172
+        x: 838.03125
+        y: 1845.4609
         width: 100
         height: 32
       isBreakpoint: 0
@@ -4842,13 +4802,16 @@ MonoBehaviour:
       actionData:
         actionNames:
         - HutongGames.PlayMaker.Actions.Wait
+        - ClubPenguin.Input.NavBarLocomoteAwayToggle
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
-        unityObjectParams: []
+        - 
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000003000000i
+        actionHashCodes: 48c01101a3967801i
+        unityObjectParams:
+        - {fileID: 11400000, guid: 67e389c0e35d105488e525d94934c688, type: 2}
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
         animationCurveParams: []
@@ -4871,18 +4834,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: cdcccc3d0000
+        byteData: cdcccc3d000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f00000017000000010000000500000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 000000000500000005000000
-        paramByteDataSize: 050000000000000001000000
+        - InputMap
+        - DisableLocomotion
+        paramDataPos: 0000000005000000050000000000000006000000i
+        paramByteDataSize: 0500000000000000010000000000000001000000i
     - name: --- BI --- Enable Profile Button
       description: 
       colorIndex: 0
@@ -4900,7 +4865,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Point To Profile Button
+        toState: PC/MAC? 2
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -4918,10 +4883,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 0101010101
-        actionIsOpen: 0101010101
-        actionStartIndex: 000000000c0000000d0000000f00000011000000
-        actionHashCodes: 29b3ec0078c53001635053016350530163505301
+        actionEnabled: 0101010101y
+        actionIsOpen: 0101010101y
+        actionStartIndex: 000000000c0000000d0000000f00000011000000i
+        actionHashCodes: 29b3ec0078c53001635053016350530163505301i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -4945,12 +4910,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 465455453231636f6c6f722d7475746f7269616c2d737461727465644d61696e4e6176427574746f6e73436f6e73756d61626c6573427574746f6e005175657374427574746f6e004f7074696f6e73427574746f6e00
+        byteData: 465455453231636f6c6f722d7475746f7269616c2d737461727465644d61696e4e6176427574746f6e73436f6e73756d61626c6573427574746f6e005175657374427574746f6e004f7074696f6e73427574746f6e00y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000100000003000000010000000300000001000000
+        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000100000003000000010000000300000001000000i
         paramName:
         - Context
         - QuestId
@@ -4971,15 +4936,15 @@ MonoBehaviour:
         - HideElement
         - UIElementID
         - HideElement
-        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000001c0000001c0000001c0000001c0000001c0000002a0000003b0000003c000000470000004800000055000000
-        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000016000000000000000000000000000000000000000e00000011000000010000000b000000010000000d00000001000000
+        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000001c0000001c0000001c0000001c0000001c0000002a0000003b0000003c000000470000004800000055000000i
+        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000016000000000000000000000000000000000000000e00000011000000010000000b000000010000000d00000001000000i
     - name: SelectXWhenReady
       description: 
       colorIndex: 5
       position:
         serializedVersion: 2
-        x: 836.46875
-        y: 1449.0781
+        x: 838.89844
+        y: 1754.4219
         width: 135
         height: 32
       isBreakpoint: 0
@@ -5002,10 +4967,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000014000000
-        actionHashCodes: 08b9fa0448b35100
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000014000000i
+        actionHashCodes: 08b9fa0448b35100i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -5047,12 +5012,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4d61696e4e6176427574746f6e5f436c6f7365546172676574000000000000000000000000c8420000c8420000000002000000000020c10000204200000000000000000000003f0000000000009643010100000000010001004d61696e4e6176427574746f6e5f436f6e74726f6c
+        byteData: 4d61696e4e6176427574746f6e5f436c6f7365546172676574000000000000000000000000c8420000c8420000000002000000000020c10000204200000000000000000000003f0000000000009643010100000000010001004d61696e4e6176427574746f6e5f436f6e74726f6cy
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0300000013000000250000000100000008000000070000000700000008000000080000000800000002000000010000000300000012000000010000000200000001000000010000000100000001000000030000001300000017000000
+        paramDataType: 0300000013000000250000000100000008000000070000000700000008000000080000000800000002000000010000000300000012000000010000000200000001000000010000000100000001000000030000001300000017000000i
         paramName:
         - TargetName
         - TargetObject
@@ -5077,15 +5042,15 @@ MonoBehaviour:
         - ButtonName
         - ButtonObject
         - SendEvent
-        paramDataPos: 00000000000000001900000022000000230000002b0000002f000000330000003b000000430000004b0000004f000000500000000000000050000000510000005500000056000000570000005800000059000000010000006e000000
-        paramByteDataSize: 1900000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000000000000000000000010000000400000001000000010000000100000001000000150000000000000000000000
+        paramDataPos: 00000000000000001900000022000000230000002b0000002f000000330000003b000000430000004b0000004f000000500000000000000050000000510000005500000056000000570000005800000059000000010000006e000000i
+        paramByteDataSize: 1900000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000000000000000000000010000000400000001000000010000000100000001000000150000000000000000000000i
     - name: WaitForTimeORX
       description: 
       colorIndex: 6
       position:
         serializedVersion: 2
-        x: 836.0625
-        y: 1380.5234
+        x: 838.4922
+        y: 1685.8672
         width: 124
         height: 48
       isBreakpoint: 0
@@ -5117,10 +5082,10 @@ MonoBehaviour:
         customNames:
         - 
         - 
-        actionEnabled: 0101
-        actionIsOpen: 0101
-        actionStartIndex: 0000000003000000
-        actionHashCodes: 48b3510048c01101
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000003000000i
+        actionHashCodes: 48b3510048c01101i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -5150,12 +5115,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4d61696e4e6176427574746f6e5f436f6e74726f6c546170580000a0400046494e495348454400
+        byteData: 4d61696e4e6176427574746f6e5f436f6e74726f6c546170580000a0400046494e495348454400y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0300000013000000170000000f0000001700000001000000
+        paramDataType: 0300000013000000170000000f0000001700000001000000i
         paramName:
         - ButtonName
         - ButtonObject
@@ -5163,15 +5128,15 @@ MonoBehaviour:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 000000000000000015000000190000001e00000026000000
-        paramByteDataSize: 150000000000000004000000050000000800000001000000
+        paramDataPos: 000000000000000015000000190000001e00000026000000i
+        paramByteDataSize: 150000000000000004000000050000000800000001000000i
     - name: --- BI --- Hide Overlay 4
       description: 
       colorIndex: 5
       position:
         serializedVersion: 2
-        x: 825.7422
-        y: 1496.0156
+        x: 828.1719
+        y: 1801.3594
         width: 183
         height: 32
       isBreakpoint: 0
@@ -5196,10 +5161,10 @@ MonoBehaviour:
         - 
         - 
         - 
-        actionEnabled: 010101
-        actionIsOpen: 010101
-        actionStartIndex: 000000000c0000000c000000
-        actionHashCodes: 29b3ec000000000078c53001
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000000c0000000c000000i
+        actionHashCodes: 29b3ec000000000078c53001i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5223,12 +5188,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 465455453235636f6c6f722d7475746f7269616c2d66696e69736865644261636b427574746f6e
+        byteData: 465455453235636f6c6f722d7475746f7269616c2d66696e69736865644261636b427574746f6ey
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 03000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - Context
         - QuestId
@@ -5243,8 +5208,8 @@ MonoBehaviour:
         - Level
         - Message
         - UIElementID
-        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000001d0000001d0000001d0000001d0000001d000000
-        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000017000000000000000000000000000000000000000a000000
+        paramDataPos: 00000000040000000400000004000000040000000400000004000000060000001d0000001d0000001d0000001d0000001d000000i
+        paramByteDataSize: 0400000000000000000000000000000000000000000000000200000017000000000000000000000000000000000000000a000000i
     - name: Hide Controls
       description: 
       colorIndex: 4
@@ -5262,7 +5227,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Spawn Wood1
+        toState: Spawn Wood123
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -5272,10 +5237,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.TrayControlAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 8a487902
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 8a487902i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5299,19 +5264,19 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 020000000300000000000000
+        byteData: 020000000500000000000000y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 07000000070000000700000003000000
+        paramDataType: 07000000070000000700000003000000i
         paramName:
         - MainNavActionType
         - TrayActionType
         - Screen
         - SubScreen
-        paramDataPos: 0000000004000000080000000c000000
-        paramByteDataSize: 04000000040000000400000000000000
+        paramDataPos: 0000000004000000080000000c000000i
+        paramByteDataSize: 04000000040000000400000000000000i
     - name: +++ BI +++ BergPlayerTalkedToAuntArctic
       description: 
       colorIndex: 0
@@ -5339,10 +5304,10 @@ MonoBehaviour:
         - ClubPenguin.Analytics.AnalyticsGameActionAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 29b3ec00
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 29b3ec00i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5366,12 +5331,12 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 41412d465455454f424a30322d303061726573756d652d626572672d74616c6b65642d746f2d4141
+        byteData: 41412d465455454f424a30322d303061726573756d652d626572672d74616c6b65642d746f2d4141y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000
+        paramDataType: 030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000i
         paramName:
         - Context
         - QuestId
@@ -5385,15 +5350,15 @@ MonoBehaviour:
         - Location
         - Level
         - Message
-        paramDataPos: 000000000700000007000000070000000700000007000000070000001000000028000000280000002800000028000000
-        paramByteDataSize: 070000000000000000000000000000000000000000000000090000001800000000000000000000000000000000000000
+        paramDataPos: 000000000700000007000000070000000700000007000000070000001000000028000000280000002800000028000000i
+        paramByteDataSize: 070000000000000000000000000000000000000000000000090000001800000000000000000000000000000000000000i
     - name: Look At Player
       description: 
       colorIndex: 7
       position:
         serializedVersion: 2
         x: 823.22656
-        y: 1045.2734
+        y: 1264.0391
         width: 110
         height: 32
       isBreakpoint: 0
@@ -5414,10 +5379,10 @@ MonoBehaviour:
         - ClubPenguin.Cinematography.AnimateCameraAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 3331d605
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 3331d605i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5465,13 +5430,13 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 4141433030315130303143616d414150726f66696c65506f736974696f6e50656e6775696e0000000000000000000000000000803f00
-        arrayParamSizes: 00000000
+        byteData: 4141433030315130303143616d414150726f66696c65506f736974696f6e50656e6775696e0000000000000000000000000000803f00y
+        arrayParamSizes: 00000000i
         arrayParamTypes:
         - ClubPenguin.Cinematography.AnimateCameraActionSettings
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 03000000030000000300000003000000090000000200000016000000010000000c000000
+        paramDataType: 03000000030000000300000003000000090000000200000016000000010000000c000000i
         paramName:
         - Position
         - PositionAnimTrigger
@@ -5482,8 +5447,8 @@ MonoBehaviour:
         - Curve
         - WaitForCompletion
         - OverrideSettings
-        paramDataPos: 000000001e0000001e000000250000002500000031000000000000003500000000000000
-        paramByteDataSize: 1e0000000000000007000000000000000c00000004000000000000000100000000000000
+        paramDataPos: 000000001e0000001e000000250000002500000031000000000000003500000000000000i
+        paramByteDataSize: 1e0000000000000007000000000000000c00000004000000000000000100000000000000i
     - name: Hide Remote Players
       description: 
       colorIndex: 0
@@ -5511,10 +5476,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.HideRemotePlayersAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5574,10 +5539,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.ShowRemotePlayersAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5615,8 +5580,8 @@ MonoBehaviour:
       colorIndex: 0
       position:
         serializedVersion: 2
-        x: 832.53125
-        y: 1593.5469
+        x: 834.96094
+        y: 1898.8906
         width: 159
         height: 32
       isBreakpoint: 0
@@ -5637,10 +5602,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.HideRemotePlayersAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 00000000
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 00000000i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5679,7 +5644,7 @@ MonoBehaviour:
       position:
         serializedVersion: 2
         x: 827.6406
-        y: 923.0078
+        y: 1041.8281
         width: 112
         height: 32
       isBreakpoint: 0
@@ -5690,7 +5655,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Point To Profile Button 2
+        toState: PC/MAC? 3
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -5700,10 +5665,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.Wait
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 48c01101i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5727,25 +5692,25 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000803e0046494e495348454400
+        byteData: 0000803e0046494e495348454400y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f0000001700000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 00000000050000000d000000
-        paramByteDataSize: 050000000800000001000000
+        paramDataPos: 00000000050000000d000000i
+        paramByteDataSize: 050000000800000001000000i
     - name: WaitForButton
       description: 
       colorIndex: 6
       position:
         serializedVersion: 2
         x: 829.1172
-        y: 875.3594
+        y: 994.1797
         width: 109
         height: 32
       isBreakpoint: 0
@@ -5766,10 +5731,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.WaitForObjectToExistAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: e175e700
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: e175e700i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -5791,7 +5756,7 @@ MonoBehaviour:
           tooltip: 
           showInInspector: 0
           networkSync: 0
-          value: BTN1
+          value: ButtonMyProfile
         fsmObjectParams: []
         fsmVarParams: []
         fsmArrayParams: []
@@ -5805,27 +5770,27 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000a040cdcc4c3e01
+        byteData: 0000a040cdcc4c3e01y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 1200000002000000020000000100000013000000
+        paramDataType: 1200000002000000020000000100000013000000i
         paramName:
         - ObjectName
         - TimeoutTime
         - CheckInterval
         - HasTimeout
         - OUT_Object
-        paramDataPos: 0000000000000000040000000800000000000000
-        paramByteDataSize: 0000000004000000040000000100000000000000
+        paramDataPos: 0000000000000000040000000800000000000000i
+        paramByteDataSize: 0000000004000000040000000100000000000000i
     - name: AnimationWait 2
       description: 
       colorIndex: 6
       position:
         serializedVersion: 2
         x: 831.21094
-        y: 1188.4922
+        y: 1407.2578
         width: 124
         height: 32
       isBreakpoint: 0
@@ -5836,7 +5801,7 @@ MonoBehaviour:
           name: FINISHED
           isSystemEvent: 1
           isGlobal: 0
-        toState: Point To Color Tab
+        toState: PC/MAC? 4
         linkStyle: 0
         linkConstraint: 0
         linkTarget: 0
@@ -5846,10 +5811,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.Wait
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 48c01101i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -5873,25 +5838,25 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000803e0046494e495348454400
+        byteData: cdcccc3e0046494e495348454400y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f0000001700000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 00000000050000000d000000
-        paramByteDataSize: 050000000800000001000000
+        paramDataPos: 00000000050000000d000000i
+        paramByteDataSize: 050000000800000001000000i
     - name: WaitForButton 2
       description: 
       colorIndex: 6
       position:
         serializedVersion: 2
         x: 832.6953
-        y: 1140.8516
+        y: 1359.6172
         width: 121
         height: 32
       isBreakpoint: 0
@@ -5912,10 +5877,10 @@ MonoBehaviour:
         - ClubPenguin.Adventure.WaitForObjectToExistAction
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: e175e700
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: e175e700i
         unityObjectParams: []
         fsmGameObjectParams:
         - useVariable: 0
@@ -5951,20 +5916,20 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000a040cdcc4c3e01
+        byteData: 0000a040cdcc4c3e01y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 1200000002000000020000000100000013000000
+        paramDataType: 1200000002000000020000000100000013000000i
         paramName:
         - ObjectName
         - TimeoutTime
         - CheckInterval
         - HasTimeout
         - OUT_Object
-        paramDataPos: 0000000000000000040000000800000000000000
-        paramByteDataSize: 0000000004000000040000000100000000000000
+        paramDataPos: 0000000000000000040000000800000000000000i
+        paramByteDataSize: 0000000004000000040000000100000000000000i
     - name: WaitC 1
       description: 
       colorIndex: 3
@@ -5992,10 +5957,10 @@ MonoBehaviour:
         - HutongGames.PlayMaker.Actions.Wait
         customNames:
         - 
-        actionEnabled: 01
-        actionIsOpen: 01
-        actionStartIndex: 00000000
-        actionHashCodes: 48c01101
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: 48c01101i
         unityObjectParams: []
         fsmGameObjectParams: []
         fsmOwnerDefaultParams: []
@@ -6019,18 +5984,18 @@ MonoBehaviour:
         fsmRectParams: []
         fsmQuaternionParams: []
         stringParams: []
-        byteData: 0000803f0046494e495348454400
+        byteData: 0000803f0046494e495348454400y
         arrayParamSizes: 
         arrayParamTypes: []
         customTypeSizes: 
         customTypeNames: []
-        paramDataType: 0f0000001700000001000000
+        paramDataType: 0f0000001700000001000000i
         paramName:
         - time
         - finishEvent
         - realTime
-        paramDataPos: 00000000050000000d000000
-        paramByteDataSize: 050000000800000001000000
+        paramDataPos: 00000000050000000d000000i
+        paramByteDataSize: 050000000800000001000000i
     - name: NOTE
       description: Changed version of original line
       colorIndex: 6
@@ -6092,6 +6057,830 @@ MonoBehaviour:
         paramName: []
         paramDataPos: 
         paramByteDataSize: 
+    - name: Point To Profile Button 3
+      description: Tap My Penguin
+      colorIndex: 5
+      position:
+        serializedVersion: 2
+        x: 1024.375
+        y: 883.59375
+        width: 182
+        height: 32
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: FINISHED
+          isSystemEvent: 1
+          isGlobal: 0
+        toState: --- BI --- Hide Overlay
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.TutorialUI.ShowTutorialOverlayAction
+        - ClubPenguin.Adventure.PressButtonAction
+        customNames:
+        - 
+        - 
+        actionEnabled: 0101y
+        actionIsOpen: 0101y
+        actionStartIndex: 0000000014000000i
+        actionHashCodes: 08b9fa0448b35100i
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: 
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 4d61696e4e6176427574746f6e5f50726f66696c6500000000000000000001000020410000204100000000020000000000000000007042000034c20000a04100000000000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e312e4465736b746f70019a99193f010101004d61696e4e6176427574746f6e5f50726f66696c65y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 0300000013000000250000000100000008000000070000000700000008000000080000000800000002000000010000000300000012000000010000000200000001000000010000000100000001000000030000001300000017000000i
+        paramName:
+        - TargetName
+        - TargetObject
+        - HighlightPosition
+        - AutoSize
+        - Size
+        - Shape
+        - ArrowPosition
+        - ArrowOffset
+        - TextBoxOffset
+        - TextBoxPivot
+        - MaxTextBoxSize
+        - ShowHighlightOutline
+        - i18nBubbleText
+        - i18TranslatedArg0
+        - ShowArrow
+        - Opacity
+        - UseTarget
+        - DisableUI
+        - EnableTarget
+        - BlocksRaycast
+        - ButtonName
+        - ButtonObject
+        - SendEvent
+        paramDataPos: 0000000000000000150000001e0000001f000000270000002b0000002f000000370000003f000000470000004b0000004c0000000000000077000000780000007c0000007d0000007e0000007f000000800000000100000095000000i
+        paramByteDataSize: 1500000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000002b00000000000000010000000400000001000000010000000100000001000000150000000000000000000000i
+    - name: PC/MAC? 2
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 820.52344
+        y: 793.27344
+        width: 100
+        height: 48
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: True
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Profile Button 3
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      - fsmEvent:
+          name: False
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Profile Button
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.CheckPlatformAction
+        customNames:
+        - 
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: d8973105i
+        unityObjectParams: []
+        fsmGameObjectParams: []
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 5472756546616c7365y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 1700000017000000i
+        paramName:
+        - OnStandalone
+        - OnMobile
+        paramDataPos: 0000000004000000i
+        paramByteDataSize: 0400000005000000i
+    - name: Point To Profile Button 4
+      description: Tap the Profile button
+      colorIndex: 5
+      position:
+        serializedVersion: 2
+        x: 1032.5078
+        y: 1192.3125
+        width: 182
+        height: 32
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: FINISHED
+          isSystemEvent: 1
+          isGlobal: 0
+        toState: Look At Player
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.TutorialUI.ShowTutorialOverlayAction
+        - ClubPenguin.UI.EnableUIElementAction
+        - ClubPenguin.Adventure.PressButtonAction
+        customNames:
+        - 
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000001400000015000000i
+        actionHashCodes: 08b9fa0478c5300148b35100i
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: 
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 427574746f6e4d7950726f66696c650000000000002041000100002041000020410000000002000000000000000000704200000c420000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e322e4465736b746f70019a99193f010101004d7950726f66696c65427574746f6e427574746f6e4d7950726f66696c65y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000030000001300000017000000i
+        paramName:
+        - TargetName
+        - TargetObject
+        - HighlightPosition
+        - AutoSize
+        - Size
+        - Shape
+        - ArrowPosition
+        - ArrowOffset
+        - TextBoxOffset
+        - TextBoxPivot
+        - MaxTextBoxSize
+        - ShowHighlightOutline
+        - i18nBubbleText
+        - i18TranslatedArg0
+        - ShowArrow
+        - Opacity
+        - UseTarget
+        - DisableUI
+        - EnableTarget
+        - BlocksRaycast
+        - UIElementID
+        - ButtonName
+        - ButtonObject
+        - SendEvent
+        paramDataPos: 00000000000000000f00000018000000190000002100000025000000290000003100000039000000410000004500000046000000000000007100000072000000760000007700000078000000790000007a000000890000000100000098000000i
+        paramByteDataSize: 0f00000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000002b000000000000000100000004000000010000000100000001000000010000000f0000000f0000000000000000000000i
+    - name: PC/MAC? 3
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 829.97656
+        y: 1104.8125
+        width: 100
+        height: 48
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: True
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Profile Button 4
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      - fsmEvent:
+          name: False
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Profile Button 2
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.CheckPlatformAction
+        customNames:
+        - 
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: d8973105i
+        unityObjectParams: []
+        fsmGameObjectParams: []
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 5472756546616c7365y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 1700000017000000i
+        paramName:
+        - OnStandalone
+        - OnMobile
+        paramDataPos: 0000000004000000i
+        paramByteDataSize: 0400000005000000i
+    - name: PC/MAC? 4
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 832.83594
+        y: 1464.0625
+        width: 100
+        height: 48
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: True
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Color Tab 2
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      - fsmEvent:
+          name: False
+          isSystemEvent: 0
+          isGlobal: 0
+        toState: Point To Color Tab
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.CheckPlatformAction
+        customNames:
+        - 
+        actionEnabled: 01y
+        actionIsOpen: 01y
+        actionStartIndex: 00000000i
+        actionHashCodes: d8973105i
+        unityObjectParams: []
+        fsmGameObjectParams: []
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 5472756546616c7365y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 1700000017000000i
+        paramName:
+        - OnStandalone
+        - OnMobile
+        paramDataPos: 0000000004000000i
+        paramByteDataSize: 0400000005000000i
+    - name: Point To Color Tab 2
+      description: Tap the color button
+      colorIndex: 5
+      position:
+        serializedVersion: 2
+        x: 1052.3359
+        y: 1553.0859
+        width: 154
+        height: 32
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: FINISHED
+          isSystemEvent: 1
+          isGlobal: 0
+        toState: --- BI --- Hide Overlay 3
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.TutorialUI.ShowTutorialOverlayAction
+        - ClubPenguin.Adventure.PressButtonAction
+        - ClubPenguin.UI.EnableUIElementAction
+        customNames:
+        - 
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 000000001400000017000000i
+        actionHashCodes: 08b9fa0448b3510078c53001i
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: 
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 4d79436f6c6f7273546f67676c65000000000000a04000010000704100005c42010000000200000000000000000070420000c8c10000a0410000003f000000000000964301414143303031513030314c65616b79536869702e4f626a322e5475746f7269616c2e332e4465736b746f70019a99193f010101004d79436f6c6f7273546f67676c654d79436f6c6f7273546f67676c65y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 030000001300000025000000010000000800000007000000070000000800000008000000080000000200000001000000030000001200000001000000020000000100000001000000010000000100000003000000130000001700000003000000i
+        paramName:
+        - TargetName
+        - TargetObject
+        - HighlightPosition
+        - AutoSize
+        - Size
+        - Shape
+        - ArrowPosition
+        - ArrowOffset
+        - TextBoxOffset
+        - TextBoxPivot
+        - MaxTextBoxSize
+        - ShowHighlightOutline
+        - i18nBubbleText
+        - i18TranslatedArg0
+        - ShowArrow
+        - Opacity
+        - UseTarget
+        - DisableUI
+        - EnableTarget
+        - BlocksRaycast
+        - ButtonName
+        - ButtonObject
+        - SendEvent
+        - UIElementID
+        paramDataPos: 00000000000000000e000000170000001800000020000000240000002800000030000000380000004000000044000000450000000000000070000000710000007500000076000000770000007800000079000000010000008700000087000000i
+        paramByteDataSize: 0e00000000000000090000000100000008000000040000000400000008000000080000000800000004000000010000002b000000000000000100000004000000010000000100000001000000010000000e00000000000000000000000e000000i
+    - name: Spawn Wood123
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 807.9297
+        y: 487.3047
+        width: 134
+        height: 32
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: FINISHED
+          isSystemEvent: 1
+          isGlobal: 0
+        toState: AnimateWoodenPlanksIdle 2
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.Adventure.CreateQuestObject
+        - ClubPenguin.Adventure.CreateQuestObject
+        - ClubPenguin.Adventure.CreateQuestObject
+        customNames:
+        - 
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 00000000060000000c000000i
+        actionHashCodes: eb67b000eb67b000eb67b000i
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1042471506026975, guid: 4938354382d2fa145957d75518f8e650, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1478784258990257, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Wood1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1042471506026975, guid: 4938354382d2fa145957d75518f8e650, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1836636845269851, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Wood2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1042471506026975, guid: 4938354382d2fa145957d75518f8e650, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1778199486337679, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Wood3
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 13000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c00000013000000i
+        paramName:
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        paramDataPos: 0000000001000000000000000d0000001a0000000200000003000000040000002700000034000000410000000500000006000000070000004e0000005b0000006800000008000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d00000000000000i
+    - name: Spawn Sparkles123
+      description: 
+      colorIndex: 0
+      position:
+        serializedVersion: 2
+        x: 1263.1172
+        y: 576.72656
+        width: 154
+        height: 32
+      isBreakpoint: 0
+      isSequence: 0
+      hideUnused: 0
+      transitions:
+      - fsmEvent:
+          name: FINISHED
+          isSystemEvent: 1
+          isGlobal: 0
+        toState: WaitC 1.5Sec
+        linkStyle: 0
+        linkConstraint: 0
+        linkTarget: 0
+        colorIndex: 0
+      actionData:
+        actionNames:
+        - ClubPenguin.Adventure.CreateQuestObject
+        - ClubPenguin.Adventure.CreateQuestObject
+        - ClubPenguin.Adventure.CreateQuestObject
+        customNames:
+        - 
+        - 
+        - 
+        actionEnabled: 010101y
+        actionIsOpen: 010101y
+        actionStartIndex: 00000000060000000c000000i
+        actionHashCodes: eb67b000eb67b000eb67b000i
+        unityObjectParams: []
+        fsmGameObjectParams:
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1583869824811979, guid: 10cd3315baf88644eb0b477c1b87c493, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1331205748061025, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Sparkels1
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1583869824811979, guid: 10cd3315baf88644eb0b477c1b87c493, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1609332751273131, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Sparkels2
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1583869824811979, guid: 10cd3315baf88644eb0b477c1b87c493, type: 3}
+        - useVariable: 0
+          name: 
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 1422657190577023, guid: f5c43766d9cf86343a891c99437fc839, type: 3}
+        - useVariable: 1
+          name: Sparkels3
+          tooltip: 
+          showInInspector: 0
+          networkSync: 0
+          value: {fileID: 0}
+        fsmOwnerDefaultParams: []
+        animationCurveParams: []
+        functionCallParams: []
+        fsmTemplateControlParams: []
+        fsmEventTargetParams: []
+        fsmPropertyParams: []
+        layoutOptionParams: []
+        fsmStringParams: []
+        fsmObjectParams: []
+        fsmVarParams: []
+        fsmArrayParams: []
+        fsmEnumParams: []
+        fsmFloatParams: []
+        fsmIntParams: []
+        fsmBoolParams: []
+        fsmVector2Params: []
+        fsmVector3Params: []
+        fsmColorParams: []
+        fsmRectParams: []
+        fsmQuaternionParams: []
+        stringParams: []
+        byteData: 000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001000000000000000000000000010000000000000000000000000100000000000000000000000001y
+        arrayParamSizes: 
+        arrayParamTypes: []
+        customTypeSizes: 
+        customTypeNames: []
+        paramDataType: 13000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c0000001300000013000000130000001c0000001c0000001c00000013000000i
+        paramName:
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        - Prefab
+        - SpawnPoint
+        - Position
+        - Rotation
+        - Scale
+        - StoreObject
+        paramDataPos: 0000000001000000000000000d0000001a0000000200000003000000040000002700000034000000410000000500000006000000070000004e0000005b0000006800000008000000i
+        paramByteDataSize: 00000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d0000000000000000000000000000000d0000000d0000000d00000000000000i
     events:
     - name: FINISHED
       isSystemEvent: 1
@@ -6298,7 +7087,7 @@ MonoBehaviour:
       enumVariables: []
       categories:
       - 
-      variableCategoryIDs: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      variableCategoryIDs: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
     description: 
     docUrl: 
     showStateLabel: 0

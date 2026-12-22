@@ -291,7 +291,7 @@ public static class IcebergContentChecks
 	{
 		// The launch overlay's Retry/Continue need a live EventSystem with an input module; the launch step must not rely on
 		// whatever the boot scene happens to have enabled at that moment.
-		foreach (UnityEngine.EventSystems.EventSystem old in UnityEngine.Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+		foreach (UnityEngine.EventSystems.EventSystem old in UnityEngine.Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsInactive.Include))
 		{
 			Check(false, "precondition: no EventSystem in the open scene (found " + old.name + ")");
 			return;

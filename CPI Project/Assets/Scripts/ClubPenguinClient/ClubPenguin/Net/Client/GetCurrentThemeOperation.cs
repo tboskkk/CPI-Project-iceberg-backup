@@ -7,14 +7,17 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine.Assemblies;
 
 namespace ClubPenguin.Net.Client
 {
+    [AutoStaticsCleanup]
     [HttpAccept("application/json")]
     [HttpPath("cp-api-base-uri", "/catalog/v1/clothing/themes/stats")]
     [HttpBasicAuthorization("cp-api-username", "cp-api-password")]
     [HttpGET]
-    public class GetCurrentThemeOperation : CPAPIHttpOperation
+    public partial class GetCurrentThemeOperation : CPAPIHttpOperation
     {
         [HttpResponseJsonBody]
         public CurrentThemeResponse Response;
@@ -44,6 +47,9 @@ namespace ClubPenguin.Net.Client
             }
 
             long[] scheduleIds = AssignScheduleIdsForWeek(dayStamps);
+            bool lan = LanCatalog.Active;
+            if (lan)
+                scheduleIds = LanCatalog.Schedule(dayStamps, scheduleIds);
 
             List<CurrentThemeData> themes = new List<CurrentThemeData>(7);
 
@@ -57,6 +63,11 @@ namespace ClubPenguin.Net.Client
                     userSubmissionId = subId;
 
                 CatalogItemData? mostPopular = FindMostPopularForChallenge(data, scheduleId);
+                if (lan)
+                {
+                    userSubmissionId = LanCatalog.UserSubmission(scheduleId, offlineDatabase.AccessToken);
+                    mostPopular = LanCatalog.MostPopular(scheduleId);
+                }
 
                 CurrentThemeData theme = default(CurrentThemeData);
                 theme.scheduledThemeChallengeId = scheduleId;
@@ -206,8 +217,8 @@ namespace ClubPenguin.Net.Client
                 }
             }
 
-            Assembly[] asms = AppDomain.CurrentDomain.GetAssemblies();
-            for (int a = 0; a < asms.Length; a++)
+            IReadOnlyList<Assembly> asms = CurrentAssemblies.GetLoadedAssemblies();
+            for (int a = 0; a < asms.Count; a++)
             {
                 try
                 {
@@ -250,8 +261,8 @@ namespace ClubPenguin.Net.Client
 
         private static Type FindType(string fullName)
         {
-            Assembly[] asms = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < asms.Length; i++)
+            IReadOnlyList<Assembly> asms = CurrentAssemblies.GetLoadedAssemblies();
+            for (int i = 0; i < asms.Count; i++)
             {
                 try
                 {

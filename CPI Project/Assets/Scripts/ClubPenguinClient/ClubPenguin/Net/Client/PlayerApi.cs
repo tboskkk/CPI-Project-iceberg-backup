@@ -19,6 +19,12 @@ namespace ClubPenguin.Net.Client
 			return new APICall<SetOutfitOperation>(clubPenguinClient, operation);
 		}
 
+		public APICall<UploadAvatarImageOperation> UploadAvatarImage(AvatarImageUpload image)
+		{
+			UploadAvatarImageOperation operation = new UploadAvatarImageOperation(image);
+			return new APICall<UploadAvatarImageOperation>(clubPenguinClient, operation);
+		}
+
 		public APICall<SetProfileOperation> SetProfile(Profile profile)
 		{
 			SetProfileOperation operation = new SetProfileOperation(profile);
@@ -89,6 +95,12 @@ namespace ClubPenguin.Net.Client
 		{
 			SetReferralOperation operation = new SetReferralOperation(referrerDisplayName);
 			return new APICall<SetReferralOperation>(clubPenguinClient, operation);
+		}
+
+		public APICall<SetPlaytimeOperation> SetPlaytime(long totalSeconds)
+		{
+			SetPlaytimeOperation operation = new SetPlaytimeOperation(totalSeconds);
+			return new APICall<SetPlaytimeOperation>(clubPenguinClient, operation);
 		}
 	}
 }

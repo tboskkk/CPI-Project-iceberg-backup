@@ -56,6 +56,35 @@ namespace ClubPenguin
             }
         }
 
+        private const string JUMP_HEIGHT_KEY = "cp.JumpHeight";
+
+        public const float MaxJumpHeight = 23f;
+
+        public static float JumpHeight
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetFloat(GetPlatformKey(JUMP_HEIGHT_KEY), 1f), 1f, MaxJumpHeight);
+            set
+            {
+                PlayerPrefs.SetFloat(GetPlatformKey(JUMP_HEIGHT_KEY), Mathf.Clamp(value, 1f, MaxJumpHeight));
+                PlayerPrefs.Save();
+            }
+        }
+
+        public static float JumpSpeedScale(GameObject avatar)
+        {
+            if (avatar == null || !avatar.CompareTag("Player") || !Service.IsSet<GameSettings>() || Service.Get<GameSettings>().UsesOnlineServers())
+            {
+                return 1f;
+            }
+            float height = JumpHeight;
+            return (height > 1f) ? Mathf.Sqrt(height) : 1f;
+        }
+
+        public bool UsesOnlineServers()
+        {
+            return !string.IsNullOrEmpty(GameServerHost.Value) || !string.IsNullOrEmpty(CPAPIServicehost.Value) || !string.IsNullOrEmpty(GuestControllerHostUrl.Value) || !string.IsNullOrEmpty(GuestControllerCDNUrl.Value) || !string.IsNullOrEmpty(MixAPIHostUrl.Value);
+        }
+
         public const string CLEAR_PREFS_ARG = "-clear-prefs";
 
         private readonly HashSet<ICachableType> resetableGenericSettings;
@@ -316,7 +345,7 @@ namespace ClubPenguin
             }
         }
 
-        [PublicTweak(2019, 3, 29)]
+    //    [PublicTweak(2019, 3, 29)]
         [Tweakable("Network.WebServices.Content", Description = "The final key.  Master this and you'll be able to control almost everything.  It's going to be really really hard though, not even sure I could do it myself.  Best of luck and Waddle On.")]
         public string ChangeCDN
         {
@@ -728,7 +757,7 @@ namespace ClubPenguin
         public void ResetCFCTotal()
         {
             ProgressOverTime.ResetDeviceDonationProgress();
-            CoinsForChangeTracker cfc = UnityEngine.Object.FindFirstObjectByType<CoinsForChangeTracker>();
+            CoinsForChangeTracker cfc = UnityEngine.Object.FindAnyObjectByType<CoinsForChangeTracker>();
             if (cfc != null)
             {
                 cfc.ResetCoinCount();
@@ -744,7 +773,7 @@ namespace ClubPenguin
         {
             PlayerPrefs.SetString(GetPlatformKey("ol.CFCDonationTotal.device"), "999999999");
             PlayerPrefs.Save();
-            CoinsForChangeTracker cfc = UnityEngine.Object.FindFirstObjectByType<CoinsForChangeTracker>();
+            CoinsForChangeTracker cfc = UnityEngine.Object.FindAnyObjectByType<CoinsForChangeTracker>();
             if (cfc != null)
             {
                 cfc.SetCoinCount(999999999);

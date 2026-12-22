@@ -4,12 +4,16 @@ using Disney.MobileNetwork;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin
 {
+    [AutoStaticsCleanup]
     [DisallowMultipleComponent]
-    internal class PinchZoomInput : MonoBehaviour
+    public partial class PinchZoomInput : MonoBehaviour
     {
+        public static int MouseScrollBlockers;
+
         public float MouseSensitivity = 1f;
 
         public float TouchSensitivity = 2f;
@@ -71,7 +75,7 @@ namespace ClubPenguin
                             float magnitude2 = (position - deltaPosition - (position2 - deltaPosition2)).magnitude;
                             float num2 = magnitude - magnitude2;
 
-                            num -= num2 * TouchSensitivity / (float)Screen.width;
+                            num += num2 * TouchSensitivity / (float)Screen.width;
                         }
                     }
                 }
@@ -84,7 +88,7 @@ namespace ClubPenguin
                 {
                     float scroll = mouse.scroll.ReadValue().y;
 
-                    if (scroll != 0f)
+                    if (scroll != 0f && MouseScrollBlockers <= 0)
                     {
                         num += Mathf.Sign(scroll) * 0.1f * MouseSensitivity;
                     }

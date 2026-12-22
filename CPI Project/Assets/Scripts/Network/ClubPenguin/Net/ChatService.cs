@@ -3,10 +3,12 @@ using ClubPenguin.Net.Domain;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
 using hg.ApiWebKit.core.http;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Net
 {
-	public class ChatService : BaseNetworkService, IChatService, INetworkService
+	[AutoStaticsCleanup]
+	public partial class ChatService : BaseNetworkService, IChatService, INetworkService
 	{
 		protected override void setupListeners()
 		{
@@ -23,6 +25,12 @@ namespace ClubPenguin.Net
 		public void SendActivityCancel()
 		{
 			clubPenguinClient.GameServer.SendChatActivityCancel();
+		}
+
+		public static bool DispatchingVerifiedMessage
+		{
+			get;
+			private set;
 		}
 
 		public void SendMessage(string message, int sizzleClipID, string questId = null, string objective = null)
@@ -50,7 +58,15 @@ namespace ClubPenguin.Net
 			}
 			else
 			{
-				Service.Get<EventDispatcher>().DispatchEvent(new ChatServiceEvents.ChatMessageReceived(signedChatMessage.Data.senderSessionId, signedChatMessage.Data.message, signedChatMessage.Data.emotion));
+				DispatchingVerifiedMessage = true;
+				try
+				{
+					Service.Get<EventDispatcher>().DispatchEvent(new ChatServiceEvents.ChatMessageReceived(signedChatMessage.Data.senderSessionId, signedChatMessage.Data.message, signedChatMessage.Data.emotion));
+				}
+				finally
+				{
+					DispatchingVerifiedMessage = false;
+				}
 			}
 			clubPenguinClient.GameServer.SendChatMessage(signedChatMessage);
 		}

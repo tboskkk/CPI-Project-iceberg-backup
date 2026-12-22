@@ -17,9 +17,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Tweaker.Core;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace ClubPenguin.Net.Client
 {
+	[NoAutoStaticsCleanup]
 	public class SmartFoxGameServerClient : IGameServerClient
 	{
 		private const int DISCONNECT_TIMEOUT_SEC = 5;
@@ -40,6 +42,10 @@ namespace ClubPenguin.Net.Client
 		private Stopwatch eventProcessingTimer = new Stopwatch();
 
 		private long lastServerTime = 0L;
+
+		private LocomotionActionEvent? pendingLocomotion;
+
+		private string pendingPlayerLocation;
 
 		private readonly SmartFoxGameServerClientShared mt;
 
@@ -170,6 +176,10 @@ namespace ClubPenguin.Net.Client
 		private void processEvent(GameServerEvent gameServerEvent, object data)
 		{
 			GameServerEventListener value;
+			if (gameServerEvent == GameServerEvent.ROOM_JOIN && !waitForRoomJoinEvent)
+			{
+				sendPendingRequests();
+			}
 			if (waitForRoomJoinEvent)
 			{
 				if (gameServerEvent == GameServerEvent.ROOM_JOIN || gameServerEvent == GameServerEvent.ROOM_FULL || gameServerEvent == GameServerEvent.ROOM_JOIN_ERROR || gameServerEvent == GameServerEvent.CONNECTION_LOST)
@@ -261,8 +271,34 @@ namespace ClubPenguin.Net.Client
 			}
 		}
 
+		private void sendPendingRequests()
+		{
+			if (pendingLocomotion.HasValue)
+			{
+				LocomotionActionEvent action = pendingLocomotion.Value;
+				pendingLocomotion = null;
+				if (mt.ClientRoomName != null)
+				{
+					TriggerLocomotionAction(action, false);
+				}
+			}
+			if (pendingPlayerLocation != null)
+			{
+				string swid = pendingPlayerLocation;
+				pendingPlayerLocation = null;
+				if (mt.ClientRoomName != null)
+				{
+					GetPlayerLocation(swid);
+				}
+			}
+		}
+
 		public void TriggerLocomotionAction(LocomotionActionEvent action, bool droppable)
 		{
+			if (mt.ClientRoomName == null)
+			{
+				pendingLocomotion = action;
+			}
 			Dictionary<string, SFSDataWrapper> dictionary = new Dictionary<string, SFSDataWrapper>();
 			dictionary.Add("a", SmartFoxGameServerClientShared.serialize((byte)action.Type));
 			dictionary.Add("p", SmartFoxGameServerClientShared.serialize(action.Position));
@@ -359,24 +395,12 @@ namespace ClubPenguin.Net.Client
 
 		public void SetOutfit(SignedResponse<PlayerOutfitDetails> outfit)
 		{
-			updateUserVars(new Dictionary<SocketUserVars, object>
-			{
-				{
-					SocketUserVars.OUTFIT,
-					mt.JsonService.Serialize(outfit)
-				}
-			});
+			sendVariableCommand("player.outfit", mt.JsonService.Serialize(outfit));
 		}
 
 		public void SetProfile(SignedResponse<Profile> profile)
 		{
-			updateUserVars(new Dictionary<SocketUserVars, object>
-			{
-				{
-					SocketUserVars.PROFILE,
-					mt.JsonService.Serialize(profile)
-				}
-			});
+			sendVariableCommand("player.colour", mt.JsonService.Serialize(profile));
 		}
 
 		public void SetLocomotionState(LocomotionState state)
@@ -558,6 +582,22 @@ namespace ClubPenguin.Net.Client
 			mt.send(SmartfoxCommand.GET_SIGNED_STATE);
 		}
 
+		public void SendLevelUp(int level)
+		{
+			mt.send(SmartfoxCommand.PROGRESSION_LEVELUP, new Dictionary<string, SFSDataWrapper>
+			{
+				{
+					"level",
+					new SFSDataWrapper(SFSDataType.INT, level)
+				}
+			});
+		}
+
+		public void SendHolidayTargetHit()
+		{
+			mt.send(SmartfoxCommand.HOLIDAY_TARGET_HIT);
+		}
+
 		public void SendRewardNotification(SignedResponse<RewardedUserCollectionJsonHelper> rewardCollection)
 		{
 			mt.send(SmartfoxCommand.SEND_EARNED_REWARDS, new Dictionary<string, SFSDataWrapper>
@@ -585,6 +625,11 @@ namespace ClubPenguin.Net.Client
 
 		public void GetPlayerLocation(string swid)
 		{
+			if (mt.ClientRoomName == null)
+			{
+				pendingPlayerLocation = swid;
+				return;
+			}
 			mt.send(SmartfoxCommand.GET_PLAYER_LOCATION, new Dictionary<string, SFSDataWrapper>
 			{
 				{
@@ -633,6 +678,18 @@ namespace ClubPenguin.Net.Client
 					SmartFoxGameServerClientShared.serialize(mt.JsonService.Serialize(signedIglooData), true)
 				}
 			});
+		}
+
+		private void sendVariableCommand(string command, string value)
+		{
+			Room currentRoom = mt.getCurrentRoom();
+			if (currentRoom == null || value == null)
+			{
+				return;
+			}
+			ISFSObject parameters = Sfs3.Client.Entities.Data.SFSObject.NewInstance();
+			parameters.PutText("v", value);
+			mt.send(new ExtensionRequest(command, parameters, currentRoom, Sfs3.Client.BitSwarm.TransportType.TCP));
 		}
 
 		private void updateUserVars(IDictionary<SocketUserVars, object> userVars)

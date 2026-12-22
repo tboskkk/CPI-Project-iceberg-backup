@@ -15,6 +15,8 @@ namespace ClubPenguin.Net
 
 		void SetProfile(Profile profile);
 
+		void UploadAvatarImage(byte[] png, byte[] thumbnail, System.Action<bool> onComplete);
+
 		void SetLocomotionState(LocomotionState state);
 
 		void GetLocalPlayerData(IBaseNetworkErrorHandler errorHandler);
@@ -42,6 +44,8 @@ namespace ClubPenguin.Net
 		void SelectTube(int id);
 
 		void SetReferral(string referrer);
+
+		void SetPlaytime(long totalSeconds, System.Action<long> onComplete);
 
 		void SetAirBubble(float value, int diveState);
 
