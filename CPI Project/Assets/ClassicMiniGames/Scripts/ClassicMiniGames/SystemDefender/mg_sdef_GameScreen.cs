@@ -408,8 +408,8 @@ namespace SystemDefender
 				}
 				button.Enabled = false;
 			}
-			VideoClip videoClip = Disney.Kelowna.Common.MinigameAssets.Load<VideoClip>("SystemDefender/mg_sdef_Transition");
-			if (videoClip == null)
+			MinigameVideo video = MinigameVideo.Find("SystemDefender/mg_sdef_Transition");
+			if (video == null)
 			{
 				StartLevel(level);
 				return;
@@ -431,14 +431,18 @@ namespace SystemDefender
 			m_videoImage.color = new Color(1f, 1f, 1f, 0f);
 			m_video = gameObject.AddComponent<VideoPlayer>();
 			m_video.playOnAwake = false;
-			m_video.source = VideoSource.VideoClip;
-			m_video.clip = videoClip;
+			video.SetOn(m_video);
 			m_video.renderMode = VideoRenderMode.RenderTexture;
 			m_video.targetTexture = m_videoTexture;
 			m_video.audioOutputMode = VideoAudioOutputMode.None;
 			m_video.isLooping = false;
 			m_video.prepareCompleted += delegate(VideoPlayer vp)
 			{
+				if (m_state != State.Transition || vp != m_video)
+				{
+					// The level has started without it.
+					return;
+				}
 				m_videoImage.color = Color.white;
 				vp.Play();
 			};
@@ -450,6 +454,10 @@ namespace SystemDefender
 			{
 				StartLevel(m_pendingLevel);
 			};
+			MinigameVideoTimeout.Watch(m_video, delegate
+			{
+				StartLevel(m_pendingLevel);
+			});
 			m_video.Prepare();
 		}
 
@@ -697,6 +705,12 @@ namespace SystemDefender
 			mg_sdef_Pointer pointer = mg_sdef_Input.Read(m_stage, m_camera);
 			if (UIManager.Instance.GetTopScreen() == this)
 			{
+				if (m_state == State.Transition && m_video != null && !m_video.isPrepared && pointer.Valid && pointer.Down)
+				{
+					// A click skips the transition while its video is still loading.
+					StartLevel(m_pendingLevel);
+					return;
+				}
 				UpdateButtons(pointer);
 			}
 			if (m_game != null && m_state == State.Game)

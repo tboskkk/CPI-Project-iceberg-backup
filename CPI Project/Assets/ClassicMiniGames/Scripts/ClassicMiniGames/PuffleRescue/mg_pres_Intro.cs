@@ -1,3 +1,4 @@
+using MinigameFramework;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,8 +37,8 @@ namespace PuffleRescue
 
 		internal static mg_pres_Intro Play(string _theme, Transform _parent, Action _done)
 		{
-			VideoClip videoClip = Disney.Kelowna.Common.MinigameAssets.Load<VideoClip>(ROOT + "mg_pres_intro_" + ClipName(_theme));
-			if (videoClip == null || _parent == null)
+			MinigameVideo video = MinigameVideo.Find(ROOT + "mg_pres_intro_" + ClipName(_theme));
+			if (video == null || _parent == null)
 			{
 				_done?.Invoke();
 				return null;
@@ -59,7 +60,7 @@ namespace PuffleRescue
 			aspectRatioFitter.aspectRatio = STAGE_W / STAGE_H;
 			Button button = AddSkip(gameObject2.transform);
 			mg_pres_Intro mg_pres_Intro = gameObject.AddComponent<mg_pres_Intro>();
-			mg_pres_Intro.Setup(videoClip, rawImage, _done);
+			mg_pres_Intro.Setup(video, rawImage, _done);
 			if (button != null)
 			{
 				button.onClick.AddListener(mg_pres_Intro.Finish);
@@ -107,7 +108,7 @@ namespace PuffleRescue
 			return button;
 		}
 
-		private void Setup(VideoClip _clip, RawImage _image, Action _done)
+		private void Setup(MinigameVideo _video, RawImage _image, Action _done)
 		{
 			m_done = _done;
 			m_texture = new RenderTexture(Mathf.RoundToInt(STAGE_W * 2f), Mathf.RoundToInt(STAGE_H * 2f), 0);
@@ -117,23 +118,18 @@ namespace PuffleRescue
 			GL.Clear(true, true, Color.black);
 			RenderTexture.active = active;
 			_image.texture = m_texture;
-			AudioSource audioSource = base.gameObject.AddComponent<AudioSource>();
-			audioSource.playOnAwake = false;
 			m_player = base.gameObject.AddComponent<VideoPlayer>();
 			m_player.playOnAwake = false;
 			m_player.isLooping = false;
 			m_player.skipOnDrop = true;
-			m_player.source = VideoSource.VideoClip;
-			m_player.clip = _clip;
+			_video.SetOn(m_player);
 			m_player.renderMode = VideoRenderMode.RenderTexture;
 			m_player.targetTexture = m_texture;
-			m_player.audioOutputMode = VideoAudioOutputMode.AudioSource;
-			m_player.controlledAudioTrackCount = 1;
-			m_player.EnableAudioTrack(0, true);
-			m_player.SetTargetAudioSource(0, audioSource);
+			MinigameVideo.SetAudio(m_player);
 			m_player.loopPointReached += OnEnded;
 			m_player.errorReceived += OnError;
 			m_player.prepareCompleted += OnPrepared;
+			MinigameVideoTimeout.Watch(m_player, Finish);
 			m_player.Prepare();
 		}
 
