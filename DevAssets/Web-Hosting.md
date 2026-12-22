@@ -26,7 +26,11 @@ After an update, upload `StreamingAssets` and the game folders together. An old 
 | First download, measured in December 2026 | 330 MB | 289 MB |
 | Works on | any server | HTTPS only |
 | Server setting | recommended | needed for a normal start |
+| Title screen appears, with the server setting | not measured | 8-9 seconds |
+| Title screen appears, without it | 10-11 seconds | 16-17 seconds |
 | Build time | shorter | several minutes longer |
+
+The start times are from a fast PC that ran the website itself, so they are mostly unpacking. Over the internet, add the download time.
 
 Pick Brotli with the **Brotli Compression** box under WebGL in the Client Build window. From the command line, run `WebGLBuild.RunBrotli` instead of `WebGLBuild.Run`.
 
