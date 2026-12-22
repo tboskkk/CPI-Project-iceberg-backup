@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
 
@@ -101,6 +102,25 @@ namespace DevonLocalization.Core
 				return CULTURE_LANGUAGE_STRINGS[5];
 			default:
 				return CULTURE_LANGUAGE_STRINGS[1];
+			}
+		}
+
+		// The browser runtime only has the invariant culture and throws for any other. The game's own translations
+		// come from its token files, so only number, date and casing rules differ.
+		public static CultureInfo GetCulture(Language langEnum)
+		{
+			return CultureOrInvariant(GetCultureLanguageString(langEnum));
+		}
+
+		public static CultureInfo CultureOrInvariant(string name)
+		{
+			try
+			{
+				return new CultureInfo(name);
+			}
+			catch (CultureNotFoundException)
+			{
+				return CultureInfo.InvariantCulture;
 			}
 		}
 

@@ -91,8 +91,8 @@ namespace DevonLocalization.Core
 				Language = language;
 				LanguageString = LocalizationLanguage.GetLanguageString(language);
 				LanguageStringOneID = LocalizationLanguage.GetOneIDLanguageString(language);
-				Thread.CurrentThread.CurrentCulture = new CultureInfo(LocalizationLanguage.GetCultureLanguageString(language));
-				Thread.CurrentThread.CurrentUICulture = new CultureInfo(LocalizationLanguage.GetCultureLanguageString(language));
+				Thread.CurrentThread.CurrentCulture = LocalizationLanguage.GetCulture(language);
+				Thread.CurrentThread.CurrentUICulture = LocalizationLanguage.GetCulture(language);
 				ReLoadTokens();
 			}
 		}
