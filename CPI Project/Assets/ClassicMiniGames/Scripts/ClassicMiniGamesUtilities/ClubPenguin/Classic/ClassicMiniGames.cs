@@ -1,5 +1,6 @@
 using ClubPenguin.Audio;
 using ClubPenguin.Core;
+using ClubPenguin.Net;
 using ClubPenguin.UI;
 using Disney.Kelowna.Common;
 using Disney.LaunchPadFramework;
@@ -110,6 +111,30 @@ namespace ClubPenguin.Classic
 			return false;
 		}
 
+		/// <summary>
+		/// Whether a server keeps the player's coins. The same rule as APICall.Execute: OfflineMode stays on with a
+		/// custom server, so the web service host decides.
+		/// </summary>
+		public static bool IsOnline
+		{
+			get
+			{
+				if (!Service.IsSet<ICommonGameSettings>() || !Service.IsSet<INetworkServicesManager>() || !Service.IsSet<CPDataEntityCollection>())
+				{
+					return false;
+				}
+				ICommonGameSettings settings = Service.Get<ICommonGameSettings>();
+				return !settings.OfflineMode || !string.IsNullOrEmpty(settings.CPAPIServicehost.Value);
+			}
+		}
+
+		/// <summary>Asks the server which game pays double today. Online only.</summary>
+		public static void GetOnlineDoubleGame(Action<string> onGame)
+		{
+			Service.Get<INetworkServicesManager>().MinigameService.GetClassicDoubleGame(onGame);
+		}
+
+		/// <summary>Offline only: online, OnlineMinigame has the server pay them.</summary>
 		public static void AddCoinsToAccount(int coinsToAdd)
 		{
 			if (Service.IsSet<CPDataEntityCollection>())

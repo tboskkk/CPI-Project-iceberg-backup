@@ -54,12 +54,17 @@ public class mg_ResultScreen : MinigameScreen
 		m_ok.onClick.AddListener(OnOKClicked);
 		ClassicMiniGames.PushBackButtonHandler(OnOKClicked);
 		UpdateLabels();
+		MinigameManager.Instance.CoinsUpdated += UpdateLabels;
 		base.LoadUI(propertyList);
 	}
 
 	public override void UnloadUI()
 	{
 		base.UnloadUI();
+		if (MinigameManager.Instance != null)
+		{
+			MinigameManager.Instance.CoinsUpdated -= UpdateLabels;
+		}
 		m_ok.onClick.RemoveListener(OnOKClicked);
 		m_ok = null;
 		ClassicMiniGames.RemoveBackButtonHandler(OnOKClicked);
@@ -68,9 +73,17 @@ public class mg_ResultScreen : MinigameScreen
 	private void UpdateLabels()
 	{
 		Minigame active = MinigameManager.GetActive();
-		int coinsEarned = active.CoinsEarned;
-		int playerCoins = MinigameManager.Instance.PlayerCoins;
 		MinigameManager manager = MinigameManager.Instance;
+		m_gameNameLabel.text = active.GetMinigameName();
+		if (manager.IsWaitingForCoins)
+		{
+			// Shows what the server paid once it answers.
+			m_coinsEarnedLabel.text = "...";
+			m_currentCoinsLabel.text = string.Empty;
+			return;
+		}
+		int coinsEarned = manager.LastCoinsEarned;
+		int playerCoins = manager.PlayerCoins;
 		if (Service.IsSet<Localizer>())
 		{
 			m_coinsEarnedLabel.text = manager.LastCoinsWereDoubled
@@ -85,7 +98,6 @@ public class mg_ResultScreen : MinigameScreen
 				: coinsEarned.ToString();
 			m_currentCoinsLabel.text = "Your total coins: " + playerCoins;
 		}
-		m_gameNameLabel.text = active.GetMinigameName();
 	}
 
 	private void OnOKClicked()
