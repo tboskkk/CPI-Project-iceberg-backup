@@ -470,6 +470,13 @@ namespace ClubPenguin
 			{
 				return false;
 			}
+			// The player's own older connection, which the server hasn't closed yet. Every join has its own session ID, so only the
+			// name tells. Players are looked up by name, so it would be added to the local player.
+			DataEntityHandle sameName;
+			if (dataEntityCollection.TryFindEntity<DisplayNameData, string>(evt.Name, out sameName) && sameName == dataEntityCollection.LocalPlayerHandle)
+			{
+				return false;
+			}
 			DataEntityHandle handle = PlayerDataEntityFactory.CreateRemotePlayerEntity(dataEntityCollection, evt.Name, evt.SessionId);
 			PlayerDataEntityFactory.AddCommonDataComponents(dataEntityCollection, handle);
 			PlayerDataEntityFactory.AddCommonZoneScopeDataComponents(dataEntityCollection, handle);
@@ -498,6 +505,11 @@ namespace ClubPenguin
 		private bool OnPlayerLeaves(WorldServiceEvents.PlayerLeaveRoomEvent evt)
 		{
 			DataEntityHandle dataEntityHandle = dataEntityCollection.FindEntity<SessionIdData, long>(evt.SessionId);
+			if (!dataEntityHandle.IsNull && dataEntityHandle == dataEntityCollection.LocalPlayerHandle)
+			{
+				// The local player leaves through SelfLeaveRoomEvent. This would clear the room's data, such as the collected items.
+				return false;
+			}
 			if (!dataEntityHandle.IsNull)
 			{
 				if (dataEntityCollection.GetComponent<LocomotionData>(dataEntityHandle).LocoState == LocomotionState.Zipline)
@@ -1324,6 +1336,13 @@ namespace ClubPenguin
 			{
 				return false;
 			}
+			// The player's own older connection, which the server hasn't closed yet. Every join has its own session ID, so only the
+			// name tells. Players are looked up by name, so it would be added to the local player.
+			DataEntityHandle sameName;
+			if (dataEntityCollection.TryFindEntity<DisplayNameData, string>(evt.Name, out sameName) && sameName == dataEntityCollection.LocalPlayerHandle)
+			{
+				return false;
+			}
 			DataEntityHandle handle = PlayerDataEntityFactory.CreateRemotePlayerEntity(dataEntityCollection, evt.Name, evt.SessionId);
 			PlayerDataEntityFactory.AddCommonDataComponents(dataEntityCollection, handle);
 			PlayerDataEntityFactory.AddCommonZoneScopeDataComponents(dataEntityCollection, handle);
@@ -1352,6 +1371,11 @@ namespace ClubPenguin
 		private bool OnPlayerLeaves(WorldServiceEvents.PlayerLeaveRoomEvent evt)
 		{
 			DataEntityHandle dataEntityHandle = dataEntityCollection.FindEntity<SessionIdData, long>(evt.SessionId);
+			if (!dataEntityHandle.IsNull && dataEntityHandle == dataEntityCollection.LocalPlayerHandle)
+			{
+				// The local player leaves through SelfLeaveRoomEvent. This would clear the room's data, such as the collected items.
+				return false;
+			}
 			if (!dataEntityHandle.IsNull)
 			{
 				if (dataEntityCollection.GetComponent<LocomotionData>(dataEntityHandle).LocoState == LocomotionState.Zipline)

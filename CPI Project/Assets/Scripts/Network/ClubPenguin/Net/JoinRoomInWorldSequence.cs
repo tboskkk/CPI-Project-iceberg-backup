@@ -33,19 +33,10 @@ namespace ClubPenguin.Net
 		{
 			if (clubPenguinClient.GameServer.IsConnected())
 			{
-				if (clubPenguinClient.GameServer.CurrentRoom() == roomToJoin.ToString())
-				{
-					Service.Get<EventDispatcher>().DispatchEvent(new WorldServiceEvents.SelfRoomJoinedEvent(clubPenguinClient.PlayerSessionId, clubPenguinClient.PlayerName, roomToJoin, null, null, false));
-					if (successHandler != null)
-					{
-						successHandler();
-					}
-				}
-				else
-				{
-					LeaveRoomSequence leaveRoomSequence = new LeaveRoomSequence(clubPenguinClient, JoinRoom);
-					leaveRoomSequence.LeaveRoom();
-				}
+				// Also when already in this room, such as coming back from a minigame. The zone's data was cleared on the way, and
+				// only joining brings back the collected items, the other players and the room's items.
+				LeaveRoomSequence leaveRoomSequence = new LeaveRoomSequence(clubPenguinClient, JoinRoom);
+				leaveRoomSequence.LeaveRoom();
 			}
 			else
 			{
