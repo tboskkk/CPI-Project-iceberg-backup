@@ -142,13 +142,17 @@ public static class IcebergBuild
 		AssetDatabase.SaveAssets();
 
 		string playerPath = PlayerPath(outDir, target);
-		BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+		BuildReport report;
+		using (WebGLIntroVideo.LeaveOut(target))
 		{
-			scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
-			locationPathName = playerPath,
-			target = target,
-			options = BuildOptions.None
-		});
+			report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+			{
+				scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray(),
+				locationPathName = playerPath,
+				target = target,
+				options = BuildOptions.None
+			});
+		}
 		if (report.summary.result != BuildResult.Succeeded)
 		{
 			throw new InvalidOperationException("The player build " + report.summary.result + " with " + report.summary.totalErrors + " errors.");

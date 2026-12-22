@@ -641,7 +641,11 @@ public static class ClientPlatformBuilder
             options = CleanBuild ? BuildOptions.CleanBuildCache : BuildOptions.None
         };
 
-        BuildReport report = BuildPipeline.BuildPlayer(options);
+        BuildReport report;
+        using (WebGLIntroVideo.LeaveOut(target))
+        {
+            report = BuildPipeline.BuildPlayer(options);
+        }
         if (report.summary.result != BuildResult.Succeeded)
         {
             throw new InvalidOperationException(platform + " build " + report.summary.result + " with " + report.summary.totalErrors + " error(s).");
