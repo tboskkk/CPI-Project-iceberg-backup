@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "DeviceDB",
+        "Foundation",
         "LitJson"
     ],
     "includePlatforms": [],

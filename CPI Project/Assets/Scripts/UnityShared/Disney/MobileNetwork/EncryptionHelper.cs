@@ -44,7 +44,7 @@ namespace Disney.MobileNetwork
 		{
 			if (s_hasher == null)
 			{
-				s_hasher = MD5.Create();
+				s_hasher = Disney.Kelowna.Common.PortableCrypto.CreateMD5();
 			}
 			byte[] bytes = s_hasher.ComputeHash(Encoding.UTF8.GetBytes(srcString));
 			return StringHelper.ToHexString(bytes);

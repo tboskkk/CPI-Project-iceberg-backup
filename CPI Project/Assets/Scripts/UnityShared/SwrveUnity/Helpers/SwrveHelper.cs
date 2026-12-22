@@ -17,8 +17,6 @@ namespace SwrveUnity.Helpers
 		[AutoStaticsCleanup]
 		public static DateTime? UtcNow = null;
 
-		private static MD5CryptoServiceProvider fakeReference = new MD5CryptoServiceProvider();
-
 		private static Regex rgxNonAlphanumeric = new Regex("[^a-zA-Z0-9]");
 
 		private static SHA1Managed sha1Managed = new SHA1Managed();
@@ -82,18 +80,8 @@ namespace SwrveUnity.Helpers
 
 		public static string CreateHMACMD5(string data, string key)
 		{
-			string result = null;
-			if (fakeReference != null)
-			{
-				byte[] bytes = Encoding.UTF8.GetBytes(data);
-				byte[] bytes2 = Encoding.UTF8.GetBytes(key);
-				using (HMACMD5 hMACMD = new HMACMD5(bytes2))
-				{
-					byte[] inArray = hMACMD.ComputeHash(bytes);
-					result = Convert.ToBase64String(inArray);
-				}
-			}
-			return result;
+			byte[] hash = Disney.Kelowna.Common.PortableCrypto.HmacMD5(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(data));
+			return Convert.ToBase64String(hash);
 		}
 
 		public static string sha1(byte[] bytes)

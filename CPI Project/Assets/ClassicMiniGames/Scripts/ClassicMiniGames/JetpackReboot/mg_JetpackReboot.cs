@@ -248,7 +248,7 @@ namespace JetpackReboot
 
 		private static string HashUsername(string username)
 		{
-			using (System.Security.Cryptography.MD5 md5 = System.Security.Cryptography.MD5.Create())
+			using (System.Security.Cryptography.MD5 md5 = Disney.Kelowna.Common.PortableCrypto.CreateMD5())
 			{
 				byte[] hash = md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes(username.ToLowerInvariant()));
 				return BitConverter.ToString(hash).Replace("-", string.Empty);
