@@ -54,6 +54,8 @@ public static class IcebergContentChecks
 			ScenesOnlyMove();
 			LoadFeedback();
 			MinigameScenesOnline();
+			MinigameVideosOnWeb();
+			MinigameVideosLeftOut();
 			PartyScenesOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
@@ -594,6 +596,44 @@ public static class IcebergContentChecks
 		if (rescue == null || jetpack == null) return;
 		Check(rescue.Find<Sprite>("pufflerescue/MG_PRES_life_empty") != null && rescue.Find<Sprite>("PuffleRescue/mg_pres_life") == null && rescue.Find<GameObject>("PuffleRescue/mg_pres_life_empty") == null, "a minigame asset is found by path and type");
 		Check(jetpack.FindAll<TextAsset>("JetpackReboot/Levels/forest/").Count > 0 && jetpack.FindAll<TextAsset>("JetpackReboot/Levels/fore").Count == 0, "a minigame folder is found whole");
+	}
+
+	// Web builds play the minigames' videos from files next to the page: every video the games ask for must be copied there.
+	private static void MinigameVideosOnWeb()
+	{
+		string[] asked = { "PuffleRescue/Intros/mg_pres_intro_Cave", "PuffleRescue/Intros/mg_pres_intro_Ice", "PuffleRescue/Intros/mg_pres_intro_Underwater", "SystemDefender/mg_sdef_Transition" };
+		string temp = Path.Combine(Path.GetTempPath(), "iceberg-videos-" + Guid.NewGuid().ToString("N"));
+		try
+		{
+			WebGLMinigameVideos.CopyTo(temp);
+			string[] copied = Directory.GetFiles(temp, "*", SearchOption.AllDirectories).Select(file => file.Replace('\\', '/')).OrderBy(file => file, StringComparer.Ordinal).ToArray();
+			string[] expected = asked.Select(path => MinigameFramework.MinigameVideo.WebUrl(temp, path).Replace('\\', '/')).OrderBy(file => file, StringComparer.Ordinal).ToArray();
+			Check(copied.SequenceEqual(expected), "a web build gets every minigame video at its URL (" + copied.Length + " files)");
+		}
+		finally
+		{
+			if (Directory.Exists(temp)) Directory.Delete(temp, true);
+		}
+	}
+
+	// The web packs leave those videos out, other platforms keep them, and the lists are put back afterwards.
+	private static void MinigameVideosLeftOut()
+	{
+		string[] lists = { MinigameAssetLists.ListPath("PuffleRescue"), MinigameAssetLists.ListPath("SystemDefender") };
+		Func<int> videos = () => AssetDatabase.GetDependencies(lists, true).Count(path => path.EndsWith(".webm", StringComparison.OrdinalIgnoreCase));
+		Func<int> all = () => AssetDatabase.GetDependencies(lists, true).Length;
+		byte[][] before = lists.Select(File.ReadAllBytes).ToArray();
+		int videosBefore = videos(), allBefore = all();
+		using (WebGLPackVideos.LeaveOut(BuildTarget.StandaloneWindows64))
+		{
+			Check(videosBefore == 4 && videos() == 4, "desktop packs keep the 4 minigame videos");
+		}
+		using (WebGLPackVideos.LeaveOut(BuildTarget.WebGL))
+		{
+			Check(videos() == 0 && all() == allBefore - 4, "web packs leave out the videos and nothing else");
+		}
+		Check(videos() == 4 && lists.Select(File.ReadAllBytes).Zip(before, (now, then) => now.SequenceEqual(then)).All(same => same), "the asset lists are put back after a web build");
+		Check(AssetDatabase.LoadAssetAtPath<MinigameAssetList>(lists[1]).Find<UnityEngine.Video.VideoClip>("SystemDefender/mg_sdef_Transition") != null, "and so are the loaded ones");
 	}
 
 	// Party scenes are on demand: none is left in Build Settings, each resolves to one key in an online-event pack, and the party
