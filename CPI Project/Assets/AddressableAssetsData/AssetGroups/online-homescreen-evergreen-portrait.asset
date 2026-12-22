@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-evergreen-portrait
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-evergreen-portrait
+  m_GUID: 65c65d205e27e89739536ebfed104a8e
+  m_SerializeEntries:
+  - m_GUID: f7b3de3f60ea89d4daf1260d40bc5ee6
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_portrait/prefabs/homescreen_bg_evergreen.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-evergreen-portrait
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 383c6374b40c1dbc0ba19a23d9e0bc10, type: 2}
+    - {fileID: 11400000, guid: 2217646a3c9ab14d7bb30a083519b9cf, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-evergreen-portrait_BundledAssetGroupSchema
+    - online-homescreen-evergreen-portrait_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

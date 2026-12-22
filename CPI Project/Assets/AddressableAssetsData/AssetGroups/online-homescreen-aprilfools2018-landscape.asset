@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-aprilfools2018-landscape
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-aprilfools2018-landscape
+  m_GUID: 25fe0ab1565819e1283992f25fb0871d
+  m_SerializeEntries:
+  - m_GUID: e8327527f5e93234c9bcd1fcf97a7ffc
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_landscape/prefabs/homescreen_bg_aprilfools2018.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-aprilfools2018-landscape
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 6d1f2025182cf3024b7fc8659d39799a, type: 2}
+    - {fileID: 11400000, guid: 142991f65706aa88f281d1c9eb5fd4c7, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-aprilfools2018-landscape_BundledAssetGroupSchema
+    - online-homescreen-aprilfools2018-landscape_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

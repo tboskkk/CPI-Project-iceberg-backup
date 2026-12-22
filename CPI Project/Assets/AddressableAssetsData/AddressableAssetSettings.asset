@@ -327,6 +327,30 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9bcb0ddb89fcbd47f9a110b7ac25e745, type: 2}
   - {fileID: 11400000, guid: ebf4ea5d275973bef8dea8dc8cc7a9ad, type: 2}
   - {fileID: 11400000, guid: d1ae4d2b39c185d58a1667aabc329972, type: 2}
+  - {fileID: 11400000, guid: 61a0676cdca17954eab5e2a18a463b69, type: 2}
+  - {fileID: 11400000, guid: aa17a73cae1a9d9387ca5e94da277c39, type: 2}
+  - {fileID: 11400000, guid: 59b512ae30039d769c3db4a6ef368a2d, type: 2}
+  - {fileID: 11400000, guid: d8b8f5789e2f8b5b72d18b4debb33d7f, type: 2}
+  - {fileID: 11400000, guid: b90571316c1752fd0be8b67bac0ba680, type: 2}
+  - {fileID: 11400000, guid: 22a48f4548881a37eda68fcb18a6effd, type: 2}
+  - {fileID: 11400000, guid: dff4a237562f085780b3e7868b27d61b, type: 2}
+  - {fileID: 11400000, guid: 8a7656051da2f18bd54ac05c9eb35b6d, type: 2}
+  - {fileID: 11400000, guid: a52bf46e7d7fcea8f0e423ae5e12e0e3, type: 2}
+  - {fileID: 11400000, guid: d68cd65fb02aee56785552f039afa96a, type: 2}
+  - {fileID: 11400000, guid: 480d8e768f6b1802320c4f06d6409d64, type: 2}
+  - {fileID: 11400000, guid: 65b3ee391ee3b52a60ba5005260affab, type: 2}
+  - {fileID: 11400000, guid: 9033ef87e131a9852fc7bda571d4f13d, type: 2}
+  - {fileID: 11400000, guid: d780585e9e6e5a398049890ce60ff6ff, type: 2}
+  - {fileID: 11400000, guid: 9ed7a769f8527d1d5b56ea947f0da583, type: 2}
+  - {fileID: 11400000, guid: 3134badbd3cef95333163c7c3c660917, type: 2}
+  - {fileID: 11400000, guid: 23303e26d19bd23e88df9d6fc6df09f7, type: 2}
+  - {fileID: 11400000, guid: 3341309e512c464907adfaeecce9d456, type: 2}
+  - {fileID: 11400000, guid: b7cff84b62510861d757565df9b19c8b, type: 2}
+  - {fileID: 11400000, guid: 212f6d0772de8d17d763783ec9fd5b74, type: 2}
+  - {fileID: 11400000, guid: 7d03b2285a40f9bc2a6d8fbf95727fa0, type: 2}
+  - {fileID: 11400000, guid: 0bf3ad80306df0d09455d939d72784cd, type: 2}
+  - {fileID: 11400000, guid: 298c28327abb79f81bd504fed4740b78, type: 2}
+  - {fileID: 11400000, guid: d9bb63cab88d60ada88aa6eba08698f9, type: 2}
   - {fileID: 11400000, guid: b8dbad04f0599994d971221252f8ad07, type: 2}
   - {fileID: 11400000, guid: 057f3c8d83f86c046acf9bd6b48f9259, type: 2}
   - {fileID: 11400000, guid: 3b9d067c3ef01d3768cb3be8fdac8902, type: 2}
@@ -534,6 +558,30 @@ MonoBehaviour:
     - disneystore.sa.unity3d.txt
     - pack:event-pirateparty2018
     - pack:homescreen
+    - pack:homescreen-anniversary2018-landscape
+    - pack:homescreen-anniversary2018-portrait
+    - pack:homescreen-anniversary2025-landscape
+    - pack:homescreen-anniversary2025-portrait
+    - pack:homescreen-aprilfools2018-landscape
+    - pack:homescreen-aprilfools2018-portrait
+    - pack:homescreen-evergreen-landscape
+    - pack:homescreen-evergreen-portrait
+    - pack:homescreen-halloween-landscape
+    - pack:homescreen-halloween-portrait
+    - pack:homescreen-holiday2017-landscape
+    - pack:homescreen-holiday2017-portrait
+    - pack:homescreen-landscape
+    - pack:homescreen-medieval-landscape
+    - pack:homescreen-medieval-portrait
+    - pack:homescreen-penglantianpirate-landscape
+    - pack:homescreen-penglantianpirate-portrait
+    - pack:homescreen-portrait
+    - pack:homescreen-rainbow-landscape
+    - pack:homescreen-rainbow-portrait
+    - pack:homescreen-summersplash-landscape
+    - pack:homescreen-summersplash-portrait
+    - pack:homescreen-waddleon-landscape
+    - pack:homescreen-waddleon-portrait
     - pack:event-anniversary
     - pack:event-aprilfools
     - pack:event-color

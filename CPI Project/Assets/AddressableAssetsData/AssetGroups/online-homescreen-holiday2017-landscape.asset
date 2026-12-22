@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-holiday2017-landscape
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-holiday2017-landscape
+  m_GUID: 7ef05d7cbe7e4799bf00815215c771cc
+  m_SerializeEntries:
+  - m_GUID: d4761f95e5c0680468636962de6a9290
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_landscape/prefabs/homescreen_bg_holiday2017.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-holiday2017-landscape
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 76949bb155f07fdc04f0c8333f9488a3, type: 2}
+    - {fileID: 11400000, guid: fcd1a253bcf50982e501fc30613b739d, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-holiday2017-landscape_BundledAssetGroupSchema
+    - online-homescreen-holiday2017-landscape_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
