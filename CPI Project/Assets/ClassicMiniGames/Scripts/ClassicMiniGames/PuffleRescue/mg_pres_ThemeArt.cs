@@ -105,6 +105,7 @@ namespace PuffleRescue
 			m_clips.Clear();
 			m_atlases.Clear();
 			m_theme = null;
+			m_material = null;
 		}
 
 		private static Dictionary<string, Sprite> Atlas(string _atlas)

@@ -112,6 +112,8 @@ namespace PuffleRescue
 			}
 			Resources.UnloadSounds();
 			Resources.UnloadAllResources();
+			// Closing the game releases this art, so it must be loaded again next time.
+			mg_pres_ThemeArt.Unload();
 		}
 
 		public override void MinigameUpdate(float _deltaTime)
