@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-landscape
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-landscape
+  m_GUID: 5b1c9fd952c0b0f8e4c55e2260afc251
+  m_SerializeEntries:
+  - m_GUID: 6b3915cd5869617469b1f43c69576a2a
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_landscape/prefabs/homescreen_bg_islandevergreen.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-landscape
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba406a9998803364aa5b7c4d601a76ea
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_landscape/prefabs/homescreen.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-landscape
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4980fc651a713f06323331b881f03116, type: 2}
+    - {fileID: 11400000, guid: e0f4f7f497dea1cebee81e3156007bf2, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-landscape_BundledAssetGroupSchema
+    - online-homescreen-landscape_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

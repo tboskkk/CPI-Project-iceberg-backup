@@ -50,6 +50,7 @@ public static class IcebergContentChecks
 			BakedServerRuntime();
 			ShipContentVersion();
 			ManifestOrientationKeys();
+			TitleScreenPacks();
 			MoveFolder();
 			ScenesOnlyMove();
 			LoadFeedback();
@@ -1100,6 +1101,35 @@ public static class IcebergContentChecks
 		{
 			foreach (AddressableAssetGroup group in new[] { a, b, empty }) if (group != null) s.RemoveGroup(group);
 			if (Directory.Exists(dir)) Directory.Delete(dir, true);
+		}
+	}
+
+	// A player downloads the title screen with its default background, plus one party's background, in one orientation.
+	private static void TitleScreenPacks()
+	{
+		const string root = "Assets/Game/UI/HomeScreen/AssetBundles/";
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		Dictionary<string, string> packOf = s.groups.Where(ContentProfiles.IsOnlineGroup).SelectMany(group => group.entries).Where(entry => !string.IsNullOrEmpty(entry.AssetPath)).ToDictionary(entry => entry.AssetPath, entry => entry.parentGroup.Name.Substring("online-".Length));
+		string[] manifest = File.ReadAllLines(Path.Combine(Application.dataPath, "Generated/Resources/Configuration/embedded_content_manifest.txt"));
+		foreach (string orientation in new[] { "Landscape", "Portrait" })
+		{
+			string titlePack = "homescreen-" + orientation.ToLowerInvariant();
+			string folder = root + "Resources_" + orientation + "/Prefabs";
+			string title = File.ReadAllText(folder + "/HomeScreen.prefab");
+			Match standard = Regex.Match(title, "DefaultHomeScreen:\\s+Key: Prefabs/(\\S+)");
+			Check(standard.Success, orientation + " title screen names a default background");
+			foreach (string path in AssetDatabase.FindAssets("t:Prefab", new[] { folder }).Select(AssetDatabase.GUIDToAssetPath))
+			{
+				string name = Path.GetFileNameWithoutExtension(path);
+				string expected = name == "HomeScreen" || name == standard.Groups[1].Value ? titlePack : "homescreen-" + name.Substring("Homescreen_BG_".Length).ToLowerInvariant() + "-" + orientation.ToLowerInvariant();
+				string pack;
+				packOf.TryGetValue(path, out pack);
+				Check(pack == expected, orientation + " " + name + " is in pack:" + expected + " (" + pack + ")");
+				Check(pack == null || s.groups.First(group => group != null && group.Name == "online-" + pack).entries.Count == (pack == titlePack ? 2 : 1), "pack:" + pack + " holds nothing else");
+				string[] other = AssetDatabase.GetDependencies(path, true).Where(packOf.ContainsKey).Select(used => packOf[used]).Where(used => used != pack && used != "homescreen").Distinct().ToArray();
+				Check(other.Length == 0, orientation + " " + name + " needs no other pack (" + string.Join(", ", other) + ")");
+				if (orientation == "Portrait") Check(manifest.Any(line => line.StartsWith("asset:prefabs/" + name.ToLowerInvariant() + "?", StringComparison.Ordinal) && line.Contains("/online-" + pack + "&")), "the committed manifest loads " + name + " from pack:" + pack);
+			}
 		}
 	}
 

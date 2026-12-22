@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-penglantianpirate-landscape
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-penglantianpirate-landscape
+  m_GUID: fb8d0e22324f878193a17b3907092451
+  m_SerializeEntries:
+  - m_GUID: f8e565f5ee39442478ced9865bb27158
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_landscape/prefabs/homescreen_bg_penglantianpirate.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-penglantianpirate-landscape
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c80f329f04a5e30558493300bb0fd55c, type: 2}
+    - {fileID: 11400000, guid: 15272d6d884ab5381f1f568518fb0d70, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-penglantianpirate-landscape_BundledAssetGroupSchema
+    - online-homescreen-penglantianpirate-landscape_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-homescreen-medieval-portrait
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-homescreen-medieval-portrait
+  m_GUID: 141945e0b3904de7e2820fa3e27429ee
+  m_SerializeEntries:
+  - m_GUID: c75473c13fd438345beeeffa10001307
+    m_Address: assets/game/ui/homescreen/assetbundles/resources_portrait/prefabs/homescreen_bg_medieval.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:homescreen-medieval-portrait
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 54d42765191d9a5de5e84b4a5335bdfd, type: 2}
+    - {fileID: 11400000, guid: ccc4a7fc00ab1e12b717980074075607, type: 2}
+    m_SchemaDisplayOrder:
+    - online-homescreen-medieval-portrait_BundledAssetGroupSchema
+    - online-homescreen-medieval-portrait_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
