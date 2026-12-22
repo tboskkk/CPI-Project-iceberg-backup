@@ -1,6 +1,5 @@
 using System;
 using System.Security.Cryptography;
-using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
 
 namespace Disney.Mix.SDK.Internal
@@ -30,7 +29,6 @@ namespace Disney.Mix.SDK.Internal
 				throw new ArgumentException("Invalid key: " + BitConverter.ToString(key) + ". Must be 32 bytes long.");
 			}
 
-            Debug.Log("Original Key: " + Convert.ToBase64String(key));
             symmetricAlgorithm.Key = key;
 			rng.GetBytes(tempInitializationVector);
 			symmetricAlgorithm.IV = tempInitializationVector;
