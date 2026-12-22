@@ -1,3 +1,13 @@
+> [!NOTE]
+> ## Disclaimer
+> This is an unofficial fan project made for preservation. It is not affiliated with, endorsed by or sponsored by Disney or Unity.
+>
+> It is a modified copy of [OpenCPIsland/CPI-Project](https://github.com/OpenCPIsland/CPI-Project), changed to work with the [Iceberg](https://github.com/tboskkk/iceberg) servers. It is not an official OpenCPI release.
+>
+> This repository contains Club Penguin Island game material. Club Penguin, Club Penguin Island, and their characters, names, art, music, video and original game files belong to Disney and their other rights holders. Third-party tools and plugins belong to their own authors. Nothing here gives you rights to any of that material.
+>
+> If you are a rights holder with a concern, please open an issue.
+
 # Requirements to Open the Project
 
 > [!IMPORTANT]
