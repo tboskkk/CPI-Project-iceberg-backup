@@ -62,7 +62,7 @@ namespace Disney.MobileNetwork
 			m_masterName = masterName;
 			m_secondaryPrefix = secondName;
 			m_secondLevel = null;
-			m_hasher = MD5.Create();
+			m_hasher = Disney.Kelowna.Common.PortableCrypto.CreateMD5();
 			LoadOrGenerateSecondLevel(m_secondaryPrefix, maxSecondKeys);
 		}
 

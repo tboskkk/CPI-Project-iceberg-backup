@@ -145,6 +145,13 @@ public static class ClientPlatformBuilder
         set { EditorPrefs.SetInt(PrefPrefix + "BackgroundTaskTimeout", Mathf.Max(10, value)); }
     }
 
+    // Off: unchanged bundles and scripts come from Unity's build caches, which is much faster. On: everything is rebuilt.
+    public static bool CleanBuild
+    {
+        get { return EditorPrefs.GetBool(PrefPrefix + "CleanBuild", false); }
+        set { EditorPrefs.SetBool(PrefPrefix + "CleanBuild", value); }
+    }
+
     [MenuItem("Build/Windows", false, 0)]
     private static void BuildWindowsMenu()
     {
@@ -631,7 +638,7 @@ public static class ClientPlatformBuilder
             locationPathName = outputPath,
             target = target,
             targetGroup = BuildPipeline.GetBuildTargetGroup(target),
-            options = BuildOptions.CleanBuildCache
+            options = CleanBuild ? BuildOptions.CleanBuildCache : BuildOptions.None
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
@@ -697,7 +704,10 @@ public static class ClientPlatformBuilder
 
     private static void GenerateClientBundles()
     {
-        CleanAddressablesCache();
+        if (CleanBuild)
+        {
+            CleanAddressablesCache();
+        }
         MethodInfo method = typeof(GenerateAddressables).GetMethod("BuildAllAddressables", BindingFlags.NonPublic | BindingFlags.Static);
         if (method == null)
         {

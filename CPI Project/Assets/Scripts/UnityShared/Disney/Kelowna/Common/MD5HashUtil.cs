@@ -38,7 +38,7 @@ namespace Disney.Kelowna.Common
 			}
 			if (md5 == null)
 			{
-				md5 = MD5.Create();
+				md5 = PortableCrypto.CreateMD5();
 			}
 			byte[] bytes = md5.ComputeHash(buffer);
 			return bytesToString(bytes);

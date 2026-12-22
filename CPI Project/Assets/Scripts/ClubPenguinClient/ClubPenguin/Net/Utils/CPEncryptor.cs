@@ -11,7 +11,7 @@ namespace ClubPenguin.Net.Utils
 
 		private static readonly RandomNumberGenerator rng = new RNGCryptoServiceProvider();
 
-		private readonly AesManaged symmetricAlgorithm;
+		private readonly Aes symmetricAlgorithm;
 
 		public string KeyId
 		{
@@ -26,12 +26,10 @@ namespace ClubPenguin.Net.Utils
 			{
 				throw new ArgumentException("Invalid key length: " + key.Length + " bytes. Must be 32 bytes long.");
 			}
-			symmetricAlgorithm = new AesManaged
-			{
-				Key = key,
-				Mode = CipherMode.CBC,
-				Padding = PaddingMode.PKCS7
-			};
+			symmetricAlgorithm = Disney.Kelowna.Common.PortableCrypto.CreateAes();
+			symmetricAlgorithm.Key = key;
+			symmetricAlgorithm.Mode = CipherMode.CBC;
+			symmetricAlgorithm.Padding = PaddingMode.PKCS7;
 		}
 
 		public byte[] Encrypt(byte[] bytes)

@@ -574,7 +574,7 @@ namespace ClubPenguin.Net.Offline
 		private static string GetJetpackPlayerPrefsKey(string userName, string key)
 		{
 			string hash;
-			using (System.Security.Cryptography.MD5 md5 = System.Security.Cryptography.MD5.Create())
+			using (System.Security.Cryptography.MD5 md5 = Disney.Kelowna.Common.PortableCrypto.CreateMD5())
 			{
 				byte[] bytes = md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes(userName.ToLowerInvariant()));
 				hash = BitConverter.ToString(bytes).Replace("-", string.Empty);

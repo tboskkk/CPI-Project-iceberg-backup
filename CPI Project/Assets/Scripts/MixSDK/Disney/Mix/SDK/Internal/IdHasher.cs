@@ -8,7 +8,7 @@ namespace Disney.Mix.SDK.Internal
 	[NoAutoStaticsCleanup]
 	public static class IdHasher
 	{
-		private static readonly HashAlgorithm hashAlgorithm = MD5.Create();
+		private static readonly HashAlgorithm hashAlgorithm = Disney.Kelowna.Common.PortableCrypto.CreateMD5();
 
 		public static string HashId(string id)
 		{
