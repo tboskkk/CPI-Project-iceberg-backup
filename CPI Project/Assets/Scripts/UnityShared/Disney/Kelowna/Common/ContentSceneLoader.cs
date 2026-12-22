@@ -284,12 +284,17 @@ namespace Disney.Kelowna.Common
 		}
 
 		// The Addressables key of the scene with this file name, or null when there is none or more than one (a guess could load
-		// the wrong scene). The same key listed by several catalogs counts once.
+		// the wrong scene). The same key listed by several catalogs counts once. The event cutscene and decoration data name
+		// scenes by project path instead: only the file name of those is used, since the folder may have been renamed since.
 		public static string PickAddress(string sceneName, IEnumerable<string> keys)
 		{
 			if (string.IsNullOrEmpty(sceneName) || keys == null)
 			{
 				return null;
+			}
+			if (sceneName.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
+			{
+				sceneName = Path.GetFileNameWithoutExtension(sceneName);
 			}
 			string match = null;
 			bool ambiguous = false;
