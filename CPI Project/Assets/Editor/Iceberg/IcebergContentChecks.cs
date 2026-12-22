@@ -59,6 +59,7 @@ public static class IcebergContentChecks
 			PartyScenesOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
+			WebCompressionChoice();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -813,6 +814,17 @@ public static class IcebergContentChecks
 		}
 		Check(File.Exists(Path.Combine(Application.dataPath, "Game/Audio/Resources/Audio/Igloo/Audio.Igloo.prefab")), "the igloo base prefab stays embedded");
 		MusicPackRules(s);
+	}
+
+	// Gzip is the default for web builds: Brotli is only used by a build that asks for it, and never stays in the project.
+	private static void WebCompressionChoice()
+	{
+		Func<WebGLCompressionFormat> format = () => PlayerSettings.WebGL.compressionFormat;
+		Check(format() == WebGLCompressionFormat.Gzip && PlayerSettings.WebGL.decompressionFallback, "web builds use gzip unless asked otherwise");
+		using (WebGLCompression.For(BuildTarget.WebGL, false)) Check(format() == WebGLCompressionFormat.Gzip, "a normal web build uses gzip");
+		using (WebGLCompression.For(BuildTarget.StandaloneWindows64, true)) Check(format() == WebGLCompressionFormat.Gzip, "the choice is for web builds only");
+		using (WebGLCompression.For(BuildTarget.WebGL, true)) Check(format() == WebGLCompressionFormat.Brotli && PlayerSettings.WebGL.decompressionFallback, "a Brotli build uses Brotli, and still starts on a server without the setting");
+		Check(format() == WebGLCompressionFormat.Gzip && PlayerSettings.WebGL.decompressionFallback, "gzip is back after a Brotli build");
 	}
 
 	// The largest music pack, in MB of compressed audio: browsers don't keep very big files, so those would download on every visit.

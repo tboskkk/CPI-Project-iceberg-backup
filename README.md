@@ -75,6 +75,8 @@
 >    ```
 
 > [!IMPORTANT]
+> To put a web build on a website, see [Hosting the web version](DevAssets/Web-Hosting.md).
+
 > For further documentation, refer to the [OpenCPI Docs](DevAssets/Offline-Project-Instructions). If something is missing, feel free to create a fork and send a pull request.
 
 > ## Special thanks to the following people who have made this restoration possible:

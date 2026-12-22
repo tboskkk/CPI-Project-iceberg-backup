@@ -446,7 +446,10 @@ public static class ClientPlatformBuilder
                         ApplyAndroidSettings();
                     }
                     Report(platform, index, queue.Length, step, "Building player...");
-                    BuildPlayerFor(platform);
+                    using (WebGLCompression.For(GetTarget(platform), WebGLCompression.UseBrotli))
+                    {
+                        BuildPlayerFor(platform);
+                    }
                     AddBuilt(platform);
                     SessionState.SetInt(RunIndexKey, index + 1);
                     SetStep(RunStep.Switch);

@@ -10,6 +10,7 @@ using UnityEngine;
 // A headless desktop WebGL build, the same steps as Build > Other Platforms > WebGL: every pack in StreamingAssets
 // (offline content), then the player. Reuses Unity's build caches.
 //   Unity -batchmode -nographics -quit -buildTarget WebGL -projectPath <proj> -executeMethod WebGLBuild.Run
+// RunBrotli does the same with Brotli instead of gzip: a smaller download that needs HTTPS and a server setting.
 // Writes the site to $WEBGL_OUT (default /io/out/webgl) and sizes to build-report.txt beside it.
 public static class WebGLBuild
 {
@@ -18,6 +19,16 @@ public static class WebGLBuild
 
 	public static void Run()
 	{
+		Build(false);
+	}
+
+	public static void RunBrotli()
+	{
+		Build(true);
+	}
+
+	private static void Build(bool brotli)
+	{
 		if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
 		{
 			throw new InvalidOperationException("The build target is " + EditorUserBuildSettings.activeBuildTarget + ": start Unity with -buildTarget WebGL.");
@@ -25,6 +36,7 @@ public static class WebGLBuild
 		string site = Environment.GetEnvironmentVariable("WEBGL_OUT");
 		site = Path.GetFullPath(string.IsNullOrEmpty(site) ? DefaultOut : site);
 		using (ProjectStateGuard.Snapshot())
+		using (WebGLCompression.For(BuildTarget.WebGL, brotli))
 		{
 			DateTime started = DateTime.UtcNow;
 			GenerateAddressables.Build("offline");
