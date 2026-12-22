@@ -131,7 +131,7 @@ namespace ClubPenguin.Avatar
 			yield return null;
 			int renderTextureSize = Mathf.Min(Mathf.ClosestPowerOfTwo(curSize), maxAtlasDimension);
 			request.Atlas = new RenderTexture(renderTextureSize, renderTextureSize, 0, RenderTextureFormat.ARGB32);
-			#if UNITY_ANDROID || UNITY_IOS
+			#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
             request.Atlas.antiAliasing = 4;
 			#else
 			request.Atlas.antiAliasing = 8;

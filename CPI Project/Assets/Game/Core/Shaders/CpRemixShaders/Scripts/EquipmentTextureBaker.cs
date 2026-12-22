@@ -38,7 +38,7 @@ namespace CpRemixShaders
 			BodyRedChannelColor = bodyRedChannelColor;
 			BodyBlueChannelColor = bodyBlueChannelColor;
 			BodyGreenChannelColor = bodyGreenChannelColor;
-			#if UNITY_ANDROID || UNITY_IOS
+			#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
             QualitySettings.antiAliasing = 4;
 			#else
 			QualitySettings.antiAliasing = 8;
@@ -96,7 +96,7 @@ namespace CpRemixShaders
 
 		public void BakeEquipmentMaterialToAtlas(Material equipmentMaterial, Rect offsetInAtlas, RenderTexture destinationAtlas)
 		{
-			#if UNITY_ANDROID || UNITY_IOS
+			#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
             QualitySettings.antiAliasing = 4;
             if (destinationAtlas != null)
             {

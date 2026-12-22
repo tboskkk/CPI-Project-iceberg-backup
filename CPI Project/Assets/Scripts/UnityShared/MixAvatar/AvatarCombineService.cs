@@ -53,7 +53,7 @@ namespace MixAvatar
 						yield return true;
                         RenderTexture atlasRenderTexture = new RenderTexture(renderTextureSize, renderTextureSize, 0, RenderTextureFormat.ARGB32)
                         {
-						#if UNITY_ANDROID || UNITY_IOS
+						#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
                             antiAliasing = 4,
 						#else
 							antiAliasing = 8,
