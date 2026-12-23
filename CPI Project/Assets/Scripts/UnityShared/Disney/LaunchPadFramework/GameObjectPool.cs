@@ -285,6 +285,14 @@ namespace Disney.LaunchPadFramework
 			m_objectPool.Unspawn(spawnedGameObject);
 		}
 
+		public void Forget(GameObject spawnedGameObject)
+		{
+			if (m_objectPool != null)
+			{
+				m_objectPool.Forget(spawnedGameObject);
+			}
+		}
+
 		public void UnspawnAllObjects()
 		{
 			if (m_objectPool != null)

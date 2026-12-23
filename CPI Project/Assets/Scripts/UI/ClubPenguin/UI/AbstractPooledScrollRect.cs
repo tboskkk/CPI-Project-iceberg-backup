@@ -247,6 +247,25 @@ namespace ClubPenguin.UI
 			}
 		}
 
+		// For a list that is being destroyed while its pool lives on. By then Unity has already switched off every component of
+		// the elements, so an element handed back to the pool would be invisible in the next list: they go with this list instead.
+		public void ForgetContent()
+		{
+			for (int num = scrollRect.content.childCount - 1; num >= 0; num--)
+			{
+				RectTransform cell = (RectTransform)scrollRect.content.GetChild(num);
+				if (cell.childCount > 0)
+				{
+					RectTransform element = (RectTransform)cell.GetChild(0);
+					elementPool.Forget(element.gameObject);
+					if (this.ObjectRemoved != null)
+					{
+						this.ObjectRemoved.InvokeSafe(element, num);
+					}
+				}
+			}
+		}
+
 		public void RefreshList(int newSize)
 		{
 			if (waitForLayoutCoroutine != null && !waitForLayoutCoroutine.Disposed)
