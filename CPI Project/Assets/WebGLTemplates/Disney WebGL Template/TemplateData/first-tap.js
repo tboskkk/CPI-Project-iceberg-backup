@@ -1,7 +1,7 @@
 // A browser refuses to play sound or video before the player's first tap. Unity tries a refused video again the moment a
 // finger touches the screen, which is still too early, doesn't catch the second refusal, and stops the whole game with
 // "NotAllowedError: play() failed". So a refused play() waits here and starts after the tap instead: to Unity it only
-// looks like a slow start.
+// looks like a slow start. While a video waits the game shows a still picture, so a message asks for the tap.
 (function () {
   var media = HTMLMediaElement.prototype;
   var play = media.play;
@@ -16,18 +16,40 @@
     });
   }
 
+  var hint = null;
+
+  function showHint() {
+    var videoWaits = Array.from(waiting.keys()).some(function (element) {
+      return element instanceof HTMLVideoElement;
+    });
+    if (videoWaits && !hint) {
+      hint = document.createElement("div");
+      hint.id = "tap-to-start";
+      hint.textContent = window.matchMedia("(pointer: coarse)").matches ? "Tap to start" : "Click to start";
+      document.body.appendChild(hint);
+    } else if (!videoWaits && hint) {
+      hint.remove();
+      hint = null;
+    }
+  }
+
   function wait(element, entry) {
     if (waiting.size === 0) {
       listen(true);
     }
     entry.waited = true;
     waiting.set(element, entry);
+    showHint();
   }
 
   function take(element) {
     var entry = waiting.get(element);
-    if (entry && waiting.delete(element) && waiting.size === 0) {
-      listen(false);
+    if (entry) {
+      waiting.delete(element);
+      if (waiting.size === 0) {
+        listen(false);
+      }
+      showHint();
     }
     return entry;
   }
