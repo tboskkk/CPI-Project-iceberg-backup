@@ -331,7 +331,7 @@ namespace ClubPenguin
 			if (!TryGetLocalOutfitsKey(out key))
 			{
 				UnregisterLocalOutfitInvokables();
-				console.Refresh();
+				RefreshOpenConsole(console);
 				return;
 			}
 			UnregisterLocalOutfitInvokables();
@@ -348,7 +348,16 @@ namespace ClubPenguin
 				RegisterLocalOutfitAction(manager, itemName + ".Override", outfits[i].Name, LocalOutfitActionType.Override);
 				RegisterLocalOutfitAction(manager, itemName + ".Delete", outfits[i].Name, LocalOutfitActionType.Delete);
 			}
-			console.Refresh();
+			RefreshOpenConsole(console);
+		}
+
+		// Building the console's menu takes long and this runs on every room change. A closed console builds it when it opens.
+		private static void RefreshOpenConsole(Tweaker.UI.TweakerConsoleController console)
+		{
+			if (console.isActiveAndEnabled)
+			{
+				console.Refresh();
+			}
 		}
 
 		private static void RegisterLocalOutfitAction(IInvokableManager manager, string actionName, string outfitName, LocalOutfitActionType actionType)
