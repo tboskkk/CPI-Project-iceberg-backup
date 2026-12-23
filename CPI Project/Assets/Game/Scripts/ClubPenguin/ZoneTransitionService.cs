@@ -53,6 +53,8 @@ namespace ClubPenguin
 
 		private string leftWorld;
 
+		private string leftRoom;
+
 		// The trip was given up, and the way back starts when the server has answered the missed room's join.
 		private bool isGoingBack;
 
@@ -461,6 +463,7 @@ namespace ClubPenguin
 			leftZone = CurrentZone;
 			leftInstanceId = CurrentInstanceId;
 			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
 		}
 
 		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
@@ -509,6 +512,13 @@ namespace ClubPenguin
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
 			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
 			dataEntityCollection.ClearZoneScope();
 			GameStateController gameStateController = Service.Get<GameStateController>();
 			gameStateController.GoOffline();
@@ -871,6 +881,8 @@ namespace ClubPenguin
 		private string leftInstanceId;
 
 		private string leftWorld;
+
+		private string leftRoom;
 
 		// The trip was given up, and the way back starts when the server has answered the missed room's join.
 		private bool isGoingBack;
@@ -1280,6 +1292,7 @@ namespace ClubPenguin
 			leftZone = CurrentZone;
 			leftInstanceId = CurrentInstanceId;
 			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
 		}
 
 		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
@@ -1328,6 +1341,13 @@ namespace ClubPenguin
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
 			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
 			dataEntityCollection.ClearZoneScope();
 			GameStateController gameStateController = Service.Get<GameStateController>();
 			gameStateController.GoOffline();
@@ -1690,6 +1710,8 @@ namespace ClubPenguin
 		private string leftInstanceId;
 
 		private string leftWorld;
+
+		private string leftRoom;
 
 		// The trip was given up, and the way back starts when the server has answered the missed room's join.
 		private bool isGoingBack;
@@ -2105,6 +2127,7 @@ namespace ClubPenguin
 			leftZone = CurrentZone;
 			leftInstanceId = CurrentInstanceId;
 			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
 		}
 
 		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
@@ -2153,6 +2176,13 @@ namespace ClubPenguin
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
 			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
 			dataEntityCollection.ClearZoneScope();
 			GameStateController gameStateController = Service.Get<GameStateController>();
 			gameStateController.GoOffline();
