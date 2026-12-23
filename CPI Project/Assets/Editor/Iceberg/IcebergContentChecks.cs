@@ -60,6 +60,7 @@ public static class IcebergContentChecks
 			MinigameVideosLeftOut();
 			IntroVideoLeftOut();
 			PartyScenesOnline();
+			RoomPacksOnline();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
 			WebCompressionChoice();
@@ -1061,6 +1062,27 @@ public static class IcebergContentChecks
 		string guid = AssetDatabase.AssetPathToGUID("Assets/Game/Scripts/ClubPenguin/InitContentPacksAction.cs");
 		string boot = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Core/Scenes/Boot.unity"));
 		Check(!string.IsNullOrEmpty(guid) && boot.Contains(guid), "Boot.unity carries InitContentPacksAction");
+	}
+
+	// Rooms outside the main download: each is alone in its pack, and every way there downloads it before the player leaves.
+	private static readonly string[] packedRooms = { "MtBlizzardSummit" };
+
+	private static void RoomPacksOnline()
+	{
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		HashSet<string> zones = new HashSet<string>(AssetDatabase.FindAssets("t:ZoneDefinition").Select(guid => AssetDatabase.LoadAssetAtPath<ZoneDefinition>(AssetDatabase.GUIDToAssetPath(guid))).Where(zone => zone != null).Select(zone => zone.SceneName));
+		foreach (string room in packedRooms)
+		{
+			string path = "Assets/Game/World/Scenes/" + room + ".unity";
+			string area = "room-" + room.ToLowerInvariant();
+			Check(zones.Contains(room), room + " is a room");
+			Check(!EditorBuildSettings.scenes.Any(scene => scene.path == path), room + " is not in Build Settings");
+			AddressableAssetEntry entry = s.FindAssetEntry(AssetDatabase.AssetPathToGUID(path));
+			Check(entry != null && entry.parentGroup.Name == "online-" + area && entry.labels.Contains("pack:" + area) && entry.parentGroup.entries.Count == 1, room + " is alone in pack:" + area);
+			Check(entry != null && ContentSceneLoader.PickAddress(room, s.groups.Where(group => group != null).SelectMany(group => group.entries).Select(e => e.address)) == entry.address, room + " is found by its name");
+		}
+		string travel = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/ZoneTransitionService.cs"));
+		Check(Regex.Matches(travel, "public void LoadZone\\(string ").Count == Regex.Matches(travel, "DownloadRoomFirst\\(").Count, "travel downloads a room first on every platform");
 	}
 
 	// A scene whose content can't be downloaded fails fast and the transition falls back; it never waits on it.

@@ -276,6 +276,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 19642553d5ede814097e79362fa23662, type: 2}
   - {fileID: 11400000, guid: 7aa1c2f2004e04e4ea80d9c50b6bb309, type: 2}
   - {fileID: 11400000, guid: 457df37c04dba5e989d4f7cf153a4491, type: 2}
+  - {fileID: 11400000, guid: b53d72b1ca5f37de7a0fb62b1683e078, type: 2}
   - {fileID: 11400000, guid: 7ef4cb2b675e8d6488420b33e819938a, type: 2}
   - {fileID: 11400000, guid: 7829c77fef757a2cab4abf12a7ca49a9, type: 2}
   - {fileID: 11400000, guid: 66267bc0e2f90534e9da09ec5e6cd267, type: 2}
@@ -616,6 +617,7 @@ MonoBehaviour:
     - pack:mg-pufflerescue
     - pack:mg-hydrohopper
     - pack:mg-systemdefender
+    - pack:room-mtblizzardsummit
     - pack:music-mtblizzard-shared
     - pack:music-boardwalk-shared
     - pack:music-town-shared

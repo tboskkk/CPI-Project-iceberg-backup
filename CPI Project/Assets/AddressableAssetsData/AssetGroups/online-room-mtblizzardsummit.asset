@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: online-room-mtblizzardsummit
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: online-room-mtblizzardsummit
+  m_GUID: c4f61c0051664ca4668fbf7097b6619f
+  m_SerializeEntries:
+  - m_GUID: 9adb32e66fcad8146aa906925c5824e0
+    m_Address: assets/game/world/scenes/mtblizzardsummit.unity
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:room-mtblizzardsummit
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da7ceea525ab5704ca61fe930a9f4aba, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b4fd5bd40bd884d896af8d9752664a0c, type: 2}
+    - {fileID: 11400000, guid: 3dc95fff8c1222585393e7c09e52ca32, type: 2}
+    m_SchemaDisplayOrder:
+    - online-room-mtblizzardsummit_BundledAssetGroupSchema
+    - online-room-mtblizzardsummit_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

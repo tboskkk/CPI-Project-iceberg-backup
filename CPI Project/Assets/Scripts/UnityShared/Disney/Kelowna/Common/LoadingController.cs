@@ -263,6 +263,12 @@ namespace Disney.Kelowna.Common
 			}
 		}
 
+		// For a slow download that is still moving: without this the player is sent out of the room after LoadingTimeout.
+		public void RestartTimeout()
+		{
+			resetTimer();
+		}
+
 		private void resetTimer()
 		{
 			startTime = Time.time;

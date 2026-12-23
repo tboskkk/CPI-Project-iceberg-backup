@@ -3,6 +3,7 @@ using ClubPenguin.Core;
 using ClubPenguin.UI;
 using DevonLocalization.Core;
 using Disney.Kelowna.Common;
+using Disney.Kelowna.Common.DataModel;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
 using Disney.Native;
@@ -119,6 +120,17 @@ namespace ClubPenguin
 
 		private bool isDownloadingContent;
 
+		// A download that hasn't moved for this long has failed.
+		private const float RoomDownloadStallSeconds = 30f;
+
+		private readonly object roomDownloadLoading = new object();
+
+		private string downloadingRoom;
+
+		private string downloadedRoom;
+
+		private int roomDownloadCount;
+
 		public bool IsTransitioning
 		{
 			get;
@@ -222,11 +234,149 @@ namespace ClubPenguin
 				{
 					transitionScene = "Loading";
 				}
+				cancelRoomDownload();
 				// A paused minigame stops time; leaving it must not leave the next scene frozen.
 				Time.timeScale = 1f;
 				IsTransitioning = true;
 				dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(true));
 				CoroutineRunner.StartPersistent(loadScene(scene, transitionScene, sceneArgs, allowActivation), this, "loadScene-" + scene);
+			}
+		}
+
+		// For a player standing in a room who wants to go to one that isn't in the main download. True: it is being downloaded
+		// behind the normal loading screen, and travel is called when it's here. If that fails the player gets a message and is
+		// still in the room they were in, on the server too. False: nothing to wait for, travel now.
+		public bool DownloadRoomFirst(string scene, Dictionary<string, object> sceneArgs, string currentRoom, System.Action travel)
+		{
+			if (scene == downloadedRoom || IsTransitioning)
+			{
+				return false;
+			}
+			if (scene == downloadingRoom)
+			{
+				return true;
+			}
+			if (string.IsNullOrEmpty(currentRoom) || currentRoom != currentScene || scene == currentScene || ContentSceneLoader.IsInBuild(scene))
+			{
+				return false;
+			}
+			cancelRoomDownload();
+			downloadingRoom = scene;
+			CoroutineRunner.StartPersistent(downloadRoom(scene, sceneArgs, currentRoom, travel, roomDownloadCount), this, "downloadRoom-" + scene);
+			return true;
+		}
+
+		private IEnumerator downloadRoom(string scene, Dictionary<string, object> sceneArgs, string currentRoom, System.Action travel, int download)
+		{
+			LoadingController loadingController = Service.Get<LoadingController>();
+			loadingController.AddLoadingSystem(roomDownloadLoading);
+			yield return splashScreenController.LoadSplashScreen(scene, sceneArgs);
+			List<string> parts = new List<string> { scene };
+			SceneDefinition sceneDefinition;
+			if (sceneDefinitions.TryGetValue(scene, out sceneDefinition) && sceneDefinition != null)
+			{
+				parts.AddRange(getCurrentAdditiveScenes(sceneDefinition));
+			}
+			string error = null;
+			for (int i = 0; i < parts.Count && error == null; i++)
+			{
+				if (download != roomDownloadCount)
+				{
+					yield break;
+				}
+				ContentSceneOperation operation = ContentSceneLoader.PrepareAsync(parts[i]);
+				float progress = -1f;
+				float stalled = 0f;
+				while (!operation.IsDone && error == null)
+				{
+					setContentProgress(operation.IsDownloading ? (float?)operation.Progress : null);
+					yield return null;
+					if (download != roomDownloadCount)
+					{
+						yield break;
+					}
+					if (!loadingController.HasLoadingSystem(roomDownloadLoading))
+					{
+						// The loading screen gave up first, with its own message.
+						cancelRoomDownload();
+						yield break;
+					}
+					// Capped: a browser tab in the background runs almost no frames.
+					stalled += Mathf.Min(Time.unscaledDeltaTime, 0.25f);
+					if (operation.Progress > progress)
+					{
+						progress = operation.Progress;
+						stalled = 0f;
+						loadingController.RestartTimeout();
+					}
+					if (stalled > RoomDownloadStallSeconds)
+					{
+						error = "the download stopped";
+					}
+				}
+				if (operation.IsDone && operation.Failed)
+				{
+					error = operation.Error ?? "unknown error";
+				}
+			}
+			if (download != roomDownloadCount)
+			{
+				yield break;
+			}
+			if (error == null)
+			{
+				setContentProgress(null);
+				downloadingRoom = null;
+				downloadedRoom = scene;
+				try
+				{
+					// Adds its own loading systems, so the loading screen stays up.
+					travel();
+				}
+				finally
+				{
+					downloadedRoom = null;
+					removeRoomDownloadLoading();
+				}
+				yield break;
+			}
+			cancelRoomDownload();
+			Debug.LogError("Could not download room " + scene + ": " + error);
+			ContentNoticePopup.Show(ContentNoticePopup.DownloadFailedText, delegate
+			{
+				if (currentScene == currentRoom && !IsTransitioning)
+				{
+					travel();
+				}
+			}, delegate
+			{
+				// Where to appear in the room that was not reached: it must not be used in the next one.
+				CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
+				if (currentScene == currentRoom && !IsTransitioning && dataEntityCollection.HasComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle))
+				{
+					dataEntityCollection.RemoveComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle);
+				}
+			});
+		}
+
+		// Also what a newer trip does to one that is still downloading. The files keep coming in; only the trip is dropped.
+		private void cancelRoomDownload()
+		{
+			roomDownloadCount++;
+			if (downloadingRoom != null)
+			{
+				downloadingRoom = null;
+				setContentProgress(null);
+				removeRoomDownloadLoading();
+			}
+		}
+
+		private void removeRoomDownloadLoading()
+		{
+			LoadingController loadingController = Service.Get<LoadingController>();
+			if (loadingController.HasLoadingSystem(roomDownloadLoading))
+			{
+				loadingController.RemoveLoadingSystem(roomDownloadLoading);
 			}
 		}
 
@@ -644,13 +794,13 @@ namespace ClubPenguin
 			List<SceneLoadingRequest> assetRequests = new List<SceneLoadingRequest>();
 			AssetRequest<Object> mainSceneAssetRequest = null;
 			sceneAssetKeys = new List<string>();
-			if (Content.ContainsKey(sceneName))
+			if (isAssetBundleScene(sceneName))
 			{
 				mainSceneAssetRequest = Content.LoadAsync<Object>(sceneName);
 			}
 			foreach (string additiveScene3 in additiveScenes)
 			{
-				if (Content.ContainsKey(additiveScene3))
+				if (isAssetBundleScene(additiveScene3))
 				{
 					assetRequests.Add(new SceneLoadingRequest(additiveScene3, Content.LoadAsync<Object>(additiveScene3)));
 				}
@@ -742,9 +892,16 @@ namespace ClubPenguin
 			}
 		}
 
+		// A generated content manifest also lists the scenes in our packs, but a scene can't be loaded as an asset:
+		// ContentSceneLoader loads those.
+		private static bool isAssetBundleScene(string sceneName)
+		{
+			return Content.ContainsKey(sceneName) && ContentSceneLoader.AddressFor(sceneName) == null;
+		}
+
 		private void loadAvailableScene(string sceneName, bool allowActivation, LoadSceneMode loadingMode)
 		{
-			if (Content.ContainsKey(sceneName))
+			if (isAssetBundleScene(sceneName))
 			{
 				Content.TryPinBundle(sceneName);
 				sceneAssetKeys.Add(sceneName);
