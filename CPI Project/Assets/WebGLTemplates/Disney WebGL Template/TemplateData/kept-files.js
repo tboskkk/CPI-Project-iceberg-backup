@@ -53,7 +53,8 @@ var keptFiles = (function () {
     });
   }
 
-  // Removes what an update left behind. Over 1 GB Unity removes what was stored first, even when it is in use: this page's
+  // Removes what an update left behind. Unity also empties the storage when the game has a new version number, but a file
+  // with a hash in its name is as good as before: it gets the new number. Over 1 GB Unity removes what was stored first, even when it is in use: this page's
   // program files are marked as just used, so they go last.
   async function tidy(config) {
     var current = [config.dataUrl, config.frameworkUrl, config.codeUrl].filter(Boolean).map(function (url) { return new URL(url, document.URL).href; });
@@ -71,10 +72,10 @@ var keptFiles = (function () {
       var change = database.transaction([TABLE], "readwrite"), table = change.objectStore(TABLE);
       old.forEach(function (entry) { table.delete(entry.url); });
       entries.forEach(function (entry) {
-        if (current.indexOf(entry.url) >= 0) {
-          entry.accessedAt = Date.now();
-          table.put(entry);
-        }
+        if (old.indexOf(entry) >= 0 || !HASHED.test(fileName(entry.url))) return;
+        entry.version = config.productVersion;
+        if (current.indexOf(entry.url) >= 0) entry.accessedAt = Date.now();
+        table.put(entry);
       });
       await finished(change);
       if (old.length) console.log("Removed " + old.length + " outdated game files from the browser");
