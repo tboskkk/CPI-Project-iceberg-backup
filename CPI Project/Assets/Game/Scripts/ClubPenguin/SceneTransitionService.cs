@@ -161,6 +161,15 @@ namespace ClubPenguin
 			}
 		}
 
+		// Until a trip has ended completely, also after IsTransitioning turned false.
+		public bool IsLoadingScene
+		{
+			get
+			{
+				return isLoadingScene;
+			}
+		}
+
 		public string CurrentScene
 		{
 			get
@@ -371,6 +380,12 @@ namespace ClubPenguin
 			});
 		}
 
+		public void ForgetMissedRoom()
+		{
+			forgetMissedSpawn();
+			forgetMissedRoomPosition();
+		}
+
 		// Where to appear in the room that was not reached: it must not be used in the next one.
 		private static void forgetMissedSpawn()
 		{
@@ -520,6 +535,11 @@ namespace ClubPenguin
 			{
 				IsTransitioning = false;
 				dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(false));
+				stopJoinRoomBI(scene, "failure");
+			}
+			else if (contentLoadFailed)
+			{
+				// ZoneTransitionService takes the player back.
 				stopJoinRoomBI(scene, "failure");
 			}
 			else
@@ -1040,6 +1060,11 @@ namespace ClubPenguin
 				contentLoadFailed = true;
 				if (Service.IsSet<ZoneTransitionService>())
 				{
+					if (Service.Get<ZoneTransitionService>().GoBackToLeftRoom(currentScene))
+					{
+						AllowSceneActivation();
+						return;
+					}
 					Service.Get<ZoneTransitionService>().CancelTransition();
 				}
 				CancelTransition(null);

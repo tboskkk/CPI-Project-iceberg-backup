@@ -46,6 +46,22 @@ namespace ClubPenguin
 
 		private bool isCancelledSceneTransitionRequested;
 
+		// The room of the player when the current trip began, for a trip whose room can't be loaded. Null when there was none.
+		private ZoneDefinition leftZone;
+
+		private string leftInstanceId;
+
+		private string leftWorld;
+
+		private string leftRoom;
+
+		// The trip was given up, and the way back starts when the server has answered the missed room's join.
+		private bool isGoingBack;
+
+		private bool isMissedRoomAnswered;
+
+		private bool isWayBack;
+
 		public ZoneDefinition PreviousZone
 		{
 			get;
@@ -210,6 +226,7 @@ namespace ClubPenguin
 				sceneTransition(sceneName, transitionScene, sceneArgs, true);
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Request;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Request));
+				leftZone = null;
 				PreviousZone = CurrentZone;
 				CurrentZone = GetZoneBySceneName(sceneName);
 				CurrentInstanceId = "";
@@ -264,6 +281,7 @@ namespace ClubPenguin
 				return false;
 			}
 			PresenceData component = dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle);
+			rememberLeftRoom(component);
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			if (!string.IsNullOrEmpty(worldName))
 			{
@@ -305,6 +323,7 @@ namespace ClubPenguin
 			{
 				return false;
 			}
+			rememberLeftRoom(dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle));
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			targetWorldToJoin = null;
 			Service.Get<INetworkServicesManager>().WorldService.JoinIgloo(zoneId, LocalizationLanguage.GetLanguageString(language), this);
@@ -352,8 +371,12 @@ namespace ClubPenguin
 
         private bool onSelfJoinedRoom(WorldServiceEvents.SelfRoomJoinedEvent evt)
 		{
-			IsConnecting = false;
 			dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
+			if (isMissedRoomAnswer())
+			{
+				return false;
+			}
+			IsConnecting = false;
 			ZoneDefinition zone = GetZone(evt.Room.zoneId.name);
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
@@ -435,13 +458,104 @@ namespace ClubPenguin
 			}
 		}
 
+		private void rememberLeftRoom(PresenceData presence)
+		{
+			leftZone = CurrentZone;
+			leftInstanceId = CurrentInstanceId;
+			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
+		}
+
+		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
+		// and the map know it too. False: they weren't in a room.
+		public bool GoBackToLeftRoom(string playerScene)
+		{
+			if (isGoingBack)
+			{
+				return true;
+			}
+			if (leftZone == null || string.IsNullOrEmpty(leftZone.SceneName) || leftZone.SceneName != playerScene)
+			{
+				return false;
+			}
+			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
+			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
+			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
+			isGoingBack = true;
+			isMissedRoomAnswered = !IsConnecting;
+			IsConnecting = true;
+			CoroutineRunner.StartPersistent(goBack(), this, "goBackToLeftRoom");
+			return true;
+		}
+
+		private System.Collections.IEnumerator goBack()
+		{
+			SceneTransitionService sceneTransitionService = Service.Get<SceneTransitionService>();
+			// A join can't be called back. Starting the next one before its answer would leave the server with whichever came last.
+			while (isGoingBack && (!isMissedRoomAnswered || sceneTransitionService.IsLoadingScene))
+			{
+				yield return null;
+			}
+			if (!isGoingBack)
+			{
+				yield break;
+			}
+			isGoingBack = false;
+			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
+			isWayBack = true;
+			CurrentZone = leftZone;
+			CurrentInstanceId = leftInstanceId;
+			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
+			dataEntityCollection.ClearZoneScope();
+			GameStateController gameStateController = Service.Get<GameStateController>();
+			gameStateController.GoOffline();
+			Service.Get<LoadingController>().ClearAllLoadingSystems();
+			LoadZone(leftZone, gameStateController.SceneConfig.TransitionSceneName, leftWorld);
+			gameStateController.TriggerZoneConnectingEvent();
+		}
+
+		// The server's answer to the join of a trip that was given up, good or bad: it only means the way back can start.
+		private bool isMissedRoomAnswer()
+		{
+			if (isGoingBack)
+			{
+				isMissedRoomAnswered = true;
+			}
+			return isGoingBack;
+		}
+
 		public void CancelTransition(string sceneName = null)
 		{
 			if (IsTransitioning || IsConnecting)
 			{
 				dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
 				dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
-				Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				bool isWaitingToGoBack = isGoingBack && !Service.Get<SceneTransitionService>().IsLoadingScene;
+				isGoingBack = false;
+				isWayBack = false;
+				if (isWaitingToGoBack)
+				{
+					// No scene is being loaded that could be cancelled.
+					Service.Get<SceneTransitionService>().LoadScene(sceneName ?? leftZone.SceneName, null);
+				}
+				else
+				{
+					Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				}
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Cancel));
 				IsConnecting = false;
@@ -460,6 +574,7 @@ namespace ClubPenguin
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				IsConnecting = false;
 				isCancelled = true;
+				isWayBack = false;
 			}
 		}
 
@@ -475,6 +590,8 @@ namespace ClubPenguin
 			if (!IsTransitioning && !IsConnecting)
 			{
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Done;
+				leftZone = null;
+				isWayBack = false;
 				Crittercism.SetValue("previousZone", PreviousZone.SceneName);
 				Crittercism.SetValue("currentZone", CurrentZone.SceneName);
 				Crittercism.LeaveBreadcrumb(string.Format("Transitioned zone from '{0}' to '{1}'", PreviousZone.SceneName, CurrentZone.SceneName));
@@ -573,42 +690,70 @@ namespace ClubPenguin
 
 		public void onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			Service.Get<INetworkServicesManager>().WorldService.JoinRoom(CurrentZone.ZoneName, generateContentIdentifier().ToString(), Service.Get<Localizer>().LanguageString, this);
 		}
 
 		public void onNoServerFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnNoServersError();
 		}
 
 		public void onRoomJoinError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinErrorEvent);
 		}
 
 		public void onRequestTimeOut()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinRequestTimeOut);
 		}
 
 		public void onGeneralNetworkError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onNoRoomsFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinNoRoomsError);
 		}
 
 		void IJoinIglooErrorHandler.onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
@@ -651,12 +796,20 @@ namespace ClubPenguin
 
 		public void onRoomChanged()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onIglooNotAvailable()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomPrivateError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
@@ -723,6 +876,22 @@ namespace ClubPenguin
 
 		private bool isCancelledSceneTransitionRequested;
 
+		// The room of the player when the current trip began, for a trip whose room can't be loaded. Null when there was none.
+		private ZoneDefinition leftZone;
+
+		private string leftInstanceId;
+
+		private string leftWorld;
+
+		private string leftRoom;
+
+		// The trip was given up, and the way back starts when the server has answered the missed room's join.
+		private bool isGoingBack;
+
+		private bool isMissedRoomAnswered;
+
+		private bool isWayBack;
+
 		public ZoneDefinition PreviousZone
 		{
 			get;
@@ -887,6 +1056,7 @@ namespace ClubPenguin
 				sceneTransition(sceneName, transitionScene, sceneArgs, true);
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Request;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Request));
+				leftZone = null;
 				PreviousZone = CurrentZone;
 				CurrentZone = GetZoneBySceneName(sceneName);
 				CurrentInstanceId = "";
@@ -941,6 +1111,7 @@ namespace ClubPenguin
 				return false;
 			}
 			PresenceData component = dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle);
+			rememberLeftRoom(component);
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			if (!string.IsNullOrEmpty(worldName))
 			{
@@ -982,6 +1153,7 @@ namespace ClubPenguin
 			{
 				return false;
 			}
+			rememberLeftRoom(dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle));
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			targetWorldToJoin = null;
 			Service.Get<INetworkServicesManager>().WorldService.JoinIgloo(zoneId, LocalizationLanguage.GetLanguageString(language), this);
@@ -1029,8 +1201,12 @@ namespace ClubPenguin
 
         private bool onSelfJoinedRoom(WorldServiceEvents.SelfRoomJoinedEvent evt)
 		{
-			IsConnecting = false;
 			dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
+			if (isMissedRoomAnswer())
+			{
+				return false;
+			}
+			IsConnecting = false;
 			ZoneDefinition zone = GetZone(evt.Room.zoneId.name);
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
@@ -1112,13 +1288,104 @@ namespace ClubPenguin
 			}
 		}
 
+		private void rememberLeftRoom(PresenceData presence)
+		{
+			leftZone = CurrentZone;
+			leftInstanceId = CurrentInstanceId;
+			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
+		}
+
+		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
+		// and the map know it too. False: they weren't in a room.
+		public bool GoBackToLeftRoom(string playerScene)
+		{
+			if (isGoingBack)
+			{
+				return true;
+			}
+			if (leftZone == null || string.IsNullOrEmpty(leftZone.SceneName) || leftZone.SceneName != playerScene)
+			{
+				return false;
+			}
+			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
+			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
+			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
+			isGoingBack = true;
+			isMissedRoomAnswered = !IsConnecting;
+			IsConnecting = true;
+			CoroutineRunner.StartPersistent(goBack(), this, "goBackToLeftRoom");
+			return true;
+		}
+
+		private System.Collections.IEnumerator goBack()
+		{
+			SceneTransitionService sceneTransitionService = Service.Get<SceneTransitionService>();
+			// A join can't be called back. Starting the next one before its answer would leave the server with whichever came last.
+			while (isGoingBack && (!isMissedRoomAnswered || sceneTransitionService.IsLoadingScene))
+			{
+				yield return null;
+			}
+			if (!isGoingBack)
+			{
+				yield break;
+			}
+			isGoingBack = false;
+			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
+			isWayBack = true;
+			CurrentZone = leftZone;
+			CurrentInstanceId = leftInstanceId;
+			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
+			dataEntityCollection.ClearZoneScope();
+			GameStateController gameStateController = Service.Get<GameStateController>();
+			gameStateController.GoOffline();
+			Service.Get<LoadingController>().ClearAllLoadingSystems();
+			LoadZone(leftZone, gameStateController.SceneConfig.TransitionSceneName, leftWorld);
+			gameStateController.TriggerZoneConnectingEvent();
+		}
+
+		// The server's answer to the join of a trip that was given up, good or bad: it only means the way back can start.
+		private bool isMissedRoomAnswer()
+		{
+			if (isGoingBack)
+			{
+				isMissedRoomAnswered = true;
+			}
+			return isGoingBack;
+		}
+
 		public void CancelTransition(string sceneName = null)
 		{
 			if (IsTransitioning || IsConnecting)
 			{
 				dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
 				dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
-				Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				bool isWaitingToGoBack = isGoingBack && !Service.Get<SceneTransitionService>().IsLoadingScene;
+				isGoingBack = false;
+				isWayBack = false;
+				if (isWaitingToGoBack)
+				{
+					// No scene is being loaded that could be cancelled.
+					Service.Get<SceneTransitionService>().LoadScene(sceneName ?? leftZone.SceneName, null);
+				}
+				else
+				{
+					Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				}
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Cancel));
 				IsConnecting = false;
@@ -1137,6 +1404,7 @@ namespace ClubPenguin
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				IsConnecting = false;
 				isCancelled = true;
+				isWayBack = false;
 			}
 		}
 
@@ -1152,6 +1420,8 @@ namespace ClubPenguin
 			if (!IsTransitioning && !IsConnecting)
 			{
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Done;
+				leftZone = null;
+				isWayBack = false;
 				Crittercism.SetValue("previousZone", PreviousZone.SceneName);
 				Crittercism.SetValue("currentZone", CurrentZone.SceneName);
 				Crittercism.LeaveBreadcrumb(string.Format("Transitioned zone from '{0}' to '{1}'", PreviousZone.SceneName, CurrentZone.SceneName));
@@ -1250,42 +1520,70 @@ namespace ClubPenguin
 
 		public void onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			Service.Get<INetworkServicesManager>().WorldService.JoinRoom(CurrentZone.ZoneName, generateContentIdentifier().ToString(), Service.Get<Localizer>().LanguageString, this);
 		}
 
 		public void onNoServerFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnNoServersError();
 		}
 
 		public void onRoomJoinError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinErrorEvent);
 		}
 
 		public void onRequestTimeOut()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinRequestTimeOut);
 		}
 
 		public void onGeneralNetworkError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onNoRoomsFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinNoRoomsError);
 		}
 
 		void IJoinIglooErrorHandler.onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
@@ -1328,12 +1626,20 @@ namespace ClubPenguin
 
 		public void onRoomChanged()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onIglooNotAvailable()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomPrivateError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
@@ -1399,6 +1705,22 @@ namespace ClubPenguin
 		private bool isCancelled;
 
 		private bool isCancelledSceneTransitionRequested;
+
+		// The room of the player when the current trip began, for a trip whose room can't be loaded. Null when there was none.
+		private ZoneDefinition leftZone;
+
+		private string leftInstanceId;
+
+		private string leftWorld;
+
+		private string leftRoom;
+
+		// The trip was given up, and the way back starts when the server has answered the missed room's join.
+		private bool isGoingBack;
+
+		private bool isMissedRoomAnswered;
+
+		private bool isWayBack;
 
 		public ZoneDefinition PreviousZone
 		{
@@ -1564,6 +1886,7 @@ namespace ClubPenguin
 				sceneTransition(sceneName, transitionScene, sceneArgs, true);
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Request;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Request));
+				leftZone = null;
 				PreviousZone = CurrentZone;
 				CurrentZone = GetZoneBySceneName(sceneName);
 				CurrentInstanceId = "";
@@ -1618,6 +1941,7 @@ namespace ClubPenguin
 				return false;
 			}
 			PresenceData component = dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle);
+			rememberLeftRoom(component);
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			if (!string.IsNullOrEmpty(worldName))
 			{
@@ -1659,6 +1983,7 @@ namespace ClubPenguin
 			{
 				return false;
 			}
+			rememberLeftRoom(dataEntityCollection.GetComponent<PresenceData>(dataEntityCollection.LocalPlayerHandle));
 			ContentIdentifier contentIdentifier = generateContentIdentifier();
 			targetWorldToJoin = null;
 			Service.Get<INetworkServicesManager>().WorldService.JoinIgloo(zoneId, LocalizationLanguage.GetLanguageString(language), this);
@@ -1707,8 +2032,12 @@ namespace ClubPenguin
 
         private bool onSelfJoinedRoom(WorldServiceEvents.SelfRoomJoinedEvent evt)
 		{
-			IsConnecting = false;
 			dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
+			if (isMissedRoomAnswer())
+			{
+				return false;
+			}
+			IsConnecting = false;
 			ZoneDefinition zone = GetZone(evt.Room.zoneId.name);
 			if (zone != null && !zone.IsQuestOnly && zone.Type != ZoneDefinition.ZoneType.Igloo)
 			{
@@ -1795,13 +2124,104 @@ namespace ClubPenguin
 			}
 		}
 
+		private void rememberLeftRoom(PresenceData presence)
+		{
+			leftZone = CurrentZone;
+			leftInstanceId = CurrentInstanceId;
+			leftWorld = (presence != null) ? presence.World : null;
+			leftRoom = (presence != null) ? presence.Room : null;
+		}
+
+		// For a trip whose room can't be loaded. The player goes back to the room they were in with a normal trip, so the server
+		// and the map know it too. False: they weren't in a room.
+		public bool GoBackToLeftRoom(string playerScene)
+		{
+			if (isGoingBack)
+			{
+				return true;
+			}
+			if (leftZone == null || string.IsNullOrEmpty(leftZone.SceneName) || leftZone.SceneName != playerScene)
+			{
+				return false;
+			}
+			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
+			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
+			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
+			isGoingBack = true;
+			isMissedRoomAnswered = !IsConnecting;
+			IsConnecting = true;
+			CoroutineRunner.StartPersistent(goBack(), this, "goBackToLeftRoom");
+			return true;
+		}
+
+		private System.Collections.IEnumerator goBack()
+		{
+			SceneTransitionService sceneTransitionService = Service.Get<SceneTransitionService>();
+			// A join can't be called back. Starting the next one before its answer would leave the server with whichever came last.
+			while (isGoingBack && (!isMissedRoomAnswered || sceneTransitionService.IsLoadingScene))
+			{
+				yield return null;
+			}
+			if (!isGoingBack)
+			{
+				yield break;
+			}
+			isGoingBack = false;
+			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
+			isWayBack = true;
+			CurrentZone = leftZone;
+			CurrentInstanceId = leftInstanceId;
+			sceneTransitionService.ForgetMissedRoom();
+			// An igloo doesn't change these two: they say which room the player goes to after it.
+			PresenceData presence;
+			if (dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out presence))
+			{
+				presence.World = leftWorld;
+				presence.Room = leftRoom;
+			}
+			dataEntityCollection.ClearZoneScope();
+			GameStateController gameStateController = Service.Get<GameStateController>();
+			gameStateController.GoOffline();
+			Service.Get<LoadingController>().ClearAllLoadingSystems();
+			LoadZone(leftZone, gameStateController.SceneConfig.TransitionSceneName, leftWorld);
+			gameStateController.TriggerZoneConnectingEvent();
+		}
+
+		// The server's answer to the join of a trip that was given up, good or bad: it only means the way back can start.
+		private bool isMissedRoomAnswer()
+		{
+			if (isGoingBack)
+			{
+				isMissedRoomAnswered = true;
+			}
+			return isGoingBack;
+		}
+
 		public void CancelTransition(string sceneName = null)
 		{
 			if (IsTransitioning || IsConnecting)
 			{
 				dispatcher.RemoveListener<WorldServiceEvents.SelfRoomJoinedEvent>(onSelfJoinedRoom);
 				dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
-				Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				bool isWaitingToGoBack = isGoingBack && !Service.Get<SceneTransitionService>().IsLoadingScene;
+				isGoingBack = false;
+				isWayBack = false;
+				if (isWaitingToGoBack)
+				{
+					// No scene is being loaded that could be cancelled.
+					Service.Get<SceneTransitionService>().LoadScene(sceneName ?? leftZone.SceneName, null);
+				}
+				else
+				{
+					Service.Get<SceneTransitionService>().CancelTransition(sceneName);
+				}
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, sceneName, ZoneTransitionEvents.ZoneTransition.States.Cancel));
 				IsConnecting = false;
@@ -1820,6 +2240,7 @@ namespace ClubPenguin
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 				IsConnecting = false;
 				isCancelled = true;
+				isWayBack = false;
 			}
 		}
 
@@ -1835,6 +2256,8 @@ namespace ClubPenguin
 			if (!IsTransitioning && !IsConnecting)
 			{
 				TransitionState = ZoneTransitionEvents.ZoneTransition.States.Done;
+				leftZone = null;
+				isWayBack = false;
 				Crittercism.SetValue("previousZone", PreviousZone.SceneName);
 				Crittercism.SetValue("currentZone", CurrentZone.SceneName);
 				Crittercism.LeaveBreadcrumb(string.Format("Transitioned zone from '{0}' to '{1}'", PreviousZone.SceneName, CurrentZone.SceneName));
@@ -1933,42 +2356,70 @@ namespace ClubPenguin
 
 		public void onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			Service.Get<INetworkServicesManager>().WorldService.JoinRoom(CurrentZone.ZoneName, generateContentIdentifier().ToString(), Service.Get<Localizer>().LanguageString, this);
 		}
 
 		public void onNoServerFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnNoServersError();
 		}
 
 		public void onRoomJoinError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinErrorEvent);
 		}
 
 		public void onRequestTimeOut()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinRequestTimeOut);
 		}
 
 		public void onGeneralNetworkError()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onNoRoomsFound()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinNoRoomsError);
 		}
 
 		void IJoinIglooErrorHandler.onRoomFull()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomFullError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
@@ -2011,12 +2462,20 @@ namespace ClubPenguin
 
 		public void onRoomChanged()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ErrorService>().OnRoomJoinError(ErrorService.RoomJoinErrorType.RoomJoinGeneralNetworkError);
 		}
 
 		public void onIglooNotAvailable()
 		{
+			if (isMissedRoomAnswer())
+			{
+				return;
+			}
 			IsConnecting = false;
 			Service.Get<ICPSwrveService>().Error("network_error", "CPRoomPrivateError", Service.Get<GameStateController>().CurrentState(), SceneManager.GetActiveScene().name);
 			isCancelledSceneTransitionRequested = false;
