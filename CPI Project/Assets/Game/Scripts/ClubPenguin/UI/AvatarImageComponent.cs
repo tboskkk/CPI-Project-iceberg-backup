@@ -57,6 +57,10 @@ namespace ClubPenguin.UI
 
 		public bool UseCache;
 
+		// The largest texture the penguin and its clothes are combined into for the picture. More than the picture's own size is wasted.
+		[NonSerialized]
+		public int MaxAtlasDimension = 4096;
+
 		private bool isRenderingActive = true;
 
 		public Action<DataEntityHandle, Texture2D> OnImageReady;
@@ -283,6 +287,11 @@ namespace ClubPenguin.UI
 			if (avatarPrefab != null)
 			{
 				GameObject avatarInstance = UnityEngine.Object.Instantiate(avatarPrefab);
+				AvatarViewCombined combinedView = avatarInstance.GetComponent<AvatarViewCombined>();
+				if (combinedView != null)
+				{
+					combinedView.MaxAtlasDimension = Mathf.Min(combinedView.MaxAtlasDimension, MaxAtlasDimension);
+				}
 				IconRenderLightingRig lightingRig = IconRenderLightingRig.Acquire();
 				while (!lightingRig.IsReady)
 				{
