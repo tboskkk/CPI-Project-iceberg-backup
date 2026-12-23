@@ -144,6 +144,7 @@ public static class IcebergBuild
 		string playerPath = PlayerPath(outDir, target);
 		BuildReport report;
 		using (WebGLIntroVideo.LeaveOut(target))
+		using (WebGLMeshData.LeaveOutUnused(target))
 		{
 			report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
 			{
