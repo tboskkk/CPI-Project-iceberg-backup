@@ -184,6 +184,7 @@ namespace Disney.Kelowna.Common
 		public static void Install()
 		{
 			Addressables.InternalIdTransformFunc = (location) => Transform(location.InternalId);
+			Addressables.WebRequestOverride = DownloadQueue.Add;
 		}
 	}
 }
