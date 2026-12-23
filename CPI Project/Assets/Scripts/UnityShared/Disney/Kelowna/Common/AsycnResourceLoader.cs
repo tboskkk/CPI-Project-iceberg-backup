@@ -8,13 +8,14 @@ namespace Disney.Kelowna.Common
 	{
 		public static AssetRequest<TAsset> Load(ref ContentManifest.AssetEntry entry, AssetLoadedHandler<TAsset> handler = null)
 		{
-			string resourcePath = ResourcePathResolver.Resolve(entry.Key, typeof(TAsset));
-			ResourceRequest resourceRequest = Resources.LoadAsync(resourcePath, typeof(TAsset));
-			if (resourceRequest.isDone && resourceRequest.asset == null)
+			// Resolve() would load the whole asset at once to see whether it exists, and the game stands still meanwhile.
+			string orientationPath = ResourcePathResolver.GetOrientationPath(entry.Key);
+			ResourceRequest resourceRequest = Resources.LoadAsync(orientationPath ?? entry.Key, typeof(TAsset));
+			if (orientationPath == null && resourceRequest.isDone && resourceRequest.asset == null)
 			{
-				throw new ArgumentException("Asset could not be loaded. Is the key correct? Key = " + entry.Key + ", resolved path = " + resourcePath);
+				throw new ArgumentException("Asset could not be loaded. Is the key correct? Key = " + entry.Key);
 			}
-			AsyncAssetResourceRequest<TAsset> asyncAssetResourceRequest = new AsyncAssetResourceRequest<TAsset>(entry.Key, resourceRequest);
+			AsyncAssetResourceRequest<TAsset> asyncAssetResourceRequest = new AsyncAssetResourceRequest<TAsset>(entry.Key, resourceRequest, orientationPath != null ? entry.Key : null);
 			if (handler != null)
 			{
 				CoroutineRunner.StartPersistent(waitForLoadToFinish(entry.Key, asyncAssetResourceRequest, handler), typeof(AsycnResourceLoader<TAsset>), "waitForLoadToFinish");

@@ -21,17 +21,20 @@ namespace Disney.Kelowna.Common
 	{
 		public static string Resolve(string key, Type assetType)
 		{
-			string orientationFolder = GetOrientationFolder();
-			if (!string.IsNullOrEmpty(orientationFolder))
+			string orientationPath = GetOrientationPath(key);
+			if (orientationPath != null && Resources.Load(orientationPath, assetType) != null)
 			{
-				string orientationPath = orientationFolder + "/" + key;
-				if (Resources.Load(orientationPath, assetType) != null)
-				{
-					return orientationPath;
-				}
+				return orientationPath;
 			}
 
 			return key;
+		}
+
+		// Where a version for this screen would be, whether or not there is one. Null if this platform has none.
+		public static string GetOrientationPath(string key)
+		{
+			string orientationFolder = GetOrientationFolder();
+			return string.IsNullOrEmpty(orientationFolder) ? null : orientationFolder + "/" + key;
 		}
 
 		private static string GetOrientationFolder()
