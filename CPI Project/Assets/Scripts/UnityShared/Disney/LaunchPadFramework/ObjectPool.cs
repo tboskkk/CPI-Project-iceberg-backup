@@ -171,6 +171,12 @@ namespace Disney.LaunchPadFramework
 			}
 		}
 
+		// For an object that is being destroyed: the pool no longer counts it and makes a new one when it runs out.
+		public void Forget(T spawnedObject)
+		{
+			m_activeInstances.Remove(spawnedObject);
+		}
+
 		public void UnspawnAllObjects()
 		{
 			for (int i = 0; i < m_activeInstances.Count; i++)
