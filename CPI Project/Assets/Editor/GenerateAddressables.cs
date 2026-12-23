@@ -351,10 +351,6 @@ public static class GenerateAddressables
     {
         return line.Contains("asset:worldtraynodeprefabs/androidcontainer?dl=res&x=prefab") ||
                line.Contains("asset:mockauthproject/assetbundles/android/test_cube?dl=res&x=unity3d") ||
-               line.Contains("asset:swrveassets.xcassets/app_icons.imageset/1.0.0_android?dl=res&x=png") ||
-               line.Contains("asset:swrveassets.xcassets/app_icons.imageset/androidgo?dl=res&x=png") ||
-               line.Contains("asset:swrveassets.xcassets/app_icons.imageset/round_android?dl=res&x=png") ||
-               line.Contains("asset:swrveassets.xcassets/app_icons.imageset/1.0.0_ios?dl=res&x=png") ||
                line.Contains("asset:definitions/disneystoreitems/disneystoreitem_137_rainbowkiosk?dl=res&x=asset") ||
                line.Contains("asset:definitions/disneystoreitems/disneystoreitem_137_rainbowkiosk.reward?dl=res&x=asset") ||
                line.Contains("asset:definitions/decorations/decoration148_rainbowkiosk?dl=res&x=asset");
