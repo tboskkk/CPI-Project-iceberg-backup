@@ -112,6 +112,9 @@ namespace ClubPenguin
 
 		private bool isHardCancelRequested;
 
+		// On the way back from a room that was not reached.
+		private bool isReturning;
+
 		private bool isLoadingScene;
 
 		private bool contentLoadFailed;
@@ -361,13 +364,38 @@ namespace ClubPenguin
 				}
 			}, delegate
 			{
-				// Where to appear in the room that was not reached: it must not be used in the next one.
-				CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
-				if (currentScene == currentRoom && !IsTransitioning && dataEntityCollection.HasComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle))
+				if (currentScene == currentRoom && !IsTransitioning)
 				{
-					dataEntityCollection.RemoveComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle);
+					forgetMissedSpawn();
 				}
 			});
+		}
+
+		// Where to appear in the room that was not reached: it must not be used in the next one.
+		private static void forgetMissedSpawn()
+		{
+			CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.HasComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle))
+			{
+				dataEntityCollection.RemoveComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle);
+			}
+		}
+
+		// The player may already have appeared in the room, which is only left when its scene is gone. Travel to a room
+		// starts by clearing the last position, also the one kept for a pause; the way back doesn't, and would use it in the
+		// previous room.
+		private static void forgetMissedRoomPosition()
+		{
+			CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
+			PositionData position;
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out position))
+			{
+				position.Position = Vector3.zero;
+			}
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.HasComponent<PausedStateData>(dataEntityCollection.LocalPlayerHandle))
+			{
+				dataEntityCollection.RemoveComponent<PausedStateData>(dataEntityCollection.LocalPlayerHandle);
+			}
 		}
 
 		// Also what a newer trip does to one that is still downloading. The files keep coming in; only the trip is dropped.
@@ -463,6 +491,16 @@ namespace ClubPenguin
 			yield return loadTransitionScene(transitionScene);
 			yield return cleanupPreviousScene();
 			scene = checkTransitionCancelled(scene);
+			if (isReturning)
+			{
+				isReturning = false;
+				forgetMissedSpawn();
+				// From the start screen the player may log in to the missed room again, where these are right.
+				if (scene != Service.Get<GameSceneConfig>().HomeSceneName)
+				{
+					forgetMissedRoomPosition();
+				}
+			}
 			yield return loadSceneAudioPrefab(scene);
 			if (!isCancelRequested)
 			{
@@ -474,7 +512,9 @@ namespace ClubPenguin
 				IsTransitioning = false;
 				dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(false));
 				stopJoinRoomBI(scene, "failure");
+				isReturning = true;
 				LoadScene(cancellationScene, "Loading");
+				isReturning &= IsTransitioning;
 			}
 			else if (isHardCancelRequested)
 			{
@@ -588,6 +628,7 @@ namespace ClubPenguin
 			if (isCancelRequested)
 			{
 				isCancelRequested = false;
+				isReturning = true;
 				AllowSceneActivation();
 				if (cancellationScene != null)
 				{
