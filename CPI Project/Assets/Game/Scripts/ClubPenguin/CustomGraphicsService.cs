@@ -19,6 +19,9 @@ namespace ClubPenguin
 		private const float MaximumRenderScale = 3f;
 		private const float RenderScaleStep = 0.1f;
 
+		private const string WebPhoneQuality = "Mobile_Low";
+		private const string ComputerQualityPrefix = "Standalone_";
+
 		public int AntiAliasSamplesLow = 2;
 
 		public int AntiAliasSamplesMedium = 4;
@@ -152,6 +155,10 @@ namespace ClubPenguin
 			QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
 			Texture.SetGlobalAnisotropicFilteringLimits(16, 16);
 			string text = Service.Get<ConditionalConfiguration>().Get("Unity.QualitySetting.property", "Mobile_Low");
+			if (WebPhone.IsPhone)
+			{
+				text = WebPhoneQuality;
+			}
 			QualityLevel graphicsLevel;
 			QualityLevel lodPenguinQualityLevel;
 			int antiAlias;
@@ -162,6 +169,10 @@ namespace ClubPenguin
 			LodPenguinQualityLevel = new CacheableType<QualityLevel>("cp.LodPenguinQualityLevel", lodPenguinQualityLevel);
 			AntiAliasLevel = new CacheableType<int>("cp.AntiAliasEnabled", antiAlias);
 			CameraPostEnabled = new CacheableType<bool>("cp.CameraPostenabled", cameraPost);
+			if (WebPhone.IsPhone)
+			{
+				replaceComputerQuality();
+			}
 			GameSettings gameSettings = Service.Get<GameSettings>();
 			gameSettings.RegisterSetting(QualityConditionalTier, true);
 			gameSettings.RegisterSetting(GraphicsLevel, true);
@@ -171,7 +182,8 @@ namespace ClubPenguin
 			int savedAntiAlias = AntiAliasLevel;
 #if UNITY_WEBGL && !UNITY_EDITOR
 			// Every visit starts at the default level, so a level the player picked earlier has to be put back.
-			if (!string.IsNullOrEmpty(QualityConditionalTier) && !string.Equals(QualityConditionalTier, text, StringComparison.OrdinalIgnoreCase))
+			// The build starts every device at the computer default, so a phone always has to switch.
+			if (!string.IsNullOrEmpty(QualityConditionalTier) && (WebPhone.IsPhone || !string.Equals(QualityConditionalTier, text, StringComparison.OrdinalIgnoreCase)))
 			{
 				setQualityLevel(QualityConditionalTier);
 			}
@@ -188,6 +200,29 @@ namespace ClubPenguin
 				SetAspectRatio(1.77777779f);
 			}
 			ApplyRenderScale(PlayerPrefs.GetFloat(RenderScalePlayerPrefsKey, DefaultRenderScale), false);
+		}
+
+		// Before phones had their own version, the first visit saved the computer's High level without anyone picking it. That
+		// one becomes the phone's starting level. Low and Medium were picked, so they stay, as the phone's Low and Medium.
+		private void replaceComputerQuality()
+		{
+			string saved = QualityConditionalTier;
+			if (string.IsNullOrEmpty(saved) || !saved.StartsWith(ComputerQualityPrefix, StringComparison.OrdinalIgnoreCase))
+			{
+				return;
+			}
+			string phoneQuality = "Mobile_" + saved.Substring(ComputerQualityPrefix.Length);
+			QualityLevel level;
+			if (QualityLevelByConditionalTier.TryGetValue(phoneQuality, out level) && level != QualityLevel.High)
+			{
+				QualityConditionalTier.SetValue(phoneQuality);
+				return;
+			}
+			QualityConditionalTier.Reset();
+			GraphicsLevel.Reset();
+			LodPenguinQualityLevel.Reset();
+			AntiAliasLevel.Reset();
+			CameraPostEnabled.Reset();
 		}
 
 		public float RenderScale

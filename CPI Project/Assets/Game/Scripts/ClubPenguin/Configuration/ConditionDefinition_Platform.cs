@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using UnityEngine;
 
 namespace ClubPenguin.Configuration
@@ -9,7 +10,8 @@ namespace ClubPenguin.Configuration
 
 		public override bool IsSatisfied()
 		{
-			RuntimePlatform platform = Application.platform;
+			// A phone playing the web version gets the phone settings, not the computer ones.
+			RuntimePlatform platform = WebPhone.IsPhone ? RuntimePlatform.Android : Application.platform;
 			return platform == Platform;
 		}
 	}
