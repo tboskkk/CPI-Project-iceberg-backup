@@ -24,8 +24,9 @@ namespace ClubPenguin.UI
 
 #if UNITY_WEBGL
 		// The dashboard shows the picture at 72 pixels. Drawing it at 4096 took about 1.5 GB of graphics memory for a moment,
-		// enough to crash a phone's browser.
-		private const int IconSize = 1024;
+		// enough to crash a phone's browser. Making the PNG stops the game for a moment there: 31 ms at 1024 and 8 ms at 512 on a PC,
+		// several times that on a phone.
+		private const int IconSize = 512;
 #else
 		private const int IconSize = 4096;
 #endif
