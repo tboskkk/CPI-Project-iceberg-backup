@@ -138,9 +138,8 @@
           screen.orientation.addEventListener("change", checkTurned);
         }
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+        // Phone screens have 2.5 to 4 pixels where the page counts one. Drawing them all is slow and hard to see.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
 #if SHOW_DIAGNOSTICS
         // position the diagnostics icon in the corner on the canvas

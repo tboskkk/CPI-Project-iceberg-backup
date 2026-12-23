@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Configuration;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
@@ -27,7 +28,8 @@ namespace ClubPenguin
 
 		public override IEnumerator PerformFirstPass()
 		{
-			QualitySettings.vSyncCount = Service.Get<ConditionalConfiguration>().Get("GPU.VerticalSync.property", 0);
+			// In a browser, 0 would draw on a timer instead of when the screen is ready, on phones as well.
+			QualitySettings.vSyncCount = WebPhone.IsPhone ? 1 : Service.Get<ConditionalConfiguration>().Get("GPU.VerticalSync.property", 0);
 			yield break;
 		}
 	}
