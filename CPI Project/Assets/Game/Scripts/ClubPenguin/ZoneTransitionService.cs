@@ -478,12 +478,6 @@ namespace ClubPenguin
 			{
 				return false;
 			}
-			if (isWayBack)
-			{
-				// That room can't be loaded either.
-				Service.Get<GameStateController>().ReturnToHome();
-				return true;
-			}
 			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
 			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
@@ -508,6 +502,13 @@ namespace ClubPenguin
 			}
 			isGoingBack = false;
 			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
 			isWayBack = true;
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
@@ -1307,12 +1308,6 @@ namespace ClubPenguin
 			{
 				return false;
 			}
-			if (isWayBack)
-			{
-				// That room can't be loaded either.
-				Service.Get<GameStateController>().ReturnToHome();
-				return true;
-			}
 			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
 			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
@@ -1337,6 +1332,13 @@ namespace ClubPenguin
 			}
 			isGoingBack = false;
 			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
 			isWayBack = true;
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
@@ -2142,12 +2144,6 @@ namespace ClubPenguin
 			{
 				return false;
 			}
-			if (isWayBack)
-			{
-				// That room can't be loaded either.
-				Service.Get<GameStateController>().ReturnToHome();
-				return true;
-			}
 			dispatcher.RemoveListener<SceneTransitionEvents.TransitionComplete>(onSceneLoadComplete);
 			TransitionState = ZoneTransitionEvents.ZoneTransition.States.Cancel;
 			dispatcher.DispatchEvent(new ZoneTransitionEvents.ZoneTransition(CurrentZone.SceneName, playerScene, ZoneTransitionEvents.ZoneTransition.States.Cancel));
@@ -2172,6 +2168,13 @@ namespace ClubPenguin
 			}
 			isGoingBack = false;
 			IsConnecting = false;
+			if (isWayBack)
+			{
+				// That room can't be loaded either.
+				isWayBack = false;
+				Service.Get<GameStateController>().ExitWorld();
+				yield break;
+			}
 			isWayBack = true;
 			CurrentZone = leftZone;
 			CurrentInstanceId = leftInstanceId;
