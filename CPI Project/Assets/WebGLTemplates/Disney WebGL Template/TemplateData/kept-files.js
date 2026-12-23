@@ -108,12 +108,36 @@ var keptFiles = (function () {
     ]);
   }
 
+  // Unity gives a downloaded file to the game before it has finished storing it. The game downloads a pack and then asks for
+  // it again to use it: the loader didn't find it yet and downloaded it a second time. So looking for a file waits while
+  // that same file is being stored. If storing fails or takes too long, the loader asks the server, as it did before.
+  function waitForStoring(seconds) {
+    if (!window.Cache) return;
+    var put = Cache.prototype.put, match = Cache.prototype.match, storing = new Map();
+    function address(request) {
+      return new URL(request.url || request, document.URL).href;
+    }
+    Cache.prototype.put = function (request) {
+      var result = put.apply(this, arguments), key = address(request);
+      function done() { if (storing.get(key) === ended) storing.delete(key); }
+      var ended = result.then(done, done);
+      storing.set(key, ended);
+      return result;
+    };
+    Cache.prototype.match = function (request) {
+      var cache = this, args = arguments, ended = storing.get(address(request));
+      if (!ended) return match.apply(cache, args);
+      return Promise.race([ended, new Promise(function (late) { setTimeout(late, seconds * 1000); })]).then(function () { return match.apply(cache, args); });
+    };
+  }
+
   // Calls start when the game can be loaded.
   async function prepare(config, start) {
+    try { waitForStoring(5); } catch (error) { console.log("Kept game files: " + error); }
     if (await atMost(5, function (isLate) { return newPage(config, isLate); }, false)) return;
     await atMost(5, function () { return tidy(config); });
     start();
   }
 
-  return { control: control, outdated: outdated, prepare: prepare };
+  return { control: control, outdated: outdated, waitForStoring: waitForStoring, prepare: prepare };
 })();
