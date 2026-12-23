@@ -29,6 +29,20 @@ public static class HolidayLightMerge
 		Debug.Log(Merge(HolidayFolder + "Holiday2025_Town_Decorations.prefab"));
 	}
 
+	// The other rooms' decorations: select the prefab in the Project window first.
+	[MenuItem("Iceberg/Merge Holiday Lights (Selected Prefab)")]
+	public static void MergeSelected()
+	{
+		Debug.Log(Merge(AssetDatabase.GetAssetPath(Selection.activeObject)));
+	}
+
+	[MenuItem("Iceberg/Merge Holiday Lights (Selected Prefab)", true)]
+	public static bool CanMergeSelected()
+	{
+		string path = AssetDatabase.GetAssetPath(Selection.activeObject);
+		return path.StartsWith(HolidayFolder, StringComparison.Ordinal) && path.EndsWith(".prefab", StringComparison.Ordinal);
+	}
+
 	public static string Merge(string prefabPath)
 	{
 		string meshPath = prefabPath.Replace(".prefab", "_MergedLights.asset");
