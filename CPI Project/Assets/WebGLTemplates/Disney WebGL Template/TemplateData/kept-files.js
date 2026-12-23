@@ -86,11 +86,13 @@ var keptFiles = (function () {
 
   // The page itself has no hash in its name, and a browser may show a kept copy after an update. True: the server has a page
   // with other program files, and this one is being loaded again. Only once per version, so it can't go round in circles.
-  async function newPage(config) {
+  // Nor when isLate says so: the game is already starting then.
+  async function newPage(config, isLate) {
     var names = [config.dataUrl, config.frameworkUrl, config.codeUrl].filter(Boolean).map(fileName);
     var response = await fetch(document.URL.split("#")[0], { cache: "no-cache" });
     var page = response.ok ? await response.text() : "";
     if (page.indexOf("createUnityInstance") < 0 || names.every(function (name) { return page.indexOf(name) >= 0; })) return false;
+    if (isLate()) return false;
     if (sessionStorage.getItem("icebergReloadedFrom") === names[0]) return false;
     sessionStorage.setItem("icebergReloadedFrom", names[0]);
     location.reload();
@@ -98,17 +100,18 @@ var keptFiles = (function () {
   }
 
   // The game must start whatever happens here: a browser without storage, no connection, a slow answer.
-  function atMost(seconds, work, otherwise) {
+  function atMost(seconds, start, otherwise) {
+    var late = false;
     return Promise.race([
-      work.catch(function (error) { console.log("Kept game files: " + error); return otherwise; }),
-      new Promise(function (done) { setTimeout(function () { done(otherwise); }, seconds * 1000); })
+      start(function () { return late; }).catch(function (error) { console.log("Kept game files: " + error); return otherwise; }),
+      new Promise(function (done) { setTimeout(function () { late = true; done(otherwise); }, seconds * 1000); })
     ]);
   }
 
   // Calls start when the game can be loaded.
   async function prepare(config, start) {
-    if (await atMost(5, newPage(config), false)) return;
-    await atMost(5, tidy(config));
+    if (await atMost(5, function (isLate) { return newPage(config, isLate); }, false)) return;
+    await atMost(5, function () { return tidy(config); });
     start();
   }
 
