@@ -50,6 +50,7 @@ public static class IcebergContentChecks
 			BakedServerRuntime();
 			ShipContentVersion();
 			ManifestOrientationKeys();
+			ManifestOrientationPerPlatform();
 			TitleScreenPacks();
 			MoveFolder();
 			ScenesOnlyMove();
@@ -1164,6 +1165,35 @@ public static class IcebergContentChecks
 				if (orientation == "Portrait") Check(manifest.Any(line => line.StartsWith("asset:prefabs/" + name.ToLowerInvariant() + "?", StringComparison.Ordinal) && line.Contains("/online-" + pack + "&")), "the committed manifest loads " + name + " from pack:" + pack);
 			}
 		}
+	}
+
+	// The committed manifest is written for one platform. A build for any other must get its own title screen from it.
+	private static void ManifestOrientationPerPlatform()
+	{
+		AddressableAssetSettings s = AddressableAssetSettingsDefaultObject.GetSettings(true);
+		string[] committed = File.ReadAllLines(Path.Combine(Application.dataPath, "Generated/Resources/Configuration/embedded_content_manifest.txt"));
+		string from = committed.Any(line => line.Contains("/generated/android/")) ? "/generated/android/" : null;
+		Check(from != null, "the committed manifest is the Android one");
+		if (from == null) return;
+		foreach (string platform in new[] { "webgl", "standalonewindows64", "standalonelinux64", "standaloneosx", "android", "ios" })
+		{
+			string orientation = platform == "android" || platform == "ios" ? "portrait" : "landscape";
+			string[] renamed = committed.Select(line => line.Replace(from, "/generated/" + platform + "/")).ToArray();
+			List<string> built = ManifestOrientation.ForPlatform(renamed, s, platform);
+			List<string> problems = ManifestOrientation.Problems(built, s, platform);
+			Check(problems.Count == 0, platform + " gets the " + orientation + " title screen (" + string.Join("; ", problems.Take(3)) + ")");
+			Check(built.Any(line => line.StartsWith("asset:prefabs/homescreen?", StringComparison.Ordinal) && line.Contains("/online-homescreen-" + orientation + "&")), platform + " loads the title screen from pack:homescreen-" + orientation);
+			Check(built.Select(line => line.Split('?')[0]).Where(key => key.StartsWith("asset:", StringComparison.Ordinal) || key.StartsWith("bundle:", StringComparison.Ordinal)).GroupBy(key => key).All(same => same.Count() == 1), platform + " has no manifest key twice");
+			Check(built.Count == renamed.Length && built.Where(line => !line.Contains("homescreen")).SequenceEqual(renamed.Where(line => !line.Contains("homescreen"))), platform + " keeps every other manifest line");
+			if (orientation == "landscape") Check(ManifestOrientation.Problems(renamed, s, platform).Count > 0, platform + " with only the platform's name changed is noticed");
+		}
+
+		// Assets in Resources are found through their folder when the game runs, so one manifest line serves both versions, as
+		// long as both exist with the same file type.
+		string[] paths = AssetDatabase.GetAllAssetPaths().Where(path => !AssetDatabase.IsValidFolder(path)).ToArray();
+		HashSet<string> all = new HashSet<string>(paths);
+		string[] single = paths.Where(path => path.Contains("/Resources_Landscape/") && !all.Contains(path.Replace("/Resources_Landscape/", "/Resources_Portrait/")) || path.Contains("/Resources_Portrait/") && !all.Contains(path.Replace("/Resources_Portrait/", "/Resources_Landscape/"))).ToArray();
+		Check(single.Length == 0, "every landscape or portrait asset has its other version (" + string.Join(", ", single) + ")");
 	}
 
 	// Assets in a Resources_Landscape / Resources_Portrait folder are keyed relative to that folder, and only the platform's
