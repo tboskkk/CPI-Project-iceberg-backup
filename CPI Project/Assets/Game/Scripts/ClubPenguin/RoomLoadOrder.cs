@@ -13,6 +13,13 @@ namespace ClubPenguin
 			return roomMode == LoadSceneMode.Single;
 		}
 
+		// A room can't open without itself and the scenes in its own list (an igloo's base). What only a party adds is
+		// decoration: when that can't be downloaded the room opens without it.
+		public static bool RoomNeeds(string room, string[] ownScenes, string scene)
+		{
+			return scene == room || (ownScenes != null && Array.IndexOf(ownScenes, scene) >= 0);
+		}
+
 		// roomDone must also turn true when the room fails to load.
 		public static IEnumerator WaitForRoom(LoadSceneMode roomMode, Func<bool> roomDone, Action whileWaiting)
 		{
