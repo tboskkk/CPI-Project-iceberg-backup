@@ -47,7 +47,7 @@ Shader "CpRemix/UI/MaskGrey"
 
             HLSLPROGRAM
 
-            #pragma target 4.5
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing

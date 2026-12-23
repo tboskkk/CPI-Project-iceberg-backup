@@ -23,7 +23,7 @@ Shader "Custom/mg_pt_Shader_PizzaSauce"
         {
             HLSLPROGRAM
 
-            #pragma target 4.5
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
 
