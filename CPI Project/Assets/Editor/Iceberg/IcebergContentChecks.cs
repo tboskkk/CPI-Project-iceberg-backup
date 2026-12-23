@@ -78,6 +78,7 @@ public static class IcebergContentChecks
 			LeavesSettingsAsFound();
 			SwapSafety();
 			RoomBeforeDecorations();
+			StalledDownloads();
 		}
 		catch (Exception e)
 		{
@@ -1376,6 +1377,39 @@ public static class IcebergContentChecks
 		int optional = source.IndexOf("if (loadRequest.Operation.Failed && !roomNeeds(sceneName, loadRequest.Name))");
 		int cancel = source.IndexOf("onSceneContentFailed(loadRequest.Name, loadRequest.Operation.Error);");
 		Check(optional >= 0 && cancel > optional, "RoomNeedsUsed: the transition asks before it cancels a trip");
+		int download = source.IndexOf("yield return waitForDownload(additiveScene, downloads, result);");
+		Check(download > wait && extras > download, "DownloadBeforeLoad: an extra scene is only loaded once its download is in");
+	}
+
+	// A download that stopped is given up after 30 s; one that is slow, or waits its turn, never is.
+	private static void StalledDownloads()
+	{
+		DownloadStall stall = new DownloadStall();
+		float waited = 0f;
+		while (waited < 60f && !stall.Tick(0f, false, 0, 0.1f)) waited += 0.1f;
+		Check(waited > 29f && waited < 31f, "StallStopped: no progress is given up after 30 s (" + waited + ")");
+
+		stall = new DownloadStall();
+		bool stopped = false;
+		for (int i = 0; i < 6000; i++) stopped |= stall.Tick(i / 250 / 100f, false, 0, 0.1f);
+		Check(!stopped, "StallSlow: 1% every 25 s goes on for 10 minutes");
+
+		stall = new DownloadStall();
+		stopped = false;
+		for (int i = 0; i < 6000; i++) stopped |= stall.Tick(0f, true, (ulong)(i / 100), 0.1f);
+		Check(!stopped, "StallQueued: waiting behind packs that move is not a stop");
+		for (int i = 0; i < 400; i++) stopped |= stall.Tick(0f, true, 60, 0.1f);
+		Check(stopped, "StallQueueStopped: waiting behind packs that stopped is");
+
+		stall = new DownloadStall();
+		stall.Tick(0.5f, false, 0, 0.1f);
+		for (waited = 0f; waited < 60f && !stall.Tick(waited < 20f ? 0.5f : 0f, false, 0, 0.1f);) waited += 0.1f;
+		Check(waited > 29f && waited < 31f, "StallRetry: a retry that gets nothing doesn't start the 30 s again (" + waited + ")");
+
+		stall = new DownloadStall();
+		stopped = false;
+		for (int i = 0; i < 100; i++) stopped |= stall.Tick(0f, false, 0, 60f);
+		Check(!stopped, "StallBackground: 100 long frames in a background tab count as 25 s");
 	}
 
 	private static System.Collections.IEnumerator UnloadRecorder(List<string> calls, string part)

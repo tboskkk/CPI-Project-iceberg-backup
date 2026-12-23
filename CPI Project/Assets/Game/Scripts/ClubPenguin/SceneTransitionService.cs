@@ -112,6 +112,9 @@ namespace ClubPenguin
 
 		private bool isHardCancelRequested;
 
+		// On the way back from a room that was not reached.
+		private bool isReturning;
+
 		private bool isLoadingScene;
 
 		private bool contentLoadFailed;
@@ -120,8 +123,7 @@ namespace ClubPenguin
 
 		private bool isDownloadingContent;
 
-		// A download that hasn't moved for this long has failed.
-		private const float RoomDownloadStallSeconds = 30f;
+		private const string DownloadStoppedError = "the download stopped";
 
 		private readonly object roomDownloadLoading = new object();
 
@@ -130,6 +132,11 @@ namespace ClubPenguin
 		private string downloadedRoom;
 
 		private int roomDownloadCount;
+
+		// Decorations that couldn't be downloaded before the trip started: the trip doesn't wait for them again.
+		private readonly HashSet<string> downloadedRoomMissing = new HashSet<string>();
+
+		private readonly HashSet<string> skippedDecorations = new HashSet<string>();
 
 		public bool IsTransitioning
 		{
@@ -235,6 +242,11 @@ namespace ClubPenguin
 					transitionScene = "Loading";
 				}
 				cancelRoomDownload();
+				skippedDecorations.Clear();
+				if (scene == downloadedRoom)
+				{
+					skippedDecorations.UnionWith(downloadedRoomMissing);
+				}
 				// A paused minigame stops time; leaving it must not leave the next scene frozen.
 				Time.timeScale = 1f;
 				IsTransitioning = true;
@@ -278,6 +290,7 @@ namespace ClubPenguin
 				parts.AddRange(getCurrentAdditiveScenes(sceneDefinition));
 			}
 			string error = null;
+			downloadedRoomMissing.Clear();
 			for (int i = 0; i < parts.Count && error == null; i++)
 			{
 				if (download != roomDownloadCount)
@@ -285,8 +298,7 @@ namespace ClubPenguin
 					yield break;
 				}
 				ContentSceneOperation operation = ContentSceneLoader.PrepareAsync(parts[i]);
-				float progress = -1f;
-				float stalled = 0f;
+				DownloadStall stall = new DownloadStall();
 				while (!operation.IsDone && error == null)
 				{
 					setContentProgress(operation.IsDownloading ? (float?)operation.Progress : null);
@@ -301,27 +313,24 @@ namespace ClubPenguin
 						cancelRoomDownload();
 						yield break;
 					}
-					// Capped: a browser tab in the background runs almost no frames.
-					stalled += Mathf.Min(Time.unscaledDeltaTime, 0.25f);
-					if (operation.Progress > progress)
+					if (stall.Tick(operation))
 					{
-						progress = operation.Progress;
-						stalled = 0f;
-						loadingController.RestartTimeout();
+						error = DownloadStoppedError;
 					}
-					if (stalled > RoomDownloadStallSeconds)
+					if (stall.Moved)
 					{
-						error = "the download stopped";
+						loadingController.RestartTimeout();
 					}
 				}
 				if (operation.IsDone && operation.Failed)
 				{
 					error = operation.Error ?? "unknown error";
-					if (!roomNeeds(scene, parts[i]))
-					{
-						logMissingDecoration(scene, parts[i], error);
-						error = null;
-					}
+				}
+				if (error != null && !roomNeeds(scene, parts[i]))
+				{
+					logMissingDecoration(scene, parts[i], error);
+					downloadedRoomMissing.Add(parts[i]);
+					error = null;
 				}
 			}
 			if (download != roomDownloadCount)
@@ -355,13 +364,38 @@ namespace ClubPenguin
 				}
 			}, delegate
 			{
-				// Where to appear in the room that was not reached: it must not be used in the next one.
-				CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
-				if (currentScene == currentRoom && !IsTransitioning && dataEntityCollection.HasComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle))
+				if (currentScene == currentRoom && !IsTransitioning)
 				{
-					dataEntityCollection.RemoveComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle);
+					forgetMissedSpawn();
 				}
 			});
+		}
+
+		// Where to appear in the room that was not reached: it must not be used in the next one.
+		private static void forgetMissedSpawn()
+		{
+			CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.HasComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle))
+			{
+				dataEntityCollection.RemoveComponent<SpawnData>(dataEntityCollection.LocalPlayerHandle);
+			}
+		}
+
+		// The player may already have appeared in the room, which is only left when its scene is gone. Travel to a room
+		// starts by clearing the last position, also the one kept for a pause; the way back doesn't, and would use it in the
+		// previous room.
+		private static void forgetMissedRoomPosition()
+		{
+			CPDataEntityCollection dataEntityCollection = Service.Get<CPDataEntityCollection>();
+			PositionData position;
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.TryGetComponent(dataEntityCollection.LocalPlayerHandle, out position))
+			{
+				position.Position = Vector3.zero;
+			}
+			if (!dataEntityCollection.LocalPlayerHandle.IsNull && dataEntityCollection.HasComponent<PausedStateData>(dataEntityCollection.LocalPlayerHandle))
+			{
+				dataEntityCollection.RemoveComponent<PausedStateData>(dataEntityCollection.LocalPlayerHandle);
+			}
 		}
 
 		// Also what a newer trip does to one that is still downloading. The files keep coming in; only the trip is dropped.
@@ -457,6 +491,16 @@ namespace ClubPenguin
 			yield return loadTransitionScene(transitionScene);
 			yield return cleanupPreviousScene();
 			scene = checkTransitionCancelled(scene);
+			if (isReturning)
+			{
+				isReturning = false;
+				forgetMissedSpawn();
+				// From the start screen the player may log in to the missed room again, where these are right.
+				if (scene != Service.Get<GameSceneConfig>().HomeSceneName)
+				{
+					forgetMissedRoomPosition();
+				}
+			}
 			yield return loadSceneAudioPrefab(scene);
 			if (!isCancelRequested)
 			{
@@ -468,7 +512,9 @@ namespace ClubPenguin
 				IsTransitioning = false;
 				dispatcher.DispatchEvent(new SceneTransitionEvents.SetIsTransitioningFlag(false));
 				stopJoinRoomBI(scene, "failure");
+				isReturning = true;
 				LoadScene(cancellationScene, "Loading");
+				isReturning &= IsTransitioning;
 			}
 			else if (isHardCancelRequested)
 			{
@@ -582,6 +628,7 @@ namespace ClubPenguin
 			if (isCancelRequested)
 			{
 				isCancelRequested = false;
+				isReturning = true;
 				AllowSceneActivation();
 				if (cancellationScene != null)
 				{
@@ -799,12 +846,21 @@ namespace ClubPenguin
 			List<SceneLoadingRequest> assetRequests = new List<SceneLoadingRequest>();
 			AssetRequest<Object> mainSceneAssetRequest = null;
 			sceneAssetKeys = new List<string>();
+			Dictionary<string, ContentSceneOperation> downloads = new Dictionary<string, ContentSceneOperation>();
 			if (isAssetBundleScene(sceneName))
 			{
 				mainSceneAssetRequest = Content.LoadAsync<Object>(sceneName);
 			}
+			else if (!ContentSceneLoader.IsInBuild(sceneName))
+			{
+				downloads[sceneName] = ContentSceneLoader.PrepareAsync(sceneName);
+			}
 			foreach (string additiveScene3 in additiveScenes)
 			{
+				if (skippedDecorations.Contains(additiveScene3))
+				{
+					continue;
+				}
 				if (isAssetBundleScene(additiveScene3))
 				{
 					assetRequests.Add(new SceneLoadingRequest(additiveScene3, Content.LoadAsync<Object>(additiveScene3)));
@@ -814,8 +870,8 @@ namespace ClubPenguin
 					loadableScenes.Enqueue(additiveScene3);
 					if (RoomLoadOrder.ExtraScenesWait(mainSceneLoadingMode))
 					{
-						// Only downloads it, while the room loads. A failure is reported when the scene itself is loaded.
-						ContentSceneLoader.PrepareAsync(additiveScene3);
+						// Only downloads it, while the room loads.
+						downloads[additiveScene3] = ContentSceneLoader.PrepareAsync(additiveScene3);
 					}
 				}
 			}
@@ -827,6 +883,14 @@ namespace ClubPenguin
 					yield return null;
 				}
 				setContentProgress(null);
+			}
+			SceneDownload result = new SceneDownload();
+			yield return waitForDownload(sceneName, downloads, result);
+			if (result.Error != null)
+			{
+				onSceneContentFailed(sceneName, result.Error);
+				overrideSceneActivation = false;
+				yield break;
 			}
 			loadAvailableScene(sceneName, allowActivation, mainSceneLoadingMode);
 			// The room stays in asyncLoadingScenes, so AllowSceneActivation still reaches it while we wait here.
@@ -849,6 +913,20 @@ namespace ClubPenguin
 				while (loadableScenes.Count > 0)
 				{
 					string additiveScene = loadableScenes.Dequeue();
+					yield return waitForDownload(additiveScene, downloads, result);
+					if (result.Error != null)
+					{
+						// Never loaded, so when it arrives after all it is only in the cache for the next visit.
+						if (!roomNeeds(sceneName, additiveScene))
+						{
+							logMissingDecoration(sceneName, additiveScene, result.Error);
+						}
+						else
+						{
+							onSceneContentFailed(additiveScene, result.Error);
+						}
+						continue;
+					}
 					SceneDefinition sceneDefinition;
 					if (sceneDefinitions.TryGetValue(additiveScene, out sceneDefinition) && !(sceneDefinition == null))
 					{
@@ -892,6 +970,41 @@ namespace ClubPenguin
 				asyncLoadingScenes.RemoveFirst();
 			}
 			overrideSceneActivation = false;
+		}
+
+		private sealed class SceneDownload
+		{
+			public string Error;
+		}
+
+		// Waits for a scene's download as long as it moves. result.Error: why it can't be loaded, or null.
+		private IEnumerator waitForDownload(string sceneName, Dictionary<string, ContentSceneOperation> downloads, SceneDownload result)
+		{
+			result.Error = null;
+			ContentSceneOperation operation;
+			if (!downloads.TryGetValue(sceneName, out operation))
+			{
+				yield break;
+			}
+			DownloadStall stall = new DownloadStall();
+			while (!operation.IsDone && result.Error == null)
+			{
+				setContentProgress(operation.IsDownloading ? (float?)operation.Progress : null);
+				yield return null;
+				if (stall.Tick(operation))
+				{
+					result.Error = DownloadStoppedError;
+				}
+				if (stall.Moved)
+				{
+					Service.Get<LoadingController>().RestartTimeout();
+				}
+			}
+			setContentProgress(null);
+			if (operation.IsDone && operation.Failed)
+			{
+				result.Error = operation.Error ?? "unknown error";
+			}
 		}
 
 		private void setContentProgress(float? progress)
