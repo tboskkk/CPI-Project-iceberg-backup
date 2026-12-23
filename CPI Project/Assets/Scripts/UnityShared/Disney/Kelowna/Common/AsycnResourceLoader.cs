@@ -8,8 +8,15 @@ namespace Disney.Kelowna.Common
 	{
 		public static AssetRequest<TAsset> Load(ref ContentManifest.AssetEntry entry, AssetLoadedHandler<TAsset> handler = null)
 		{
-			string resourcePath = ResourcePathResolver.Resolve(entry.Key, typeof(TAsset));
-			ResourceRequest resourceRequest = Resources.LoadAsync(resourcePath, typeof(TAsset));
+			// Resolve() would load the whole asset at once to see whether it exists, and the game stands still meanwhile.
+			// Unity finishes a request for a path that doesn't exist right away, without an asset.
+			string resourcePath = ResourcePathResolver.GetOrientationPath(entry.Key);
+			ResourceRequest resourceRequest = resourcePath != null ? Resources.LoadAsync(resourcePath, typeof(TAsset)) : null;
+			if (resourceRequest == null || resourceRequest.isDone && resourceRequest.asset == null)
+			{
+				resourcePath = entry.Key;
+				resourceRequest = Resources.LoadAsync(resourcePath, typeof(TAsset));
+			}
 			if (resourceRequest.isDone && resourceRequest.asset == null)
 			{
 				throw new ArgumentException("Asset could not be loaded. Is the key correct? Key = " + entry.Key + ", resolved path = " + resourcePath);
