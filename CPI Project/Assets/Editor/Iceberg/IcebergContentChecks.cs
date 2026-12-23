@@ -852,6 +852,8 @@ public static class IcebergContentChecks
 		using (WebGLCompression.For(BuildTarget.StandaloneWindows64, true)) Check(format() == WebGLCompressionFormat.Gzip, "the choice is for web builds only");
 		using (WebGLCompression.For(BuildTarget.WebGL, true)) Check(format() == WebGLCompressionFormat.Brotli && PlayerSettings.WebGL.decompressionFallback, "a Brotli build uses Brotli, and still starts on a server without the setting");
 		Check(format() == WebGLCompressionFormat.Gzip && PlayerSettings.WebGL.decompressionFallback, "gzip is back after a Brotli build");
+		string page = File.ReadAllText(Path.Combine(Application.dataPath, "WebGLTemplates/Disney WebGL Template/index.html"));
+		Check(PlayerSettings.WebGL.nameFilesAsHashes && page.Contains("cacheControl: keptFiles.control") && page.Contains("keptFiles.prepare(config"), "browsers keep the game files: hashed names, and the page says so");
 	}
 
 	// WebGL2 has no compute, and target 4.5 or higher asks for it: Unity leaves such a shader out of a web build without a warning,

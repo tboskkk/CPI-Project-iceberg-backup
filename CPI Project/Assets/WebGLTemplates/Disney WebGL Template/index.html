@@ -7,6 +7,7 @@
     <link rel="shortcut icon" href="TemplateData/favicon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
     <script src="TemplateData/first-tap.js"></script>
+    <script src="TemplateData/kept-files.js"></script>
 #if SHOW_DIAGNOSTICS
     <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
     <script src="<<<TemplateData/diagnostics.js>>>"></script>
@@ -88,6 +89,7 @@
         symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
 #endif
         streamingAssetsUrl: "StreamingAssets",
+        cacheControl: keptFiles.control,
         companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
@@ -225,7 +227,7 @@
               });
             };
 
-      document.body.appendChild(script);
+      keptFiles.prepare(config, () => document.body.appendChild(script));
 
     </script>
   </body>

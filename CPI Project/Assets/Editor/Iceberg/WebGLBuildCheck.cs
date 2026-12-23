@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
@@ -29,6 +30,7 @@ public static class WebGLBuildCheck
 
 	public static void Check(string site, string gameFolder)
 	{
+		CheckNames(site, gameFolder);
 		List<string> manifest = ReadManifest(gameFolder);
 		AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
 		List<string> problems = ManifestOrientation.Problems(manifest, settings, Platform);
@@ -47,6 +49,20 @@ public static class WebGLBuildCheck
 			throw new InvalidOperationException("The web build in " + site + " would show the wrong title screen:\n" + string.Join("\n", problems));
 		}
 		UnityEngine.Debug.Log("WEBGL BUILD CHECK passed: " + manifest.Count + " manifest lines read from the build, landscape title screen, portrait one for phones, and the packs of both present");
+	}
+
+	// Browsers keep the big program files for good, so each needs a hash in its name, and the page must ask for these ones.
+	private static void CheckNames(string site, string gameFolder)
+	{
+		string page = File.ReadAllText(Path.Combine(site, "index.html"));
+		foreach (string kind in new[] { ".data", ".framework.js", ".wasm" })
+		{
+			string[] files = Directory.GetFiles(gameFolder, "*" + kind + "*").Select(Path.GetFileName).ToArray();
+			if (files.Length != 1 || !Regex.IsMatch(files[0], "^[0-9a-f]{32}\\.") || !page.Contains(files[0]))
+			{
+				throw new InvalidOperationException("Expected one " + kind + " file with a hash in its name, asked for by index.html, found: " + string.Join(", ", files));
+			}
+		}
 	}
 
 	private static List<string> ReadManifest(string gameFolder)
