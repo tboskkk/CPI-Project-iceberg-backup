@@ -60,6 +60,7 @@ public static class GenerateAddressables
         AddressablesPlayerBuildResult result;
         SuppressBuildReportPrompt();
         using (WebGLPackVideos.LeaveOut(EditorUserBuildSettings.activeBuildTarget))
+        using (WebGLMeshData.LeaveOutUnused(EditorUserBuildSettings.activeBuildTarget))
         {
             AddressableAssetSettings.BuildPlayerContent(out result);
         }

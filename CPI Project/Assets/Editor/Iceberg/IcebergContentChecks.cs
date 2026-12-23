@@ -61,6 +61,7 @@ public static class IcebergContentChecks
 			IntroVideoLeftOut();
 			PartyScenesOnline();
 			RoomPacksOnline();
+			WebMeshData();
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
 			WebCompressionChoice();
@@ -841,6 +842,22 @@ public static class IcebergContentChecks
 		}
 		Check(File.Exists(Path.Combine(Application.dataPath, "Game/Audio/Resources/Audio/Igloo/Audio.Igloo.prefab")), "the igloo base prefab stays embedded");
 		MusicPackRules(s);
+	}
+
+	// Web builds leave out model data that no material needs. Only there, and never the bones of a model that penguins wear.
+	private static void WebMeshData()
+	{
+		Func<bool> on = () => PlayerSettings.stripUnusedMeshComponents;
+		bool before = on();
+		Check(!before, "the project setting leaves models as they are");
+		using (WebGLMeshData.LeaveOutUnused(BuildTarget.WebGL)) Check(on(), "a web build leaves out unused model data");
+		using (WebGLMeshData.LeaveOutUnused(BuildTarget.StandaloneWindows64)) Check(on() == before, "a desktop build keeps it");
+		using (WebGLMeshData.LeaveOutUnused(BuildTarget.Android)) Check(on() == before, "an Android build keeps it");
+		Check(on() == before, "the setting is back after a web build");
+		string[] missing = WebGLMeshData.MissingInWorn();
+		Check(missing.Length == 0, "clothing models on show in a room are in " + WebGLMeshData.Worn + " too (missing: " + string.Join(", ", missing) + ")");
+		SkinnedMeshRenderer[] worn = AssetDatabase.LoadAssetAtPath<GameObject>(WebGLMeshData.Worn).GetComponentsInChildren<SkinnedMeshRenderer>(true);
+		Check(worn.Length > 0 && worn.All(r => r.sharedMesh != null && r.sharedMaterials.Length == 2 && r.sharedMaterials.All(m => m != null && m.shader != null)), "every worn model has its model and both materials");
 	}
 
 	// Gzip is the default for web builds: Brotli is only used by a build that asks for it, and never stays in the project.

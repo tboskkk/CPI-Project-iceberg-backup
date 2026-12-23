@@ -646,6 +646,7 @@ public static class ClientPlatformBuilder
 
         BuildReport report;
         using (WebGLIntroVideo.LeaveOut(target))
+        using (WebGLMeshData.LeaveOutUnused(target))
         {
             report = BuildPipeline.BuildPlayer(options);
         }

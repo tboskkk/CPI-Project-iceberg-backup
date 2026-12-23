@@ -44,6 +44,7 @@ public static class WebGLBuild
 
 			BuildReport report;
 			using (WebGLIntroVideo.LeaveOut(BuildTarget.WebGL))
+			using (WebGLMeshData.LeaveOutUnused(BuildTarget.WebGL))
 			{
 				report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
 				{
