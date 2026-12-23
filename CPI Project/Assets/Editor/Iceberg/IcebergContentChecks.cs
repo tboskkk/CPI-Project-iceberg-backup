@@ -77,6 +77,7 @@ public static class IcebergContentChecks
 			FinalReviewFixes();
 			LeavesSettingsAsFound();
 			SwapSafety();
+			RoomBeforeDecorations();
 		}
 		catch (Exception e)
 		{
@@ -1350,6 +1351,24 @@ public static class IcebergContentChecks
 		{
 			ContentSceneLoader.InBuildCheck = savedInBuild;
 		}
+	}
+
+	// A room loaded in Single mode wipes out scenes that finished before it, so its decorations must start after it.
+	private static void RoomBeforeDecorations()
+	{
+		int polls = 0, waits = 0;
+		System.Collections.IEnumerator single = RoomLoadOrder.WaitForRoom(LoadSceneMode.Single, () => ++polls > 3, () => waits++);
+		int frames = 0;
+		while (frames < 100 && single.MoveNext()) frames++;
+		Check(frames == 3 && waits == 3, "RoomFirstSingle: extra scenes wait until the room is loaded (" + frames + " frames)");
+		Check(!RoomLoadOrder.WaitForRoom(LoadSceneMode.Single, () => ContentSceneOperation.Failing("no room").IsDone, () => { }).MoveNext(), "RoomFirstFailed: a room that failed to load is not waited for");
+		Check(!RoomLoadOrder.WaitForRoom(LoadSceneMode.Additive, () => false, () => { }).MoveNext(), "RoomFirstAdditive: a scene swap doesn't wait");
+
+		string source = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/SceneTransitionService.cs"));
+		int room = source.IndexOf("loadAvailableScene(sceneName, allowActivation, mainSceneLoadingMode);");
+		int wait = source.IndexOf("RoomLoadOrder.WaitForRoom(mainSceneLoadingMode");
+		int extras = source.IndexOf("loadAvailableScene(additiveScene, allowActivation, LoadSceneMode.Additive);");
+		Check(room >= 0 && wait > room && extras > wait, "RoomFirstOrder: the transition loads the room, waits, then loads the extra scenes");
 	}
 
 	private static System.Collections.IEnumerator UnloadRecorder(List<string> calls, string part)
