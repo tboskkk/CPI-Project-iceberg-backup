@@ -807,6 +807,11 @@ namespace ClubPenguin
 				else
 				{
 					loadableScenes.Enqueue(additiveScene3);
+					if (RoomLoadOrder.ExtraScenesWait(mainSceneLoadingMode))
+					{
+						// Only downloads it, while the room loads. A failure is reported when the scene itself is loaded.
+						ContentSceneLoader.PrepareAsync(additiveScene3);
+					}
 				}
 			}
 			if (mainSceneAssetRequest != null)
@@ -819,6 +824,21 @@ namespace ClubPenguin
 				setContentProgress(null);
 			}
 			loadAvailableScene(sceneName, allowActivation, mainSceneLoadingMode);
+			// The room stays in asyncLoadingScenes, so AllowSceneActivation still reaches it while we wait here.
+			ContentSceneOperation roomOperation = asyncLoadingScenes.Count > 0 ? asyncLoadingScenes.Last.Value.Operation : null;
+			if (roomOperation != null)
+			{
+				yield return RoomLoadOrder.WaitForRoom(mainSceneLoadingMode, () => roomOperation.IsDone, delegate
+				{
+					setContentProgress(roomOperation.IsDownloading ? (float?)roomOperation.Progress : null);
+				});
+				if (roomOperation.Failed)
+				{
+					// No room to decorate; the loop below reports the failure.
+					loadableScenes.Clear();
+					assetRequests.Clear();
+				}
+			}
 			while (assetRequests.Count > 0 || loadableScenes.Count > 0)
 			{
 				while (loadableScenes.Count > 0)
