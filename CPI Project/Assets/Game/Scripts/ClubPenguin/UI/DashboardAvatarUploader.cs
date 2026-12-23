@@ -24,8 +24,9 @@ namespace ClubPenguin.UI
 
 #if UNITY_WEBGL
 		// The dashboard shows the picture at 72 pixels. Drawing it at 4096 took about 1.5 GB of graphics memory for a moment,
-		// enough to crash a phone's browser.
-		private const int IconSize = 1024;
+		// enough to crash a phone's browser. Making the PNG stops the game for a moment there: 31 ms at 1024 and 8 ms at 512 on a PC,
+		// several times that on a phone.
+		private const int IconSize = 512;
 #else
 		private const int IconSize = 4096;
 #endif
@@ -210,14 +211,29 @@ namespace ClubPenguin.UI
 		private IEnumerator encodeAndUpload(string key, Color32[] pixels, int width, int height, Color32[] thumbnailPixels, int thumbnailWidth, int thumbnailHeight)
 		{
 			encoding = true;
-			System.Threading.Tasks.Task<byte[]> task = System.Threading.Tasks.Task.Run(() => encodePng(pixels, width, height));
-			System.Threading.Tasks.Task<byte[]> thumbnailTask = System.Threading.Tasks.Task.Run(() => encodePng(thumbnailPixels, thumbnailWidth, thumbnailHeight));
+			byte[] png = null;
+			byte[] thumbnailPng = null;
+#if UNITY_WEBGL
+			// The web build has no threads: a task there never finishes. Each picture gets its own frame instead.
+			yield return null;
+			png = tryEncodePng(pixels, width, height);
+			yield return null;
+			thumbnailPng = tryEncodePng(thumbnailPixels, thumbnailWidth, thumbnailHeight);
+			yield return null;
+#else
+			System.Threading.Tasks.Task<byte[]> task = System.Threading.Tasks.Task.Run(() => tryEncodePng(pixels, width, height));
+			System.Threading.Tasks.Task<byte[]> thumbnailTask = System.Threading.Tasks.Task.Run(() => tryEncodePng(thumbnailPixels, thumbnailWidth, thumbnailHeight));
 			while (!task.IsCompleted || !thumbnailTask.IsCompleted)
 			{
 				yield return null;
 			}
-			if (task.IsFaulted || task.IsCanceled || task.Result == null || task.Result.Length == 0)
+			png = task.Result;
+			thumbnailPng = thumbnailTask.Result;
+#endif
+			if (png == null || png.Length == 0)
 			{
+				pendingKey = null;
+				retryAt = Time.realtimeSinceStartup + RetryDelaySeconds;
 				encoding = false;
 				yield break;
 			}
@@ -227,10 +243,9 @@ namespace ClubPenguin.UI
 				yield break;
 			}
 			int result = 0;
-			byte[] thumbnailPng = (thumbnailTask.IsFaulted || thumbnailTask.IsCanceled) ? null : thumbnailTask.Result;
 			try
 			{
-				Service.Get<INetworkServicesManager>().PlayerStateService.UploadAvatarImage(task.Result, thumbnailPng, delegate(bool ok)
+				Service.Get<INetworkServicesManager>().PlayerStateService.UploadAvatarImage(png, thumbnailPng, delegate(bool ok)
 				{
 					result = ok ? 1 : -1;
 				});
@@ -289,6 +304,18 @@ namespace ClubPenguin.UI
 			RenderTexture.active = previous;
 			RenderTexture.ReleaseTemporary(currentTarget);
 			return result;
+		}
+
+		private static byte[] tryEncodePng(Color32[] pixels, int width, int height)
+		{
+			try
+			{
+				return encodePng(pixels, width, height);
+			}
+			catch (Exception)
+			{
+				return null;
+			}
 		}
 
 		private static byte[] encodePng(Color32[] pixels, int width, int height)
