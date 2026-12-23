@@ -25,6 +25,8 @@ namespace ClubPenguin.UI
 
 		private GameObject currentSplashScreen = null;
 
+		private string currentSplashKey;
+
 		private bool finished = false;
 
 		private void OnDisable()
@@ -34,6 +36,7 @@ namespace ClubPenguin.UI
 				UnityEngine.Object.Destroy(currentSplashScreen);
 				Resources.UnloadUnusedAssets();
 			}
+			currentSplashKey = null;
 			Service.Get<EventDispatcher>().DispatchEvent(new UIDisablerEvents.EnableUIElement("Joystick"));
 		}
 
@@ -76,6 +79,12 @@ namespace ClubPenguin.UI
 					splashScreenKey = new PrefabContentKey(SplashScreenPaths[num]);
 				}
 			}
+			if (currentSplashScreen != null && currentSplashKey == splashScreenKey.Key)
+			{
+				// Already up: the room was downloaded behind it.
+				SplashScreenOverlay.SetActive(false);
+				yield break;
+			}
 			Content.LoadAsync(OnSplashScreenContentLoaded, splashScreenKey);
 			while (!finished)
 			{
@@ -113,7 +122,12 @@ namespace ClubPenguin.UI
 		{
 			GameObject gameObject = UnityEngine.Object.Instantiate(asset);
 			gameObject.transform.SetParent(base.transform, false);
+			if (currentSplashScreen != null)
+			{
+				UnityEngine.Object.Destroy(currentSplashScreen);
+			}
 			currentSplashScreen = gameObject;
+			currentSplashKey = key;
 			SplashScreenOverlay.SetActive(false);
 			Service.Get<EventDispatcher>().DispatchEvent(default(SplashScreenEvents.SplashScreenOpened));
 			finished = true;

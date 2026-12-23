@@ -160,6 +160,11 @@ namespace ClubPenguin
 		{
 			if (isSceneTransitionValid(sceneName))
 			{
+				// A room that isn't in the main download is fetched before the player leaves this one, or the server is told.
+				if (Service.Get<SceneTransitionService>().DownloadRoomFirst(sceneName, sceneArgs, CurrentZone.SceneName, () => LoadZone(sceneName, transitionScene, worldName, onJoinNotificationTag, sceneArgs)))
+				{
+					return;
+				}
 				sceneTransition(sceneName, transitionScene, sceneArgs);
 				ConnectToZone(sceneName, worldName, onJoinNotificationTag);
 			}
@@ -832,6 +837,11 @@ namespace ClubPenguin
 		{
 			if (isSceneTransitionValid(sceneName))
 			{
+				// A room that isn't in the main download is fetched before the player leaves this one, or the server is told.
+				if (Service.Get<SceneTransitionService>().DownloadRoomFirst(sceneName, sceneArgs, CurrentZone.SceneName, () => LoadZone(sceneName, transitionScene, worldName, onJoinNotificationTag, sceneArgs)))
+				{
+					return;
+				}
 				sceneTransition(sceneName, transitionScene, sceneArgs);
 				ConnectToZone(sceneName, worldName, onJoinNotificationTag);
 			}
@@ -1504,6 +1514,11 @@ namespace ClubPenguin
 		{
 			if (isSceneTransitionValid(sceneName))
 			{
+				// A room that isn't in the main download is fetched before the player leaves this one, or the server is told.
+				if (Service.Get<SceneTransitionService>().DownloadRoomFirst(sceneName, sceneArgs, CurrentZone.SceneName, () => LoadZone(sceneName, transitionScene, worldName, onJoinNotificationTag, sceneArgs)))
+				{
+					return;
+				}
 				sceneTransition(sceneName, transitionScene, sceneArgs);
 				ConnectToZone(sceneName, worldName, onJoinNotificationTag);
 			}
