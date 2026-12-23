@@ -1379,6 +1379,10 @@ public static class IcebergContentChecks
 		Check(optional >= 0 && cancel > optional, "RoomNeedsUsed: the transition asks before it cancels a trip");
 		int download = source.IndexOf("yield return waitForDownload(additiveScene, downloads, result);");
 		Check(download > wait && extras > download, "DownloadBeforeLoad: an extra scene is only loaded once its download is in");
+		string zones = File.ReadAllText(Path.Combine(Application.dataPath, "Game/Scripts/ClubPenguin/ZoneTransitionService.cs"));
+		int back = source.IndexOf("GoBackToLeftRoom(currentScene)");
+		Check(back >= 0 && source.IndexOf("Service.Get<ZoneTransitionService>().CancelTransition();") > back, "GoBack: a room that can't be loaded starts a normal trip back, which the server knows about");
+		Check(zones.Split(new[] { "LoadZone(leftZone, " }, StringSplitOptions.None).Length == 4, "GoBackEverywhere: on desktop, web and phone apps");
 	}
 
 	// A download that stopped is given up after 30 s; one that is slow, or waits its turn, never is.
