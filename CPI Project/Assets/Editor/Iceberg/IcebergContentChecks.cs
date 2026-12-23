@@ -64,6 +64,7 @@ public static class IcebergContentChecks
 			SceneAudioPolicyChecks();
 			MusicPacksOnline();
 			WebCompressionChoice();
+			ShadersDrawOnWeb();
 			SceneRouting();
 			CallSitesUseLoader();
 			RequiredPacks();
@@ -849,6 +850,20 @@ public static class IcebergContentChecks
 		using (WebGLCompression.For(BuildTarget.StandaloneWindows64, true)) Check(format() == WebGLCompressionFormat.Gzip, "the choice is for web builds only");
 		using (WebGLCompression.For(BuildTarget.WebGL, true)) Check(format() == WebGLCompressionFormat.Brotli && PlayerSettings.WebGL.decompressionFallback, "a Brotli build uses Brotli, and still starts on a server without the setting");
 		Check(format() == WebGLCompressionFormat.Gzip && PlayerSettings.WebGL.decompressionFallback, "gzip is back after a Brotli build");
+	}
+
+	// WebGL2 has no compute, and target 4.5 or higher asks for it: Unity leaves such a shader out of a web build without a warning,
+	// and what uses it is drawn pink. 4.0 only adds geometry shaders, which Unity doesn't ask for when the shader has none.
+	private static readonly Regex targetAboveWeb = new Regex(@"^\s*#pragma\s+target\s+(4\.[5-9]|[5-9])", RegexOptions.Multiline);
+
+	private static void ShadersDrawOnWeb()
+	{
+		Check(targetAboveWeb.IsMatch("  #pragma target 4.5") && !targetAboveWeb.IsMatch("#pragma target 4.0\n#pragma target 3.5"), "the check knows which shader targets are too high for the web");
+		string[] tooHigh = AssetDatabase.FindAssets("t:Shader", new[] { "Assets" })
+			.Select(AssetDatabase.GUIDToAssetPath)
+			.Where(path => path.EndsWith(".shader") && targetAboveWeb.IsMatch(File.ReadAllText(path)))
+			.ToArray();
+		Check(tooHigh.Length == 0, "every shader can be drawn on the web (target below 4.5) " + string.Join(", ", tooHigh));
 	}
 
 	// The largest music pack, in MB of compressed audio: browsers don't keep very big files, so those would download on every visit.
