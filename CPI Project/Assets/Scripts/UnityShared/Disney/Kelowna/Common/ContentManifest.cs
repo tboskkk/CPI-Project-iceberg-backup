@@ -526,6 +526,10 @@ namespace Disney.Kelowna.Common
 					return;
 				}
 				num++;
+				if (WebPhone.IsPhone)
+				{
+					text = WebPhone.PortraitManifestLine(text);
+				}
 				int num2 = text.IndexOf(':');
 				if (num2 > 0)
 				{

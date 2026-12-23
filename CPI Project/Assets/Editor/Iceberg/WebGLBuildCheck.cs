@@ -10,7 +10,7 @@ using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
 
 // Opens a finished web build and reads the content manifest the game will really use, instead of the file in the project:
-// the title screen must be the landscape one, and its packs must be on the site.
+// the title screen must be the landscape one, or the portrait one on phones, and the packs of both must be on the site.
 //   Unity -batchmode -nographics -quit -buildTarget WebGL -projectPath <proj> -executeMethod WebGLBuildCheck.Run
 // checks the site in $WEBGL_OUT (default /io/out/webgl). Every web build runs it too.
 public static class WebGLBuildCheck
@@ -32,8 +32,9 @@ public static class WebGLBuildCheck
 		List<string> manifest = ReadManifest(gameFolder);
 		AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
 		List<string> problems = ManifestOrientation.Problems(manifest, settings, Platform);
+		problems.AddRange(ManifestOrientation.WebPhoneProblems(manifest, settings));
 		string packs = Path.Combine(site, "StreamingAssets", "assetbundles", "generated", Platform);
-		foreach (string line in ManifestOrientation.Expected(settings, Platform).Values)
+		foreach (string line in ManifestOrientation.Expected(settings, Platform).Values.Concat(ManifestOrientation.ExpectedOnWebPhone(settings).Values))
 		{
 			string pack = line.Substring(line.IndexOf(PackFolder, StringComparison.Ordinal) + PackFolder.Length).Split('&')[0];
 			if (!Directory.Exists(packs) || Directory.GetFiles(packs, pack + "_assets_*.bundle").Length != 1)
@@ -45,7 +46,7 @@ public static class WebGLBuildCheck
 		{
 			throw new InvalidOperationException("The web build in " + site + " would show the wrong title screen:\n" + string.Join("\n", problems));
 		}
-		UnityEngine.Debug.Log("WEBGL BUILD CHECK passed: " + manifest.Count + " manifest lines read from the build, landscape title screen and its packs present");
+		UnityEngine.Debug.Log("WEBGL BUILD CHECK passed: " + manifest.Count + " manifest lines read from the build, landscape title screen, portrait one for phones, and the packs of both present");
 	}
 
 	private static List<string> ReadManifest(string gameFolder)

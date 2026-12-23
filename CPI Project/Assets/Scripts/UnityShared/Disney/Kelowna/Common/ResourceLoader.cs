@@ -50,6 +50,7 @@ namespace Disney.Kelowna.Common
 			case RuntimePlatform.IPhonePlayer:
 				return "resources_portrait";
 			case RuntimePlatform.WebGLPlayer:
+				return WebPhone.IsPhone ? "resources_portrait" : "resources_landscape";
 			case RuntimePlatform.WindowsPlayer:
 			case RuntimePlatform.OSXPlayer:
 			case RuntimePlatform.LinuxPlayer:

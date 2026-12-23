@@ -129,7 +129,7 @@ namespace ClubPenguin.Igloo.UI
 			{
 				if (goPoolOverride != null)
 				{
-					PooledScrollRect.ResetContent();
+					PooledScrollRect.ForgetContent();
 				}
 				PooledScrollRect.ObjectAdded -= onObjectAdded;
 				PooledScrollRect.ObjectRemoved -= onObjectRemoved;

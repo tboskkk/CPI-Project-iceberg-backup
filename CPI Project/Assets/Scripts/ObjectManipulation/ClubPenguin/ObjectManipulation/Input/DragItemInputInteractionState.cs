@@ -175,6 +175,15 @@ namespace ClubPenguin.ObjectManipulation.Input
 
 		public event Action<RaycastHit, TouchEquivalent> TouchPhaseStationary;
 
+		// An item dragged out of the inventory panel starts its touch on the UI.
+		protected override bool IgnoresTouchesBeganOverUI
+		{
+			get
+			{
+				return false;
+			}
+		}
+
 		public DragItemInputInteractionState()
 		{
 			state = InteractionState.DragItem;

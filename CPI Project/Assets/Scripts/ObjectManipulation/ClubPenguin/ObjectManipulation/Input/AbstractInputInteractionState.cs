@@ -173,6 +173,36 @@ namespace ClubPenguin.ObjectManipulation.Input
 
         private static bool enhancedTouchInitialized = false;
 
+        // The finger of a touch that began on the UI (a button, slider or scrolling list), or
+        // NoUiFinger. Shared by every state, since the state can change mid-touch.
+        private const int NoUiFinger = int.MinValue;
+
+        private static int uiFingerId = NoUiFinger;
+
+        // Whether a touch that began on the UI is kept away from this state. Only dragging
+        // wants it: an item dragged out of the inventory panel starts on the UI.
+        protected virtual bool IgnoresTouchesBeganOverUI
+        {
+            get
+            {
+                return true;
+            }
+        }
+
+        private bool isUiTouch(TouchEquivalent touch)
+        {
+            if (touch.phase == UnityEngine.TouchPhase.Began)
+            {
+                uiFingerId = (EventSystem.current != null && IsScreenPointOverUI(touch.position)) ? touch.fingerId : NoUiFinger;
+            }
+            bool ui = uiFingerId != NoUiFinger && touch.fingerId == uiFingerId;
+            if (touch.phase == UnityEngine.TouchPhase.Ended || touch.phase == UnityEngine.TouchPhase.Canceled)
+            {
+                uiFingerId = NoUiFinger;
+            }
+            return ui && IgnoresTouchesBeganOverUI;
+        }
+
         public InteractionState State
         {
             get
@@ -207,9 +237,17 @@ namespace ClubPenguin.ObjectManipulation.Input
             }
 
             int num = UnityEngine.InputSystem.EnhancedTouch.Touch.activeTouches.Count;
-            if (num == 1)
+            if (num > 0 && WebPhone.IsPhone)
             {
-                
+                if (num == 1)
+                {
+                    TouchEquivalent touch = InputWrapper.GetTouch(0);
+                    if (touch.phase != UnityEngine.TouchPhase.Canceled && !isUiTouch(touch))
+                    {
+                        processOneTouch(touch);
+                    }
+                }
+                return num;
             }
 
             

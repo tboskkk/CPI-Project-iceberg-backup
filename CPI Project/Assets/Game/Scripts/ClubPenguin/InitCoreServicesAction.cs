@@ -37,11 +37,14 @@ namespace ClubPenguin
 
 		public override IEnumerator PerformFirstPass()
 		{
+#if !UNITY_WEBGL || UNITY_EDITOR
+			// A browser refuses this outside fullscreen and logs an error. The web page asks for an upright phone itself.
 			Screen.autorotateToLandscapeLeft = false;
 			Screen.autorotateToLandscapeRight = false;
 			Screen.autorotateToPortrait = true;
 			Screen.autorotateToPortraitUpsideDown = true;
 			Screen.orientation = ScreenOrientation.AutoRotation;
+#endif
 			AppWindowUtil.StartCustomWindowManager();
 			Service.Set(new EventDispatcher());
 			ConnectionManager instance = ServicesContainer.AddComponent<ConnectionManager>();

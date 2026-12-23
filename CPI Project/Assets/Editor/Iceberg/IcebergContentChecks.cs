@@ -1207,6 +1207,12 @@ public static class IcebergContentChecks
 			Check(built.Any(line => line.StartsWith("asset:prefabs/homescreen?", StringComparison.Ordinal) && line.Contains("/online-homescreen-" + orientation + "&")), platform + " loads the title screen from pack:homescreen-" + orientation);
 			Check(built.Select(line => line.Split('?')[0]).Where(key => key.StartsWith("asset:", StringComparison.Ordinal) || key.StartsWith("bundle:", StringComparison.Ordinal)).GroupBy(key => key).All(same => same.Count() == 1), platform + " has no manifest key twice");
 			Check(built.Count == renamed.Length && built.Where(line => !line.Contains("homescreen")).SequenceEqual(renamed.Where(line => !line.Contains("homescreen"))), platform + " keeps every other manifest line");
+			if (platform == "webgl")
+			{
+				List<string> phone = ManifestOrientation.WebPhoneProblems(built, s);
+				Check(phone.Count == 0, "a phone gets the portrait title screen from the web manifest (" + string.Join("; ", phone.Take(3)) + ")");
+				Check(built.Select(Disney.Kelowna.Common.WebPhone.PortraitManifestLine).Where((line, i) => line != built[i]).All(line => line.Contains("homescreen")), "a phone keeps every other web manifest line");
+			}
 			if (orientation == "landscape") Check(ManifestOrientation.Problems(renamed, s, platform).Count > 0, platform + " with only the platform's name changed is noticed");
 		}
 

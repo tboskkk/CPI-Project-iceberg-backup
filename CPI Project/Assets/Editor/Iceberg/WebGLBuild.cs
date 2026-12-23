@@ -65,7 +65,7 @@ public static class WebGLBuild
 		Debug.Log("WEBGL BUILD DONE " + site);
 	}
 
-	// Unity writes the player to Build/, but the page template loads it from BuildDesktop/ (or BuildMobile/ on phones).
+	// Unity writes the player to Build/, but the page template loads it from BuildDesktop/, on phones too.
 	private static void MoveToDesktopFolder(string site)
 	{
 		string built = Path.Combine(site, "Build");
