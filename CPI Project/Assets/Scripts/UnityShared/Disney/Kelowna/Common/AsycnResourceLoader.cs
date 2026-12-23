@@ -9,19 +9,13 @@ namespace Disney.Kelowna.Common
 		public static AssetRequest<TAsset> Load(ref ContentManifest.AssetEntry entry, AssetLoadedHandler<TAsset> handler = null)
 		{
 			// Resolve() would load the whole asset at once to see whether it exists, and the game stands still meanwhile.
-			// Unity finishes a request for a path that doesn't exist right away, without an asset.
-			string resourcePath = ResourcePathResolver.GetOrientationPath(entry.Key);
-			ResourceRequest resourceRequest = resourcePath != null ? Resources.LoadAsync(resourcePath, typeof(TAsset)) : null;
-			if (resourceRequest == null || resourceRequest.isDone && resourceRequest.asset == null)
+			string orientationPath = ResourcePathResolver.GetOrientationPath(entry.Key);
+			ResourceRequest resourceRequest = Resources.LoadAsync(orientationPath ?? entry.Key, typeof(TAsset));
+			if (orientationPath == null && resourceRequest.isDone && resourceRequest.asset == null)
 			{
-				resourcePath = entry.Key;
-				resourceRequest = Resources.LoadAsync(resourcePath, typeof(TAsset));
+				throw new ArgumentException("Asset could not be loaded. Is the key correct? Key = " + entry.Key);
 			}
-			if (resourceRequest.isDone && resourceRequest.asset == null)
-			{
-				throw new ArgumentException("Asset could not be loaded. Is the key correct? Key = " + entry.Key + ", resolved path = " + resourcePath);
-			}
-			AsyncAssetResourceRequest<TAsset> asyncAssetResourceRequest = new AsyncAssetResourceRequest<TAsset>(entry.Key, resourceRequest);
+			AsyncAssetResourceRequest<TAsset> asyncAssetResourceRequest = new AsyncAssetResourceRequest<TAsset>(entry.Key, resourceRequest, orientationPath != null ? entry.Key : null);
 			if (handler != null)
 			{
 				CoroutineRunner.StartPersistent(waitForLoadToFinish(entry.Key, asyncAssetResourceRequest, handler), typeof(AsycnResourceLoader<TAsset>), "waitForLoadToFinish");
