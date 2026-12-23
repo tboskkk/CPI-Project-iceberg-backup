@@ -19,9 +19,12 @@ public static class HolidayLightMerge
 {
 	private const string HolidayFolder = "Assets/Game/World/Scenes/Events/Holiday/";
 
+	// The 2025 party's decorations for Beach and Mt Blizzard.
+	private const string TakeoverFolder = "Assets/Game/World/Scenes/Events/FrozenPartyTakeover/";
+
 	private const string NonInteractive = "NonInt";
 
-	private static readonly Regex mergeable = new Regex("(Round|Narrow|Circle)Light|Candle", RegexOptions.IgnoreCase);
+	private static readonly Regex mergeable = new Regex("(Round|Narrow|Circle)Light|Candle|^(Red|Blue|Green|Purple|Gold)Light", RegexOptions.IgnoreCase);
 
 	[MenuItem("Iceberg/Merge Holiday Lights (Town)")]
 	public static void MergeTown()
@@ -40,7 +43,7 @@ public static class HolidayLightMerge
 	public static bool CanMergeSelected()
 	{
 		string path = AssetDatabase.GetAssetPath(Selection.activeObject);
-		return path.StartsWith(HolidayFolder, StringComparison.Ordinal) && path.EndsWith(".prefab", StringComparison.Ordinal);
+		return (path.StartsWith(HolidayFolder, StringComparison.Ordinal) || path.StartsWith(TakeoverFolder, StringComparison.Ordinal)) && path.EndsWith(".prefab", StringComparison.Ordinal);
 	}
 
 	public static string Merge(string prefabPath)
