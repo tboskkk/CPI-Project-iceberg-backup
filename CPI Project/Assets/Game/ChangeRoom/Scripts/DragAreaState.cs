@@ -153,6 +153,7 @@ namespace ClubPenguin.ClothingDesigner
 }
 #else
 using ClubPenguin.Core;
+using Disney.Kelowna.Common;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TouchPhase = UnityEngine.TouchPhase;
@@ -244,26 +245,15 @@ namespace ClubPenguin.ClothingDesigner
 
         public virtual void UpdateState()
         {
-            
-            if (Touchscreen.current != null && Touchscreen.current.touches.Count == 1 && PlatformUtils.GetPlatformType() != PlatformType.Standalone)
+            if (PlatformUtils.GetPlatformType() != PlatformType.Standalone && InputWrapper.touchCount == 1)
             {
-                var touchControl = Touchscreen.current.touches[0];
-                TouchPhase phase = TouchPhase.Canceled;
-                if (touchControl.press.wasPressedThisFrame)
-                    phase = TouchPhase.Began;
-                else if (touchControl.press.wasReleasedThisFrame)
-                    phase = TouchPhase.Ended;
-                else if (touchControl.press.isPressed)
-                    phase = TouchPhase.Moved;
-                else
-                    phase = TouchPhase.Canceled;
-
+                TouchEquivalent touchEq = InputWrapper.GetTouch(0);
                 ITouch touch = new ITouch
                 {
-                    phase = phase,
-                    position = touchControl.position.ReadValue(),
-                    deltaPosition = Vector2.zero,
-                    tapCount = 0 
+                    phase = touchEq.phase,
+                    position = touchEq.position,
+                    deltaPosition = touchEq.deltaPosition,
+                    tapCount = touchEq.tapCount
                 };
                 ProcessOneTouch(touch);
                 return;

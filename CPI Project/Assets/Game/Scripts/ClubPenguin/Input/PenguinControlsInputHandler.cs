@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Core;
 using ClubPenguin.Locomotion;
 using ClubPenguin.Net.Client.Event;
@@ -129,7 +130,13 @@ namespace ClubPenguin.Input
 
 		private bool onAction(InputEvents.ActionEvent evt)
 		{
-#if UNITY_IOS || UNITY_ANDROID
+#if UNITY_IOS || UNITY_ANDROID || UNITY_WEBGL
+#if UNITY_WEBGL
+			if (!WebPhone.IsPhone)
+			{
+				return false;
+			}
+#endif
 			if (evt.Action == InputEvents.Actions.Sprint)
 			{
 				runActionSprintModifier = !runActionSprintModifier;

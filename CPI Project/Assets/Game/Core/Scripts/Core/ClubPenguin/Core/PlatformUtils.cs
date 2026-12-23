@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using Tweaker.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -37,8 +38,9 @@ namespace ClubPenguin.Core
                 case RuntimePlatform.WindowsEditor:
                 case RuntimePlatform.LinuxEditor:
                 case RuntimePlatform.OSXEditor:
-                case RuntimePlatform.WebGLPlayer:
                     return PlatformType.Standalone;
+                case RuntimePlatform.WebGLPlayer:
+                    return WebPhone.IsPhone ? PlatformType.Mobile : PlatformType.Standalone;
                 default:
                     return PlatformType.None;
             }

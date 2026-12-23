@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Core;
 using DevonLocalization.Core;
 using Disney.MobileNetwork;
@@ -1003,7 +1004,7 @@ namespace ClubPenguin.ClothingDesigner
 #if UNITY_ANDROID || UNITY_IOS
 			return true;
 #else
-			return Application.isMobilePlatform;
+			return Application.isMobilePlatform || WebPhone.IsPhone;
 #endif
 		}
 	}

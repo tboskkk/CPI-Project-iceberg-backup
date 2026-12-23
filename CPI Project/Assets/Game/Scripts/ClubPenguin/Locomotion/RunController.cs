@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Core;
 using ClubPenguin.Interactables;
 using ClubPenguin.Net.Client.Event;
@@ -225,6 +226,11 @@ namespace ClubPenguin.Locomotion
 			wsSteerDir = Vector3.zero;
 			#if UNITY_IOS || UNITY_ANDROID
 			runActionSprintModifier = false;
+			#else
+			if (WebPhone.IsPhone)
+			{
+				runActionSprintModifier = false;
+			}
 			#endif
 			jumpRequest.Reset();
 			snapToDesiredFacing = false;
@@ -410,7 +416,7 @@ case LocomotionAction.Sprint:
 					curLocoMode = LocoMode.Sprint;
 				}
 				#else
-				else if (sprintModifier)
+				else if (sprintModifier || (runActionSprintModifier && WebPhone.IsPhone))
 				{
 					curLocoMode = LocoMode.Sprint;
 				}

@@ -24,6 +24,7 @@
         </div>
       </div>
       <div id="unity-warning"> </div>
+      <div id="turn-phone">Turn your device upright to play</div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
@@ -61,13 +62,19 @@
         updateBannerVisibility();
       }
 
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      // Phones and tablets. An iPad can say it is a Mac, and an Android tablet can say it is a Linux computer. The game asks
+      // for this answer too (icebergIsPhone below), so the page and the game always agree.
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+        || (navigator.maxTouchPoints > 1 && (/Macintosh/.test(navigator.userAgent)
+          || (/Linux/.test(navigator.userAgent) && window.matchMedia("(hover: none) and (pointer: coarse)").matches)));
 
-	  var buildUrl = isMobile ? "BuildMobile" : "BuildDesktop";
+      // One build for every device: it asks the page whether it is on a phone.
+      var buildUrl = "BuildDesktop";
 
 	  var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
       var config = {
         arguments: [],
+        icebergIsPhone: isMobile,
         dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
         frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
 #if USE_THREADS
@@ -117,6 +124,19 @@
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
+
+        // The phone version is made for an upright screen. Browsers only allow locking that in fullscreen, so ask instead.
+        // This follows the device, not the window: the on-screen keyboard can make an upright window wider than high.
+        var turnMessage = document.querySelector("#turn-phone");
+        var checkTurned = function() {
+          var sideways = screen.orientation ? screen.orientation.type.indexOf("landscape") === 0 : Math.abs(window.orientation) === 90;
+          turnMessage.style.display = sideways ? "flex" : "none";
+        };
+        checkTurned();
+        window.addEventListener("orientationchange", checkTurned);
+        if (screen.orientation && screen.orientation.addEventListener) {
+          screen.orientation.addEventListener("change", checkTurned);
+        }
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:

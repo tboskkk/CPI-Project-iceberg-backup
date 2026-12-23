@@ -1234,7 +1234,7 @@ namespace ClubPenguin.UI
 #if UNITY_ANDROID || UNITY_IOS
 			return true;
 #else
-			return Application.isMobilePlatform;
+			return Application.isMobilePlatform || WebPhone.IsPhone;
 #endif
 		}
 	}

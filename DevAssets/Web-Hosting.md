@@ -7,13 +7,12 @@ Upload the whole build folder and keep the folder names exactly as they are. Nam
 | Folder or file | What it is |
 |---|---|
 | `index.html`, `TemplateData/` | The page |
-| `BuildDesktop/` | The game, for computers |
-| `BuildMobile/` | The game, for phones |
+| `BuildDesktop/` | The game, for computers and phones |
 | `StreamingAssets/assetbundles/`, `StreamingAssets/aa/` | Content that loads while playing |
 | `StreamingAssets/IntroVideo/` | The intro video |
 | `StreamingAssets/MinigameVideos/` | The minigame videos. Easy to miss, and without it those videos don't play |
 
-The page looks for the game in `BuildDesktop` or `BuildMobile`. Unity itself writes a folder called `Build`: rename it to `BuildDesktop`. For phones, put a copy in `BuildMobile`.
+The page looks for the game in `BuildDesktop`. Unity itself writes a folder called `Build`: rename it to `BuildDesktop`. Phones use the same files and switch to the phone version while starting, so a `BuildMobile` folder from an older version can be deleted.
 
 Built with Brotli on Linux or macOS? Those `.unityweb` files may be readable only by you, and the website then answers `403`. Make them readable before uploading: `chmod 644 BuildDesktop/*`.
 

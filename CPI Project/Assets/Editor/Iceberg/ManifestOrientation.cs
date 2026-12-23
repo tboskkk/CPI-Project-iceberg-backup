@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Disney.Kelowna.Common;
 using UnityEditor.AddressableAssets.Settings;
 
 // The title screen has a landscape and a portrait version under the same key, and the content manifest names the pack of
@@ -99,6 +100,32 @@ public static class ManifestOrientation
 			}
 		}
 		return expected;
+	}
+
+	// The portrait lines a phone needs from a web build. The game makes them from the landscape ones while it starts.
+	public static Dictionary<string, string> ExpectedOnWebPhone(AddressableAssetSettings settings)
+	{
+		return Expected(settings, "android").ToDictionary(pair => pair.Key, pair => pair.Value.Replace("/generated/android/", "/generated/webgl/"));
+	}
+
+	// What a phone would miss in a web build's manifest: empty when the game turns it into the portrait one completely.
+	public static List<string> WebPhoneProblems(IEnumerable<string> manifest, AddressableAssetSettings settings)
+	{
+		HashSet<string> lines = new HashSet<string>(manifest.Select(WebPhone.PortraitManifestLine));
+		List<string> problems = new List<string>();
+		foreach (string line in ExpectedOnWebPhone(settings).Values)
+		{
+			if (!lines.Contains(line))
+			{
+				problems.Add("missing on phones: " + line);
+			}
+			if (!lines.Any(other => other.StartsWith("bundle:" + PackOf(line) + "?", StringComparison.Ordinal)))
+			{
+				problems.Add("pack not listed on phones: " + PackOf(line));
+			}
+		}
+		problems.AddRange(lines.Where(line => line.Contains("?dl=bundle:") && line.Contains("/resources_landscape")).Select(line => "still landscape on phones: " + line));
+		return problems;
 	}
 
 	private static IEnumerable<AddressableAssetEntry> OrientationEntries(AddressableAssetSettings settings)

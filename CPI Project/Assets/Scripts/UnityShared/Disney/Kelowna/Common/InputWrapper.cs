@@ -254,6 +254,14 @@ namespace Disney.Kelowna.Common
             get { return Service.Get<InputWrapper>(); }
         }
 
+        private void Awake()
+        {
+            if (WebPhone.IsPhone)
+            {
+                EnhancedTouch.EnhancedTouchSupport.Enable();
+            }
+        }
+
         public static int touchCount
         {
             get

@@ -1,3 +1,4 @@
+using Disney.Kelowna.Common;
 using ClubPenguin.Core;
 using Disney.LaunchPadFramework;
 using Disney.MobileNetwork;
@@ -126,6 +127,8 @@ namespace ClubPenguin.UI
 			{
 				height = getAndroidKeyboardHeight(systemHeight);
 			}
+#elif UNITY_WEBGL
+			height = Mathf.Max(height, Mathf.RoundToInt(WebPhone.KeyboardFraction * systemHeight));
 #endif
 			return (height >= minHeight) ? height : 0;
 		}
@@ -185,6 +188,8 @@ namespace ClubPenguin.UI
 				int systemHeight = GetSystemScreenHeight();
 				height = getAndroidKeyboardHeight(systemHeight) * (float)Screen.height / systemHeight;
 			}
+#elif UNITY_WEBGL
+			height = Mathf.Max(height, WebPhone.KeyboardFraction * Screen.height);
 #endif
 			return (height >= minHeight) ? height : 0f;
 		}
@@ -258,7 +263,7 @@ namespace ClubPenguin.UI
 #if UNITY_ANDROID || UNITY_IOS
 			return true;
 #else
-			return Application.isMobilePlatform;
+			return Application.isMobilePlatform || WebPhone.IsPhone;
 #endif
 		}
 	}
