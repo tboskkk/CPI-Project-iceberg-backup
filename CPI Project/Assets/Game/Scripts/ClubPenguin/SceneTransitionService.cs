@@ -317,6 +317,11 @@ namespace ClubPenguin
 				if (operation.IsDone && operation.Failed)
 				{
 					error = operation.Error ?? "unknown error";
+					if (!roomNeeds(scene, parts[i]))
+					{
+						logMissingDecoration(scene, parts[i], error);
+						error = null;
+					}
 				}
 			}
 			if (download != roomDownloadCount)
@@ -875,7 +880,11 @@ namespace ClubPenguin
 					yield return null;
 				}
 				setContentProgress(null);
-				if (loadRequest.Operation.Failed)
+				if (loadRequest.Operation.Failed && !roomNeeds(sceneName, loadRequest.Name))
+				{
+					logMissingDecoration(sceneName, loadRequest.Name, loadRequest.Operation.Error);
+				}
+				else if (loadRequest.Operation.Failed)
 				{
 					onSceneContentFailed(loadRequest.Name, loadRequest.Operation.Error);
 				}
@@ -893,6 +902,18 @@ namespace ClubPenguin
 			{
 				Service.Get<LoadingController>().SetContentDownloadProgress(progress);
 			}
+		}
+
+		private bool roomNeeds(string room, string scene)
+		{
+			SceneDefinition sceneDefinition;
+			bool hasDefinition = sceneDefinitions.TryGetValue(room, out sceneDefinition) && sceneDefinition != null;
+			return RoomLoadOrder.RoomNeeds(room, hasDefinition ? sceneDefinition.AdditiveScenes : null, scene);
+		}
+
+		private void logMissingDecoration(string room, string scene, string error)
+		{
+			Log.LogErrorFormatted(this, "Room {0} opens without {1}, which could not be loaded: {2}", room, scene, error);
 		}
 
 		// A scene's content couldn't be downloaded (server down, base never uploaded): say so, and when this is a room

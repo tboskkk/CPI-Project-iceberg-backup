@@ -1369,6 +1369,13 @@ public static class IcebergContentChecks
 		int wait = source.IndexOf("RoomLoadOrder.WaitForRoom(mainSceneLoadingMode");
 		int extras = source.IndexOf("loadAvailableScene(additiveScene, allowActivation, LoadSceneMode.Additive);");
 		Check(room >= 0 && wait > room && extras > wait, "RoomFirstOrder: the transition loads the room, waits, then loads the extra scenes");
+
+		string[] own = { "BaseIgloo" };
+		Check(RoomLoadOrder.RoomNeeds("Town", new string[0], "Town") && RoomLoadOrder.RoomNeeds("DefaultIgloo", own, "BaseIgloo"), "RoomNeeds: a room can't open without itself or its own scenes");
+		Check(!RoomLoadOrder.RoomNeeds("Town", new string[0], "Holiday2025_Town_Decorations") && !RoomLoadOrder.RoomNeeds("Town", null, "Holiday2025_Town_Decorations"), "RoomNeedsNoParty: party decorations that can't be downloaded don't close the room");
+		int optional = source.IndexOf("if (loadRequest.Operation.Failed && !roomNeeds(sceneName, loadRequest.Name))");
+		int cancel = source.IndexOf("onSceneContentFailed(loadRequest.Name, loadRequest.Operation.Error);");
+		Check(optional >= 0 && cancel > optional, "RoomNeedsUsed: the transition asks before it cancels a trip");
 	}
 
 	private static System.Collections.IEnumerator UnloadRecorder(List<string> calls, string part)
