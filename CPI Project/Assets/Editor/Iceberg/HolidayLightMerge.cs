@@ -39,7 +39,7 @@ public static class HolidayLightMerge
 			HashSet<UnityEngine.Object> referenced = FindReferenced(root);
 			List<List<MeshRenderer>> groups = root.GetComponentsInChildren<MeshRenderer>(true)
 				.Where(r => IsPlain(r, referenced))
-				.GroupBy(r => r.transform.parent.GetInstanceID() + "|" + Settings(r))
+				.GroupBy(r => r.transform.parent.GetEntityId() + "|" + Settings(r))
 				.Select(g => g.ToList()).Where(g => g.Count > 1).ToList();
 			if (groups.Count == 0)
 			{
@@ -84,7 +84,7 @@ public static class HolidayLightMerge
 	private static string Settings(MeshRenderer r)
 	{
 		GameObject go = r.gameObject;
-		return string.Join("|", go.name.StartsWith(NonInteractive, StringComparison.OrdinalIgnoreCase), r.sharedMaterial.GetInstanceID(), go.activeSelf, r.enabled,
+		return string.Join("|", go.name.StartsWith(NonInteractive, StringComparison.OrdinalIgnoreCase), r.sharedMaterial.GetEntityId(), go.activeSelf, r.enabled,
 			go.layer, go.tag, (int)GameObjectUtility.GetStaticEditorFlags(go), r.shadowCastingMode, r.receiveShadows, r.lightProbeUsage,
 			r.reflectionProbeUsage, r.renderingLayerMask, r.sortingLayerID, r.sortingOrder, r.rendererPriority);
 	}
